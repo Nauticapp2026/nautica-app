@@ -21,7 +21,37 @@ export function DownloadAppButton({ className }: { className?: string }) {
         }
       }}
     >
+      <span className="flex items-center gap-1.5" aria-hidden>
+        <IconoApple />
+        <IconoAndroid />
+      </span>
       Descargar app
     </a>
+  );
+}
+
+function IconoApple() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-[1.1rem]" fill="currentColor">
+      <path d="M16.4 12.6c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8s-1.7-.8-2.8-.8c-1.4 0-2.8.9-3.5 2.1-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1 2.6-2 .8-1.2 1.2-2.3 1.2-2.4 0 0-2.3-.9-2.3-3.2ZM14.3 5.7c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2Z" />
+    </svg>
+  );
+}
+
+function IconoAndroid() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-[1.1rem]" fill="currentColor">
+      <path
+        fillRule="evenodd"
+        d="M6.4 9a5.6 5.6 0 0 1 11.2 0H6.4ZM9.5 6.3a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4Zm5 0a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4Z"
+      />
+      <path d="M6.4 9.8h11.2v6.9a1 1 0 0 1-1 1H15v2.8a1.1 1.1 0 0 1-2.2 0v-2.8h-1.6v2.8a1.1 1.1 0 0 1-2.2 0v-2.8H7.4a1 1 0 0 1-1-1V9.8ZM4.1 9.9a1.1 1.1 0 0 1 2.2 0v5a1.1 1.1 0 0 1-2.2 0v-5Zm13.6 0a1.1 1.1 0 0 1 2.2 0v5a1.1 1.1 0 0 1-2.2 0v-5Z" />
+      <path
+        d="m8.3 3.4 1 1.7M15.7 3.4l-1 1.7"
+        stroke="currentColor"
+        strokeWidth="0.9"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }
