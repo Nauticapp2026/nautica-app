@@ -27,6 +27,7 @@ export function DownloadAppButton({ className }: { className?: string }) {
           <IconoApple />
           iOS
         </span>
+        <span className="h-4 border-l border-current/25" />
         <span className="flex items-center gap-1">
           <IconoAndroid />
           Android
