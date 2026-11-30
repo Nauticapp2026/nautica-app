@@ -132,7 +132,7 @@ export function GestionFeatures() {
                 <Smartphone className="size-5" strokeWidth={1.75} aria-hidden />
               </span>
               <h3 className="mt-5 text-3xl leading-[1.08] font-normal tracking-tight md:text-4xl">
-                Y la app para <span className="font-extrabold text-[#ABC2B3]">tus socios.</span>
+                La app para <span className="font-extrabold text-[#ABC2B3]">tus socios.</span>
               </h3>
               <DownloadAppButton className="v2-btn mt-8 bg-[#ABC2B3] text-[#0b2f35] hover:bg-white" />
             </div>
@@ -140,9 +140,13 @@ export function GestionFeatures() {
               {app.map(({ icon: Icon, text }) => (
                 <li
                   key={text}
-                  className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3.5 text-sm font-medium"
+                  className="group flex cursor-default items-center gap-3 rounded-2xl bg-white/10 px-4 py-3.5 text-sm font-medium transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-[#ABC2B3] hover:text-[#0b2f35] hover:shadow-lg"
                 >
-                  <Icon className="size-5 shrink-0 text-[#ABC2B3]" strokeWidth={1.75} aria-hidden />
+                  <Icon
+                    className="size-5 shrink-0 text-[#ABC2B3] transition-all duration-300 group-hover:scale-110 group-hover:text-[#175861]"
+                    strokeWidth={1.75}
+                    aria-hidden
+                  />
                   {text}
                 </li>
               ))}
