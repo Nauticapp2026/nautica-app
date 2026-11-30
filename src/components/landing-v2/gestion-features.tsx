@@ -1,14 +1,22 @@
 import Image from 'next/image';
 import {
   BriefcaseBusiness,
+  CalendarClock,
   Check,
+  CloudSun,
+  Contact,
   HandCoins,
   IdCard,
+  Newspaper,
   ReceiptText,
+  Ship,
+  Smartphone,
   Truck,
+  Users,
   Wrench,
 } from 'lucide-react';
 
+import { DownloadAppButton } from './download-app-button';
 import { Reveal } from './motion';
 
 const features = [
@@ -37,6 +45,15 @@ const administracion = [
     text: 'Pagos con sus medios y la tesorería actualizada.',
   },
   { icon: Wrench, name: 'Bienes de uso', text: 'Inventario y avisos de mantenimiento preventivo.' },
+];
+
+const app = [
+  { icon: CalendarClock, text: 'Salida programada' },
+  { icon: Users, text: 'Invitados' },
+  { icon: Ship, text: 'Mi club' },
+  { icon: CloudSun, text: 'Clima' },
+  { icon: Contact, text: 'Contactos' },
+  { icon: Newspaper, text: 'Novedades' },
 ];
 
 export function GestionFeatures() {
@@ -105,6 +122,33 @@ export function GestionFeatures() {
             </Reveal>
           ))}
         </div>
+      </div>
+
+      <div className="mx-auto mt-16 max-w-6xl px-4 md:mt-20 md:px-8">
+        <Reveal direction="zoom">
+          <div className="grid items-center gap-8 rounded-[2rem] bg-[#0b2f35] p-7 text-white md:grid-cols-2 md:gap-12 md:p-12">
+            <div>
+              <span className="flex size-11 items-center justify-center rounded-2xl bg-[#ABC2B3] text-[#0b2f35]">
+                <Smartphone className="size-5" strokeWidth={1.75} aria-hidden />
+              </span>
+              <h3 className="mt-5 text-3xl leading-[1.08] font-normal tracking-tight md:text-4xl">
+                Y la app para <span className="font-extrabold text-[#ABC2B3]">tus socios.</span>
+              </h3>
+              <DownloadAppButton className="v2-btn mt-8 bg-[#ABC2B3] text-[#0b2f35] hover:bg-white" />
+            </div>
+            <ul className="grid grid-cols-2 gap-3">
+              {app.map(({ icon: Icon, text }) => (
+                <li
+                  key={text}
+                  className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3.5 text-sm font-medium"
+                >
+                  <Icon className="size-5 shrink-0 text-[#ABC2B3]" strokeWidth={1.75} aria-hidden />
+                  {text}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
