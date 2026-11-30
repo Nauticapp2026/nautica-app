@@ -21,11 +21,17 @@ export function DownloadAppButton({ className }: { className?: string }) {
         }
       }}
     >
-      <span className="flex items-center gap-1.5" aria-hidden>
-        <IconoApple />
-        <IconoAndroid />
-      </span>
       Descargar app
+      <span className="flex items-center gap-3 border-l border-current/25 pl-3 text-xs font-semibold opacity-80">
+        <span className="flex items-center gap-1">
+          <IconoApple />
+          iOS
+        </span>
+        <span className="flex items-center gap-1">
+          <IconoAndroid />
+          Android
+        </span>
+      </span>
     </a>
   );
 }
