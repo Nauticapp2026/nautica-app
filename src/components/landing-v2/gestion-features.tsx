@@ -1,5 +1,13 @@
 import Image from 'next/image';
-import { Check } from 'lucide-react';
+import {
+  BriefcaseBusiness,
+  Check,
+  HandCoins,
+  IdCard,
+  ReceiptText,
+  Truck,
+  Wrench,
+} from 'lucide-react';
 
 import { Reveal } from './motion';
 
@@ -13,6 +21,22 @@ const features = [
   'Control de ingresos.',
   'Integración de restaurante o buffet.',
   'Notificaciones automáticas.',
+];
+
+const administracion = [
+  { icon: IdCard, name: 'Personal', text: 'Legajo de cada empleado, con sus documentos.' },
+  { icon: Truck, name: 'Proveedores', text: 'Un maestro único con todos los datos fiscales.' },
+  {
+    icon: ReceiptText,
+    name: 'Cuentas a pagar',
+    text: 'Facturas y saldos al día, siempre a la vista.',
+  },
+  {
+    icon: HandCoins,
+    name: 'Circuito de pagos',
+    text: 'Pagos con sus medios y la tesorería actualizada.',
+  },
+  { icon: Wrench, name: 'Bienes de uso', text: 'Inventario y avisos de mantenimiento preventivo.' },
 ];
 
 export function GestionFeatures() {
@@ -53,6 +77,33 @@ export function GestionFeatures() {
               </li>
             ))}
           </ul>
+        </div>
+      </div>
+
+      <div className="mx-auto mt-16 max-w-6xl px-4 md:mt-20 md:px-8">
+        <Reveal>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="flex size-11 items-center justify-center rounded-2xl bg-[#175861] text-white">
+              <BriefcaseBusiness className="size-5" strokeWidth={1.75} aria-hidden />
+            </span>
+            <h3 className="text-2xl font-normal tracking-tight text-[#0b2f35] md:text-3xl">
+              Administración
+            </h3>
+            <span className="rounded-full bg-[#ABC2B3] px-3 py-1 text-xs font-bold tracking-wide text-[#0b2f35] uppercase">
+              Nuevo
+            </span>
+          </div>
+        </Reveal>
+        <div className="mt-6 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-5">
+          {administracion.map(({ icon: Icon, name, text }, i) => (
+            <Reveal key={name} delay={i * 80} direction="zoom" className="flex">
+              <div className="v2-lift w-full rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#0b2f35]/5">
+                <Icon className="size-7 text-[#175861]" strokeWidth={1.75} aria-hidden />
+                <p className="mt-4 text-base leading-snug font-semibold text-[#0b2f35]">{name}</p>
+                <p className="mt-1.5 text-sm leading-snug text-[#175861]">{text}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
