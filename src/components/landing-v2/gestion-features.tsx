@@ -106,9 +106,6 @@ export function GestionFeatures() {
             <h3 className="text-2xl font-normal tracking-tight text-[#0b2f35] md:text-3xl">
               Administración
             </h3>
-            <span className="rounded-full bg-[#ABC2B3] px-3 py-1 text-xs font-bold tracking-wide text-[#0b2f35] uppercase">
-              Nuevo
-            </span>
           </div>
         </Reveal>
         <div className="mt-6 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-5">
