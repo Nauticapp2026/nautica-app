@@ -44,7 +44,6 @@ export function Navega() {
       id="modulos"
       className="relative isolate bg-[#0b2f35] pt-24 pb-24 text-white md:pt-32 md:pb-32"
     >
-      <div className="v2-wave v2-wave-from-foam" aria-hidden />
       <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden>
         <div className="absolute inset-0 origin-[0%_60%] md:scale-[1.25]">
           <div className="absolute inset-0 -scale-x-100">
