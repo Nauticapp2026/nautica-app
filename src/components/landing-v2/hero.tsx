@@ -7,7 +7,7 @@ import { SplitWords } from './motion';
 
 export function Hero() {
   return (
-    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#0b2f35] text-white">
+    <section className="relative isolate flex min-h-[82svh] items-center overflow-hidden bg-[#0b2f35] text-white">
       {/* Foto de respaldo: se ve mientras carga el video, si falla, o con "reducir movimiento". */}
       <Image
         src="/landing/hero-vuelo-poster.jpg"
@@ -32,7 +32,7 @@ export function Hero() {
       {/* Velo más liviano que antes para que se vean las camas y amarras; el texto sigue legible. */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#0b2f35]/75 via-[#0b2f35]/45 to-[#0b2f35]/80" />
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-28 pb-24 md:px-8 md:pb-28">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-28 pb-16 md:px-8 md:pb-16">
         <h1 className="max-w-4xl text-5xl leading-[1.02] font-extrabold tracking-tight text-balance md:text-7xl lg:text-[5.5rem]">
           <SplitWords text="Digitalizamos" />
           <br />
@@ -64,7 +64,7 @@ export function Hero() {
       </div>
 
       <div
-        className="v2-rise absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 md:block"
+        className="v2-rise absolute bottom-4 left-1/2 z-10 hidden -translate-x-1/2 md:block"
         style={{ '--v2-delay': '2s' } as React.CSSProperties}
       >
         <ChevronDown className="v2-cue size-6 text-white/70" aria-hidden />
