@@ -5,7 +5,7 @@ import { Reveal } from './motion';
 
 const paneles = [
   {
-    foto: '/landing/2.png',
+    foto: '/landing/club-gestion.jpg',
     fotoAlt: 'Panel de gestión del club en una computadora',
     Icono: Share2,
     titulo: 'El club gestiona todo automáticamente',
