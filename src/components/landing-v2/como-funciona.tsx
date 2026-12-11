@@ -21,10 +21,12 @@ const paneles = [
     fondo: '#0b2f35',
     direccion: 'left' as const,
     posicion: 'object-[50%_18%]',
+    mock: false,
   },
   {
-    foto: '/landing/8.png',
-    fotoAlt: 'Socio usando la app NauticApp en el celular',
+    foto: '/landing/app-mock.png',
+    fotoAlt: 'Pantalla de la app NauticApp con el detalle de una lancha',
+    mock: true,
     Icono: User,
     titulo: 'El socio usa la App',
     bajada: 'Desde el celular puede:',
@@ -38,7 +40,7 @@ const paneles = [
     ],
     fondo: '#175861',
     direccion: 'right' as const,
-    posicion: 'object-[50%_30%]',
+    posicion: 'object-top',
   },
 ];
 
@@ -62,13 +64,26 @@ export function ComoFunciona() {
                 className="v2-lift group relative isolate flex min-h-[38rem] flex-col justify-end overflow-hidden rounded-[2rem] text-white md:min-h-[44rem]"
                 style={{ backgroundColor: p.fondo }}
               >
-                <Image
-                  src={p.foto}
-                  alt={p.fotoAlt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className={`-z-10 object-cover ${p.posicion} transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]`}
-                />
+                {p.mock ? (
+                  <div className="absolute inset-x-0 top-6 -z-10 flex justify-center">
+                    <Image
+                      src={p.foto}
+                      alt={p.fotoAlt}
+                      width={756}
+                      height={1554}
+                      sizes="(max-width: 768px) 60vw, 280px"
+                      className="h-[30rem] w-auto drop-shadow-[0_24px_40px_rgba(0,0,0,0.35)] transition-transform duration-[1400ms] ease-out group-hover:-translate-y-2 md:h-[38rem]"
+                    />
+                  </div>
+                ) : (
+                  <Image
+                    src={p.foto}
+                    alt={p.fotoAlt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className={`-z-10 object-cover ${p.posicion} transition-transform duration-[1400ms] ease-out group-hover:scale-[1.06]`}
+                  />
+                )}
                 <div
                   className="absolute inset-0 -z-10"
                   style={{
