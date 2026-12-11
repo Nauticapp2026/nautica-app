@@ -48,15 +48,15 @@ export function Navega() {
         <div className="absolute inset-0">
           <div className="absolute inset-0">
             <Image
-              src="/landing/marina-aerea.jpg"
+              src="/landing/navega-lancha.jpg"
               alt=""
               fill
               sizes="100vw"
-              className="v2-parallax object-cover object-[60%_50%] md:object-center"
+              className="v2-parallax object-cover object-[78%_50%] md:object-center"
             />
           </div>
         </div>
-        <div className="absolute inset-0 bg-[#0b2f35]/[0.5] md:bg-[#0b2f35]/[0.55]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0b2f35]/80 via-[#0b2f35]/55 to-[#0b2f35]/10" />
       </div>
       <div className="mx-auto max-w-6xl px-4 md:px-8">
         <div className="lg:max-w-3xl">
