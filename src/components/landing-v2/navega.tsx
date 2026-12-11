@@ -45,18 +45,18 @@ export function Navega() {
       className="relative isolate bg-[#0b2f35] pt-24 pb-24 text-white md:pt-32 md:pb-32"
     >
       <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden>
-        <div className="absolute inset-0 origin-[0%_60%] md:scale-[1.25]">
-          <div className="absolute inset-0 -scale-x-100">
+        <div className="absolute inset-0">
+          <div className="absolute inset-0">
             <Image
-              src="/landing/navega-rio.jpg"
+              src="/landing/marina-aerea.jpg"
               alt=""
               fill
               sizes="100vw"
-              className="v2-parallax object-cover object-[25%_50%] md:object-center"
+              className="v2-parallax object-cover object-[60%_50%] md:object-center"
             />
           </div>
         </div>
-        <div className="absolute inset-0 bg-[#0b2f35]/[0.45] md:bg-[#0b2f35]/[0.6]" />
+        <div className="absolute inset-0 bg-[#0b2f35]/[0.5] md:bg-[#0b2f35]/[0.55]" />
       </div>
       <div className="mx-auto max-w-6xl px-4 md:px-8">
         <div className="lg:max-w-3xl">
