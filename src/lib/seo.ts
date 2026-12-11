@@ -18,6 +18,7 @@ export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL ?? 'https://www.nauticap
 export const RUTAS_PRIVADAS = [
   // (auth)
   '/login',
+  '/loginv2',
   '/signup',
   '/crear-cuenta',
   '/forgot-password',
