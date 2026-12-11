@@ -326,3 +326,34 @@
     background-size: 100% 3px;
   }
 }
+
+/* Carrusel automático de Administración: pasa solo hacia la izquierda y
+   se frena al pasar el mouse. La lista va duplicada, por eso -50%. */
+.v2-marquee {
+  overflow: hidden;
+  padding: 1rem 0;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.v2-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+  padding-right: 1rem;
+  animation: v2-marquee 40s linear infinite;
+}
+.v2-marquee:hover .v2-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes v2-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-marquee {
+    overflow-x: auto;
+  }
+  .v2-marquee-track {
+    animation: none;
+  }
+}

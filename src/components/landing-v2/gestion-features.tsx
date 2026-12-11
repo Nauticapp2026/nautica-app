@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import {
-  BriefcaseBusiness,
   CalendarClock,
   Check,
   CloudSun,
@@ -97,26 +96,18 @@ export function GestionFeatures() {
         </div>
       </div>
 
-      <div className="mx-auto mt-16 max-w-6xl px-4 md:mt-20 md:px-8">
-        <Reveal>
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="flex size-11 items-center justify-center rounded-2xl bg-[#175861] text-white">
-              <BriefcaseBusiness className="size-5" strokeWidth={1.75} aria-hidden />
-            </span>
-            <h3 className="text-2xl font-normal tracking-tight text-[#0b2f35] md:text-3xl">
-              Administración
-            </h3>
-          </div>
-        </Reveal>
-        <div className="mt-6 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-5">
-          {administracion.map(({ icon: Icon, name, text }, i) => (
-            <Reveal key={name} delay={i * 80} direction="zoom" className="flex">
-              <div className="v2-lift w-full rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#0b2f35]/5">
-                <Icon className="size-7 text-[#175861]" strokeWidth={1.75} aria-hidden />
-                <p className="mt-4 text-base leading-snug font-semibold text-[#0b2f35]">{name}</p>
-                <p className="mt-1.5 text-sm leading-snug text-[#175861]">{text}</p>
-              </div>
-            </Reveal>
+      <div className="v2-marquee mt-16 md:mt-20" aria-label="Administración">
+        <div className="v2-marquee-track">
+          {[...administracion, ...administracion].map(({ icon: Icon, name, text }, i) => (
+            <div
+              key={`${name}-${i}`}
+              aria-hidden={i >= administracion.length}
+              className="w-64 shrink-0 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-[#0b2f35]/5 md:w-72"
+            >
+              <Icon className="size-7 text-[#175861]" strokeWidth={1.75} aria-hidden />
+              <p className="mt-4 text-base leading-snug font-semibold text-[#0b2f35]">{name}</p>
+              <p className="mt-1.5 text-sm leading-snug text-[#175861]">{text}</p>
+            </div>
           ))}
         </div>
       </div>
