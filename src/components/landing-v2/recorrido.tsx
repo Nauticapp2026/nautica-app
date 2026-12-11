@@ -70,7 +70,7 @@ export function Recorrido() {
   const activo = actual.pins[pin];
 
   return (
-    <section className="bg-white pt-20 pb-4 md:pt-28">
+    <section className="bg-white pt-12 pb-4 md:pt-16">
       <div className="mx-auto max-w-6xl px-4 md:px-8">
         <Reveal className="text-center">
           <h2 className="text-3xl leading-[1.08] font-normal tracking-tight text-[#0b2f35] md:text-5xl">
