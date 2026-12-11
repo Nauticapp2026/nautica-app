@@ -103,7 +103,7 @@ export function Recorrido() {
         </div>
 
         <Reveal direction="zoom" className="mt-6">
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] bg-[#0b2f35] shadow-[0_40px_60px_-30px_rgb(11_47_53/0.5)] md:aspect-[16/8]">
+          <div className="relative aspect-[5/8] w-full overflow-hidden rounded-[2rem] bg-[#0b2f35] shadow-[0_40px_60px_-30px_rgb(11_47_53/0.5)] md:aspect-[16/8]">
             {escenas.map((e, i) => (
               <Image
                 key={e.id}
