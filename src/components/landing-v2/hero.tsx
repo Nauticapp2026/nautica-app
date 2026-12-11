@@ -10,7 +10,7 @@ export function Hero() {
     <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#0b2f35] text-white">
       {/* Foto de respaldo: se ve mientras carga el video, si falla, o con "reducir movimiento". */}
       <Image
-        src="/landing/hero-bg.png"
+        src="/landing/hero-vuelo-poster.jpg"
         alt=""
         fill
         priority
@@ -24,13 +24,13 @@ export function Hero() {
         loop
         playsInline
         preload="auto"
-        poster="/landing/hero-bg.png"
+        poster="/landing/hero-vuelo-poster.jpg"
         aria-hidden
       >
-        <source src="/landing/hero-puerto.mp4" type="video/mp4" />
+        <source src="/landing/hero-vuelo.mp4" type="video/mp4" />
       </video>
       {/* Velo más liviano que antes para que se vean las camas y amarras; el texto sigue legible. */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0b2f35]/65 via-[#0b2f35]/25 to-[#0b2f35]/70" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0b2f35]/75 via-[#0b2f35]/45 to-[#0b2f35]/80" />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-28 pb-24 md:px-8 md:pb-28">
         <h1 className="max-w-4xl text-5xl leading-[1.02] font-extrabold tracking-tight text-balance md:text-7xl lg:text-[5.5rem]">

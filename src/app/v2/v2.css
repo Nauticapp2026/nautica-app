@@ -286,6 +286,19 @@
   animation: v2-pulse 2.2s ease-out infinite;
 }
 
+/* Zoom lento sobre las fotos reales del recorrido. */
+@keyframes v2-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+.v2-kenburns {
+  animation: v2-kenburns 18s ease-in-out infinite alternate;
+}
+
 /* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
   .v2-hero-video {

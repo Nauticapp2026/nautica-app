@@ -1,5 +1,6 @@
 import { Header } from '@/components/landing-v2/header';
 import { Hero } from '@/components/landing-v2/hero';
+import { Recorrido } from '@/components/landing-v2/recorrido';
 import { ComoFunciona } from '@/components/landing-v2/como-funciona';
 import { GestionFeatures } from '@/components/landing-v2/gestion-features';
 import { Navega } from '@/components/landing-v2/navega';
@@ -17,6 +18,7 @@ export default function HomeV2() {
       <Header />
       <main>
         <Hero />
+        <Recorrido />
         <ComoFunciona />
         <GestionFeatures />
         <Navega />
