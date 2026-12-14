@@ -84,7 +84,7 @@ Es el mismo lenguaje visual de la app mobile (`lib/marea.ts` del repo mobile y s
 - Pestañas y filtros: **píldoras**, nunca subrayado (`border-b-2`). Activa `bg-deep text-white`; inactiva blanca con `border-line-strong text-nav-ink hover:bg-teal-wash`.
 - Tablas: encabezado en `text-primary`, sin mayúsculas ni `bg-gray-*`; filas separadas con `border-line-faint`; hover `hover:bg-teal-wash`.
 - Chips y etiquetas: `rounded-full`, fondo `teal-tint` con texto `primary`. Un chip de estado usa `success`/`danger`/`warning` y **siempre lleva una palabra** (nunca solo color).
-- `sage` no va como texto sobre blanco; `sea` no va para texto chico (usar `ink-muted`). Fondo de pantalla: `bg-foam`.
+- `sage` no va como texto sobre blanco; `sea` no va para texto chico (usar `ink-muted`); `mark-slate` (gris del isotipo) es solo para piezas de marca y tampoco va como texto: el texto gris de un chip o etiqueta es `ink-muted` (`mark-slate` sobre `foam` tiene contraste 4,0, menos del 4,5 que pide el texto chico). Fondo de pantalla: `bg-foam`.
 - Colores de Tailwind crudos (`red-*`, `amber-*`, `green-*`, `gray-*`, `purple-*`…) no se usan: se reemplazan por el token que corresponda.
 
 **Excepciones deliberadas (no "arreglarlas"):**
