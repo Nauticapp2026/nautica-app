@@ -352,14 +352,14 @@ function fmtYmd(ymd: string): string {
 }
 
 const ESTADO_BADGE: Record<string, string> = {
-  pagado: 'bg-deep text-white',
+  pagado: 'bg-success-bg text-success',
   parcial: 'bg-teal-tint text-primary',
   facturado: 'bg-warning-bg text-warning',
   no_pagado: 'bg-warning-bg text-warning',
   vencido: 'bg-danger-bg text-danger',
   anulado_nc: 'bg-teal-wash text-deep',
   nc_pendiente: 'bg-warning-bg text-warning',
-  nc_aplicada: 'bg-deep text-white',
+  nc_aplicada: 'bg-success-bg text-success',
 };
 
 const MEMBERSHIP_STATUS_CLASSES: Record<'active' | 'inactivo', string> = {
