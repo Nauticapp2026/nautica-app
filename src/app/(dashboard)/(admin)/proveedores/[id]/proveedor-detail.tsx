@@ -68,7 +68,7 @@ export function ProveedorDetail({
           </p>
         </div>
         <span
-          className={`self-start rounded-full px-3 py-1 text-xs font-semibold ${estado?.clase ?? 'bg-foam text-mark-slate'}`}
+          className={`self-start rounded-full px-3 py-1 text-xs font-semibold ${estado?.clase ?? 'bg-foam text-ink-muted'}`}
         >
           {estado?.label ?? p.estado}
         </span>

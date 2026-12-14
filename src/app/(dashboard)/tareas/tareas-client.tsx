@@ -1220,7 +1220,7 @@ export function TareasClient({
                         <td className="px-4 py-3 text-center">
                           <span
                             className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${
-                              it.cancelado ? 'bg-danger-bg text-danger' : 'bg-foam text-mark-slate'
+                              it.cancelado ? 'bg-danger-bg text-danger' : 'bg-foam text-ink-muted'
                             }`}
                           >
                             {it.cancelado ? 'Cancelado' : it.estadoLabel}

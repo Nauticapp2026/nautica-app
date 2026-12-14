@@ -239,7 +239,7 @@ export function BienesClient({
                         <td className="text-nav-ink px-3 py-3">{c[1]}</td>
                         <td className="px-3 py-3">
                           <span
-                            className={`rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ${est?.clase ?? 'bg-foam text-mark-slate'}`}
+                            className={`rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ${est?.clase ?? 'bg-foam text-ink-muted'}`}
                           >
                             {c[2]}
                           </span>

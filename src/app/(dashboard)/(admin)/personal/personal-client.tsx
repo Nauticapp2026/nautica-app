@@ -256,7 +256,7 @@ function ListaLegajos({ filas }: { filas: FilaLegajo[] }) {
                     <td className="text-nav-ink px-4 py-3">{fechaLegible(f.fechaIngreso)}</td>
                     <td className="px-4 py-3">
                       <span
-                        className={`rounded-full px-2 py-0.5 text-xs font-medium ${est?.clase ?? 'bg-foam text-mark-slate'}`}
+                        className={`rounded-full px-2 py-0.5 text-xs font-medium ${est?.clase ?? 'bg-foam text-ink-muted'}`}
                       >
                         {est?.label ?? f.estado}
                       </span>

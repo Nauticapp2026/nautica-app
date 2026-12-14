@@ -439,7 +439,7 @@ function PublicacionCard({
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [pending, startTransition] = useTransition();
 
-  const tipo = TIPO_PUB_LABELS[p.tipo] ?? { label: p.tipo, cls: 'bg-foam text-mark-slate' };
+  const tipo = TIPO_PUB_LABELS[p.tipo] ?? { label: p.tipo, cls: 'bg-foam text-ink-muted' };
 
   const handleDelete = () => {
     startTransition(async () => {
@@ -478,7 +478,7 @@ function PublicacionCard({
             </span>
             <span
               className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${
-                p.estado === 'publicada' ? 'bg-success-bg text-success' : 'bg-foam text-mark-slate'
+                p.estado === 'publicada' ? 'bg-success-bg text-success' : 'bg-foam text-ink-muted'
               }`}
             >
               {p.estado === 'publicada' ? 'Publicada' : 'Borrador'}
@@ -657,7 +657,7 @@ function ComunicacionDetailModal({
         </span>
         <span
           className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${
-            c.publicar ? 'bg-success-bg text-success' : 'bg-foam text-mark-slate'
+            c.publicar ? 'bg-success-bg text-success' : 'bg-foam text-ink-muted'
           }`}
         >
           {c.publicar ? 'Publicada' : 'Borrador'}
@@ -696,7 +696,7 @@ function PublicacionDetailModal({
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [pending, startTransition] = useTransition();
 
-  const tipo = TIPO_PUB_LABELS[p.tipo] ?? { label: p.tipo, cls: 'bg-foam text-mark-slate' };
+  const tipo = TIPO_PUB_LABELS[p.tipo] ?? { label: p.tipo, cls: 'bg-foam text-ink-muted' };
 
   const handleDelete = () => {
     startTransition(async () => {
@@ -735,7 +735,7 @@ function PublicacionDetailModal({
         </span>
         <span
           className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${
-            p.estado === 'publicada' ? 'bg-success-bg text-success' : 'bg-foam text-mark-slate'
+            p.estado === 'publicada' ? 'bg-success-bg text-success' : 'bg-foam text-ink-muted'
           }`}
         >
           {p.estado === 'publicada' ? 'Publicada' : 'Borrador'}

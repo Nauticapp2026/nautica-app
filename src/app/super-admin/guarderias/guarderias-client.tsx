@@ -352,13 +352,13 @@ function HistorialPanel({ historial }: { historial: PlanHistorialEntry[] }) {
 function PlanBadge({ plan }: { plan: GuarderiaRow['plan'] }) {
   if (!plan) return <span className="text-muted-foreground text-xs">—</span>;
   const styles: Record<string, string> = {
-    esencial: 'bg-foam text-mark-slate',
+    esencial: 'bg-foam text-ink-muted',
     club: 'bg-sea/15 text-primary',
     elite: 'bg-sage/30 text-primary',
   };
   return (
     <span
-      className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold capitalize ${styles[plan] ?? 'bg-foam text-mark-slate'}`}
+      className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold capitalize ${styles[plan] ?? 'bg-foam text-ink-muted'}`}
     >
       {plan}
     </span>

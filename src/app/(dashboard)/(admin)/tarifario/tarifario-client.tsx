@@ -550,7 +550,7 @@ function EstadoBadge({ estado, vigenciaHasta }: { estado: EstadoTarifa; vigencia
         ? 'bg-warning-bg text-warning'
         : estado === 'activo'
           ? 'bg-success-bg text-success'
-          : 'bg-foam text-mark-slate';
+          : 'bg-foam text-ink-muted';
 
   const label =
     estado === 'pausado'

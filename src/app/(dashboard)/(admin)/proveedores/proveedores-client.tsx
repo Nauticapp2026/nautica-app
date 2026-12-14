@@ -170,7 +170,7 @@ export function ProveedoresClient({ filas, areas }: { filas: FilaProveedor[]; ar
                         <td className="text-nav-ink px-4 py-3">{f.telefono ?? '—'}</td>
                         <td className="px-4 py-3">
                           <span
-                            className={`rounded-full px-2 py-0.5 text-xs font-medium ${est?.clase ?? 'bg-foam text-mark-slate'}`}
+                            className={`rounded-full px-2 py-0.5 text-xs font-medium ${est?.clase ?? 'bg-foam text-ink-muted'}`}
                           >
                             {est?.label ?? f.estado}
                           </span>

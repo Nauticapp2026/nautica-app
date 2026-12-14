@@ -4386,7 +4386,7 @@ export function VentasClient({
           }`}
         >
           Comprobantes ARCA
-          <span className="bg-foam text-mark-slate ml-2 rounded-full px-2 py-0.5 text-xs font-medium">
+          <span className="bg-foam text-ink-muted ml-2 rounded-full px-2 py-0.5 text-xs font-medium">
             {facturas.filter((f) => f.tipoFactura !== 'recibo').length}
           </span>
         </button>
@@ -4399,7 +4399,7 @@ export function VentasClient({
           }`}
         >
           Comprobantes internos
-          <span className="bg-foam text-mark-slate ml-2 rounded-full px-2 py-0.5 text-xs font-medium">
+          <span className="bg-foam text-ink-muted ml-2 rounded-full px-2 py-0.5 text-xs font-medium">
             {
               facturas.filter(
                 (f) =>
@@ -4686,7 +4686,7 @@ export function VentasClient({
                             <td className="px-4 py-3 text-center">
                               <span
                                 className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${
-                                  ESTADO_BADGE[f.estado ?? 'pendiente'] ?? 'bg-foam text-mark-slate'
+                                  ESTADO_BADGE[f.estado ?? 'pendiente'] ?? 'bg-foam text-ink-muted'
                                 }`}
                               >
                                 {ESTADO_LABEL[f.estado ?? 'pendiente'] ?? f.estado}

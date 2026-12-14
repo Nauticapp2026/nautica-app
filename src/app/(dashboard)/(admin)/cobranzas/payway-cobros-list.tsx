@@ -198,7 +198,7 @@ export function PaywayCobrosList({
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${COBRO_ESTADO_BADGE[c.estado] ?? 'bg-foam text-mark-slate'}`}
+                        className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${COBRO_ESTADO_BADGE[c.estado] ?? 'bg-foam text-ink-muted'}`}
                       >
                         {COBRO_ESTADO_LABEL[c.estado] ?? c.estado}
                       </span>

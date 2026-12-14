@@ -849,7 +849,7 @@ export function Inspecciones({
                       {x.tipo && <span className="text-ink-muted font-normal"> · {x.tipo}</span>}
                     </p>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-xs font-medium ${res?.clase ?? 'bg-foam text-mark-slate'}`}
+                      className={`rounded-full px-2 py-0.5 text-xs font-medium ${res?.clase ?? 'bg-foam text-ink-muted'}`}
                     >
                       {res?.label ?? x.resultado}
                     </span>

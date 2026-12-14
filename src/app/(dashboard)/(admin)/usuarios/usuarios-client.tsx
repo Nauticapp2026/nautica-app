@@ -1297,7 +1297,7 @@ export function UsuariosClient({
                                         ? `Motivo: ${s.motivoInactivo}`
                                         : 'Inactivo (sin motivo cargado)'
                                     }
-                                    className="bg-foam text-mark-slate inline-block cursor-help rounded-full px-3 py-1 text-xs font-medium"
+                                    className="bg-foam text-ink-muted inline-block cursor-help rounded-full px-3 py-1 text-xs font-medium"
                                   >
                                     Inactivo
                                   </span>

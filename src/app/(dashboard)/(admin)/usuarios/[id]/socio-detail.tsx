@@ -472,7 +472,7 @@ function LedgerSaldoAFavorPanel({
                         className={`ml-2 inline-block rounded-full px-2 py-0.5 text-xs font-medium ${
                           e.tipo === 'generado'
                             ? 'bg-success-bg text-success'
-                            : 'bg-foam text-mark-slate'
+                            : 'bg-foam text-ink-muted'
                         }`}
                       >
                         {e.tipo === 'generado' ? 'Generado' : 'Usado'}
@@ -1856,7 +1856,7 @@ function VencimientoSeguro({
                 ? 'bg-danger-bg text-danger'
                 : estado === 'por_vencer'
                   ? 'bg-warning-bg text-warning'
-                  : 'bg-foam text-mark-slate'
+                  : 'bg-foam text-ink-muted'
             }`}
           >
             {textoVencimiento(vencimiento, hoy)}
@@ -3506,7 +3506,7 @@ export function SocioDetail({
                     <DollarSign
                       className="h-5 w-5"
                       style={{
-                        color: totalAFavorNeto > 0.005 ? 'var(--success)' : 'var(--mark-slate)',
+                        color: totalAFavorNeto > 0.005 ? 'var(--success)' : 'var(--ink-muted)',
                       }}
                     />
                   )}
@@ -3797,7 +3797,7 @@ export function SocioDetail({
                                   <span
                                     className={`inline-block rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap ${
                                       ESTADO_BADGE[m.estadoDisplay ?? ''] ??
-                                      'bg-foam text-mark-slate'
+                                      'bg-foam text-ink-muted'
                                     }`}
                                   >
                                     {ESTADO_LABEL[m.estadoDisplay ?? ''] ?? m.estadoDisplay ?? '—'}
@@ -3860,7 +3860,7 @@ export function SocioDetail({
                   n.estado === 'usado'
                     ? 'bg-teal-tint text-primary'
                     : n.estado === 'revocado'
-                      ? 'bg-foam text-mark-slate'
+                      ? 'bg-foam text-ink-muted'
                       : 'bg-teal-tint text-primary';
                 return (
                   <div
@@ -4710,7 +4710,7 @@ function ServiciosContratadosTab({
                         <span
                           className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                             sc.comprobanteInterno
-                              ? 'bg-foam text-mark-slate'
+                              ? 'bg-foam text-ink-muted'
                               : 'bg-teal-wash text-primary'
                           }`}
                         >

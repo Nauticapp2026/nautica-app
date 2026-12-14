@@ -261,7 +261,7 @@ export function TabHoras({
                         <td className="text-ink py-2 pr-4">{fechaLegible(h.fecha)}</td>
                         <td className="py-2 pr-4">
                           <span
-                            className={`rounded-full px-2 py-0.5 text-xs font-medium ${nov?.clase ?? 'bg-foam text-mark-slate'}`}
+                            className={`rounded-full px-2 py-0.5 text-xs font-medium ${nov?.clase ?? 'bg-foam text-ink-muted'}`}
                           >
                             {nov?.label ?? h.novedad}
                           </span>

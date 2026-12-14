@@ -43,7 +43,7 @@ const selectCls =
  * embarcación está AFUERA ahora mismo, no el estado interno del QR.
  */
 function estadoSalida(s: SalidaRow): { label: string; cls: string } {
-  if (s.estado === 'revocado') return { label: 'Cancelada', cls: 'bg-foam text-mark-slate' };
+  if (s.estado === 'revocado') return { label: 'Cancelada', cls: 'bg-foam text-ink-muted' };
   if (s.arribadaEn) return { label: 'Arribó', cls: 'bg-success-bg text-success' };
   if (s.ingresoEn) return { label: 'Navegando', cls: 'bg-teal-tint text-primary' };
   return { label: 'Programada', cls: 'bg-warning-bg text-warning' };

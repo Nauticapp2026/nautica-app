@@ -74,7 +74,7 @@ export function BienDetail({
           </p>
         </div>
         <span
-          className={`self-start rounded-full px-3 py-1 text-xs font-semibold ${estado?.clase ?? 'bg-foam text-mark-slate'}`}
+          className={`self-start rounded-full px-3 py-1 text-xs font-semibold ${estado?.clase ?? 'bg-foam text-ink-muted'}`}
         >
           {b.estado === 'otro' && b.estadoDetalle ? b.estadoDetalle : (estado?.label ?? b.estado)}
         </span>

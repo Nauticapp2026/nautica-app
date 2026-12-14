@@ -216,7 +216,7 @@ function FilaRequisito({ proveedorId, r }: { proveedorId: string; r: Requisito }
               </span>
             )
           ) : (
-            <span className="bg-foam text-mark-slate rounded-full px-2 py-0.5 text-xs font-medium">
+            <span className="bg-foam text-ink-muted rounded-full px-2 py-0.5 text-xs font-medium">
               Opcional
             </span>
           )}

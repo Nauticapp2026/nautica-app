@@ -133,7 +133,7 @@ export function CobranzasTabsClient({
       referencia: '—',
       monto: c.monto / 100,
       estadoLabel: PAYWAY_ESTADO[c.estado]?.label ?? c.estado,
-      estadoCls: PAYWAY_ESTADO[c.estado]?.cls ?? 'bg-foam text-mark-slate',
+      estadoCls: PAYWAY_ESTADO[c.estado]?.cls ?? 'bg-foam text-ink-muted',
     }));
     return [...deRecibos, ...dePayway].sort((a, b) => (b.fecha ?? '').localeCompare(a.fecha ?? ''));
   }, [cobranzasFiltradas, cobrosFiltrados]);
@@ -209,7 +209,7 @@ export function CobranzasTabsClient({
             }`}
           >
             {t.label}
-            <span className="bg-foam text-mark-slate ml-2 rounded-full px-2 py-0.5 text-xs font-medium">
+            <span className="bg-foam text-ink-muted ml-2 rounded-full px-2 py-0.5 text-xs font-medium">
               {t.count}
             </span>
           </button>

@@ -321,7 +321,7 @@ function Planes({ det, hoy }: { det: BienDetalle; hoy: string }) {
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-ink text-sm font-semibold">{p.descripcion}</p>
                     {!p.activo && (
-                      <span className="bg-foam text-mark-slate rounded-full px-2 py-0.5 text-xs font-medium">
+                      <span className="bg-foam text-ink-muted rounded-full px-2 py-0.5 text-xs font-medium">
                         Inactivo
                       </span>
                     )}
