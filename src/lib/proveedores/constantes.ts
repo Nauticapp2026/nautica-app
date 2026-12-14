@@ -15,8 +15,8 @@ export const TIPOS_SUJETO: Opcion[] = [
 ];
 
 export const ESTADOS_PROVEEDOR: (Opcion & { clase: string })[] = [
-  { value: 'activo', label: 'Activo', clase: 'bg-teal-50 text-[#175861]' },
-  { value: 'inactivo', label: 'Inactivo', clase: 'bg-gray-100 text-gray-600' },
+  { value: 'activo', label: 'Activo', clase: 'bg-teal-tint text-primary' },
+  { value: 'inactivo', label: 'Inactivo', clase: 'bg-foam text-ink-muted' },
 ];
 
 // Mismas opciones (y mismo texto) que los Datos Impositivos del socio.

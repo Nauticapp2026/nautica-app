@@ -226,7 +226,7 @@ function PickStep({
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="border-line-strong hover:border-primary flex w-full items-center gap-3 rounded-[14px] border-2 border-dashed bg-white px-4 py-6 text-left transition hover:bg-[#F0F8F8]"
+          className="border-line-strong hover:border-primary hover:bg-teal-wash flex w-full items-center gap-3 rounded-[14px] border-2 border-dashed bg-white px-4 py-6 text-left transition"
         >
           <Upload className="text-ink-muted/60 h-5 w-5" />
           <div className="flex-1">

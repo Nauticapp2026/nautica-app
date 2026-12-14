@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export function GuarderiaInactivaScreen({ guarderiaNombre }: { guarderiaNombre: string }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F9FAFB] p-4">
+    <div className="bg-foam flex min-h-screen items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>Tu guardería está pendiente de activación</CardTitle>

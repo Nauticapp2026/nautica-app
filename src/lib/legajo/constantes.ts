@@ -29,10 +29,10 @@ export const GENEROS: Opcion[] = [
 // ── Laboral ─────────────────────────────────────────────────────────────────
 
 export const ESTADOS_EMPLEADO: (Opcion & { clase: string })[] = [
-  { value: 'activo', label: 'Activo', clase: 'bg-teal-50 text-[#175861]' },
+  { value: 'activo', label: 'Activo', clase: 'bg-teal-tint text-primary' },
   { value: 'licencia', label: 'Licencia', clase: 'bg-amber-50 text-amber-700' },
   { value: 'suspendido', label: 'Suspendido', clase: 'bg-orange-50 text-orange-700' },
-  { value: 'baja', label: 'Baja', clase: 'bg-gray-100 text-gray-600' },
+  { value: 'baja', label: 'Baja', clase: 'bg-foam text-ink-muted' },
 ];
 
 // ── Seguridad social y financieros ──────────────────────────────────────────
@@ -95,12 +95,12 @@ export const TIPOS_HORA: Opcion[] = [
 ];
 
 export const NOVEDADES_HORA: (Opcion & { clase: string })[] = [
-  { value: 'trabajado', label: 'Trabajado', clase: 'bg-teal-50 text-[#175861]' },
+  { value: 'trabajado', label: 'Trabajado', clase: 'bg-teal-tint text-primary' },
   { value: 'enfermedad', label: 'Enfermedad', clase: 'bg-red-50 text-red-700' },
   { value: 'licencia', label: 'Licencia', clase: 'bg-amber-50 text-amber-700' },
   { value: 'vacaciones', label: 'Vacaciones', clase: 'bg-sky-50 text-sky-700' },
   { value: 'ausencia', label: 'Ausencia', clase: 'bg-orange-50 text-orange-700' },
-  { value: 'feriado', label: 'Feriado', clase: 'bg-gray-100 text-gray-600' },
+  { value: 'feriado', label: 'Feriado', clase: 'bg-foam text-ink-muted' },
 ];
 
 export function labelDe(opciones: Opcion[], value: string | null | undefined): string {

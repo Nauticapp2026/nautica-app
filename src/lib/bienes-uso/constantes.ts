@@ -7,8 +7,8 @@
 import type { Opcion } from '@/lib/catalogos-club';
 
 export const ESTADOS_BIEN: (Opcion & { clase: string })[] = [
-  { value: 'activo', label: 'Activo', clase: 'bg-teal-50 text-[#175861]' },
-  { value: 'inactivo', label: 'Inactivo', clase: 'bg-gray-100 text-gray-600' },
+  { value: 'activo', label: 'Activo', clase: 'bg-teal-tint text-primary' },
+  { value: 'inactivo', label: 'Inactivo', clase: 'bg-foam text-ink-muted' },
   { value: 'en_reparacion', label: 'En reparación', clase: 'bg-amber-50 text-amber-700' },
   { value: 'otro', label: 'Otro', clase: 'bg-sky-50 text-sky-700' },
 ];
@@ -40,7 +40,7 @@ export const FRECUENCIAS: Opcion[] = [
 ];
 
 export const RESULTADOS_INSPECCION: (Opcion & { clase: string })[] = [
-  { value: 'ok', label: 'Sin observaciones', clase: 'bg-teal-50 text-[#175861]' },
+  { value: 'ok', label: 'Sin observaciones', clase: 'bg-teal-tint text-primary' },
   { value: 'observado', label: 'Con observaciones', clase: 'bg-amber-50 text-amber-700' },
   { value: 'no_apto', label: 'No apto para operar', clase: 'bg-red-50 text-red-700' },
 ];

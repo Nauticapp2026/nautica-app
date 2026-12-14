@@ -150,13 +150,13 @@ export const ESTADOS_CP: { value: EstadoCp; label: string; detalle: string; clas
     value: 'H',
     label: 'H · Ingresado',
     detalle: 'Cargado, todavía no autorizado para pagar',
-    clase: 'bg-gray-100 text-gray-700',
+    clase: 'bg-foam text-nav-ink',
   },
   {
     value: 'A',
     label: 'A · Autorizado',
     detalle: 'Listo para ser pagado',
-    clase: 'bg-teal-50 text-[#175861]',
+    clase: 'bg-teal-tint text-primary',
   },
   {
     value: 'P',
@@ -176,7 +176,7 @@ export const labelEstadoCp = (e: string): string =>
   ESTADOS_CP.find((x) => x.value === e)?.label ?? e;
 
 export const claseEstadoCp = (e: string): string =>
-  ESTADOS_CP.find((x) => x.value === e)?.clase ?? 'bg-gray-100 text-gray-700';
+  ESTADOS_CP.find((x) => x.value === e)?.clase ?? 'bg-foam text-nav-ink';
 
 // ─── Monedas, alícuotas, formatos ───────────────────────────────────────────
 
