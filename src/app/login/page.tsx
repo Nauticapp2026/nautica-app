@@ -9,7 +9,7 @@ import { PasswordInput } from '@/components/shared/password-input';
 const inputCls =
   'w-full rounded-[10px] border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#175861] focus:ring-1 focus:ring-[#175861]';
 
-export default function LoginV2Page() {
+export default function LoginPage() {
   const [state, formAction, pending] = useActionState<ActionResult | null, FormData>(login, null);
 
   return (

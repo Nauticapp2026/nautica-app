@@ -1,9 +1,11 @@
 import { NOINDEX } from '@/lib/seo';
 
-// Borrador del login nuevo (/loginv2): no se indexa.
+// Login: fondo con la foto de la marina. Va fuera del grupo (auth) a propósito:
+// el layout de ese grupo pone un degradado liso que usan el resto de las
+// pantallas de auth (alta, recuperar contraseña). No se indexa.
 export const metadata = NOINDEX;
 
-export default function LoginV2Layout({ children }: { children: React.ReactNode }) {
+export default function LoginLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative flex min-h-screen items-center justify-center p-4">
       {/* eslint-disable-next-line @next/next/no-img-element */}
