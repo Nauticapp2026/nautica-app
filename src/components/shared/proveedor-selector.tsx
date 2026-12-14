@@ -39,7 +39,7 @@ export function ProveedorSelect({
 
   if (elegido) {
     return (
-      <div className="border-input flex items-center justify-between gap-2 rounded-md border bg-gray-50 px-3 py-2 text-sm">
+      <div className="border-input bg-foam flex items-center justify-between gap-2 rounded-[12px] border px-3 py-2 text-sm">
         <span>
           <span className="font-semibold text-gray-900">{elegido.codigo}</span> · {elegido.nombre}
           {elegido.cuit ? <span className="text-gray-500"> · {elegido.cuit}</span> : null}
@@ -48,7 +48,7 @@ export function ProveedorSelect({
           <button
             type="button"
             aria-label="Cambiar proveedor"
-            className="rounded p-1 text-gray-400 hover:bg-gray-200"
+            className="hover:bg-teal-wash rounded-full p-1 text-gray-400"
             onClick={() => {
               onChange(null);
               setQ('');
@@ -78,7 +78,7 @@ export function ProveedorSelect({
         onBlur={() => setTimeout(() => setAbierto(false), 150)}
       />
       {abierto && (
-        <ul className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-md border border-gray-200 bg-white py-1 text-sm shadow-lg">
+        <ul className="border-line-soft shadow-marea-lift absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-[14px] border bg-white py-1 text-sm">
           {resultados.length === 0 ? (
             <li className="px-3 py-2 text-gray-500">
               No hay proveedores que coincidan. Solo se puede cargar con proveedores del Maestro de
@@ -89,7 +89,7 @@ export function ProveedorSelect({
               <li key={p.id}>
                 <button
                   type="button"
-                  className="flex w-full flex-col items-start px-3 py-2 text-left hover:bg-gray-50"
+                  className="hover:bg-teal-wash flex w-full flex-col items-start px-3 py-2 text-left"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => {
                     onChange(p);

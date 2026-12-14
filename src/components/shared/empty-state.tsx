@@ -15,9 +15,7 @@ export function EmptyState({ icon, text, description, className }: EmptyStatePro
         className,
       )}
     >
-      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gray-100">
-        {icon}
-      </div>
+      <div className="bg-foam flex h-14 w-14 items-center justify-center rounded-full">{icon}</div>
       <p className="text-sm">{text}</p>
       {description && <p className="-mt-1 max-w-xs text-xs text-gray-400">{description}</p>}
     </div>

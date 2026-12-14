@@ -70,6 +70,34 @@ Si necesitás compartir constantes / types / enums entre el cliente y un server 
 - Para botones destructivos: `Button variant="outline"` + `className="border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"`.
 - Headers de página: `<h1 className="page-title">` y `<p className="page-subtitle">`. Las clases están en globals.css.
 
+### 7.1. Estética "Marea" (panel web, super admin y pantallas de acceso)
+
+Es el mismo lenguaje visual de la app mobile (`lib/marea.ts` del repo mobile y su sección "Estética Marea"). Se aplicó a todo el panel menos la landing y el recibo imprimible (ver excepciones). Es solo piel: no cambia contenido, orden ni funcionalidad.
+
+**Un solo origen de colores.** La paleta vive en `src/app/globals.css` (bloque "Marea"). En el código va como clase (`bg-primary`, `bg-deep`, `bg-foam`, `text-ink`, `text-ink-muted`, `border-line-strong`…) o, dentro de un `style`, como `var(--ink)`. **No se escribe un hex a mano** (si cambia un valor, se cambia en `globals.css` y en `lib/marea.ts` de mobile). Tokens: `primary`/`primary-hover`, `deep`, `sea`, `sage`, `foam`, `mark-slate`, `teal-tint`, `teal-wash`; texto y líneas `ink`, `ink-muted`, `nav-ink`, `line-strong` (borde de controles), `line-soft` (divisor fino dentro de una tarjeta), `line-faint` (separador de filas); estados `success`/`danger`/`warning` (+ `-bg`) y `alert-badge` (contador de pendientes).
+
+**Formas y reglas de uso:**
+
+- Tarjetas: `rounded-card` (20px) + `shadow-marea`, fondo blanco, **sin borde gris**. Modales: `rounded-modal` (24px), velo `bg-deep/45`. Menús y desplegables flotantes: `shadow-marea-lift`.
+- Botones (shadcn `Button`, `botonPrimario`/`botonSecundario` de `form-ui.tsx`): en píldora (`rounded-full`). Secundario = `outline` con `border-line-strong text-nav-ink hover:bg-teal-wash`. Inputs y selects: `rounded-[12px]`.
+- Pestañas y filtros: **píldoras**, nunca subrayado (`border-b-2`). Activa `bg-deep text-white`; inactiva blanca con `border-line-strong text-nav-ink hover:bg-teal-wash`.
+- Tablas: encabezado en `text-primary`, sin mayúsculas ni `bg-gray-*`; filas separadas con `border-line-faint`; hover `hover:bg-teal-wash`.
+- Chips y etiquetas: `rounded-full`, fondo `teal-tint` con texto `primary`. Un chip de estado usa `success`/`danger`/`warning` y **siempre lleva una palabra** (nunca solo color).
+- `sage` no va como texto sobre blanco; `sea` no va para texto chico (usar `ink-muted`). Fondo de pantalla: `bg-foam`.
+- Colores de Tailwind crudos (`red-*`, `amber-*`, `green-*`, `gray-*`, `purple-*`…) no se usan: se reemplazan por el token que corresponda.
+
+**Excepciones deliberadas (no "arreglarlas"):**
+
+- Botones destructivos: siguen con la receta de la regla 7 (`border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700`); no se migran a tokens.
+- Modo oscuro: **no se usa**. `.dark` queda en `globals.css` inactivo, no se borra.
+- La escala de grises genérica de shadcn (`--muted`, `--border`, etc.) se dejó como estaba.
+- El logo sigue siendo el PNG (`public/landing/logoHeader.png`), no vectores.
+- Los QR públicos (`qr/*`) dejan `PRIMARY`/`HEADER` como hex: la librería que dibuja el QR no entiende variables CSS.
+- Colores propios con significado: las tres tarjetas de plan (Esencial/Premium/Élite), los avatares de colores de Equipo, los colores de cada columna del tablero de Tareas y las celdas por tipo de novedad de la planilla de Personal.
+- Fuera del alcance: la landing (`/` y `v2`) y el recibo imprimible `ventas/recibo/[id]`.
+
+Al agregar una pantalla nueva: partir de `Card`/`rounded-card shadow-marea`, `Button`, `Input` y las pestañas en píldora; no copiar clases de pantallas viejas con `rounded-2xl`, `border-gray-*` o `uppercase tracking-wide`.
+
 ### 8. Documentación del socio: el aislamiento vive en el código, no en la RLS
 
 `documentos.vencimiento` tiene dos dueños distintos: el **seguro** lo carga solo el club (a mano, desde la ficha del socio) y el **certificado náutico** (`carnet_nautico`) lo carga y lo ve **solo el socio**; el club nunca lo lee. Como el web lee `documentos` con Drizzle / service role (la RLS no aplica), esa separación depende del código: toda consulta del lado del club que toque `documentos.vencimiento` **filtra `tipo = 'seguro'`** (ver `src/lib/documentacion-vencimientos.ts`) y `usuarios/[id]/page.tsx` descarta la fecha de cualquier otro tipo antes de mandarla al cliente. Lo inverso (el socio escribiendo la fecha del seguro desde la app) lo impide un trigger en la base (mig 0171). Antes de agregar una pantalla o query nueva sobre documentos, preguntarse: "¿esto le puede mostrar al club la fecha del certificado náutico?".

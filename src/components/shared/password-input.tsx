@@ -52,7 +52,7 @@ export function PasswordChecks({
       {checks.map(({ label, ok }) => (
         <li
           key={label}
-          className={`flex items-center gap-1.5 text-xs ${ok ? 'text-green-600' : 'text-gray-400'}`}
+          className={`flex items-center gap-1.5 text-xs ${ok ? 'text-success' : 'text-gray-400'}`}
         >
           <Check className="h-3.5 w-3.5" />
           {label}

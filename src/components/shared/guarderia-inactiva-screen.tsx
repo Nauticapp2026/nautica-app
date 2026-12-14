@@ -11,7 +11,7 @@ export function GuarderiaInactivaScreen({ guarderiaNombre }: { guarderiaNombre: 
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-muted-foreground text-sm">
-            La guardería <span className="font-semibold text-[#175861]">{guarderiaNombre}</span>{' '}
+            La guardería <span className="text-primary font-semibold">{guarderiaNombre}</span>{' '}
             todavía no fue activada por la plataforma. En cuanto el administrador de NauticaApp la
             habilite, vas a poder ingresar al dashboard con normalidad.
           </p>

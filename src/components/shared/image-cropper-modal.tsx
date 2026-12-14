@@ -59,31 +59,29 @@ export function ImageCropperModal({ file, aspect, recommendedSize, onCancel, onC
   };
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-4">
-      <div className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/60 fixed inset-0 z-[60] flex items-center justify-center p-4">
+      <div className="rounded-modal flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
+            <h2 className="text-lg font-bold" style={{ color: 'var(--ink)' }}>
               Recortar imagen
             </h2>
             {recommendedSize && (
-              <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
-                Tamaño recomendado: {recommendedSize}
-              </p>
+              <p className="text-ink-muted mt-0.5 text-sm">Tamaño recomendado: {recommendedSize}</p>
             )}
           </div>
           <button
             onClick={onCancel}
             disabled={busy}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600 disabled:opacity-50"
+            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600 disabled:opacity-50"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
-        <div className="flex-1 overflow-auto bg-[#F9FAFB] p-6">
+        <div className="bg-foam flex-1 overflow-auto p-6">
           <div className="flex justify-center">
             <ReactCrop
               crop={crop}
@@ -102,15 +100,15 @@ export function ImageCropperModal({ file, aspect, recommendedSize, onCancel, onC
               />
             </ReactCrop>
           </div>
-          {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+          {error && <p className="text-danger mt-3 text-sm">{error}</p>}
         </div>
 
-        <div className="flex justify-end gap-3 border-t border-gray-200 p-6">
+        <div className="border-line-soft flex justify-end gap-3 border-t p-6">
           <button
             type="button"
             onClick={onCancel}
             disabled={busy}
-            className="rounded-[10px] border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#101828] hover:bg-gray-50 disabled:opacity-60"
+            className="border-line-strong text-ink hover:bg-teal-wash rounded-full border bg-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
             Cancelar
           </button>
@@ -118,7 +116,7 @@ export function ImageCropperModal({ file, aspect, recommendedSize, onCancel, onC
             type="button"
             onClick={handleConfirm}
             disabled={busy || !completedCrop || completedCrop.width === 0}
-            className="rounded-[10px] bg-[#175861] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f4249] disabled:opacity-60"
+            className="bg-primary hover:bg-primary-hover rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
           >
             {busy ? 'Procesando…' : 'Aplicar recorte'}
           </button>
