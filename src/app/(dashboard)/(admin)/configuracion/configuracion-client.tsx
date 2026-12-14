@@ -1121,7 +1121,7 @@ function EquipoTab({
         <button
           type="button"
           onClick={clearFilters}
-          className="border-line-strong hover:bg-teal-wash inline-flex h-11 items-center justify-center gap-2 rounded-full border px-4 text-sm font-medium text-gray-600"
+          className="border-line-strong hover:bg-teal-wash text-nav-ink inline-flex h-10 items-center justify-center gap-2 rounded-full border px-4 text-sm font-medium"
         >
           <FilterX className="h-4 w-4" />
           Limpiar filtros

@@ -3321,7 +3321,7 @@ export function SocioDetail({
                 type="date"
                 value={ccFechaDesde}
                 onChange={(e) => setCcFechaDesde(e.target.value)}
-                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 rounded-[12px] border bg-white px-3 text-sm focus-visible:ring-[3px] focus-visible:outline-none"
+                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-10 rounded-[12px] border bg-white px-3 text-sm focus-visible:ring-[3px] focus-visible:outline-none"
               />
             </div>
             <div className="flex flex-col gap-1">
@@ -3330,7 +3330,7 @@ export function SocioDetail({
                 type="date"
                 value={ccFechaHasta}
                 onChange={(e) => setCcFechaHasta(e.target.value)}
-                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 rounded-[12px] border bg-white px-3 text-sm focus-visible:ring-[3px] focus-visible:outline-none"
+                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-10 rounded-[12px] border bg-white px-3 text-sm focus-visible:ring-[3px] focus-visible:outline-none"
               />
             </div>
             <div className="flex flex-col gap-1">
@@ -3338,7 +3338,7 @@ export function SocioDetail({
               <select
                 value={ccEstado}
                 onChange={(e) => setCcEstado(e.target.value)}
-                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 rounded-[12px] border bg-white px-3 text-sm focus-visible:ring-[3px] focus-visible:outline-none"
+                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-10 rounded-[12px] border bg-white px-3 text-sm focus-visible:ring-[3px] focus-visible:outline-none"
               >
                 <option value="">Todos</option>
                 <option value="pagado">Cobrado</option>
@@ -3352,7 +3352,7 @@ export function SocioDetail({
               <select
                 value={ccTipoComp}
                 onChange={(e) => setCcTipoComp(e.target.value)}
-                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 rounded-[12px] border bg-white px-3 text-sm focus-visible:ring-[3px] focus-visible:outline-none"
+                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-10 rounded-[12px] border bg-white px-3 text-sm focus-visible:ring-[3px] focus-visible:outline-none"
               >
                 <option value="">Todos</option>
                 {Object.entries(TIPO_COMPROBANTE_LABEL).map(([value, label]) => (
@@ -3371,7 +3371,7 @@ export function SocioDetail({
                   setCcEstado('');
                   setCcTipoComp('');
                 }}
-                className="border-line-soft hover:bg-teal-wash h-9 rounded-[12px] border px-3 text-sm font-medium text-gray-600 transition"
+                className="border-line-strong text-nav-ink hover:bg-teal-wash h-10 rounded-full border px-4 text-sm font-medium transition"
               >
                 Limpiar
               </button>

@@ -4430,7 +4430,7 @@ export function VentasClient({
                   <select
                     value={filterEstado}
                     onChange={(e) => setFilterEstado(e.target.value)}
-                    className="border-line-strong focus:border-primary h-9 rounded-[12px] border bg-white px-3 text-sm text-gray-600 focus:outline-none"
+                    className="border-line-strong focus:border-primary h-10 rounded-[12px] border bg-white px-3 text-sm text-gray-600 focus:outline-none"
                   >
                     <option value="">Todos los estados</option>
                     <option value="pendiente">Pendiente</option>
@@ -4440,7 +4440,7 @@ export function VentasClient({
                   <select
                     value={filterTipo}
                     onChange={(e) => setFilterTipo(e.target.value)}
-                    className="border-line-strong focus:border-primary h-9 rounded-[12px] border bg-white px-3 text-sm text-gray-600 focus:outline-none"
+                    className="border-line-strong focus:border-primary h-10 rounded-[12px] border bg-white px-3 text-sm text-gray-600 focus:outline-none"
                   >
                     <option value="">Todos los tipos</option>
                     <option value="afip">Facturas ARCA</option>
@@ -4454,7 +4454,7 @@ export function VentasClient({
                     value={filterArca}
                     onChange={(e) => setFilterArca(e.target.value)}
                     title="Estado del comprobante ante ARCA"
-                    className="border-line-strong focus:border-primary h-9 rounded-[12px] border bg-white px-3 text-sm text-gray-600 focus:outline-none"
+                    className="border-line-strong focus:border-primary h-10 rounded-[12px] border bg-white px-3 text-sm text-gray-600 focus:outline-none"
                   >
                     <option value="">ARCA: todos</option>
                     <option value="aceptado">ARCA: aceptados</option>
@@ -4467,14 +4467,14 @@ export function VentasClient({
                 value={filterDesde}
                 onChange={(e) => setFilterDesde(e.target.value)}
                 title="Desde"
-                className="border-line-strong focus:border-primary h-9 rounded-[12px] border bg-white px-3 text-sm text-gray-600 focus:outline-none"
+                className="border-line-strong focus:border-primary h-10 rounded-[12px] border bg-white px-3 text-sm text-gray-600 focus:outline-none"
               />
               <input
                 type="date"
                 value={filterHasta}
                 onChange={(e) => setFilterHasta(e.target.value)}
                 title="Hasta"
-                className="border-line-strong focus:border-primary h-9 rounded-[12px] border bg-white px-3 text-sm text-gray-600 focus:outline-none"
+                className="border-line-strong focus:border-primary h-10 rounded-[12px] border bg-white px-3 text-sm text-gray-600 focus:outline-none"
               />
               {(activeTab === 'afip' ? hasFiltrosAfip : hasFiltrosRecibos) && (
                 <button
