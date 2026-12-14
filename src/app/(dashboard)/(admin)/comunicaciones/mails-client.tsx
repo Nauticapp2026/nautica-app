@@ -26,7 +26,7 @@ export type EnvioMail = {
 };
 
 const inputCls =
-  'h-11 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none';
+  'h-10 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none';
 
 /**
  * Mails masivos a los socios de un área de espacios.

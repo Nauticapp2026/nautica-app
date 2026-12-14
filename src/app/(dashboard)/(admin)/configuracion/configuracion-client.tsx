@@ -230,7 +230,7 @@ const ROL_OPTS_ALTA: { value: Rol; label: string }[] = [
 ];
 
 const inputCls =
-  'h-11 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
+  'h-10 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 export function ConfiguracionClient({
   infoGeneral,
@@ -698,7 +698,7 @@ function InfoGeneralForm({ initial }: { initial: InfoGeneralData }) {
                   type="button"
                   onClick={() => onHorario(h.dia, { cerrado: !h.cerrado })}
                   title={h.cerrado ? 'Marcar como abierto' : 'Marcar como cerrado'}
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border transition-colors ${
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border transition-colors ${
                     h.cerrado
                       ? 'border-line-strong bg-foam text-ink-muted'
                       : 'border-line-strong text-primary hover:bg-teal-wash bg-white'
@@ -933,7 +933,7 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
               placeholder="Buscar por nombre o email"
             />
             <select
-              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-11 rounded-[12px] border bg-transparent px-3 text-sm outline-none focus-visible:ring-[3px] sm:w-56"
+              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-10 rounded-[12px] border bg-transparent px-3 text-sm outline-none focus-visible:ring-[3px] sm:w-56"
               value={filtroEstado}
               onChange={(e) => setFiltroEstado(e.target.value as typeof filtroEstado)}
             >
@@ -2160,7 +2160,7 @@ function PuntoVentaTab({
             </select>
           </Field>
           <Field label="Domicilio fiscal">
-            <div className="border-line-soft bg-foam flex h-11 items-center rounded-[14px] border px-4 text-sm">
+            <div className="border-line-soft bg-foam flex h-10 items-center rounded-[14px] border px-4 text-sm">
               {data.direccion ? (
                 <span className="text-ink">{data.direccion}</span>
               ) : (

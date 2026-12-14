@@ -29,7 +29,7 @@ const TIPO_DOC_OPTS = [
 ];
 
 const inputCls =
-  'h-9 w-full rounded-[12px] border border-line-strong bg-white px-2.5 text-sm text-ink focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none';
+  'h-10 w-full rounded-[12px] border border-line-strong bg-white px-2.5 text-sm text-ink focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none';
 
 export type RechazadaFactura = {
   id: string;

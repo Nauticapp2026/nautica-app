@@ -127,7 +127,7 @@ const CONDICION_IIBB_OPTS = [
 ];
 
 const inputCls =
-  'h-11 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
+  'h-10 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 // Inputs de filtro por columna (Nº socio / Nombre / Embarcación), en la barra
 // superior al lado del buscador.

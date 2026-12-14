@@ -77,7 +77,7 @@ function Field({ label, value }: { label: string; value: string }) {
       <input
         readOnly
         value={value}
-        className="border-line-soft h-11 w-full rounded-[14px] border bg-white px-4 text-sm outline-none"
+        className="border-line-strong h-10 w-full rounded-[12px] border bg-white px-4 text-sm outline-none"
       />
     </div>
   );

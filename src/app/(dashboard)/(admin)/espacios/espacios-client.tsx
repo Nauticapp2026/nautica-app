@@ -240,7 +240,7 @@ function rolAreaLabel(tipo: 'marina' | 'nave', plural = true): string {
 }
 
 const inputCls =
-  'h-11 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
+  'h-10 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 export function EspaciosClient({
   areas,
@@ -904,7 +904,7 @@ export function EspaciosClient({
             </select>
           </div>
           <div className="flex items-end">
-            <label className="border-line-strong text-ink flex h-11 cursor-pointer items-center gap-2 rounded-[12px] border bg-white px-4 text-sm">
+            <label className="border-line-strong text-ink flex h-10 cursor-pointer items-center gap-2 rounded-[12px] border bg-white px-4 text-sm">
               <input
                 type="checkbox"
                 checked={searchSoloDisponibles}
@@ -2252,7 +2252,7 @@ function NuevaAreaModal({
                       type="button"
                       onClick={() => updateLado(idx, { confirmado: !l.confirmado })}
                       title={l.confirmado ? 'Lado marcado como listo' : 'Marcar como listo'}
-                      className={`flex h-11 w-11 items-center justify-center rounded-full border ${
+                      className={`flex h-10 w-10 items-center justify-center rounded-full border ${
                         l.confirmado
                           ? 'border-success/30 bg-success-bg text-success'
                           : 'border-line-strong hover:bg-teal-wash bg-white text-gray-400'
@@ -2265,7 +2265,7 @@ function NuevaAreaModal({
                       onClick={() => removeLado(idx)}
                       disabled={lados.length === 1}
                       title="Quitar lado"
-                      className="border-line-strong text-danger hover:bg-danger-bg flex h-11 w-11 items-center justify-center rounded-full border bg-white disabled:opacity-40"
+                      className="border-line-strong text-danger hover:bg-danger-bg flex h-10 w-10 items-center justify-center rounded-full border bg-white disabled:opacity-40"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>

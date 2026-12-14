@@ -89,7 +89,7 @@ function formatRangoFechas(inicio: string | null, fin: string | null): string | 
 }
 
 const inputCls =
-  'h-11 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
+  'h-10 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 type ModalState = { mode: 'create' } | { mode: 'edit'; publicidad: PlatformPublicidad } | null;
 
@@ -160,7 +160,7 @@ export function PlatformPublicidadesClient({
           type="button"
           onClick={() => setQuery('')}
           title="Limpiar búsqueda"
-          className="border-line-soft hover:bg-teal-wash flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border text-gray-500"
+          className="border-line-soft hover:bg-teal-wash flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border text-gray-500"
         >
           <FilterX className="h-4 w-4" />
         </button>

@@ -36,7 +36,7 @@ const PAGE_SIZE = 25;
 // super-admin/usuarios: mantiene los tokens del design system sin traer los
 // wrappers de radix.
 const selectCls =
-  'border-input focus-visible:border-ring focus-visible:ring-ring/50 dark:bg-input/30 h-9 w-full rounded-[12px] border bg-transparent px-2 py-1 text-sm shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px]';
+  'border-input focus-visible:border-ring focus-visible:ring-ring/50 dark:bg-input/30 h-10 w-full rounded-[12px] border bg-transparent px-2 py-1 text-sm shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px]';
 
 /**
  * Estado de la salida tal como lo necesita Prefectura: importa si la

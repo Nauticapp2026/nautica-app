@@ -57,7 +57,7 @@ export default function SignupPage() {
                   autoComplete="new-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 w-full rounded-[12px] border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] md:text-sm"
+                  className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-10 w-full rounded-[12px] border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] md:text-sm"
                 />
                 <PasswordChecks password={password} />
                 {state?.fieldErrors?.password && (

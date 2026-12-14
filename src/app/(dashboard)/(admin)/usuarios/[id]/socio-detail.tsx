@@ -4280,7 +4280,7 @@ function ImpositivosTab({
   const [isToggling, startToggle] = useTransition();
 
   const inputCls =
-    'h-11 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
+    'h-10 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
   function handleToggleFactura(checked: boolean) {
     setFacturaFiscal(checked);

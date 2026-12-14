@@ -209,7 +209,7 @@ function SolicitudCard({
   return (
     <article className="rounded-card shadow-marea bg-white p-4">
       <div className="flex items-start gap-3">
-        <div className="bg-primary flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-base font-bold text-white">
+        <div className="bg-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-base font-bold text-white">
           {initial}
         </div>
 
