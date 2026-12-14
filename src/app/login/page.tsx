@@ -7,7 +7,7 @@ import { login, type ActionResult } from '@/app/actions/auth';
 import { PasswordInput } from '@/components/shared/password-input';
 
 const inputCls =
-  'w-full rounded-[12px] border border-line-strong px-4 py-3 text-sm outline-none transition focus:border-[#175861] focus:ring-1 focus:ring-[#175861]';
+  'w-full rounded-[12px] border border-line-strong px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-1 focus:ring-primary';
 
 export default function LoginPage() {
   const [state, formAction, pending] = useActionState<ActionResult | null, FormData>(login, null);

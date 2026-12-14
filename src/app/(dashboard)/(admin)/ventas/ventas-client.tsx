@@ -564,7 +564,7 @@ function TotalFacturadoCard({ inicial, canal }: { inicial: string; canal: CanalV
 
   // Mismas clases de tokens que el Input de shadcn (CLAUDE.md regla 7).
   const selectCls =
-    'h-8 w-full rounded-[10px] border border-input bg-transparent px-2 text-xs text-ink focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] focus-visible:outline-none disabled:opacity-50';
+    'h-8 w-full rounded-[12px] border border-input bg-transparent px-2 text-xs text-ink focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] focus-visible:outline-none disabled:opacity-50';
 
   return (
     <KpiCard value={pending ? '…' : fmtMoney(total)} label="Total facturado" detalle={detalle}>
@@ -1403,7 +1403,7 @@ function NuevaFacturaModal({
                       {movimientos.map((m) => (
                         <label
                           key={m.id}
-                          className="hover:bg-teal-wash flex cursor-pointer items-center gap-3 border-b border-gray-50 px-4 py-2.5 text-sm last:border-0"
+                          className="hover:bg-teal-wash border-line-faint flex cursor-pointer items-center gap-3 border-b px-4 py-2.5 text-sm last:border-0"
                         >
                           <input
                             type="checkbox"
@@ -1462,7 +1462,7 @@ function NuevaFacturaModal({
                       className={`rounded-full border px-3 py-2.5 text-sm font-medium transition ${
                         notaRelacionada
                           ? 'border-primary bg-teal-wash text-primary'
-                          : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+                          : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
                       }`}
                     >
                       Sobre un comprobante emitido
@@ -1476,7 +1476,7 @@ function NuevaFacturaModal({
                       className={`rounded-full border px-3 py-2.5 text-sm font-medium transition ${
                         !notaRelacionada
                           ? 'border-primary bg-teal-wash text-primary'
-                          : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+                          : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
                       }`}
                     >
                       Sin comprobante de origen
@@ -1506,7 +1506,7 @@ function NuevaFacturaModal({
                           {facturasDelSocio.map((f) => (
                             <label
                               key={f.id}
-                              className="hover:bg-teal-wash flex cursor-pointer items-center gap-3 border-b border-gray-50 px-4 py-2.5 text-sm last:border-0"
+                              className="hover:bg-teal-wash border-line-faint flex cursor-pointer items-center gap-3 border-b px-4 py-2.5 text-sm last:border-0"
                             >
                               <input
                                 type="radio"
@@ -1925,7 +1925,7 @@ function ComprobanteInternoManualModal({
                   {movimientos.map((m) => (
                     <label
                       key={m.id}
-                      className="hover:bg-teal-wash flex cursor-pointer items-center gap-3 border-b border-gray-50 px-4 py-2.5 text-sm last:border-0"
+                      className="hover:bg-teal-wash border-line-faint flex cursor-pointer items-center gap-3 border-b px-4 py-2.5 text-sm last:border-0"
                     >
                       <input
                         type="checkbox"
@@ -2304,7 +2304,7 @@ function LoteModal({
                         className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
                           active
                             ? 'border-primary bg-primary text-white'
-                            : 'border-gray-200 bg-white text-gray-500 hover:border-gray-300'
+                            : 'border-line-strong text-ink-muted hover:bg-teal-wash bg-white'
                         }`}
                       >
                         {o.label}
@@ -2351,7 +2351,7 @@ function LoteModal({
                       const someMovSel = selCount > 0 && !allMovSel;
 
                       return (
-                        <div key={s.id} className="border-b border-gray-50 last:border-0">
+                        <div key={s.id} className="border-line-faint border-b last:border-0">
                           {/* Fila del socio */}
                           <div className="hover:bg-teal-wash flex items-center gap-3 px-4 py-2.5 text-sm">
                             <input
@@ -2696,7 +2696,7 @@ function ComprobanteInternoLoteModal({
                       const someMovSel = selCount > 0 && !allMovSel;
 
                       return (
-                        <div key={s.id} className="border-b border-gray-50 last:border-0">
+                        <div key={s.id} className="border-line-faint border-b last:border-0">
                           <div className="hover:bg-teal-wash flex items-center gap-3 px-4 py-2.5 text-sm">
                             <input
                               ref={(el) => {
@@ -2942,7 +2942,7 @@ function NcNdToggle({ esNc, onChange }: { esNc: boolean; onChange: (esNc: boolea
         className={`rounded-full border px-3 py-2.5 text-sm font-medium transition ${
           esNc
             ? 'border-primary bg-teal-wash text-primary'
-            : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+            : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
         }`}
       >
         Nota de Crédito
@@ -2953,7 +2953,7 @@ function NcNdToggle({ esNc, onChange }: { esNc: boolean; onChange: (esNc: boolea
         className={`rounded-full border px-3 py-2.5 text-sm font-medium transition ${
           !esNc
             ? 'border-primary bg-teal-wash text-primary'
-            : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+            : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
         }`}
       >
         Nota de Débito

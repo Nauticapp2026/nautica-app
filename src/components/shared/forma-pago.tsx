@@ -10,7 +10,7 @@ import { MEDIOS_PAGO } from '@/lib/medios-pago';
 export const FORMAS_PAGO = MEDIOS_PAGO;
 
 export const inputCls =
-  'h-11 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
+  'h-11 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 // Filtra a digitos + un separador decimal (acepta coma o punto).
 // El usuario ve lo que tipea sin reformatear en cada keystroke.

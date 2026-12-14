@@ -887,7 +887,7 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
               type="file"
               accept="application/pdf"
               onChange={(e) => setArchivo(e.target.files?.[0] ?? null)}
-              className="file:bg-foam block w-full text-sm text-gray-700 file:mr-3 file:rounded-[10px] file:border-0 file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-gray-700 hover:file:bg-gray-200"
+              className="file:bg-foam hover:file:bg-teal-tint block w-full text-sm text-gray-700 file:mr-3 file:rounded-full file:border-0 file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-gray-700"
             />
           </Field>
           {vigente && (

@@ -552,13 +552,13 @@ export function RechazadosModal({
         </div>
 
         {errorGlobal && (
-          <div className="border-danger/20 bg-danger-bg text-danger mx-6 mb-3 rounded-md border px-3 py-2 text-sm">
+          <div className="border-danger/20 bg-danger-bg text-danger mx-6 mb-3 rounded-[14px] border px-3 py-2 text-sm">
             {errorGlobal}
           </div>
         )}
 
         {(enviadasOk > 0 || volvieronAFallar > 0) && (
-          <div className="border-line-soft bg-foam mx-6 mb-3 rounded-md border px-3 py-2 text-sm text-gray-700">
+          <div className="border-line-soft bg-foam mx-6 mb-3 rounded-[14px] border px-3 py-2 text-sm text-gray-700">
             {enviadasOk > 0 && (
               <span className="text-success font-semibold">{enviadasOk} enviado(s). </span>
             )}

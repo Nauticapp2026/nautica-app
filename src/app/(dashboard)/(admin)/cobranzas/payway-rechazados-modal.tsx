@@ -264,7 +264,7 @@ export function PaywayRechazadosModal({
         </div>
 
         {(aprobados > 0 || fallaron > 0) && (
-          <div className="border-line-soft bg-foam mx-6 mb-3 rounded-md border px-3 py-2 text-sm text-gray-700">
+          <div className="border-line-soft bg-foam mx-6 mb-3 rounded-[14px] border px-3 py-2 text-sm text-gray-700">
             {aprobados > 0 && (
               <span className="text-success font-semibold">{aprobados} cobrado(s). </span>
             )}

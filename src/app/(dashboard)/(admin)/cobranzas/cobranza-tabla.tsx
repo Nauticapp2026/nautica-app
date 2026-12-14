@@ -254,7 +254,7 @@ export function CobranzaTabla({
                               ? undefined
                               : motivoBloqueoAnulacion(periodoAnulacion)
                           }
-                          className="rounded-[12px] border border-red-200 px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:border-gray-200 disabled:text-gray-400 disabled:hover:bg-transparent"
+                          className="rounded-full border border-red-200 px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:border-gray-200 disabled:text-gray-400 disabled:hover:bg-transparent"
                         >
                           Anular recibo
                         </button>

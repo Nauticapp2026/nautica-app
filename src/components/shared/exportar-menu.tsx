@@ -57,7 +57,7 @@ export function ExportarMenu({
           title="Exportar"
           className={
             className ??
-            'flex h-10 items-center gap-1.5 rounded-[10px] border border-gray-200 bg-white px-3 text-sm font-medium text-gray-600 transition hover:bg-gray-50 disabled:opacity-40'
+            'border-line-strong text-nav-ink flex h-10 items-center gap-1.5 rounded-full border bg-white px-3 text-sm font-medium transition hover:bg-gray-50 disabled:opacity-40'
           }
         >
           <FileDown className="h-4 w-4" />

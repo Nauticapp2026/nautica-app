@@ -1480,7 +1480,7 @@ function FiltroButton({
       className={`flex items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold transition-colors ${
         active
           ? 'bg-primary text-white'
-          : 'border border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+          : 'border-line-strong text-nav-ink hover:bg-teal-wash border bg-white'
       }`}
     >
       {icon}
@@ -2677,7 +2677,7 @@ function EditarEspacioModal({
                   className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                     estado === st
                       ? 'bg-primary text-white'
-                      : 'border border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+                      : 'border-line-strong text-nav-ink hover:bg-teal-wash border bg-white'
                   }`}
                 >
                   {ESTADO_LABEL[st]}

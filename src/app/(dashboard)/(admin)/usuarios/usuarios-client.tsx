@@ -706,7 +706,7 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
                         className={`px-3 text-xs font-semibold transition ${
                           esloraUnidad === 'm'
                             ? 'bg-primary text-white'
-                            : 'bg-white text-gray-500 hover:bg-gray-50'
+                            : 'text-nav-ink hover:bg-teal-wash bg-white'
                         }`}
                       >
                         m
@@ -717,7 +717,7 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
                         className={`px-3 text-xs font-semibold transition ${
                           esloraUnidad === 'ft'
                             ? 'bg-primary text-white'
-                            : 'bg-white text-gray-500 hover:bg-gray-50'
+                            : 'text-nav-ink hover:bg-teal-wash bg-white'
                         }`}
                       >
                         ft

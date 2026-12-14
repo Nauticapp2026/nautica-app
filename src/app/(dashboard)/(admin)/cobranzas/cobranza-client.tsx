@@ -547,7 +547,7 @@ function NuevaCobranzaModal({
                         className={`rounded-full border px-3 py-2.5 text-sm font-medium transition ${
                           canal === o.value
                             ? 'border-primary bg-teal-wash text-primary'
-                            : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+                            : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
                         }`}
                       >
                         {o.label}
@@ -714,7 +714,7 @@ function NuevaCobranzaModal({
                                 className={`h-9 w-28 rounded-[12px] border bg-white px-2 text-right text-sm font-semibold focus:outline-none ${
                                   aplicado > disponible + 0.01
                                     ? 'border-danger/40 text-danger focus:border-danger'
-                                    : 'text-primary focus:border-primary border-gray-200'
+                                    : 'text-primary focus:border-primary border-line-strong'
                                 }`}
                               />
                             </div>
@@ -803,7 +803,7 @@ function NuevaCobranzaModal({
                           className={`text-ink h-10 w-28 rounded-[12px] border bg-white px-3 text-right text-sm focus:ring-1 focus:outline-none ${
                             creditoExcedeDisponible
                               ? 'border-red-300 focus:border-red-400 focus:ring-red-400'
-                              : 'focus:border-primary focus:ring-primary border-gray-200'
+                              : 'focus:border-primary focus:ring-primary border-line-strong'
                           }`}
                         />
                       </div>
@@ -857,7 +857,7 @@ function NuevaCobranzaModal({
                               className={`text-ink h-10 w-24 rounded-[12px] border bg-white px-3 text-right text-sm focus:ring-1 focus:outline-none ${
                                 excede
                                   ? 'border-red-300 focus:border-red-400 focus:ring-red-400'
-                                  : 'focus:border-primary focus:ring-primary border-gray-200'
+                                  : 'focus:border-primary focus:ring-primary border-line-strong'
                               }`}
                             />
                           </div>
