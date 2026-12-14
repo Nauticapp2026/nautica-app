@@ -94,7 +94,7 @@ function Vacaciones({ det }: { det: LegajoDetalle }) {
       <div className="scroll-x-hint overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-gray-200 text-left text-xs tracking-wide text-gray-500 uppercase">
+            <tr className="border-line-soft border-b text-left text-xs text-gray-500">
               <th className="py-2 pr-4 font-semibold">Año</th>
               <th className="py-2 pr-4 font-semibold">Corresponden</th>
               <th className="py-2 pr-4 font-semibold">Tomados</th>
@@ -103,12 +103,12 @@ function Vacaciones({ det }: { det: LegajoDetalle }) {
           </thead>
           <tbody>
             {resumen.map((r) => (
-              <tr key={r.anio} className="border-b border-gray-100">
+              <tr key={r.anio} className="border-line-faint border-b">
                 <td className="py-2 pr-4 font-medium text-gray-900">{r.anio}</td>
                 <td className="py-2 pr-4 text-gray-700">{r.totales ?? '—'}</td>
                 <td className="py-2 pr-4 text-gray-700">{r.tomados}</td>
                 <td
-                  className={`py-2 font-semibold ${r.restan !== null && r.restan < 0 ? 'text-red-600' : 'text-gray-900'}`}
+                  className={`py-2 font-semibold ${r.restan !== null && r.restan < 0 ? 'text-danger' : 'text-gray-900'}`}
                 >
                   {r.restan ?? '—'}
                 </td>
@@ -119,7 +119,7 @@ function Vacaciones({ det }: { det: LegajoDetalle }) {
       </div>
 
       <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-[10px] border border-gray-200 p-4">
+        <div className="border-line-soft rounded-[14px] border p-4">
           <p className="mb-3 text-sm font-semibold text-gray-800">Días que le corresponden</p>
           <div className="flex flex-wrap items-end gap-3">
             <Campo label="Año">
@@ -163,7 +163,7 @@ function Vacaciones({ det }: { det: LegajoDetalle }) {
           </div>
         </div>
 
-        <div className="rounded-[10px] border border-gray-200 p-4">
+        <div className="border-line-soft rounded-[14px] border p-4">
           <p className="mb-3 text-sm font-semibold text-gray-800">Registrar vacaciones tomadas</p>
           <div className="grid grid-cols-2 gap-3">
             <Campo label="Desde">
@@ -233,7 +233,7 @@ function Vacaciones({ det }: { det: LegajoDetalle }) {
                 type="button"
                 aria-label="Quitar"
                 disabled={pending}
-                className="rounded-[8px] p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                className="hover:bg-danger-bg hover:text-danger rounded-full p-2 text-gray-400"
                 onClick={() => {
                   if (window.confirm('¿Quitar este período de vacaciones?')) {
                     ejecutar(
@@ -383,7 +383,7 @@ function FormLicencia({
   }
 
   return (
-    <div className="mb-4 rounded-[10px] border border-gray-200 bg-gray-50/60 p-4">
+    <div className="border-line-soft bg-foam/60 mb-4 rounded-[14px] border p-4">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Campo label="Tipo de licencia" requerido>
           <CatalogoSelect
@@ -498,13 +498,13 @@ function FilaLicencia({
   }
 
   return (
-    <li className="rounded-[10px] border border-gray-200 bg-white p-4">
+    <li className="border-line-soft rounded-[14px] border bg-white p-4">
       <div className="flex flex-wrap items-start gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-sm font-semibold text-gray-900">{lic.tipo}</p>
             {enCurso && (
-              <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
+              <span className="bg-warning-bg text-warning rounded-full px-2 py-0.5 text-xs font-medium">
                 En curso
               </span>
             )}
@@ -523,7 +523,7 @@ function FilaLicencia({
               href={lic.certificadoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-[8px] border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#175861] hover:bg-gray-50"
+              className="border-line-soft text-primary hover:bg-teal-wash rounded-[12px] border bg-white px-3 py-1.5 text-xs font-semibold"
             >
               Ver certificado
             </a>
@@ -553,7 +553,7 @@ function FilaLicencia({
             type="button"
             aria-label="Eliminar licencia"
             disabled={pending}
-            className="rounded-[8px] p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"
+            className="hover:bg-danger-bg hover:text-danger rounded-full p-2 text-gray-400"
             onClick={() => {
               if (window.confirm('¿Eliminar esta licencia y su certificado?')) {
                 ejecutar(() => eliminarLicenciaAction(empleadoId, lic.id), 'Licencia eliminada.');
@@ -566,7 +566,7 @@ function FilaLicencia({
       </div>
 
       {editando && (
-        <div className="mt-3 grid grid-cols-1 gap-4 border-t border-gray-100 pt-3 md:grid-cols-2">
+        <div className="border-line-faint mt-3 grid grid-cols-1 gap-4 border-t pt-3 md:grid-cols-2">
           <Campo label="Fecha de incorporación" ayuda="Primer día de vuelta.">
             <input
               type="date"

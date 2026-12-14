@@ -123,12 +123,12 @@ function DatosGenerales({
         {incompleta && (
           <p className="mb-4 text-sm text-gray-500">
             Tipo de bien, rubro, subrubro, forma de adquisición, vida útil y marca son obligatorios:
-            completá los campos marcados con <span className="text-red-500">*</span>.
+            completá los campos marcados con <span className="text-danger">*</span>.
           </p>
         )}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <Campo label="Nº de ID" ayuda="Lo asigna el sistema.">
-            <input className={`${inputCls} bg-gray-50`} value={b.numero} readOnly />
+            <input className={`${inputCls} bg-foam`} value={b.numero} readOnly />
           </Campo>
           <Campo label="Fecha de incorporación" requerido>
             <input
@@ -368,8 +368,8 @@ function AdjuntoSeguro({ bien }: { bien: BienDetalle['bien'] }) {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-[10px] border border-dashed border-gray-300 bg-gray-50/60 px-3 py-2">
-      <FileText className="h-4 w-4 shrink-0 text-[#669E9D]" />
+    <div className="border-line-strong bg-foam/60 flex flex-wrap items-center gap-2 rounded-[14px] border border-dashed px-3 py-2">
+      <FileText className="text-sea h-4 w-4 shrink-0" />
       <span className="min-w-0 flex-1 truncate text-sm text-gray-700">
         {bien.seguroArchivoNombre ?? 'Póliza o comprobante de pago'}
         {!bien.seguroArchivoNombre && (
@@ -381,7 +381,7 @@ function AdjuntoSeguro({ bien }: { bien: BienDetalle['bien'] }) {
           href={bien.seguroUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-[8px] border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#175861] hover:bg-gray-50"
+          className="border-line-soft text-primary hover:bg-teal-wash rounded-[12px] border bg-white px-3 py-1.5 text-xs font-semibold"
         >
           Ver
         </a>
@@ -410,7 +410,7 @@ function AdjuntoSeguro({ bien }: { bien: BienDetalle['bien'] }) {
           disabled={pending}
           aria-label="Quitar el archivo"
           title="Quitar el archivo"
-          className="rounded-[8px] p-2 text-gray-400 transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+          className="hover:bg-danger-bg hover:text-danger rounded-full p-2 text-gray-400 transition disabled:opacity-50"
           onClick={() => {
             if (window.confirm('¿Quitar el comprobante adjunto?')) {
               ejecutar(() => quitarComprobanteSeguroAction(bien.id), 'Comprobante quitado.');
@@ -481,7 +481,7 @@ function HorarioUtilizacion({ det }: { det: BienDetalle }) {
       <label className="mb-3 flex cursor-pointer items-center gap-2">
         <input
           type="checkbox"
-          className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+          className="accent-primary h-4 w-4 cursor-pointer rounded"
           checked={noAplica}
           onChange={(e) => setNoAplica(e.target.checked)}
         />
@@ -496,12 +496,12 @@ function HorarioUtilizacion({ det }: { det: BienDetalle }) {
             const dia = Number(d.value);
             const lista = deDia(dia);
             return (
-              <div key={d.value} className="rounded-[10px] border border-gray-200 px-4 py-3">
+              <div key={d.value} className="border-line-soft rounded-[14px] border px-4 py-3">
                 <div className="flex flex-wrap items-center gap-3">
                   <label className="flex w-32 cursor-pointer items-center gap-2">
                     <input
                       type="checkbox"
-                      className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+                      className="accent-primary h-4 w-4 cursor-pointer rounded"
                       checked={lista.length > 0}
                       onChange={(e) =>
                         setTramos((prev) =>
@@ -539,7 +539,7 @@ function HorarioUtilizacion({ det }: { det: BienDetalle }) {
                           type="button"
                           aria-label="Quitar tramo"
                           onClick={() => quitar(dia, i)}
-                          className="rounded-[8px] p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                          className="hover:bg-danger-bg hover:text-danger rounded-full p-1.5 text-gray-400"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -548,7 +548,7 @@ function HorarioUtilizacion({ det }: { det: BienDetalle }) {
                     <button
                       type="button"
                       onClick={() => setTramos((prev) => [...prev, { dia, ...TRAMO_POR_DEFECTO }])}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#175861] hover:underline"
+                      className="text-primary inline-flex items-center gap-1 text-xs font-semibold hover:underline"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       Agregar otro tramo
@@ -646,7 +646,7 @@ function BajaYEliminacion({
               <button
                 type="button"
                 disabled={pending || !f.motivoBaja || !f.fechaBaja}
-                className="rounded-[10px] border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
+                className="rounded-full border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
                 onClick={() => {
                   if (
                     window.confirm(
@@ -664,10 +664,8 @@ function BajaYEliminacion({
         )}
       </Tarjeta>
 
-      <section className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
-        <h2 className="text-base font-bold" style={{ color: '#101828' }}>
-          Eliminar bien
-        </h2>
+      <section className="rounded-card shadow-marea bg-white p-4 md:p-6">
+        <h2 className="text-deep text-[15px] font-bold">Eliminar bien</h2>
         <p className="mt-0.5 text-sm text-gray-500">
           Para un bien cargado por error. Si ya tiene mantenimientos, reparaciones, fallas o
           inspecciones, dalo de baja en lugar de eliminarlo.
@@ -675,7 +673,7 @@ function BajaYEliminacion({
         <button
           type="button"
           disabled={pending}
-          className="mt-3 rounded-[10px] border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
+          className="mt-3 rounded-full border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
           onClick={() => {
             if (window.confirm(`¿Eliminar “${b.nombre}”? No se puede deshacer.`)) {
               ejecutar(

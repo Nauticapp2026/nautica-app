@@ -153,7 +153,7 @@ function GrupoFamiliar({ det }: { det: LegajoDetalle }) {
       }
     >
       {editando !== null && (
-        <div className="mb-4 rounded-[10px] border border-gray-200 bg-gray-50/60 p-4">
+        <div className="border-line-soft bg-foam/60 mb-4 rounded-[14px] border p-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <Campo label="Parentesco" requerido>
               <Selector
@@ -255,7 +255,7 @@ function GrupoFamiliar({ det }: { det: LegajoDetalle }) {
               <button
                 type="button"
                 aria-label="Editar"
-                className="rounded-[8px] p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+                className="hover:bg-teal-wash rounded-[12px] p-2 text-gray-400 hover:text-gray-700"
                 onClick={() => abrir(x)}
               >
                 <Pencil className="h-4 w-4" />
@@ -264,7 +264,7 @@ function GrupoFamiliar({ det }: { det: LegajoDetalle }) {
                 type="button"
                 aria-label="Eliminar"
                 disabled={pending}
-                className="rounded-[8px] p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                className="hover:bg-danger-bg hover:text-danger rounded-full p-2 text-gray-400"
                 onClick={() => {
                   if (window.confirm(`¿Quitar a ${x.nombre} ${x.apellido} del grupo familiar?`)) {
                     ejecutar(() => eliminarFamiliarAction(empleadoId, x.id), 'Familiar quitado.');
@@ -294,7 +294,7 @@ function Casilla({
     <label className="flex cursor-pointer items-center gap-2">
       <input
         type="checkbox"
-        className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+        className="accent-primary h-4 w-4 cursor-pointer rounded"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
       />

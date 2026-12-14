@@ -211,10 +211,10 @@ export function NuevoPagoClient({
                 key={v}
                 type="button"
                 onClick={() => elegirTipo(v)}
-                className={`rounded-[10px] border px-4 py-2 text-sm font-medium ${
+                className={`rounded-full border px-4 py-2 text-sm font-medium ${
                   tipo === v
-                    ? 'border-[#175861] bg-[#D9EBE9] text-[#175861]'
-                    : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+                    ? 'border-primary bg-teal-tint text-primary'
+                    : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
                 }`}
               >
                 {l}
@@ -222,7 +222,7 @@ export function NuevoPagoClient({
             ))}
           </div>
           {tipo === 'anticipo' && (
-            <p className="rounded-xl bg-blue-50 px-4 py-3 text-sm text-blue-800">
+            <p className="bg-teal-tint text-primary rounded-[14px] px-4 py-3 text-sm">
               Un anticipo es un pago sin comprobantes previos. Queda como saldo a favor del
               proveedor (se ve negativo en Cuentas a pagar) y se puede aplicar después a
               comprobantes a pagar, sin ser obligatorio.
@@ -281,7 +281,7 @@ export function NuevoPagoClient({
               <div className="scroll-x-hint hidden overflow-x-auto md:block">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-gray-200 text-left text-xs tracking-wide text-gray-500 uppercase">
+                    <tr className="border-line-soft border-b text-left text-xs text-gray-500">
                       <th className="px-2 py-2" />
                       <th className="px-2 py-2 font-semibold">Comprobante</th>
                       <th className="px-2 py-2 font-semibold">Vence</th>
@@ -299,7 +299,7 @@ export function NuevoPagoClient({
                       return (
                         <tr
                           key={f.id}
-                          className={`border-b border-gray-100 ${bloqueado ? 'bg-gray-50 text-gray-400' : ''}`}
+                          className={`border-line-faint border-b ${bloqueado ? 'bg-foam text-gray-400' : ''}`}
                         >
                           <td className="px-2 py-2">
                             <input
@@ -376,8 +376,8 @@ export function NuevoPagoClient({
                   return (
                     <div
                       key={f.id}
-                      className={`rounded-xl border p-3 ${
-                        bloqueado ? 'border-gray-100 bg-gray-50 text-gray-400' : 'border-gray-200'
+                      className={`rounded-[14px] border p-3 ${
+                        bloqueado ? 'border-line-faint bg-foam text-gray-400' : 'border-line-soft'
                       }`}
                     >
                       <label className="flex items-start gap-3">
@@ -470,14 +470,14 @@ export function NuevoPagoClient({
       >
         <div className="space-y-4">
           {sinMedios && (
-            <p className="rounded-xl bg-green-50 px-4 py-3 text-sm text-green-800">
+            <p className="bg-success-bg text-success rounded-[14px] px-4 py-3 text-sm">
               Los comprobantes elegidos se compensan entre sí por completo: no hace falta ningún
               medio de pago.
             </p>
           )}
           {!sinMedios &&
             medios.map((m, i) => (
-              <div key={i} className="rounded-xl border border-gray-200 p-4">
+              <div key={i} className="border-line-soft rounded-[14px] border p-4">
                 <div className="grid items-end gap-3 sm:grid-cols-[1fr_1fr_auto]">
                   <Campo label="Medio de pago" requerido>
                     <select
@@ -514,7 +514,7 @@ export function NuevoPagoClient({
                   <button
                     type="button"
                     aria-label="Quitar medio de pago"
-                    className="h-10 justify-self-end rounded-md p-2 text-gray-400 hover:bg-gray-100 disabled:opacity-40"
+                    className="hover:bg-teal-wash h-10 justify-self-end rounded-full p-2 text-gray-400 disabled:opacity-40"
                     disabled={medios.length === 1}
                     onClick={() => setMedios((ms) => ms.filter((_, k) => k !== i))}
                   >
@@ -577,7 +577,7 @@ export function NuevoPagoClient({
           {!sinMedios && medios.length < 10 && (
             <button
               type="button"
-              className="inline-flex items-center gap-1 text-sm font-medium text-[#175861] hover:underline"
+              className="text-primary inline-flex items-center gap-1 text-sm font-medium hover:underline"
               onClick={() =>
                 setMedios((ms) => [...ms, { medio: 'transferencia', monto: '', datos: {} }])
               }
@@ -602,20 +602,20 @@ export function NuevoPagoClient({
                 <Fila r="Descuentos / ajustes" v={`- ${formatoImporte(calculo.descuentos)}`} />
               </>
             )}
-            <div className="flex justify-between gap-4 border-t border-gray-200 pt-2 text-base font-bold text-gray-900">
+            <div className="border-line-soft flex justify-between gap-4 border-t pt-2 text-base font-bold text-gray-900">
               <dt>Total a pagar</dt>
               <dd>{formatoMoneda(calculo.aPagar, moneda)}</dd>
             </div>
             <Fila r="Suma de los medios de pago" v={formatoImporte(calculo.totalMedios)} />
             {tipo === 'comprobantes' && !sinMedios && diferencia !== 0 && (
-              <p className="pt-1 text-sm font-medium text-red-600">
+              <p className="text-danger pt-1 text-sm font-medium">
                 {diferencia > 0
                   ? `Faltan ${formatoImporte(diferencia)} por cubrir con medios de pago.`
                   : `Los medios de pago superan el total en ${formatoImporte(-diferencia)}.`}
               </p>
             )}
             {tipo === 'comprobantes' && calculo.aPagar < 0 && (
-              <p className="pt-1 text-sm font-medium text-red-600">
+              <p className="text-danger pt-1 text-sm font-medium">
                 Las notas de crédito y los anticipos superan a las facturas: sumá una factura o
                 aplicá menos.
               </p>

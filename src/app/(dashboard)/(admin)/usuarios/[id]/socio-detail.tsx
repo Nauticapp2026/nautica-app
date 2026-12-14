@@ -352,19 +352,19 @@ function fmtYmd(ymd: string): string {
 }
 
 const ESTADO_BADGE: Record<string, string> = {
-  pagado: 'bg-gray-900 text-white',
-  parcial: 'bg-blue-50 text-blue-700',
-  facturado: 'bg-amber-50 text-amber-700',
-  no_pagado: 'bg-amber-50 text-amber-700',
-  vencido: 'bg-red-100 text-red-700',
-  anulado_nc: 'bg-purple-50 text-purple-700',
-  nc_pendiente: 'bg-amber-50 text-amber-700',
-  nc_aplicada: 'bg-gray-900 text-white',
+  pagado: 'bg-deep text-white',
+  parcial: 'bg-teal-tint text-primary',
+  facturado: 'bg-warning-bg text-warning',
+  no_pagado: 'bg-warning-bg text-warning',
+  vencido: 'bg-danger-bg text-danger',
+  anulado_nc: 'bg-teal-wash text-deep',
+  nc_pendiente: 'bg-warning-bg text-warning',
+  nc_aplicada: 'bg-deep text-white',
 };
 
 const MEMBERSHIP_STATUS_CLASSES: Record<'active' | 'inactivo', string> = {
-  active: 'border-green-200 bg-green-50 text-green-700',
-  inactivo: 'border-gray-200 bg-gray-100 text-gray-500',
+  active: 'border-success/25 bg-success-bg text-success',
+  inactivo: 'border-line-soft bg-foam text-ink-muted',
 };
 
 const MEMBERSHIP_STATUS_LABEL: Record<'active' | 'inactivo', string> = {
@@ -418,29 +418,29 @@ function LedgerSaldoAFavorPanel({
   }, [socioId]);
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/40" onClick={onClose}>
+    <div className="bg-deep/45 fixed inset-0 z-50 flex justify-end" onClick={onClose}>
       <div
         className="flex h-full w-full max-w-xl flex-col bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-[18px] font-bold" style={{ color: '#101828' }}>
+            <h2 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
               Historial de saldo a favor
             </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
+            <p className="text-ink-muted mt-0.5 text-sm">
               {socioNombre} — disponible hoy: {fmt(disponible)}
             </p>
           </div>
-          <button onClick={onClose} className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100">
+          <button onClick={onClose} className="hover:bg-foam rounded-full p-1 text-gray-400">
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         <div className="flex-1 overflow-y-auto p-6">
           {error ? (
-            <p className="text-sm text-red-600">{error}</p>
+            <p className="text-danger text-sm">{error}</p>
           ) : entradas == null ? (
             <p className="py-8 text-center text-sm text-gray-400">Cargando historial…</p>
           ) : entradas.length === 0 ? (
@@ -451,7 +451,7 @@ function LedgerSaldoAFavorPanel({
           ) : (
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-gray-50 text-left text-xs font-semibold text-gray-500">
+                <tr className="text-primary text-left text-xs font-semibold">
                   <th className="px-3 py-3">Fecha</th>
                   <th className="px-3 py-3">Concepto</th>
                   <th className="px-3 py-3 text-right">Monto</th>
@@ -460,19 +460,19 @@ function LedgerSaldoAFavorPanel({
               </thead>
               <tbody>
                 {entradas.map((e, i) => (
-                  <tr key={`${e.movimientoId}-${i}`} className="border-t border-gray-100">
+                  <tr key={`${e.movimientoId}-${i}`} className="border-line-faint border-t">
                     <td className="px-3 py-3 whitespace-nowrap text-gray-500">
                       {e.fecha ? formatArgentinaDate(e.fecha) : '—'}
                     </td>
                     <td className="px-3 py-3">
-                      <span className="font-medium" style={{ color: '#175861' }}>
+                      <span className="font-medium" style={{ color: 'var(--primary)' }}>
                         {e.concepto}
                       </span>
                       <span
                         className={`ml-2 inline-block rounded-full px-2 py-0.5 text-xs font-medium ${
                           e.tipo === 'generado'
-                            ? 'bg-green-100 text-green-700'
-                            : 'bg-gray-100 text-gray-500'
+                            ? 'bg-success-bg text-success'
+                            : 'bg-foam text-mark-slate'
                         }`}
                       >
                         {e.tipo === 'generado' ? 'Generado' : 'Usado'}
@@ -480,12 +480,12 @@ function LedgerSaldoAFavorPanel({
                     </td>
                     <td
                       className="px-3 py-3 text-right font-medium whitespace-nowrap"
-                      style={{ color: e.tipo === 'generado' ? '#15803d' : '#B42318' }}
+                      style={{ color: e.tipo === 'generado' ? 'var(--success)' : 'var(--danger)' }}
                     >
                       {e.tipo === 'generado' ? '+' : '−'}
                       {fmt(e.monto)}
                     </td>
-                    <td className="px-3 py-3 text-right font-semibold whitespace-nowrap text-[#101828]">
+                    <td className="text-ink px-3 py-3 text-right font-semibold whitespace-nowrap">
                       {fmt(e.saldoResultante)}
                     </td>
                   </tr>
@@ -647,13 +647,13 @@ function ServicioCombobox({
         }}
       />
       {open && (
-        <div className="absolute z-20 mt-1 max-h-72 w-full overflow-y-auto rounded-[10px] border border-gray-200 bg-white shadow-lg">
+        <div className="border-line-soft shadow-marea-lift absolute z-20 mt-1 max-h-72 w-full overflow-y-auto rounded-[14px] border bg-white">
           {grupos.length === 0 ? (
             <p className="px-3 py-2 text-sm text-gray-400">Sin resultados</p>
           ) : (
             grupos.map(({ tipo, items }) => (
               <div key={tipo}>
-                <p className="bg-gray-50 px-3 py-1.5 text-xs font-semibold text-gray-400 uppercase">
+                <p className="bg-foam px-3 py-1.5 text-xs font-semibold text-gray-400">
                   {CATEGORIA_SERVICIO_LABEL[tipo] ?? tipo}
                 </p>
                 {items.map((s) => (
@@ -661,9 +661,9 @@ function ServicioCombobox({
                     type="button"
                     key={s.id}
                     onClick={() => select(s.id)}
-                    className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-gray-50"
+                    className="hover:bg-teal-wash flex w-full items-center justify-between px-3 py-2 text-left text-sm"
                   >
-                    <span style={{ color: '#101828' }}>{s.nombre}</span>
+                    <span style={{ color: 'var(--ink)' }}>{s.nombre}</span>
                     {s.precio && (
                       <span className="text-xs text-gray-400">
                         {fmt(precioMostrar(s))}
@@ -789,29 +789,26 @@ function AgregarServicioModal({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex max-h-[90vh] w-full max-w-md flex-col rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex max-h-[90vh] w-full max-w-md flex-col bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-[18px] font-bold" style={{ color: '#101828' }}>
+            <h2 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
               Cargar Servicio
             </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
+            <p className="text-ink-muted mt-0.5 text-sm">
               Registrá un servicio del tarifario para {socioNombre}
             </p>
           </div>
-          <button
-            onClick={handleClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100"
-          >
+          <button onClick={handleClose} className="hover:bg-foam rounded-full p-1 text-gray-400">
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         {result ? (
           <div className="space-y-4 p-6">
-            <div className="flex items-start gap-3 rounded-[10px] bg-teal-50 p-4">
+            <div className="bg-teal-tint flex items-start gap-3 rounded-[14px] p-4">
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-600" />
               <div>
                 <p className="font-semibold text-teal-900">Listo, el servicio quedó asignado</p>
@@ -822,8 +819,8 @@ function AgregarServicioModal({
             </div>
             <button
               onClick={handleClose}
-              className="w-full rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
-              style={{ background: '#175861' }}
+              className="w-full rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+              style={{ background: 'var(--primary)' }}
             >
               Cerrar
             </button>
@@ -832,7 +829,10 @@ function AgregarServicioModal({
           <>
             <div className="flex-1 space-y-4 overflow-y-auto p-6">
               <div>
-                <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+                <label
+                  className="mb-1.5 block text-xs font-semibold"
+                  style={{ color: 'var(--ink)' }}
+                >
                   Concepto
                 </label>
                 <ServicioCombobox
@@ -844,7 +844,10 @@ function AgregarServicioModal({
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+                <label
+                  className="mb-1.5 block text-xs font-semibold"
+                  style={{ color: 'var(--ink)' }}
+                >
                   Detalle del servicio
                 </label>
                 <input
@@ -859,7 +862,7 @@ function AgregarServicioModal({
                 <div>
                   <label
                     className="mb-1.5 block text-xs font-semibold"
-                    style={{ color: '#101828' }}
+                    style={{ color: 'var(--ink)' }}
                   >
                     Fecha de inicio del servicio
                   </label>
@@ -873,7 +876,7 @@ function AgregarServicioModal({
                 <div>
                   <label
                     className="mb-1.5 block text-xs font-semibold"
-                    style={{ color: '#101828' }}
+                    style={{ color: 'var(--ink)' }}
                   >
                     Fecha de baja <span className="font-normal text-gray-400">(opcional)</span>
                   </label>
@@ -890,7 +893,7 @@ function AgregarServicioModal({
                 <div>
                   <label
                     className="mb-1.5 block text-xs font-semibold"
-                    style={{ color: '#101828' }}
+                    style={{ color: 'var(--ink)' }}
                   >
                     Cantidad de días
                   </label>
@@ -916,7 +919,7 @@ function AgregarServicioModal({
               {/* Bonificación: descuento de ESTE contrato sobre el precio del
                   tarifario. Se aplica recién al emitir cada cargo, así que
                   vale para todos los cargos futuros del contrato. */}
-              <div className="rounded-xl border border-gray-100 bg-gray-50 px-4 py-3">
+              <div className="border-line-faint bg-foam rounded-[14px] border px-4 py-3">
                 <label className="flex items-start gap-2.5">
                   <input
                     type="checkbox"
@@ -925,10 +928,10 @@ function AgregarServicioModal({
                       setBonificar(e.target.checked);
                       if (!e.target.checked) setBonificacionPct('');
                     }}
-                    className="mt-0.5 h-4 w-4 cursor-pointer accent-[#175861]"
+                    className="accent-primary mt-0.5 h-4 w-4 cursor-pointer"
                   />
                   <span>
-                    <span className="block text-sm font-medium" style={{ color: '#101828' }}>
+                    <span className="block text-sm font-medium" style={{ color: 'var(--ink)' }}>
                       Bonificación
                     </span>
                     <span className="block text-xs text-gray-500">
@@ -941,7 +944,7 @@ function AgregarServicioModal({
                   <div className="mt-3">
                     <label
                       className="mb-1.5 block text-xs font-semibold"
-                      style={{ color: '#101828' }}
+                      style={{ color: 'var(--ink)' }}
                     >
                       Porcentaje de descuento
                     </label>
@@ -976,7 +979,10 @@ function AgregarServicioModal({
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+                <label
+                  className="mb-1.5 block text-xs font-semibold"
+                  style={{ color: 'var(--ink)' }}
+                >
                   Comprobante
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -984,10 +990,10 @@ function AgregarServicioModal({
                     type="button"
                     disabled={!internosHabilitados}
                     onClick={() => setComprobante('interno')}
-                    className={`rounded-[10px] border px-3 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                    className={`rounded-full border px-3 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
                       comprobante === 'interno'
-                        ? 'border-[#175861] bg-[#EFF8F7] text-[#175861]'
-                        : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+                        ? 'border-primary bg-teal-wash text-primary'
+                        : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
                     }`}
                   >
                     Interno
@@ -995,10 +1001,10 @@ function AgregarServicioModal({
                   <button
                     type="button"
                     onClick={() => setComprobante('fiscal')}
-                    className={`rounded-[10px] border px-3 py-2.5 text-sm font-medium transition ${
+                    className={`rounded-full border px-3 py-2.5 text-sm font-medium transition ${
                       comprobante === 'fiscal'
-                        ? 'border-[#175861] bg-[#EFF8F7] text-[#175861]'
-                        : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+                        ? 'border-primary bg-teal-wash text-primary'
+                        : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
                     }`}
                   >
                     Fiscal (ARCA)
@@ -1015,7 +1021,7 @@ function AgregarServicioModal({
 
               {debitoDefault && (
                 <label
-                  className={`flex items-start gap-2.5 rounded-xl border border-gray-100 bg-gray-50 px-4 py-3 ${
+                  className={`border-line-faint bg-foam flex items-start gap-2.5 rounded-[14px] border px-4 py-3 ${
                     debitoBloqueado ? 'opacity-60' : ''
                   }`}
                 >
@@ -1024,10 +1030,10 @@ function AgregarServicioModal({
                     checked={debito && !debitoBloqueado}
                     disabled={debitoBloqueado}
                     onChange={(e) => setDebito(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 cursor-pointer accent-[#175861] disabled:cursor-not-allowed"
+                    className="accent-primary mt-0.5 h-4 w-4 cursor-pointer disabled:cursor-not-allowed"
                   />
                   <span>
-                    <span className="block text-sm font-medium" style={{ color: '#101828' }}>
+                    <span className="block text-sm font-medium" style={{ color: 'var(--ink)' }}>
                       Incluir este servicio en el débito automático
                     </span>
                     <span className="block text-xs text-gray-500">
@@ -1039,22 +1045,22 @@ function AgregarServicioModal({
                 </label>
               )}
 
-              {error && <p className="text-sm text-red-600">{error}</p>}
+              {error && <p className="text-danger text-sm">{error}</p>}
             </div>
 
-            <div className="border-t border-gray-200 p-6">
+            <div className="border-line-soft border-t p-6">
               <div className="flex gap-3">
                 <button
                   onClick={handleClose}
-                  className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+                  className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium transition"
                 >
                   Cancelar
                 </button>
                 <button
                   onClick={handleSubmit}
                   disabled={isPending || !isValid}
-                  className="flex-1 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-                  style={{ background: '#175861' }}
+                  className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                  style={{ background: 'var(--primary)' }}
                 >
                   {isPending ? 'Guardando...' : 'Cargar Servicio'}
                 </button>
@@ -1157,7 +1163,7 @@ function EspacioEmbarcacionRow({
 
   if (espaciosFiltrados.length === 0 && !tieneEspacio) {
     return (
-      <div className="border-t border-gray-100 pt-4 text-sm text-gray-500">
+      <div className="border-line-faint border-t pt-4 text-sm text-gray-500">
         No hay espacios disponibles
         {esloraBarcoM != null
           ? ` con eslora igual o mayor a ${esloraBarcoM % 1 === 0 ? esloraBarcoM : esloraBarcoM.toFixed(2)} m (la eslora de esta embarcación).`
@@ -1167,7 +1173,7 @@ function EspacioEmbarcacionRow({
   }
 
   return (
-    <div className="flex flex-col gap-2 border-t border-gray-100 pt-4 sm:flex-row sm:items-center">
+    <div className="border-line-faint flex flex-col gap-2 border-t pt-4 sm:flex-row sm:items-center">
       <div className="flex-1">
         <EspacioCombobox
           espacios={espaciosFiltrados}
@@ -1180,8 +1186,8 @@ function EspacioEmbarcacionRow({
       <button
         onClick={submit}
         disabled={!destinoId || pending}
-        className="shrink-0 rounded-[10px] px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-        style={{ background: '#175861' }}
+        className="shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+        style={{ background: 'var(--primary)' }}
       >
         {pending ? 'Guardando…' : tieneEspacio ? 'Cambiar' : 'Asignar'}
       </button>
@@ -1239,8 +1245,8 @@ function EspacioSinEmbarcacionRow({
       <button
         onClick={submit}
         disabled={!destinoId || pending}
-        className="shrink-0 rounded-[10px] px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-        style={{ background: '#175861' }}
+        className="shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+        style={{ background: 'var(--primary)' }}
       >
         {pending ? 'Guardando…' : 'Asignar'}
       </button>
@@ -1458,14 +1464,14 @@ function EmbarcacionesTab({
             value={form.esloraM}
             onChange={setField('esloraM')}
           />
-          <div className="flex shrink-0 overflow-hidden rounded-[10px] border border-gray-200">
+          <div className="border-line-strong flex shrink-0 overflow-hidden rounded-full border">
             <button
               type="button"
               onClick={() => switchEsloraUnidad('m')}
               className={`px-3 text-xs font-semibold transition ${
                 esloraUnidad === 'm'
-                  ? 'bg-[#175861] text-white'
-                  : 'bg-white text-gray-500 hover:bg-gray-50'
+                  ? 'bg-primary text-white'
+                  : 'text-nav-ink hover:bg-teal-wash bg-white'
               }`}
             >
               m
@@ -1475,8 +1481,8 @@ function EmbarcacionesTab({
               onClick={() => switchEsloraUnidad('ft')}
               className={`px-3 text-xs font-semibold transition ${
                 esloraUnidad === 'ft'
-                  ? 'bg-[#175861] text-white'
-                  : 'bg-white text-gray-500 hover:bg-gray-50'
+                  ? 'bg-primary text-white'
+                  : 'text-nav-ink hover:bg-teal-wash bg-white'
               }`}
             >
               ft
@@ -1493,14 +1499,14 @@ function EmbarcacionesTab({
       {embarcaciones.map((emb) => {
         const esteEditando = editandoId === emb.id;
         return (
-          <div key={emb.id} className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
+          <div key={emb.id} className="rounded-card shadow-marea bg-white p-4 md:p-6">
             <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2">
-                <p className="text-[18px] font-bold" style={{ color: '#101828' }}>
+                <p className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
                   {esteEditando ? 'Editar embarcación' : emb.nombre}
                 </p>
                 {hayMultiples && emb.esPrincipal && !esteEditando && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2 py-0.5 text-xs font-semibold text-teal-700">
+                  <span className="bg-teal-tint inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold text-teal-700">
                     <Star className="h-3 w-3 fill-teal-600 text-teal-600" />
                     Principal
                   </span>
@@ -1509,7 +1515,7 @@ function EmbarcacionesTab({
               {!esteEditando && !agregando && editandoId === null && (
                 <button
                   onClick={() => startEdit(emb)}
-                  className="shrink-0 justify-center rounded-[10px] border border-[#d1d5dc] px-4 py-2 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+                  className="border-line-strong text-nav-ink hover:bg-teal-wash shrink-0 justify-center rounded-full border px-4 py-2 text-sm font-medium transition"
                 >
                   Editar
                 </button>
@@ -1519,15 +1525,15 @@ function EmbarcacionesTab({
                   <button
                     onClick={cancel}
                     disabled={isSaving}
-                    className="flex-1 justify-center rounded-[10px] border border-[#d1d5dc] px-4 py-2 text-sm font-medium text-[#364153] transition hover:bg-gray-50 disabled:opacity-40 sm:flex-none"
+                    className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 justify-center rounded-full border px-4 py-2 text-sm font-medium transition disabled:opacity-40 sm:flex-none"
                   >
                     Cancelar
                   </button>
                   <button
                     onClick={() => guardarEdicion(emb.id)}
                     disabled={isSaving}
-                    className="flex-1 justify-center rounded-[10px] px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-40 sm:flex-none"
-                    style={{ background: '#175861' }}
+                    className="flex-1 justify-center rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-40 sm:flex-none"
+                    style={{ background: 'var(--primary)' }}
                   >
                     {isSaving ? 'Guardando...' : 'Guardar'}
                   </button>
@@ -1539,8 +1545,8 @@ function EmbarcacionesTab({
               <div className="space-y-4">
                 {camposForm}
                 {error && (
-                  <div className="rounded-[10px] border border-red-200 bg-red-50 p-3">
-                    <p className="text-sm font-medium text-red-700">{error}</p>
+                  <div className="border-danger/20 bg-danger-bg rounded-[14px] border p-3">
+                    <p className="text-danger text-sm font-medium">{error}</p>
                   </div>
                 )}
               </div>
@@ -1551,7 +1557,7 @@ function EmbarcacionesTab({
                     <label className="mb-1.5 block text-xs font-semibold text-gray-500">
                       Nombre
                     </label>
-                    <p className="text-sm font-medium" style={{ color: '#101828' }}>
+                    <p className="text-sm font-medium" style={{ color: 'var(--ink)' }}>
                       {emb.nombre}
                     </p>
                   </div>
@@ -1559,7 +1565,7 @@ function EmbarcacionesTab({
                     <label className="mb-1.5 block text-xs font-semibold text-gray-500">
                       Matrícula
                     </label>
-                    <p className="text-sm" style={{ color: '#101828' }}>
+                    <p className="text-sm" style={{ color: 'var(--ink)' }}>
                       {emb.matricula ?? '—'}
                     </p>
                   </div>
@@ -1567,7 +1573,7 @@ function EmbarcacionesTab({
                     <label className="mb-1.5 block text-xs font-semibold text-gray-500">
                       Astillero
                     </label>
-                    <p className="text-sm" style={{ color: '#101828' }}>
+                    <p className="text-sm" style={{ color: 'var(--ink)' }}>
                       {emb.astillero ?? '—'}
                     </p>
                   </div>
@@ -1575,7 +1581,7 @@ function EmbarcacionesTab({
                     <label className="mb-1.5 block text-xs font-semibold text-gray-500">
                       Modelo
                     </label>
-                    <p className="text-sm" style={{ color: '#101828' }}>
+                    <p className="text-sm" style={{ color: 'var(--ink)' }}>
                       {emb.modelo ?? '—'}
                     </p>
                   </div>
@@ -1583,7 +1589,7 @@ function EmbarcacionesTab({
                     <label className="mb-1.5 block text-xs font-semibold text-gray-500">
                       Seguro
                     </label>
-                    <p className="text-sm" style={{ color: '#101828' }}>
+                    <p className="text-sm" style={{ color: 'var(--ink)' }}>
                       {emb.seguro ?? '—'}
                     </p>
                   </div>
@@ -1591,7 +1597,7 @@ function EmbarcacionesTab({
                     <label className="mb-1.5 block text-xs font-semibold text-gray-500">
                       Eslora
                     </label>
-                    <p className="text-sm" style={{ color: '#101828' }}>
+                    <p className="text-sm" style={{ color: 'var(--ink)' }}>
                       {emb.esloraM ? `${emb.esloraM} m` : '—'}
                     </p>
                   </div>
@@ -1599,7 +1605,7 @@ function EmbarcacionesTab({
                     <label className="mb-1.5 block text-xs font-semibold text-gray-500">
                       Espacio
                     </label>
-                    <p className="text-sm" style={{ color: '#101828' }}>
+                    <p className="text-sm" style={{ color: 'var(--ink)' }}>
                       {emb.espacioLabel ?? '—'}
                     </p>
                   </div>
@@ -1611,12 +1617,12 @@ function EmbarcacionesTab({
                   espaciosDisponibles={espaciosDisponibles}
                 />
 
-                <div className="flex flex-wrap items-center gap-2 border-t border-gray-100 pt-4">
+                <div className="border-line-faint flex flex-wrap items-center gap-2 border-t pt-4">
                   {hayMultiples && !emb.esPrincipal && (
                     <button
                       onClick={() => hacerPrincipal(emb.id)}
                       disabled={isSaving}
-                      className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#d1d5dc] bg-white px-3 py-1.5 text-xs font-medium text-[#364153] transition hover:bg-gray-50 disabled:opacity-40"
+                      className="border-line-strong text-nav-ink hover:bg-teal-wash inline-flex items-center gap-1.5 rounded-full border bg-white px-3 py-1.5 text-xs font-medium transition disabled:opacity-40"
                     >
                       <Star className="h-3.5 w-3.5" />
                       Hacer principal
@@ -1625,7 +1631,7 @@ function EmbarcacionesTab({
                   <button
                     onClick={() => setConfirmDeleteId(emb.id)}
                     disabled={isSaving}
-                    className="inline-flex items-center gap-2 rounded-[10px] border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50 hover:text-red-700 disabled:opacity-40"
+                    className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50 hover:text-red-700 disabled:opacity-40"
                   >
                     <Trash2 className="h-4 w-4" />
                     Eliminar
@@ -1639,24 +1645,24 @@ function EmbarcacionesTab({
 
       {/* Formulario de nueva embarcación */}
       {agregando && (
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
+        <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[18px] font-bold" style={{ color: '#101828' }}>
+            <p className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
               Nueva embarcación
             </p>
             <div className="flex shrink-0 gap-2">
               <button
                 onClick={cancel}
                 disabled={isSaving}
-                className="flex-1 justify-center rounded-[10px] border border-[#d1d5dc] px-4 py-2 text-sm font-medium text-[#364153] transition hover:bg-gray-50 disabled:opacity-40 sm:flex-none"
+                className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 justify-center rounded-full border px-4 py-2 text-sm font-medium transition disabled:opacity-40 sm:flex-none"
               >
                 Cancelar
               </button>
               <button
                 onClick={guardarNueva}
                 disabled={isSaving}
-                className="flex-1 justify-center rounded-[10px] px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-40 sm:flex-none"
-                style={{ background: '#175861' }}
+                className="flex-1 justify-center rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-40 sm:flex-none"
+                style={{ background: 'var(--primary)' }}
               >
                 {isSaving ? 'Guardando...' : 'Crear'}
               </button>
@@ -1670,14 +1676,14 @@ function EmbarcacionesTab({
                   type="checkbox"
                   checked={esPrincipalNueva}
                   onChange={(e) => setEsPrincipalNueva(e.target.checked)}
-                  className="h-4 w-4 rounded border-gray-300 accent-[#175861]"
+                  className="border-line-strong accent-primary h-4 w-4 rounded"
                 />
                 <span className="text-sm font-medium text-gray-700">Principal</span>
               </label>
             )}
             {error && (
-              <div className="rounded-[10px] border border-red-200 bg-red-50 p-3">
-                <p className="text-sm font-medium text-red-700">{error}</p>
+              <div className="border-danger/20 bg-danger-bg rounded-[14px] border p-3">
+                <p className="text-danger text-sm font-medium">{error}</p>
               </div>
             )}
           </div>
@@ -1686,7 +1692,7 @@ function EmbarcacionesTab({
 
       {/* Empty state */}
       {embarcaciones.length === 0 && !agregando && (
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
+        <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
           <EmptyState
             icon={<Ship className="h-7 w-7 opacity-40" />}
             text="Este socio no tiene embarcación registrada."
@@ -1700,8 +1706,8 @@ function EmbarcacionesTab({
         <div className="flex justify-end">
           <button
             onClick={startAgregar}
-            className="inline-flex items-center gap-2 rounded-[10px] px-4 py-2 text-sm font-semibold text-white"
-            style={{ background: '#175861' }}
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white"
+            style={{ background: 'var(--primary)' }}
           >
             <Plus className="h-4 w-4" />
             Agregar embarcación
@@ -1711,16 +1717,14 @@ function EmbarcacionesTab({
 
       {/* Diálogo confirmar eliminación */}
       {confirmDeleteId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+        <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="rounded-modal w-full max-w-md bg-white p-6 shadow-2xl">
             <div className="mb-4 flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-50">
-                <AlertTriangle className="h-5 w-5 text-red-600" />
+              <div className="bg-danger-bg flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
+                <AlertTriangle className="text-danger h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold" style={{ color: '#101828' }}>
-                  Eliminar embarcación
-                </h3>
+                <h3 className="text-deep text-base font-bold">Eliminar embarcación</h3>
                 <p className="mt-1 text-sm text-gray-600">
                   Se va a eliminar la embarcación. Las tareas y salidas asociadas dejan de tener
                   referencia, pero no se borran.
@@ -1731,14 +1735,14 @@ function EmbarcacionesTab({
               <button
                 onClick={() => setConfirmDeleteId(null)}
                 disabled={isSaving}
-                className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] hover:bg-gray-50 disabled:opacity-40"
+                className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium disabled:opacity-40"
               >
                 Cancelar
               </button>
               <button
                 onClick={() => eliminar(confirmDeleteId)}
                 disabled={isSaving}
-                className="flex-1 rounded-[10px] bg-red-600 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-40"
+                className="bg-danger hover:bg-danger/90 flex-1 rounded-full py-2.5 text-sm font-semibold text-white disabled:opacity-40"
               >
                 {isSaving ? 'Eliminando...' : 'Eliminar'}
               </button>
@@ -1797,14 +1801,14 @@ function VencimientoSeguro({
           value={valor}
           onChange={(e) => setValor(e.target.value)}
           aria-label="Fecha de vencimiento del seguro"
-          className="h-8 rounded-[6px] border border-gray-200 bg-white px-2 text-xs text-[#101828]"
+          className="border-line-soft text-ink h-8 rounded-[6px] border bg-white px-2 text-xs"
         />
         <button
           type="button"
           onClick={() => guardar(valor)}
           disabled={pending || !valor}
-          className="rounded-[8px] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-40"
-          style={{ background: '#175861' }}
+          className="rounded-[12px] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-40"
+          style={{ background: 'var(--primary)' }}
         >
           {pending ? 'Guardando…' : 'Guardar'}
         </button>
@@ -1816,7 +1820,7 @@ function VencimientoSeguro({
             setError(null);
           }}
           disabled={pending}
-          className="rounded-[8px] border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-50"
+          className="border-line-soft hover:bg-teal-wash rounded-[12px] border px-3 py-1.5 text-xs font-medium text-gray-600"
         >
           Cancelar
         </button>
@@ -1825,12 +1829,12 @@ function VencimientoSeguro({
             type="button"
             onClick={() => guardar(null)}
             disabled={pending}
-            className="text-xs font-medium text-red-600 hover:underline disabled:opacity-40"
+            className="text-danger text-xs font-medium hover:underline disabled:opacity-40"
           >
             Quitar fecha
           </button>
         )}
-        {error && <span className="w-full text-xs text-red-600">{error}</span>}
+        {error && <span className="text-danger w-full text-xs">{error}</span>}
       </div>
     );
   }
@@ -1844,10 +1848,10 @@ function VencimientoSeguro({
           <span
             className={`rounded-full px-2 py-0.5 font-medium ${
               estado === 'vencido'
-                ? 'bg-red-50 text-red-700'
+                ? 'bg-danger-bg text-danger'
                 : estado === 'por_vencer'
-                  ? 'bg-amber-50 text-amber-700'
-                  : 'bg-gray-100 text-gray-600'
+                  ? 'bg-warning-bg text-warning'
+                  : 'bg-foam text-mark-slate'
             }`}
           >
             {textoVencimiento(vencimiento, hoy)}
@@ -1859,7 +1863,7 @@ function VencimientoSeguro({
       <button
         type="button"
         onClick={() => setEditando(true)}
-        className="font-semibold text-[#175861] hover:underline"
+        className="text-primary font-semibold hover:underline"
       >
         {vencimiento ? 'Cambiar' : 'Cargar fecha'}
       </button>
@@ -1946,15 +1950,15 @@ function DocumentacionTab({
   }
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
+    <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
       {/* Header — mismo patrón que la tab Generales */}
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[18px] font-bold" style={{ color: '#101828' }}>
+        <p className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
           Documentación
         </p>
         <label
-          className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[10px] px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
-          style={{ background: '#175861' }}
+          className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+          style={{ background: 'var(--primary)' }}
         >
           <Paperclip className="h-4 w-4" />
           Subir documento
@@ -1974,19 +1978,19 @@ function DocumentacionTab({
       <div className="space-y-4">
         {/* Pendientes de subir */}
         {pendientes.length > 0 && (
-          <div className="space-y-2 rounded-[10px] border border-gray-100 bg-gray-50 p-3">
+          <div className="border-line-faint bg-foam space-y-2 rounded-[14px] border p-3">
             <p className="text-xs font-semibold text-gray-500">
               {pendientes.length} archivo(s) seleccionado(s) — elegí el tipo y subí
             </p>
             {pendientes.map((p, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-2 rounded-[8px] border border-gray-200 bg-white px-3 py-2"
+                className="border-line-soft flex items-center gap-2 rounded-[12px] border bg-white px-3 py-2"
               >
-                <FileText className="h-4 w-4 shrink-0 text-[#669E9D]" />
+                <FileText className="text-sea h-4 w-4 shrink-0" />
                 <span className="min-w-0 flex-1 truncate text-xs text-gray-700">{p.file.name}</span>
                 <select
-                  className="h-8 rounded-[6px] border border-gray-200 bg-white px-2 text-xs text-[#101828]"
+                  className="border-line-soft text-ink h-8 rounded-[6px] border bg-white px-2 text-xs"
                   value={p.tipo}
                   onChange={(e) =>
                     updatePendiente(idx, {
@@ -2008,7 +2012,7 @@ function DocumentacionTab({
                       value={p.vencimiento}
                       onChange={(e) => updatePendiente(idx, { vencimiento: e.target.value })}
                       title="Fecha de vencimiento del seguro (opcional)"
-                      className="h-8 rounded-[6px] border border-gray-200 bg-white px-2 text-xs text-[#101828]"
+                      className="border-line-soft text-ink h-8 rounded-[6px] border bg-white px-2 text-xs"
                     />
                   </label>
                 )}
@@ -2016,7 +2020,7 @@ function DocumentacionTab({
                   type="button"
                   onClick={() => removePendiente(idx)}
                   title="Quitar"
-                  className="rounded-[6px] p-1 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                  className="hover:bg-danger-bg hover:text-danger rounded-full p-1 text-gray-400"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -2026,15 +2030,15 @@ function DocumentacionTab({
               <button
                 onClick={() => setPendientes([])}
                 disabled={isUploading}
-                className="rounded-[10px] border border-[#d1d5dc] bg-white px-4 py-2 text-sm font-medium text-[#364153] hover:bg-gray-50 disabled:opacity-40"
+                className="border-line-strong text-nav-ink hover:bg-teal-wash rounded-full border bg-white px-4 py-2 text-sm font-medium disabled:opacity-40"
               >
                 Cancelar
               </button>
               <button
                 onClick={subir}
                 disabled={isUploading}
-                className="inline-flex items-center gap-2 rounded-[10px] px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
-                style={{ background: '#175861' }}
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white disabled:opacity-40"
+                style={{ background: 'var(--primary)' }}
               >
                 <Upload className="h-4 w-4" />
                 {isUploading ? 'Subiendo...' : `Subir ${pendientes.length} archivo(s)`}
@@ -2043,10 +2047,10 @@ function DocumentacionTab({
           </div>
         )}
 
-        {progreso && <p className="text-sm text-[#669E9D]">{progreso}</p>}
+        {progreso && <p className="text-sea text-sm">{progreso}</p>}
         {error && (
-          <div className="rounded-[10px] border border-red-200 bg-red-50 p-3">
-            <p className="text-sm font-medium text-red-700">{error}</p>
+          <div className="border-danger/20 bg-danger-bg rounded-[14px] border p-3">
+            <p className="text-danger text-sm font-medium">{error}</p>
           </div>
         )}
 
@@ -2061,11 +2065,11 @@ function DocumentacionTab({
             {documentos.map((d) => (
               <div
                 key={d.id}
-                className="flex items-center gap-3 rounded-[10px] border border-gray-200 bg-white px-4 py-3 hover:bg-gray-50"
+                className="border-line-soft hover:bg-teal-wash flex items-center gap-3 rounded-[14px] border bg-white px-4 py-3"
               >
-                <FileText className="h-5 w-5 shrink-0 text-[#669E9D]" />
+                <FileText className="text-sea h-5 w-5 shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-[#101828]">{d.nombre}</p>
+                  <p className="text-ink truncate text-sm font-semibold">{d.nombre}</p>
                   <p className="text-xs text-gray-500">
                     {d.tipo ? TIPO_DOC_LABEL[d.tipo] : 'Sin categoría'} ·{' '}
                     {formatArgentinaDate(d.createdAt)}
@@ -2079,7 +2083,7 @@ function DocumentacionTab({
                     href={d.signedUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="shrink-0 rounded-[8px] border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#175861] hover:bg-gray-50"
+                    className="border-line-soft text-primary hover:bg-teal-wash shrink-0 rounded-[12px] border bg-white px-3 py-1.5 text-xs font-semibold"
                   >
                     Ver
                   </a>
@@ -2088,7 +2092,7 @@ function DocumentacionTab({
                 )}
                 <button
                   onClick={() => setConfirmDeleteId(d.id)}
-                  className="shrink-0 rounded-[8px] p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                  className="hover:bg-danger-bg hover:text-danger shrink-0 rounded-full p-1.5 text-gray-400"
                   title="Eliminar"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -2100,16 +2104,14 @@ function DocumentacionTab({
       </div>
 
       {confirmDeleteId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+        <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="rounded-modal w-full max-w-md bg-white p-6 shadow-2xl">
             <div className="mb-4 flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-50">
-                <AlertTriangle className="h-5 w-5 text-red-600" />
+              <div className="bg-danger-bg flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
+                <AlertTriangle className="text-danger h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold" style={{ color: '#101828' }}>
-                  Eliminar documento
-                </h3>
+                <h3 className="text-deep text-base font-bold">Eliminar documento</h3>
                 <p className="mt-1 text-sm text-gray-600">
                   El archivo se borra del almacenamiento también. Esta acción no se puede deshacer.
                 </p>
@@ -2119,14 +2121,14 @@ function DocumentacionTab({
               <button
                 onClick={() => setConfirmDeleteId(null)}
                 disabled={isDeleting}
-                className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] hover:bg-gray-50 disabled:opacity-40"
+                className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium disabled:opacity-40"
               >
                 Cancelar
               </button>
               <button
                 onClick={() => eliminar(confirmDeleteId)}
                 disabled={isDeleting}
-                className="flex-1 rounded-[10px] bg-red-600 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-40"
+                className="bg-danger hover:bg-danger/90 flex-1 rounded-full py-2.5 text-sm font-semibold text-white disabled:opacity-40"
               >
                 {isDeleting ? 'Eliminando...' : 'Eliminar'}
               </button>
@@ -2701,7 +2703,6 @@ export function SocioDetail({
       <Link
         href="/usuarios"
         className="mb-6 inline-flex items-center gap-1.5 text-sm transition hover:opacity-70"
-        style={{ color: '#669E9D' }}
       >
         <ArrowLeft className="h-4 w-4" />
         Volver a Socios
@@ -2712,17 +2713,15 @@ export function SocioDetail({
         <div className="flex items-center gap-4">
           <div
             className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-xl font-bold text-white"
-            style={{ background: '#E87040' }}
+            style={{ background: 'var(--alert-badge)' }}
           >
             {inicial}
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-[18px] font-bold" style={{ color: '#101828' }}>
-                {nombre}
-              </h1>
+              <h1 className="text-ink text-[18px] font-bold">{nombre}</h1>
               {socio.numeroSocio != null && (
-                <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-500">
+                <span className="bg-foam rounded-full px-2 py-0.5 text-xs font-semibold text-gray-500">
                   #{socio.numeroSocio}
                 </span>
               )}
@@ -2743,7 +2742,7 @@ export function SocioDetail({
                 <button
                   type="button"
                   onClick={abrirEditarMotivo}
-                  className="ml-2 inline-flex items-center gap-1 text-xs font-semibold text-[#175861] hover:underline"
+                  className="text-primary ml-2 inline-flex items-center gap-1 text-xs font-semibold hover:underline"
                 >
                   <Pencil className="h-3 w-3" />
                   {motivoInactivo ? 'Editar motivo' : 'Cargar motivo'}
@@ -2767,8 +2766,8 @@ export function SocioDetail({
             }
             className={`h-9 cursor-pointer rounded-full border px-3 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 ${
               noFacturar
-                ? 'border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100'
-                : 'border-gray-200 bg-white text-gray-500 hover:bg-gray-50'
+                ? 'border-warning/30 bg-warning-bg text-warning hover:bg-warning-bg'
+                : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
             }`}
           >
             {noFacturar ? 'No facturar' : 'Se factura'}
@@ -2790,14 +2789,14 @@ export function SocioDetail({
           el mail de facturación o, si no tiene, el de la cuenta) y una nota
           opcional que va en el cuerpo del mail. El PDF se genera al confirmar. */}
       {estadoCuentaModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="flex w-full max-w-md flex-col rounded-2xl bg-white shadow-2xl">
+        <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="rounded-modal flex w-full max-w-md flex-col bg-white shadow-2xl">
             <div className="flex items-start justify-between p-6 pb-4">
               <div>
-                <h2 className="text-[18px] font-bold" style={{ color: '#101828' }}>
+                <h2 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
                   Enviar estado de cuenta
                 </h2>
-                <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
+                <p className="text-ink-muted mt-0.5 text-sm">
                   {movimientosFiltrados.length}{' '}
                   {movimientosFiltrados.length === 1 ? 'movimiento' : 'movimientos'}
                   {hayFiltrosCC ? ' (con los filtros aplicados)' : ''} ·{' '}
@@ -2808,15 +2807,18 @@ export function SocioDetail({
                 type="button"
                 onClick={() => setEstadoCuentaModal(false)}
                 disabled={enviandoEstado}
-                className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100"
+                className="hover:bg-foam rounded-full p-1 text-gray-400"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="border-t border-gray-200" />
+            <div className="border-line-soft border-t" />
             <div className="space-y-4 p-6">
               <div>
-                <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+                <label
+                  className="mb-1.5 block text-xs font-semibold"
+                  style={{ color: 'var(--ink)' }}
+                >
                   Enviar a
                 </label>
                 <input
@@ -2824,16 +2826,19 @@ export function SocioDetail({
                   value={estadoCuentaEmail}
                   onChange={(e) => setEstadoCuentaEmail(e.target.value)}
                   placeholder="email@ejemplo.com"
-                  className="focus:border-ring focus:ring-ring/50 h-10 w-full rounded-[10px] border border-gray-200 px-3 text-sm text-[#101828] focus:ring-[3px] focus:outline-none"
+                  className="focus:border-ring focus:ring-ring/50 border-line-strong text-ink h-10 w-full rounded-[12px] border px-3 text-sm focus:ring-[3px] focus:outline-none"
                 />
                 {!socio.emailFacturacion?.trim() && !socio.email && (
-                  <p className="mt-1 text-xs text-amber-700">
+                  <p className="text-warning mt-1 text-xs">
                     El socio no tiene email cargado: escribí a dónde mandarlo.
                   </p>
                 )}
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+                <label
+                  className="mb-1.5 block text-xs font-semibold"
+                  style={{ color: 'var(--ink)' }}
+                >
                   Mensaje <span className="font-normal text-gray-400">(opcional)</span>
                 </label>
                 <textarea
@@ -2842,7 +2847,7 @@ export function SocioDetail({
                   maxLength={1000}
                   rows={3}
                   placeholder="Ej. Te recordamos que la cuota de septiembre vence el 30."
-                  className="focus:border-ring focus:ring-ring/50 w-full resize-none rounded-[10px] border border-gray-200 px-3 py-2 text-sm text-[#101828] focus:ring-[3px] focus:outline-none"
+                  className="focus:border-ring focus:ring-ring/50 border-line-strong text-ink w-full resize-none rounded-[12px] border px-3 py-2 text-sm focus:ring-[3px] focus:outline-none"
                 />
               </div>
               <div className="flex gap-2">
@@ -2850,7 +2855,7 @@ export function SocioDetail({
                   type="button"
                   onClick={() => setEstadoCuentaModal(false)}
                   disabled={enviandoEstado}
-                  className="flex-1 rounded-[10px] border border-gray-200 bg-white py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50 disabled:opacity-60"
+                  className="border-line-strong hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium text-gray-600 transition disabled:opacity-60"
                 >
                   Cancelar
                 </button>
@@ -2858,8 +2863,8 @@ export function SocioDetail({
                   type="button"
                   onClick={enviarEstadoCuenta}
                   disabled={enviandoEstado || !estadoCuentaEmail.trim()}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60"
-                  style={{ background: '#175861' }}
+                  className="flex flex-1 items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60"
+                  style={{ background: 'var(--primary)' }}
                 >
                   <Mail className="h-4 w-4" />
                   {enviandoEstado ? 'Enviando…' : 'Enviar'}
@@ -2874,14 +2879,14 @@ export function SocioDetail({
           editar después sin mover la fecha. Mismo patrón visual que el resto de
           los modales de la ficha (Cargar Servicio). */}
       {motivoModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="flex w-full max-w-md flex-col rounded-2xl bg-white shadow-2xl">
+        <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="rounded-modal flex w-full max-w-md flex-col bg-white shadow-2xl">
             <div className="flex items-start justify-between p-6 pb-4">
               <div>
-                <h2 className="text-[18px] font-bold" style={{ color: '#101828' }}>
+                <h2 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
                   {motivoModal === 'baja' ? 'Pasar a Inactivo' : 'Motivo de la baja'}
                 </h2>
-                <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
+                <p className="text-ink-muted mt-0.5 text-sm">
                   {motivoModal === 'baja'
                     ? `${nombre} no va a poder entrar a la app hasta que lo reactives.`
                     : 'La fecha de baja se conserva; solo cambia el texto.'}
@@ -2891,15 +2896,18 @@ export function SocioDetail({
                 type="button"
                 onClick={() => setMotivoModal(null)}
                 disabled={isUpdatingStatus}
-                className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100"
+                className="hover:bg-foam rounded-full p-1 text-gray-400"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="border-t border-gray-200" />
+            <div className="border-line-soft border-t" />
             <div className="space-y-4 p-6">
               <div>
-                <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+                <label
+                  className="mb-1.5 block text-xs font-semibold"
+                  style={{ color: 'var(--ink)' }}
+                >
                   Motivo <span className="font-normal text-gray-400">(opcional)</span>
                 </label>
                 <textarea
@@ -2909,7 +2917,7 @@ export function SocioDetail({
                   rows={3}
                   autoFocus
                   placeholder="Ej. Vendió la embarcación / Deuda de 6 meses / Pidió la baja"
-                  className="focus:border-ring focus:ring-ring/50 w-full resize-none rounded-[10px] border border-gray-200 px-3 py-2 text-sm text-[#101828] focus:ring-[3px] focus:outline-none"
+                  className="focus:border-ring focus:ring-ring/50 border-line-strong text-ink w-full resize-none rounded-[12px] border px-3 py-2 text-sm focus:ring-[3px] focus:outline-none"
                 />
                 <p className="mt-1 text-right text-xs text-gray-400">{motivoDraft.length}/500</p>
               </div>
@@ -2918,7 +2926,7 @@ export function SocioDetail({
                   type="button"
                   onClick={() => setMotivoModal(null)}
                   disabled={isUpdatingStatus}
-                  className="flex-1 rounded-[10px] border border-gray-200 bg-white py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50 disabled:opacity-60"
+                  className="border-line-strong hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium text-gray-600 transition disabled:opacity-60"
                 >
                   Cancelar
                 </button>
@@ -2926,8 +2934,8 @@ export function SocioDetail({
                   type="button"
                   onClick={() => handleStatusChange('inactivo', motivoDraft.trim() || null)}
                   disabled={isUpdatingStatus}
-                  className="flex-1 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60"
-                  style={{ background: '#175861' }}
+                  className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-60"
+                  style={{ background: 'var(--primary)' }}
                 >
                   {isUpdatingStatus
                     ? 'Guardando…'
@@ -2945,9 +2953,9 @@ export function SocioDetail({
           conviene que el club vea cuánto se junta y no se lo encuentre de golpe
           al desmarcarlo. */}
       {noFacturar && (
-        <div className="mb-4 flex gap-3 rounded-[10px] border border-amber-200 bg-amber-50 p-3">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-          <p className="text-sm text-amber-800">
+        <div className="border-warning/20 bg-warning-bg mb-4 flex gap-3 rounded-[14px] border p-3">
+          <AlertTriangle className="text-warning mt-0.5 h-4 w-4 shrink-0" />
+          <p className="text-warning text-sm">
             <span className="font-semibold">Este socio no se factura.</span> No aparece en Ventas
             para emitir comprobantes, pero{' '}
             <span className="font-semibold">sus cargos se siguen generando</span>: cuando lo vuelvas
@@ -2958,16 +2966,16 @@ export function SocioDetail({
       )}
 
       {/* Tabs */}
-      <div className="-mx-4 mb-6 overflow-x-auto border-b border-gray-200 md:mx-0">
-        <div className="flex min-w-max gap-0 px-4 whitespace-nowrap md:px-0">
+      <div className="-mx-4 mb-6 overflow-x-auto md:mx-0">
+        <div className="flex min-w-max gap-1.5 px-4 whitespace-nowrap md:px-0">
           {TABS.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               onClick={() => cambiarTab(id)}
-              className={`flex shrink-0 items-center gap-2 px-4 pb-3 text-sm font-medium transition ${
+              className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition ${
                 activeTab === id
-                  ? 'border-b-2 border-[#175861] text-[#175861]'
-                  : 'text-gray-500 hover:text-gray-700'
+                  ? 'border-deep bg-deep text-white'
+                  : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -2979,15 +2987,15 @@ export function SocioDetail({
 
       {/* Generales */}
       {activeTab === 'generales' && (
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
+        <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[18px] font-bold" style={{ color: '#101828' }}>
+            <p className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
               Datos Personales
             </p>
             {!editando ? (
               <button
                 onClick={() => setEditando(true)}
-                className="shrink-0 justify-center rounded-[10px] border border-[#d1d5dc] px-4 py-2 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+                className="border-line-strong text-nav-ink hover:bg-teal-wash shrink-0 justify-center rounded-full border px-4 py-2 text-sm font-medium transition"
               >
                 Editar
               </button>
@@ -2996,15 +3004,15 @@ export function SocioDetail({
                 <button
                   onClick={handleCancelar}
                   disabled={isSaving}
-                  className="flex-1 justify-center rounded-[10px] border border-[#d1d5dc] px-4 py-2 text-sm font-medium text-[#364153] transition hover:bg-gray-50 disabled:opacity-40 sm:flex-none"
+                  className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 justify-center rounded-full border px-4 py-2 text-sm font-medium transition disabled:opacity-40 sm:flex-none"
                 >
                   Cancelar
                 </button>
                 <button
                   onClick={handleGuardar}
                   disabled={isSaving}
-                  className="flex-1 justify-center rounded-[10px] px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-40 sm:flex-none"
-                  style={{ background: '#175861' }}
+                  className="flex-1 justify-center rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-40 sm:flex-none"
+                  style={{ background: 'var(--primary)' }}
                 >
                   {isSaving ? 'Guardando...' : 'Guardar'}
                 </button>
@@ -3190,16 +3198,16 @@ export function SocioDetail({
               />
             </div>
             {editError && (
-              <div className="rounded-[10px] border border-red-200 bg-red-50 p-3">
-                <p className="text-sm font-medium text-red-700">{editError}</p>
+              <div className="border-danger/20 bg-danger-bg rounded-[14px] border p-3">
+                <p className="text-danger text-sm font-medium">{editError}</p>
               </div>
             )}
 
             {!editando && (
-              <div className="border-t border-gray-100 pt-4">
+              <div className="border-line-faint border-t pt-4">
                 <button
                   onClick={() => setConfirmEliminar(true)}
-                  className="inline-flex items-center gap-2 rounded-[10px] border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50 hover:text-red-700"
+                  className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50 hover:text-red-700"
                 >
                   <Trash2 className="h-4 w-4" />
                   Eliminar socio
@@ -3211,16 +3219,14 @@ export function SocioDetail({
       )}
 
       {confirmEliminar && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl">
+        <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="rounded-modal w-full max-w-md bg-white p-6 shadow-2xl">
             <div className="mb-4 flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-50">
-                <AlertTriangle className="h-5 w-5 text-red-600" />
+              <div className="bg-danger-bg flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
+                <AlertTriangle className="text-danger h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold" style={{ color: '#101828' }}>
-                  Eliminar socio
-                </h3>
+                <h3 className="text-deep text-base font-bold">Eliminar socio</h3>
                 <p className="mt-1 text-sm text-gray-600">
                   ¿Estás seguro que querés eliminar a <strong>{nombre}</strong>? Va a desaparecer
                   del listado, pero se conserva el historial de cuenta corriente y facturación.
@@ -3228,8 +3234,8 @@ export function SocioDetail({
               </div>
             </div>
             {eliminarError && (
-              <div className="mb-3 rounded-[10px] border border-red-200 bg-red-50 p-3">
-                <p className="text-sm font-medium text-red-700">{eliminarError}</p>
+              <div className="border-danger/20 bg-danger-bg mb-3 rounded-[14px] border p-3">
+                <p className="text-danger text-sm font-medium">{eliminarError}</p>
               </div>
             )}
             <div className="flex gap-3">
@@ -3239,14 +3245,14 @@ export function SocioDetail({
                   setEliminarError(null);
                 }}
                 disabled={isEliminando}
-                className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] transition hover:bg-gray-50 disabled:opacity-40"
+                className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium transition disabled:opacity-40"
               >
                 Cancelar
               </button>
               <button
                 onClick={handleEliminar}
                 disabled={isEliminando}
-                className="flex-1 rounded-[10px] bg-red-600 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
+                className="bg-danger hover:bg-danger/90 flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {isEliminando ? 'Eliminando...' : 'Eliminar'}
               </button>
@@ -3257,7 +3263,7 @@ export function SocioDetail({
 
       {/* Impositivos */}
       {activeTab === 'impositivos' && (
-        <div className="rounded-2xl bg-white p-6 shadow-sm">
+        <div className="rounded-card shadow-marea bg-white p-6">
           <ImpositivosTab
             socio={socio}
             editForm={editForm}
@@ -3299,10 +3305,10 @@ export function SocioDetail({
 
       {/* Cuenta Corriente */}
       {activeTab === 'cuenta-corriente' && (
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
+        <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
           {/* Header */}
           <div className="mb-5">
-            <p className="text-[18px] font-bold" style={{ color: '#101828' }}>
+            <p className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
               Movimientos de cuenta
             </p>
           </div>
@@ -3315,7 +3321,7 @@ export function SocioDetail({
                 type="date"
                 value={ccFechaDesde}
                 onChange={(e) => setCcFechaDesde(e.target.value)}
-                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 rounded-[8px] border bg-white px-3 text-sm focus-visible:ring-[3px] focus-visible:outline-none"
+                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 rounded-[12px] border bg-white px-3 text-sm focus-visible:ring-[3px] focus-visible:outline-none"
               />
             </div>
             <div className="flex flex-col gap-1">
@@ -3324,7 +3330,7 @@ export function SocioDetail({
                 type="date"
                 value={ccFechaHasta}
                 onChange={(e) => setCcFechaHasta(e.target.value)}
-                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 rounded-[8px] border bg-white px-3 text-sm focus-visible:ring-[3px] focus-visible:outline-none"
+                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 rounded-[12px] border bg-white px-3 text-sm focus-visible:ring-[3px] focus-visible:outline-none"
               />
             </div>
             <div className="flex flex-col gap-1">
@@ -3332,7 +3338,7 @@ export function SocioDetail({
               <select
                 value={ccEstado}
                 onChange={(e) => setCcEstado(e.target.value)}
-                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 rounded-[8px] border bg-white px-3 text-sm focus-visible:ring-[3px] focus-visible:outline-none"
+                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 rounded-[12px] border bg-white px-3 text-sm focus-visible:ring-[3px] focus-visible:outline-none"
               >
                 <option value="">Todos</option>
                 <option value="pagado">Cobrado</option>
@@ -3346,7 +3352,7 @@ export function SocioDetail({
               <select
                 value={ccTipoComp}
                 onChange={(e) => setCcTipoComp(e.target.value)}
-                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 rounded-[8px] border bg-white px-3 text-sm focus-visible:ring-[3px] focus-visible:outline-none"
+                className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-9 rounded-[12px] border bg-white px-3 text-sm focus-visible:ring-[3px] focus-visible:outline-none"
               >
                 <option value="">Todos</option>
                 {Object.entries(TIPO_COMPROBANTE_LABEL).map(([value, label]) => (
@@ -3365,7 +3371,7 @@ export function SocioDetail({
                   setCcEstado('');
                   setCcTipoComp('');
                 }}
-                className="h-9 rounded-[8px] border border-gray-200 px-3 text-sm font-medium text-gray-600 transition hover:bg-gray-50"
+                className="border-line-soft hover:bg-teal-wash h-9 rounded-[12px] border px-3 text-sm font-medium text-gray-600 transition"
               >
                 Limpiar
               </button>
@@ -3379,7 +3385,7 @@ export function SocioDetail({
                   <button
                     type="button"
                     disabled={movimientosFiltrados.length === 0 || generandoEstado}
-                    className="flex h-9 items-center gap-1.5 rounded-[8px] border border-gray-200 bg-white px-3 text-sm font-medium text-gray-600 transition hover:bg-gray-50 disabled:opacity-40"
+                    className="border-line-soft hover:bg-teal-wash flex h-9 items-center gap-1.5 rounded-[12px] border bg-white px-3 text-sm font-medium text-gray-600 transition disabled:opacity-40"
                   >
                     <FileText className="h-4 w-4" />
                     <span className="hidden sm:inline">
@@ -3411,7 +3417,7 @@ export function SocioDetail({
               <ExportarMenu
                 onExportar={exportarCuentaCorriente}
                 disabled={movimientosFiltrados.length === 0}
-                className="flex h-9 items-center gap-1.5 rounded-[8px] border border-gray-200 bg-white px-3 text-sm font-medium text-gray-600 transition hover:bg-gray-50 disabled:opacity-40"
+                className="border-line-soft hover:bg-teal-wash flex h-9 items-center gap-1.5 rounded-[12px] border bg-white px-3 text-sm font-medium text-gray-600 transition disabled:opacity-40"
               />
             </div>
           </div>
@@ -3424,73 +3430,71 @@ export function SocioDetail({
               hayFiltrosCC ? 'sm:grid-cols-2' : 'sm:grid-cols-3'
             }`}
           >
-            <div className="flex items-center gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <div className="rounded-card shadow-marea flex items-center gap-4 bg-white p-5">
               <div
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
-                style={{ background: '#E6F4F1' }}
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px]"
+                style={{ background: 'var(--teal-tint)' }}
               >
-                <TrendingUp className="h-5 w-5" style={{ color: '#175861' }} />
+                <TrendingUp className="h-5 w-5" style={{ color: 'var(--primary)' }} />
               </div>
               <div>
-                <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
-                  Ingresos por venta
-                </p>
-                <p className="text-[18px] font-bold" style={{ color: '#101828' }}>
+                <p className="text-xs font-semibold text-gray-400">Ingresos por venta</p>
+                <p className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
                   {fmt(totalIngresos)}
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+            <div className="rounded-card shadow-marea flex items-center gap-4 bg-white p-5">
               <div
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
-                style={{ background: '#E6F8EC' }}
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px]"
+                style={{ background: 'var(--success-bg)' }}
               >
-                <DollarSign className="h-5 w-5" style={{ color: '#15803d' }} />
+                <DollarSign className="h-5 w-5" style={{ color: 'var(--success)' }} />
               </div>
               <div>
-                <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
-                  Cobranzas
-                </p>
-                <p className="text-[18px] font-bold" style={{ color: '#101828' }}>
+                <p className="text-xs font-semibold text-gray-400">Cobranzas</p>
+                <p className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
                   {fmt(totalPagosACuenta)}
                 </p>
               </div>
             </div>
             {!hayFiltrosCC && (
-              <div className="flex items-center gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+              <div className="rounded-card shadow-marea flex items-center gap-4 bg-white p-5">
                 {/* Tres estados por signo del saldo neto (regla del cliente
                     2026-09-07): deudor en naranja, $0 neutro, a favor en verde.
                     "Saldo deudor" y no "Saldo cliente": dice qué significa y
                     queda simétrico con "Saldo a favor" (pedido 2026-09-02). */}
                 <div
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px]"
                   style={{
                     background:
                       totalPendiente > 0.005
-                        ? '#FEF0E6'
+                        ? 'var(--warning-bg)'
                         : totalAFavorNeto > 0.005
-                          ? '#E6F8EC'
-                          : '#F2F4F7',
+                          ? 'var(--success-bg)'
+                          : 'var(--foam)',
                   }}
                 >
                   {totalPendiente > 0.005 ? (
-                    <AlertTriangle className="h-5 w-5" style={{ color: '#E87040' }} />
+                    <AlertTriangle className="h-5 w-5" style={{ color: 'var(--alert-badge)' }} />
                   ) : (
                     <DollarSign
                       className="h-5 w-5"
-                      style={{ color: totalAFavorNeto > 0.005 ? '#15803d' : '#667085' }}
+                      style={{
+                        color: totalAFavorNeto > 0.005 ? 'var(--success)' : 'var(--mark-slate)',
+                      }}
                     />
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-semibold tracking-wide text-gray-400 uppercase">
+                  <p className="text-xs font-semibold text-gray-400">
                     {totalPendiente > 0.005
                       ? 'Saldo deudor'
                       : totalAFavorNeto > 0.005
                         ? 'Saldo a favor'
                         : 'Saldo'}
                   </p>
-                  <p className="text-[18px] font-bold" style={{ color: '#101828' }}>
+                  <p className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
                     {fmt(Math.abs(saldoNeto))}
                   </p>
                   {/* Con saldo a favor o en cero pueden quedar cargos que la
@@ -3498,7 +3502,7 @@ export function SocioDetail({
                       aplicó (un adelanto no salda cargos solo). Se dice acá
                       para que la card y las filas no parezcan contradecirse. */}
                   {totalPendiente <= 0.005 && cargosPendientes > 0.005 && (
-                    <p className="text-xs font-medium" style={{ color: '#E87040' }}>
+                    <p className="text-xs font-medium" style={{ color: 'var(--alert-badge)' }}>
                       {fmt(cargosPendientes)} en cargos pendientes — se cubren aplicando el saldo
                       desde Cobranzas
                     </p>
@@ -3507,7 +3511,7 @@ export function SocioDetail({
                       sin comprobante no cancela una deuda vieja solo. Con
                       deuda, el disponible se informa aparte. */}
                   {totalPendiente > 0.005 && creditoTotal > 0.005 && (
-                    <p className="text-xs font-medium text-green-600">
+                    <p className="text-success text-xs font-medium">
                       + {fmt(creditoTotal)} disponibles para aplicar en Cobranzas
                     </p>
                   )}
@@ -3522,7 +3526,7 @@ export function SocioDetail({
                     <button
                       type="button"
                       onClick={() => setLedgerOpen(true)}
-                      className="mt-0.5 text-xs font-medium text-[#175861] hover:underline"
+                      className="text-primary mt-0.5 text-xs font-medium hover:underline"
                     >
                       Ver historial
                     </button>
@@ -3543,7 +3547,7 @@ export function SocioDetail({
               <TablaScrollX>
                 <table className="w-full min-w-[1500px] text-sm">
                   <thead>
-                    <tr className="bg-gray-50 text-left text-xs font-semibold text-gray-500">
+                    <tr className="text-primary text-left text-xs font-semibold">
                       <th className="px-4 py-3">
                         <button
                           type="button"
@@ -3553,7 +3557,7 @@ export function SocioDetail({
                               ? 'Más nuevo primero (clic para más antiguo)'
                               : 'Más antiguo primero (clic para más nuevo)'
                           }
-                          className="inline-flex items-center gap-1 font-semibold text-gray-500 uppercase transition hover:text-[#175861]"
+                          className="hover:text-primary inline-flex items-center gap-1 font-semibold text-gray-500 transition"
                         >
                           Fecha
                           {ccSortDir === 'desc' ? (
@@ -3618,7 +3622,7 @@ export function SocioDetail({
                         return (
                           <tr
                             key={m.id}
-                            className="border-t border-gray-100 transition hover:bg-gray-50/50"
+                            className="border-line-faint hover:bg-teal-wash border-t transition"
                           >
                             <td className="px-4 py-3 text-gray-500">{fmtDate(m.fecha)}</td>
                             <td className="px-4 py-3 text-gray-500">
@@ -3641,7 +3645,7 @@ export function SocioDetail({
                                       target="_blank"
                                       rel="noopener noreferrer"
                                       title="Ver comprobante"
-                                      className="shrink-0 text-gray-400 hover:text-[#175861]"
+                                      className="hover:text-primary shrink-0 text-gray-400"
                                     >
                                       <Eye className="h-4 w-4" />
                                     </a>
@@ -3650,7 +3654,7 @@ export function SocioDetail({
                                       type="button"
                                       onClick={() => abrirPdfFacturaFiscal(m.facturaId!)}
                                       title="Ver comprobante"
-                                      className="shrink-0 text-gray-400 hover:text-[#175861]"
+                                      className="hover:text-primary shrink-0 text-gray-400"
                                     >
                                       <Eye className="h-4 w-4" />
                                     </button>
@@ -3666,7 +3670,10 @@ export function SocioDetail({
                                 ? m.numeroOperacion.join(', ')
                                 : '—'}
                             </td>
-                            <td className="px-4 py-3 font-medium" style={{ color: '#175861' }}>
+                            <td
+                              className="px-4 py-3 font-medium"
+                              style={{ color: 'var(--primary)' }}
+                            >
                               {detalle}
                             </td>
                             <td className="px-4 py-3 text-gray-500">
@@ -3677,8 +3684,8 @@ export function SocioDetail({
                                 <span
                                   className={`inline-block rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap ${
                                     m.fechaVencimiento < todayISODate()
-                                      ? 'bg-red-100 text-red-700'
-                                      : 'bg-green-100 text-green-700'
+                                      ? 'bg-danger-bg text-danger'
+                                      : 'bg-success-bg text-success'
                                   }`}
                                 >
                                   {m.fechaVencimiento < todayISODate() ? 'Vencida' : 'En término'}
@@ -3696,14 +3703,14 @@ export function SocioDetail({
                                 pantallas angostas (iPad) "-$1,00" se partía en
                                 "-" arriba y "$1,00" abajo — el guion es un punto
                                 de corte para el navegador (reporte 2026-09-16). */}
-                            <td className="px-4 py-3 text-right font-medium whitespace-nowrap text-[#101828]">
+                            <td className="text-ink px-4 py-3 text-right font-medium whitespace-nowrap">
                               {m.tipo === 'nota_credito' && cobranza > 0
                                 ? `-${fmt(cobranza)}`
                                 : venta > 0 && m.tipo !== 'anulacion_recibo'
                                   ? fmt(venta)
                                   : '—'}
                             </td>
-                            <td className="px-4 py-3 text-right font-medium whitespace-nowrap text-green-700">
+                            <td className="text-success px-4 py-3 text-right font-medium whitespace-nowrap">
                               {m.tipo === 'anulacion_recibo' && venta > 0
                                 ? `-${fmt(venta)}`
                                 : cobranza > 0 && m.tipo !== 'nota_credito'
@@ -3713,9 +3720,9 @@ export function SocioDetail({
                             <td
                               className={`px-4 py-3 text-right font-semibold whitespace-nowrap ${
                                 m.saldo < 0
-                                  ? 'text-green-700'
+                                  ? 'text-success'
                                   : m.saldo > 0
-                                    ? 'text-[#101828]'
+                                    ? 'text-ink'
                                     : 'text-gray-500'
                               }`}
                             >
@@ -3737,9 +3744,7 @@ export function SocioDetail({
                             <td className="px-4 py-3 text-right font-medium whitespace-nowrap">
                               {venta > 0 && m.tipo !== 'anulacion_recibo' ? (
                                 <span
-                                  className={
-                                    m.pendiente > 0.005 ? 'text-red-700' : 'text-green-700'
-                                  }
+                                  className={m.pendiente > 0.005 ? 'text-danger' : 'text-success'}
                                 >
                                   {fmt(m.pendiente)}
                                 </span>
@@ -3750,7 +3755,7 @@ export function SocioDetail({
                             <td className="px-4 py-3 text-right">
                               <div className="flex items-center justify-end gap-2">
                                 {m.tipo === 'anulacion_recibo' ? (
-                                  <span className="inline-block rounded-full bg-gray-100 px-3 py-1 text-xs font-medium whitespace-nowrap text-gray-500">
+                                  <span className="bg-foam inline-block rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap text-gray-500">
                                     Anulación
                                   </span>
                                 ) : esRecibo(m) ? (
@@ -3767,7 +3772,7 @@ export function SocioDetail({
                                   <span
                                     className={`inline-block rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap ${
                                       ESTADO_BADGE[m.estadoDisplay ?? ''] ??
-                                      'bg-gray-100 text-gray-500'
+                                      'bg-foam text-mark-slate'
                                     }`}
                                   >
                                     {ESTADO_LABEL[m.estadoDisplay ?? ''] ?? m.estadoDisplay ?? '—'}
@@ -3804,7 +3809,7 @@ export function SocioDetail({
 
       {/* Accesos Externos del socio */}
       {activeTab === 'navegantes' && (
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
+        <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
           {navegantes.length === 0 ? (
             <EmptyState
               icon={<Users className="h-7 w-7 opacity-40" />}
@@ -3828,28 +3833,31 @@ export function SocioDetail({
                       : 'Autorizado';
                 const estadoCls =
                   n.estado === 'usado'
-                    ? 'bg-blue-50 text-blue-700'
+                    ? 'bg-teal-tint text-primary'
                     : n.estado === 'revocado'
-                      ? 'bg-gray-100 text-gray-500'
-                      : 'bg-teal-50 text-[#175861]';
+                      ? 'bg-foam text-mark-slate'
+                      : 'bg-teal-tint text-primary';
                 return (
                   <div
                     key={n.id}
-                    className="flex items-center gap-4 rounded-[10px] border border-gray-100 bg-gray-50 p-4"
+                    className="border-line-faint bg-foam flex items-center gap-4 rounded-[14px] border p-4"
                   >
                     <div
                       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
-                      style={{ background: '#669E9D' }}
+                      style={{ background: 'var(--sea)' }}
                     >
                       {inicial}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
-                        <p className="truncate text-sm font-semibold" style={{ color: '#101828' }}>
+                        <p
+                          className="truncate text-sm font-semibold"
+                          style={{ color: 'var(--ink)' }}
+                        >
                           {nombreCompleto}
                         </p>
                         {n.esNavegante && (
-                          <span className="shrink-0 rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium whitespace-nowrap text-blue-700">
+                          <span className="bg-teal-tint text-primary shrink-0 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap">
                             Autorizado a navegar
                           </span>
                         )}
@@ -3879,7 +3887,7 @@ export function SocioDetail({
 
       {/* Invitados del socio */}
       {activeTab === 'invitados' && (
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
+        <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
           {invitados.length === 0 ? (
             <EmptyState
               icon={<UserCheck className="h-7 w-7 opacity-40" />}
@@ -3898,16 +3906,16 @@ export function SocioDetail({
                 return (
                   <div
                     key={iv.id}
-                    className="flex items-center gap-4 rounded-[10px] border border-gray-100 bg-gray-50 p-4"
+                    className="border-line-faint bg-foam flex items-center gap-4 rounded-[14px] border p-4"
                   >
                     <div
                       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
-                      style={{ background: '#669E9D' }}
+                      style={{ background: 'var(--sea)' }}
                     >
                       {inicial}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold" style={{ color: '#101828' }}>
+                      <p className="truncate text-sm font-semibold" style={{ color: 'var(--ink)' }}>
                         {nombreCompleto}
                       </p>
                       <div className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-gray-500">
@@ -3923,11 +3931,11 @@ export function SocioDetail({
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
                       {vencido && (
-                        <span className="inline-block rounded-full bg-gray-100 px-3 py-1 text-xs font-medium whitespace-nowrap text-gray-500">
+                        <span className="bg-foam inline-block rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap text-gray-500">
                           Vencido
                         </span>
                       )}
-                      <span className="inline-block rounded-full bg-teal-50 px-3 py-1 text-xs font-medium whitespace-nowrap text-[#175861]">
+                      <span className="bg-teal-tint text-primary inline-block rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap">
                         {tipoLabel}
                       </span>
                     </div>
@@ -3941,7 +3949,7 @@ export function SocioDetail({
 
       {/* Salidas */}
       {activeTab === 'salidas' && (
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
+        <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
           {salidas.length === 0 ? (
             <EmptyState
               icon={<Clock className="h-7 w-7 opacity-40" />}
@@ -3952,15 +3960,15 @@ export function SocioDetail({
               {salidas.map((s) => (
                 <div
                   key={s.id}
-                  className="flex items-start justify-between gap-4 rounded-[10px] border border-gray-200 bg-white px-4 py-3"
+                  className="border-line-soft flex items-start justify-between gap-4 rounded-[14px] border bg-white px-4 py-3"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <p className="truncate text-sm font-semibold text-[#101828]">
+                      <p className="text-ink truncate text-sm font-semibold">
                         {s.embarcacion ?? 'Sin embarcación'}
                       </p>
                       {s.estado === 'revocado' && (
-                        <span className="shrink-0 rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-medium text-red-600">
+                        <span className="bg-danger-bg text-danger shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium">
                           Finalizada
                         </span>
                       )}
@@ -4080,7 +4088,7 @@ function EspacioCombobox({
         }}
       />
       {open && (
-        <div className="absolute z-20 mt-1 max-h-60 w-full overflow-y-auto rounded-[10px] border border-gray-200 bg-white shadow-lg">
+        <div className="border-line-soft shadow-marea-lift absolute z-20 mt-1 max-h-60 w-full overflow-y-auto rounded-[14px] border bg-white">
           {filtrados.length === 0 ? (
             <p className="px-3 py-2 text-sm text-gray-400">Sin resultados</p>
           ) : (
@@ -4089,9 +4097,9 @@ function EspacioCombobox({
                 type="button"
                 key={e.id}
                 onClick={() => select(e.id)}
-                className="flex w-full items-baseline gap-2 px-3 py-2 text-left text-sm hover:bg-gray-50"
+                className="hover:bg-teal-wash flex w-full items-baseline gap-2 px-3 py-2 text-left text-sm"
               >
-                <span className="shrink-0 font-medium" style={{ color: '#101828' }}>
+                <span className="shrink-0 font-medium" style={{ color: 'var(--ink)' }}>
                   {e.label}
                 </span>
                 <span className="truncate text-xs text-gray-400">{subtituloDe(e)}</span>
@@ -4142,13 +4150,11 @@ function EspacioAsignadoCard({
   }
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
-      <h2 className="text-base font-bold" style={{ color: '#101828' }}>
-        Espacio asignado
-      </h2>
+    <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
+      <h2 className="text-deep text-[15px] font-bold">Espacio asignado</h2>
 
       {tieneActual ? (
-        <div className="mt-2 mb-4 rounded-[10px] border border-[#CAE6E4] bg-[#ECFDF3] px-4 py-3 text-sm text-[#175861]">
+        <div className="border-teal-tint bg-success-bg text-primary mt-2 mb-4 rounded-[14px] border px-4 py-3 text-sm">
           Espacio actual: <span className="font-semibold">{espacioActual!.label}</span>
         </div>
       ) : (
@@ -4182,7 +4188,7 @@ function EspacioAsignadoCard({
           type="button"
           onClick={submit}
           disabled={pending || !destinoId}
-          className="rounded-[10px] bg-[#175861] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f4249] disabled:cursor-not-allowed disabled:opacity-50"
+          className="bg-primary hover:bg-primary-hover rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
         >
           {pending
             ? tieneActual
@@ -4274,7 +4280,7 @@ function ImpositivosTab({
   const [isToggling, startToggle] = useTransition();
 
   const inputCls =
-    'h-11 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm text-[#101828] focus:border-[#175861] focus:outline-none focus:ring-1 focus:ring-[#175861]';
+    'h-11 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
   function handleToggleFactura(checked: boolean) {
     setFacturaFiscal(checked);
@@ -4332,9 +4338,9 @@ function ImpositivosTab({
   return (
     <div className="space-y-4">
       {/* Check facturación */}
-      <div className="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-4 py-3">
+      <div className="border-line-faint bg-foam flex items-center justify-between rounded-[14px] border px-4 py-3">
         <div>
-          <p className="text-sm font-semibold" style={{ color: '#101828' }}>
+          <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
             Usar datos personales para facturación
           </p>
           <p className="text-xs text-gray-500">
@@ -4347,14 +4353,14 @@ function ImpositivosTab({
           checked={facturaFiscal}
           disabled={isToggling}
           onChange={(e) => handleToggleFactura(e.target.checked)}
-          className="h-4 w-4 cursor-pointer accent-[#175861] disabled:cursor-not-allowed"
+          className="accent-primary h-4 w-4 cursor-pointer disabled:cursor-not-allowed"
         />
       </div>
 
       {/* Check comprobante interno */}
-      <div className="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-4 py-3">
+      <div className="border-line-faint bg-foam flex items-center justify-between rounded-[14px] border px-4 py-3">
         <div>
-          <p className="text-sm font-semibold" style={{ color: '#101828' }}>
+          <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
             Comprobante interno
           </p>
           <p className="text-xs text-gray-500">
@@ -4368,14 +4374,14 @@ function ImpositivosTab({
           checked={comprobanteInterno}
           disabled={isToggling || (!internosHabilitados && !comprobanteInterno)}
           onChange={(e) => handleToggleComprobanteInterno(e.target.checked)}
-          className="h-4 w-4 cursor-pointer accent-[#175861] disabled:cursor-not-allowed"
+          className="accent-primary h-4 w-4 cursor-pointer disabled:cursor-not-allowed"
         />
       </div>
 
       {/* Check cobro automático Payway */}
-      <div className="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-4 py-3">
+      <div className="border-line-faint bg-foam flex items-center justify-between rounded-[14px] border px-4 py-3">
         <div>
-          <p className="text-sm font-semibold" style={{ color: '#101828' }}>
+          <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
             Cobro Automático Payway
           </p>
           <p className="text-xs text-gray-500">
@@ -4383,7 +4389,7 @@ function ImpositivosTab({
               ? 'Activado: los servicios fiscales de este socio se cobran automáticamente con la tarjeta cargada. Cada Servicio Contratado se puede excluir puntualmente.'
               : 'Para activar esta opción, primero cargá la tarjeta de crédito del socio en la pestaña Débito automático.'}
             {!cobroAutomatico && cobroAutomaticoBaja && (
-              <span className="mt-0.5 block text-amber-700">
+              <span className="text-warning mt-0.5 block">
                 Fecha de baja: {fmtYmd(cobroAutomaticoBaja)}
               </span>
             )}
@@ -4394,18 +4400,18 @@ function ImpositivosTab({
           checked={cobroAutomatico}
           disabled={isToggling || (!tieneTarjeta && !cobroAutomatico)}
           onChange={(e) => handleToggleCobroAutomatico(e.target.checked)}
-          className="h-4 w-4 cursor-pointer accent-[#175861] disabled:cursor-not-allowed"
+          className="accent-primary h-4 w-4 cursor-pointer disabled:cursor-not-allowed"
         />
       </div>
 
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-bold" style={{ color: '#101828' }}>
+        <h2 className="text-sm font-bold" style={{ color: 'var(--ink)' }}>
           Datos Impositivos
         </h2>
         {!editando ? (
           <button
             onClick={() => setEditando(true)}
-            className="rounded-[8px] border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 transition hover:bg-gray-50"
+            className="border-line-soft hover:bg-teal-wash rounded-[12px] border px-3 py-1.5 text-xs font-medium text-gray-600 transition"
           >
             Editar
           </button>
@@ -4413,15 +4419,15 @@ function ImpositivosTab({
           <div className="flex gap-2">
             <button
               onClick={handleCancelar}
-              className="rounded-[8px] border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 transition hover:bg-gray-50"
+              className="border-line-soft hover:bg-teal-wash rounded-[12px] border px-3 py-1.5 text-xs font-medium text-gray-600 transition"
             >
               Cancelar
             </button>
             <button
               onClick={handleGuardar}
               disabled={isSaving}
-              className="rounded-[8px] px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 disabled:opacity-40"
-              style={{ background: '#175861' }}
+              className="rounded-[12px] px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 disabled:opacity-40"
+              style={{ background: 'var(--primary)' }}
             >
               {isSaving ? 'Guardando...' : 'Guardar'}
             </button>
@@ -4559,8 +4565,8 @@ function ImpositivosTab({
         </div>
 
         {editError && (
-          <div className="rounded-[10px] border border-red-200 bg-red-50 p-3">
-            <p className="text-sm font-medium text-red-700">{editError}</p>
+          <div className="border-danger/20 bg-danger-bg rounded-[14px] border p-3">
+            <p className="text-danger text-sm font-medium">{editError}</p>
           </div>
         )}
       </div>
@@ -4603,15 +4609,15 @@ function ServiciosContratadosTab({
 
   if (filas.length === 0) {
     return (
-      <div className="rounded-2xl bg-white p-6 shadow-sm">
+      <div className="rounded-card shadow-marea bg-white p-6">
         <div className="mb-4 flex items-center justify-between">
-          <p className="text-[18px] font-bold" style={{ color: '#101828' }}>
+          <p className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
             Servicios contratados
           </p>
           <button
             onClick={onCargarServicio}
-            className="shrink-0 rounded-[10px] px-4 py-2 text-sm font-medium text-white transition hover:opacity-90"
-            style={{ background: '#175861' }}
+            className="shrink-0 rounded-full px-4 py-2 text-sm font-medium text-white transition hover:opacity-90"
+            style={{ background: 'var(--primary)' }}
           >
             Cargar Servicio
           </button>
@@ -4626,15 +4632,15 @@ function ServiciosContratadosTab({
 
   return (
     <>
-      <div className="rounded-2xl bg-white p-6 shadow-sm">
+      <div className="rounded-card shadow-marea bg-white p-6">
         <div className="mb-4 flex items-center justify-between">
-          <p className="text-[18px] font-bold" style={{ color: '#101828' }}>
+          <p className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
             Servicios contratados
           </p>
           <button
             onClick={onCargarServicio}
-            className="shrink-0 rounded-[10px] px-4 py-2 text-sm font-medium text-white transition hover:opacity-90"
-            style={{ background: '#175861' }}
+            className="shrink-0 rounded-full px-4 py-2 text-sm font-medium text-white transition hover:opacity-90"
+            style={{ background: 'var(--primary)' }}
           >
             Cargar Servicio
           </button>
@@ -4642,7 +4648,7 @@ function ServiciosContratadosTab({
         <div className="scroll-x-hint overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-gray-100 text-left text-xs font-semibold text-gray-400 uppercase">
+              <tr className="border-line-faint border-b text-left text-xs font-semibold text-gray-400">
                 <th className="pr-4 pb-2">Concepto</th>
                 <th className="pr-4 pb-2">Categoría</th>
                 <th className="pr-4 pb-2">Comprobante</th>
@@ -4662,9 +4668,9 @@ function ServiciosContratadosTab({
                 const vigente = esVigente(sc);
                 return (
                   <Fragment key={sc.id}>
-                    <tr className="border-b border-gray-50 last:border-0">
+                    <tr className="border-line-faint border-b last:border-0">
                       <td className="py-3 pr-4">
-                        <span className="font-medium" style={{ color: '#101828' }}>
+                        <span className="font-medium" style={{ color: 'var(--ink)' }}>
                           {sc.servicioNombre}
                         </span>
                       </td>
@@ -4677,8 +4683,8 @@ function ServiciosContratadosTab({
                         <span
                           className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                             sc.comprobanteInterno
-                              ? 'bg-gray-100 text-gray-600'
-                              : 'bg-[#EFF8F7] text-[#175861]'
+                              ? 'bg-foam text-mark-slate'
+                              : 'bg-teal-wash text-primary'
                           }`}
                         >
                           {sc.comprobanteInterno ? 'Interno' : 'Legal'}
@@ -4690,8 +4696,8 @@ function ServiciosContratadosTab({
                             <span
                               className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                                 sc.servicioTipoCobro === 'fijo'
-                                  ? 'bg-[#EFF8F7] text-[#175861]'
-                                  : 'bg-[#FFF4E6] text-[#B45309]'
+                                  ? 'bg-teal-wash text-primary'
+                                  : 'bg-warning-bg text-warning'
                               }`}
                             >
                               {sc.servicioTipoCobro === 'fijo' ? 'Fijo' : 'Variable'}
@@ -4709,7 +4715,7 @@ function ServiciosContratadosTab({
                       <td className="py-3 pr-4">
                         {sc.bonificacionPct != null && Number(sc.bonificacionPct) > 0 ? (
                           <span
-                            className="rounded-full bg-[#FFF4E6] px-2 py-0.5 text-[10px] font-semibold text-[#B45309]"
+                            className="bg-warning-bg text-warning rounded-full px-2 py-0.5 text-[10px] font-semibold"
                             title={
                               sc.servicioPrecio
                                 ? `Precio con bonificación: ${fmt(
@@ -4729,11 +4735,11 @@ function ServiciosContratadosTab({
                       </td>
                       <td className="py-3 pr-4">
                         {sc.debitoAutomatico ? (
-                          <span className="rounded-full bg-[#EFF8F7] px-2 py-0.5 text-[10px] font-semibold text-[#175861]">
+                          <span className="bg-teal-wash text-primary rounded-full px-2 py-0.5 text-[10px] font-semibold">
                             Sí
                           </span>
                         ) : (
-                          <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-semibold text-gray-500">
+                          <span className="bg-foam rounded-full px-2 py-0.5 text-[10px] font-semibold text-gray-500">
                             No
                           </span>
                         )}
@@ -4744,17 +4750,17 @@ function ServiciosContratadosTab({
                       </td>
                       <td className="py-3 pr-4">
                         {vigente ? (
-                          <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
+                          <span className="bg-success-bg text-success rounded-full px-2 py-0.5 text-xs font-medium">
                             Vigente
                           </span>
                         ) : sc.servicioTipoCobro === 'variable' && sc.tieneCargo ? (
                           // Variable que se cerró sola al facturarse: terminó
                           // su ciclo, no es una baja del admin.
-                          <span className="rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700">
+                          <span className="bg-teal-tint text-primary rounded-full px-2 py-0.5 text-xs font-medium">
                             Concluido
                           </span>
                         ) : (
-                          <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-600">
+                          <span className="bg-danger-bg text-danger rounded-full px-2 py-0.5 text-xs font-medium">
                             Dado de baja
                           </span>
                         )}
@@ -4767,7 +4773,7 @@ function ServiciosContratadosTab({
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => setEditingSC(sc)}
-                            className="rounded-[8px] border border-gray-200 p-1 text-gray-400 transition hover:bg-gray-100 hover:text-gray-600"
+                            className="border-line-soft hover:bg-teal-wash rounded-[12px] border p-1 text-gray-400 transition hover:text-gray-600"
                             title="Editar servicio contratado"
                           >
                             <Pencil className="h-3.5 w-3.5" />
@@ -4929,23 +4935,23 @@ function EditServicioContratadoModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal w-full max-w-sm bg-white p-6 shadow-xl">
         <div className="mb-4 flex items-start justify-between">
           <div>
-            <p className="text-base font-bold" style={{ color: '#101828' }}>
+            <p className="text-base font-bold" style={{ color: 'var(--ink)' }}>
               Editar servicio contratado
             </p>
             <p className="text-sm text-gray-500">{sc.servicioNombre}</p>
           </div>
-          <button onClick={onClose} className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100">
+          <button onClick={onClose} className="hover:bg-foam rounded-full p-1 text-gray-400">
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="space-y-3">
           <div>
-            <label className="mb-1 block text-xs font-semibold" style={{ color: '#101828' }}>
+            <label className="mb-1 block text-xs font-semibold" style={{ color: 'var(--ink)' }}>
               Fecha de inicio del servicio
             </label>
             <input
@@ -4956,7 +4962,7 @@ function EditServicioContratadoModal({
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold" style={{ color: '#101828' }}>
+            <label className="mb-1 block text-xs font-semibold" style={{ color: 'var(--ink)' }}>
               Fecha de baja del servicio
             </label>
             <input
@@ -4977,7 +4983,7 @@ function EditServicioContratadoModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold" style={{ color: '#101828' }}>
+            <label className="mb-1 block text-xs font-semibold" style={{ color: 'var(--ink)' }}>
               Detalle del servicio
             </label>
             <input
@@ -4988,7 +4994,7 @@ function EditServicioContratadoModal({
             />
           </div>
 
-          <div className="rounded-xl border border-gray-100 bg-gray-50 px-4 py-3">
+          <div className="border-line-faint bg-foam rounded-[14px] border px-4 py-3">
             <label className="flex items-start gap-2.5">
               <input
                 type="checkbox"
@@ -4997,10 +5003,10 @@ function EditServicioContratadoModal({
                   setBonificar(e.target.checked);
                   if (!e.target.checked) setBonificacionPct('');
                 }}
-                className="mt-0.5 h-4 w-4 cursor-pointer accent-[#175861]"
+                className="accent-primary mt-0.5 h-4 w-4 cursor-pointer"
               />
               <span>
-                <span className="block text-sm font-medium" style={{ color: '#101828' }}>
+                <span className="block text-sm font-medium" style={{ color: 'var(--ink)' }}>
                   Bonificación
                 </span>
                 <span className="block text-xs text-gray-500">
@@ -5011,7 +5017,7 @@ function EditServicioContratadoModal({
             </label>
             {bonificar && (
               <div className="mt-3">
-                <label className="mb-1 block text-xs font-semibold" style={{ color: '#101828' }}>
+                <label className="mb-1 block text-xs font-semibold" style={{ color: 'var(--ink)' }}>
                   Porcentaje de descuento
                 </label>
                 <div className="relative">
@@ -5045,7 +5051,7 @@ function EditServicioContratadoModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold" style={{ color: '#101828' }}>
+            <label className="mb-1 block text-xs font-semibold" style={{ color: 'var(--ink)' }}>
               Comprobante
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -5055,10 +5061,10 @@ function EditServicioContratadoModal({
                 // Interno; si el contrato ya era Interno, se deja como está.
                 disabled={!internosHabilitados && !sc.comprobanteInterno}
                 onClick={() => setComprobante('interno')}
-                className={`rounded-[10px] border px-3 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
+                className={`rounded-full border px-3 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
                   comprobante === 'interno'
-                    ? 'border-[#175861] bg-[#EFF8F7] text-[#175861]'
-                    : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+                    ? 'border-primary bg-teal-wash text-primary'
+                    : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
                 }`}
               >
                 Interno
@@ -5066,10 +5072,10 @@ function EditServicioContratadoModal({
               <button
                 type="button"
                 onClick={() => setComprobante('fiscal')}
-                className={`rounded-[10px] border px-3 py-2 text-sm font-medium transition ${
+                className={`rounded-full border px-3 py-2 text-sm font-medium transition ${
                   comprobante === 'fiscal'
-                    ? 'border-[#175861] bg-[#EFF8F7] text-[#175861]'
-                    : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+                    ? 'border-primary bg-teal-wash text-primary'
+                    : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
                 }`}
               >
                 Fiscal (ARCA)
@@ -5078,7 +5084,7 @@ function EditServicioContratadoModal({
           </div>
 
           <label
-            className={`flex items-start gap-2 rounded-xl border border-gray-100 bg-gray-50 p-3 ${
+            className={`border-line-faint bg-foam flex items-start gap-2 rounded-[14px] border p-3 ${
               debitoBloqueado ? 'opacity-60' : ''
             }`}
           >
@@ -5087,10 +5093,10 @@ function EditServicioContratadoModal({
               checked={debito && !debitoBloqueado}
               disabled={debitoBloqueado}
               onChange={(e) => setDebito(e.target.checked)}
-              className="mt-0.5 h-4 w-4 cursor-pointer accent-[#175861] disabled:cursor-not-allowed"
+              className="accent-primary mt-0.5 h-4 w-4 cursor-pointer disabled:cursor-not-allowed"
             />
             <span className="text-xs text-gray-600">
-              <span className="block font-semibold" style={{ color: '#101828' }}>
+              <span className="block font-semibold" style={{ color: 'var(--ink)' }}>
                 Incluir este servicio en el débito automático
               </span>
               {debitoBloqueado
@@ -5100,7 +5106,7 @@ function EditServicioContratadoModal({
           </label>
 
           {esBajaNueva && (
-            <div className="rounded-xl border border-gray-100 bg-gray-50 p-3">
+            <div className="border-line-faint bg-foam rounded-[14px] border p-3">
               <label className="flex items-center gap-2 text-xs text-gray-600">
                 <input
                   type="checkbox"
@@ -5122,8 +5128,8 @@ function EditServicioContratadoModal({
                     min="0"
                     value={montoOverride ?? montoSugerido.toFixed(2)}
                     onChange={(e) => setMontoOverride(e.target.value)}
-                    className="border-input focus-visible:border-ring focus-visible:ring-ring/50 mt-2 h-10 w-full rounded-[8px] border bg-white px-3 text-center text-lg font-bold focus-visible:ring-[3px] focus-visible:outline-none"
-                    style={{ color: '#101828' }}
+                    className="border-input focus-visible:border-ring focus-visible:ring-ring/50 mt-2 h-10 w-full rounded-[12px] border bg-white px-3 text-center text-lg font-bold focus-visible:ring-[3px] focus-visible:outline-none"
+                    style={{ color: 'var(--ink)' }}
                   />
                   <p className="mt-1.5 text-xs text-gray-500">
                     El cobro queda pendiente y se incluirá en el próximo comprobante que se emita al
@@ -5135,21 +5141,21 @@ function EditServicioContratadoModal({
           )}
         </div>
 
-        {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+        {error && <p className="text-danger mt-2 text-sm">{error}</p>}
 
         <div className="mt-5 flex gap-2">
           <button
             onClick={onClose}
             disabled={isPending}
-            className="flex-1 rounded-[10px] border border-gray-200 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50 disabled:opacity-40"
+            className="border-line-strong hover:bg-teal-wash flex-1 rounded-full border py-2.5 text-sm font-medium text-gray-600 transition disabled:opacity-40"
           >
             Cancelar
           </button>
           <button
             onClick={handleGuardar}
             disabled={isPending}
-            className="flex-1 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-40"
-            style={{ background: '#175861' }}
+            className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-40"
+            style={{ background: 'var(--primary)' }}
           >
             {isPending ? 'Guardando...' : 'Guardar'}
           </button>
@@ -5296,8 +5302,8 @@ function PaywayTab({
 
   if (!paywayPublicKey) {
     return (
-      <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-8">
-        <h2 className="mb-2 text-base font-bold" style={{ color: '#101828' }}>
+      <div className="rounded-card shadow-marea bg-white p-4 md:p-8">
+        <h2 className="mb-2 text-base font-bold" style={{ color: 'var(--ink)' }}>
           Débito automático
         </h2>
         <p className="text-sm text-gray-500">
@@ -5319,8 +5325,8 @@ function PaywayTab({
         onLoad={() => setScriptReady(true)}
       />
 
-      <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-8">
-        <h2 className="mb-1 text-base font-bold" style={{ color: '#101828' }}>
+      <div className="rounded-card shadow-marea bg-white p-4 md:p-8">
+        <h2 className="mb-1 text-base font-bold" style={{ color: 'var(--ink)' }}>
           Débito automático
         </h2>
         <p className="mb-6 text-sm text-gray-500">
@@ -5328,8 +5334,8 @@ function PaywayTab({
         </p>
 
         {paywayToken && !showForm && (
-          <div className="mb-6 flex items-center justify-between rounded-[10px] border border-[#CAE6E4] bg-[#ECFDF3] px-4 py-3">
-            <div className="text-sm text-[#175861]">
+          <div className="border-teal-tint bg-success-bg mb-6 flex items-center justify-between rounded-[14px] border px-4 py-3">
+            <div className="text-primary text-sm">
               <span className="font-semibold">
                 {CARD_BRAND[paywayToken.paymentMethodId] ?? 'Tarjeta'} •••• {paywayToken.lastFour}
               </span>
@@ -5339,7 +5345,7 @@ function PaywayTab({
             <button
               type="button"
               onClick={() => setShowForm(true)}
-              className="ml-4 text-xs text-[#175861] underline hover:opacity-70"
+              className="text-primary ml-4 text-xs underline hover:opacity-70"
             >
               Reemplazar
             </button>
@@ -5449,7 +5455,7 @@ function PaywayTab({
 
             {feedback && (
               <p
-                className={`text-sm ${feedback.type === 'error' ? 'text-red-600' : 'text-[#175861]'}`}
+                className={`text-sm ${feedback.type === 'error' ? 'text-danger' : 'text-primary'}`}
               >
                 {feedback.msg}
               </p>
@@ -5459,7 +5465,7 @@ function PaywayTab({
               <button
                 type="submit"
                 disabled={pending || !scriptReady}
-                className="bg-primary hover:bg-primary/90 rounded-[10px] px-6 py-3 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60"
+                className="bg-primary hover:bg-primary/90 rounded-full px-6 py-3 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {pending ? 'Procesando…' : !scriptReady ? 'Cargando SDK…' : 'Registrar tarjeta'}
               </button>
@@ -5480,12 +5486,12 @@ function PaywayTab({
         )}
 
         {paywayToken && !showForm && (
-          <div className="mt-8 border-t border-gray-100 pt-6">
+          <div className="border-line-faint mt-8 border-t pt-6">
             <button
               type="button"
               onClick={handleEliminar}
               disabled={pendingDelete}
-              className="rounded-[10px] border border-red-200 px-5 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-full border border-red-200 px-5 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {pendingDelete ? 'Eliminando…' : 'Eliminar tarjeta'}
             </button>

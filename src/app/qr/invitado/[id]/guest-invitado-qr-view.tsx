@@ -49,7 +49,7 @@ export function GuestInvitadoQrView({
       </div>
 
       <div
-        className="flex items-center gap-3 rounded-2xl px-4 py-4 text-white"
+        className="rounded-card flex items-center gap-3 px-4 py-4 text-white"
         style={{
           background: `linear-gradient(135deg, ${PRIMARY} 0%, ${HEADER} 100%)`,
         }}
@@ -70,12 +70,12 @@ export function GuestInvitadoQrView({
       <Field label="Invitado" value={invitadoLabel} />
       {esTecnico && (
         <div className="flex flex-col gap-1.5">
-          <label className="text-sm font-semibold" style={{ color: '#101828' }}>
+          <label className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
             Tipo de visita
           </label>
           <div
-            className="flex items-center gap-2 rounded-[10px] border border-gray-200 bg-white px-4 py-3"
-            style={{ color: '#101828' }}
+            className="border-line-soft flex items-center gap-2 rounded-[14px] border bg-white px-4 py-3"
+            style={{ color: 'var(--ink)' }}
           >
             <span
               className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold text-white"
@@ -102,14 +102,14 @@ export function GuestInvitadoQrView({
         type="button"
         onClick={() => setShowQr(true)}
         disabled={isExpired}
-        className="flex items-center justify-center gap-2 rounded-[10px] py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+        className="flex items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         style={{ background: PRIMARY }}
       >
         <QrCode size={18} /> Mostrar QR de Invitado
       </button>
 
       {isExpired && (
-        <p className="text-center text-xs text-red-600">
+        <p className="text-danger text-center text-xs">
           Este código ya no está activo. Pedile uno nuevo al socio.
         </p>
       )}
@@ -122,8 +122,12 @@ export function GuestInvitadoQrView({
 function ArtAviso({ art }: { art: { condicion: string | null } }) {
   return (
     <div
-      className="flex items-start gap-3 rounded-2xl border px-4 py-3"
-      style={{ borderColor: '#E8C46B', background: '#FFF8E6', color: '#6B4A00' }}
+      className="rounded-card flex items-start gap-3 border px-4 py-3"
+      style={{
+        borderColor: 'var(--warning)',
+        background: 'var(--warning-bg)',
+        color: 'var(--warning)',
+      }}
     >
       <FileCheck2 size={20} className="mt-0.5 shrink-0" />
       <div className="text-sm">
@@ -145,13 +149,13 @@ function ArtAviso({ art }: { art: { condicion: string | null } }) {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-sm font-semibold" style={{ color: '#101828' }}>
+      <label className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
         {label}
       </label>
       <input
         readOnly
         value={value}
-        className="h-11 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm outline-none"
+        className="border-line-soft h-11 w-full rounded-[14px] border bg-white px-4 text-sm outline-none"
       />
     </div>
   );
@@ -236,12 +240,12 @@ function QrFullScreen({
 
         <div className="flex flex-col gap-3 text-center">
           {art && (
-            <p className="text-xs" style={{ color: '#6B4A00' }}>
+            <p className="text-xs" style={{ color: 'var(--warning)' }}>
               <span className="font-semibold">Recordá llevar tu ART.</span>
               {art.condicion ? ` ${art.condicion}` : ''}
             </p>
           )}
-          {isExpired && <p className="mt-3 text-xs text-red-500">Este código ya no está activo.</p>}
+          {isExpired && <p className="text-danger mt-3 text-xs">Este código ya no está activo.</p>}
         </div>
       </div>
     </div>

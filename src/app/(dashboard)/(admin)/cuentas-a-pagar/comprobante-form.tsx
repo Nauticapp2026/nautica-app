@@ -245,7 +245,7 @@ export function ComprobanteForm({
   }
 
   const deshabilitaImportes = esC; // en un comprobante C solo se carga el monotributo
-  const gris = 'disabled:bg-gray-100';
+  const gris = 'disabled:bg-foam';
 
   return (
     <div className="space-y-6">
@@ -451,7 +451,7 @@ export function ComprobanteForm({
                   <button
                     type="button"
                     aria-label="Quitar línea"
-                    className="h-10 justify-self-end rounded-md p-2 text-gray-400 hover:bg-gray-100 disabled:opacity-40"
+                    className="hover:bg-teal-wash h-10 justify-self-end rounded-full p-2 text-gray-400 disabled:opacity-40"
                     disabled={deshabilitaImportes || lineasIva.length === 1}
                     onClick={() => setLineasIva((ls) => ls.filter((_, k) => k !== i))}
                   >
@@ -462,7 +462,7 @@ export function ComprobanteForm({
             </div>
             <button
               type="button"
-              className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#175861] hover:underline disabled:opacity-40"
+              className="text-primary mt-2 inline-flex items-center gap-1 text-sm font-medium hover:underline disabled:opacity-40"
               disabled={deshabilitaImportes}
               onClick={() => setLineasIva((ls) => [...ls, { neto: '', alicuota: 21, iva: '' }])}
             >
@@ -545,7 +545,7 @@ export function ComprobanteForm({
                   <button
                     type="button"
                     aria-label="Quitar percepción"
-                    className="h-10 justify-self-end rounded-md p-2 text-gray-400 hover:bg-gray-100"
+                    className="hover:bg-teal-wash h-10 justify-self-end rounded-full p-2 text-gray-400"
                     onClick={() => setPercepciones((ps) => ps.filter((_, k) => k !== i))}
                   >
                     <Trash2 className="h-4 w-4" />
@@ -555,7 +555,7 @@ export function ComprobanteForm({
             </div>
             <button
               type="button"
-              className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#175861] hover:underline disabled:opacity-40"
+              className="text-primary mt-2 inline-flex items-center gap-1 text-sm font-medium hover:underline disabled:opacity-40"
               disabled={deshabilitaImportes}
               onClick={() => setPercepciones((ps) => [...ps, { jurisdiccion: '', monto: '' }])}
             >
@@ -577,7 +577,7 @@ export function ComprobanteForm({
             </Campo>
           </div>
 
-          <div className="rounded-xl bg-gray-50 p-4">
+          <div className="bg-foam rounded-[14px] p-4">
             <dl className="grid gap-x-8 gap-y-1 text-sm sm:grid-cols-2">
               <Linea rotulo="Neto gravado" valor={formatoImporte(totales.netoGravado)} />
               <Linea rotulo="IVA" valor={formatoImporte(totales.iva)} />
@@ -592,7 +592,7 @@ export function ComprobanteForm({
               />
               <Linea rotulo="Monotributo" valor={formatoImporte(totales.monotributo)} />
             </dl>
-            <p className="mt-3 flex items-baseline justify-between border-t border-gray-200 pt-3 text-base font-bold text-gray-900">
+            <p className="border-line-soft mt-3 flex items-baseline justify-between border-t pt-3 text-base font-bold text-gray-900">
               <span>Importe total</span>
               <span>{formatoMoneda(totales.total, moneda)}</span>
             </p>
@@ -613,7 +613,7 @@ export function ComprobanteForm({
             <input
               type="file"
               accept="application/pdf,image/jpeg,image/png,image/webp"
-              className="block w-full text-sm text-gray-600 file:mr-3 file:rounded-md file:border-0 file:bg-gray-100 file:px-3 file:py-2 file:text-sm file:font-medium"
+              className="file:bg-foam block w-full text-sm text-gray-600 file:mr-3 file:rounded-full file:border-0 file:px-3 file:py-2 file:text-sm file:font-medium"
               onChange={(e) => setArchivo(e.target.files?.[0] ?? null)}
             />
           </Campo>

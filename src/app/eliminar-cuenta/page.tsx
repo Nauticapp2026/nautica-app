@@ -12,7 +12,7 @@ export default function EliminarCuentaPage() {
     <>
       <Header />
       <main className="mx-auto max-w-2xl px-6 py-16">
-        <h1 className="mb-4 text-2xl font-bold text-gray-900">Eliminar tu cuenta</h1>
+        <h1 className="text-ink mb-4 text-2xl font-bold">Eliminar tu cuenta</h1>
         <p className="mb-8 text-gray-600">
           Si querés eliminar tu cuenta de NauticApp y todos los datos asociados, seguí los pasos a
           continuación.

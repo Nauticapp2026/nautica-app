@@ -71,8 +71,8 @@ export function CobranzaClient({
     <div>
       <button
         onClick={() => setModalOpen(true)}
-        className="inline-flex items-center gap-2 rounded-[10px] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
-        style={{ background: '#175861' }}
+        className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+        style={{ background: 'var(--primary)' }}
       >
         <Plus className="h-4 w-4" />
         Nueva cobranza
@@ -503,21 +503,21 @@ function NuevaCobranzaModal({
 
   return (
     <Overlay>
-      <div className="flex max-h-[90vh] w-full max-w-lg flex-col rounded-2xl bg-white shadow-2xl">
+      <div className="rounded-modal flex max-h-[90vh] w-full max-w-lg flex-col bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-[18px] font-bold" style={{ color: '#101828' }}>
+            <h2 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
               Nueva cobranza
             </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
+            <p className="text-ink-muted mt-0.5 text-sm">
               {step === 'socio' ? 'Elegí el socio a cobrar' : `Socio: ${socio?.nombre ?? ''}`}
             </p>
           </div>
-          <button onClick={onClose} className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100">
+          <button onClick={onClose} className="hover:bg-foam rounded-full p-1 text-gray-400">
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         <div className="flex-1 space-y-4 overflow-y-auto p-6">
           {/* Paso 1: tipo de cobranza + elegir socio */}
@@ -527,7 +527,7 @@ function NuevaCobranzaModal({
                   cobranzas), la opción no aparece: solo se cobran ARCA. */}
               {internosHabilitados && (
                 <div>
-                  <p className="mb-2 text-xs font-semibold" style={{ color: '#101828' }}>
+                  <p className="mb-2 text-xs font-semibold" style={{ color: 'var(--ink)' }}>
                     ¿Qué tipo de comprobantes vas a cobrar?
                   </p>
                   <div className="grid grid-cols-2 gap-2">
@@ -544,9 +544,9 @@ function NuevaCobranzaModal({
                           setCanal(o.value);
                           setSelected(new Set());
                         }}
-                        className={`rounded-[10px] border px-3 py-2.5 text-sm font-medium transition ${
+                        className={`rounded-full border px-3 py-2.5 text-sm font-medium transition ${
                           canal === o.value
-                            ? 'border-[#175861] bg-[#EFF8F7] text-[#175861]'
+                            ? 'border-primary bg-teal-wash text-primary'
                             : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
                         }`}
                       >
@@ -566,7 +566,7 @@ function NuevaCobranzaModal({
                   onChange={(e) => setQuery(e.target.value)}
                 />
               </div>
-              <div className="max-h-[50vh] divide-y divide-gray-100 overflow-y-auto rounded-[10px] border border-gray-200">
+              <div className="border-line-soft max-h-[50vh] divide-y divide-gray-100 overflow-y-auto rounded-[14px] border">
                 {sociosFiltrados.length === 0 ? (
                   <p className="p-4 text-center text-sm text-gray-400">Sin resultados.</p>
                 ) : (
@@ -574,9 +574,9 @@ function NuevaCobranzaModal({
                     <button
                       key={s.id}
                       onClick={() => handleSelectSocio(s)}
-                      className="flex w-full flex-col items-start px-4 py-3 text-left transition hover:bg-gray-50"
+                      className="hover:bg-teal-wash flex w-full flex-col items-start px-4 py-3 text-left transition"
                     >
-                      <span className="text-sm font-medium text-[#101828]">{s.nombre}</span>
+                      <span className="text-ink text-sm font-medium">{s.nombre}</span>
                       <span className="text-xs text-gray-400">
                         {s.numeroSocio != null ? `Socio #${s.numeroSocio}` : 'Sin nº'}
                         {s.embarcaciones.length > 0 ? ` · ${s.embarcaciones.join(', ')}` : ''}
@@ -609,7 +609,7 @@ function NuevaCobranzaModal({
                   <div className="flex items-center justify-between">
                     <button
                       onClick={toggleAll}
-                      className="text-xs font-medium text-[#175861] hover:underline"
+                      className="text-primary text-xs font-medium hover:underline"
                     >
                       {selected.size === comprobantesCanal.length
                         ? 'Deseleccionar todos'
@@ -619,20 +619,20 @@ function NuevaCobranzaModal({
                       {selected.size} de {comprobantesCanal.length}
                     </span>
                   </div>
-                  <div className="divide-y divide-gray-100 rounded-[10px] border border-gray-200">
+                  <div className="border-line-soft divide-y divide-gray-100 rounded-[14px] border">
                     {comprobantesCanal.map((c) => (
                       <label
                         key={c.id}
-                        className="flex cursor-pointer items-center gap-3 px-4 py-3 transition hover:bg-gray-50"
+                        className="hover:bg-teal-wash flex cursor-pointer items-center gap-3 px-4 py-3 transition"
                       >
                         <input
                           type="checkbox"
                           checked={selected.has(c.id)}
                           onChange={() => toggleComprobante(c.id)}
-                          className="h-4 w-4 accent-[#175861]"
+                          className="accent-primary h-4 w-4"
                         />
                         <div className="flex flex-1 flex-col">
-                          <span className="text-sm font-medium text-[#101828]">
+                          <span className="text-ink text-sm font-medium">
                             {c.codigo ?? 'Sin código'}
                             <span className="ml-2 text-xs font-normal text-gray-400">
                               {TIPO_COMPROBANTE_LABEL[c.tipoFactura ?? ''] ?? c.tipoFactura}
@@ -647,7 +647,7 @@ function NuevaCobranzaModal({
                           </span>
                         </div>
                         {/* Se muestra (y se cobra) el saldo pendiente, no el total. */}
-                        <span className="text-sm font-semibold text-[#101828]">
+                        <span className="text-ink text-sm font-semibold">
                           {fmtMoney(parseFloat(c.importePendiente ?? c.importe ?? '0'))}
                         </span>
                       </label>
@@ -665,16 +665,16 @@ function NuevaCobranzaModal({
                       return (
                         <div
                           key={n.id}
-                          className="flex items-center gap-3 px-4 py-3 transition hover:bg-gray-50"
+                          className="hover:bg-teal-wash flex items-center gap-3 px-4 py-3 transition"
                         >
                           <input
                             type="checkbox"
                             checked={tildada}
                             onChange={() => toggleNotaCredito(n.id)}
-                            className="h-4 w-4 shrink-0 cursor-pointer accent-[#175861]"
+                            className="accent-primary h-4 w-4 shrink-0 cursor-pointer"
                           />
                           <div className="flex min-w-0 flex-1 flex-col">
-                            <span className="text-sm font-medium text-[#101828]">
+                            <span className="text-ink text-sm font-medium">
                               {n.codigo ?? 'Sin código'}
                               <span className="ml-2 text-xs font-normal text-gray-400">
                                 {TIPO_COMPROBANTE_LABEL[n.tipoFactura ?? ''] ?? 'Nota de crédito'}
@@ -701,24 +701,27 @@ function NuevaCobranzaModal({
                               queda disponible. */}
                           {tildada ? (
                             <div className="flex shrink-0 items-center gap-1">
-                              <span className="text-sm font-semibold" style={{ color: '#175861' }}>
+                              <span
+                                className="text-sm font-semibold"
+                                style={{ color: 'var(--primary)' }}
+                              >
                                 −$
                               </span>
                               <input
                                 value={ncMontos[n.id] ?? ''}
                                 onChange={(e) => setNcMonto(n.id, e.target.value)}
                                 inputMode="decimal"
-                                className={`h-9 w-28 rounded-[8px] border bg-white px-2 text-right text-sm font-semibold focus:outline-none ${
+                                className={`h-9 w-28 rounded-[12px] border bg-white px-2 text-right text-sm font-semibold focus:outline-none ${
                                   aplicado > disponible + 0.01
-                                    ? 'border-red-300 text-red-700 focus:border-red-400'
-                                    : 'border-gray-200 text-[#175861] focus:border-[#175861]'
+                                    ? 'border-danger/40 text-danger focus:border-danger'
+                                    : 'text-primary focus:border-primary border-gray-200'
                                 }`}
                               />
                             </div>
                           ) : (
                             <span
                               className="shrink-0 text-sm font-semibold"
-                              style={{ color: '#175861' }}
+                              style={{ color: 'var(--primary)' }}
                             >
                               −{fmtMoney(disponible)}
                             </span>
@@ -732,11 +735,11 @@ function NuevaCobranzaModal({
                       negativo). Antes mostraba el total sin descontar la NC y
                       el numero recien cerraba en el paso siguiente (pedido
                       2026-08-27). */}
-                  <div className="flex items-center justify-between rounded-[10px] bg-gray-50 px-4 py-3">
+                  <div className="bg-foam flex items-center justify-between rounded-[14px] px-4 py-3">
                     <span className="text-sm font-medium text-gray-600">
                       {totalNc > 0 ? 'Total a cobrar' : 'Total seleccionado'}
                     </span>
-                    <span className="text-[18px] font-bold text-[#101828]">
+                    <span className="text-ink text-[18px] font-bold">
                       {fmtMoney(Math.max(0, totalSeleccionado - totalNc))}
                     </span>
                   </div>
@@ -751,9 +754,9 @@ function NuevaCobranzaModal({
               {/* En modo reparto el detalle por comprobante ya muestra los
                   totales; el resumen de arriba sería redundante. */}
               {!modoReparto && (
-                <div className="flex items-center justify-between rounded-[10px] bg-gray-50 px-4 py-3">
+                <div className="bg-foam flex items-center justify-between rounded-[14px] px-4 py-3">
                   <span className="text-sm font-medium text-gray-600">Total seleccionado</span>
-                  <span className="text-base font-bold text-[#101828]">
+                  <span className="text-ink text-base font-bold">
                     {fmtMoney(totalSeleccionado)}
                   </span>
                 </div>
@@ -762,16 +765,16 @@ function NuevaCobranzaModal({
               {/* Usar saldo a favor: cubre hasta el total a aplicar y reduce
                   lo que hace falta cobrar con formas de pago (pedido 2026-08-06). */}
               {selected.size > 0 && saldoDisponible > 0 && (
-                <div className="rounded-[10px] border border-gray-200">
-                  <label className="flex cursor-pointer items-center gap-3 px-4 py-3 hover:bg-gray-50">
+                <div className="border-line-soft rounded-[14px] border">
+                  <label className="hover:bg-teal-wash flex cursor-pointer items-center gap-3 px-4 py-3">
                     <input
                       type="checkbox"
                       checked={usarSaldoAFavor}
                       onChange={handleToggleSaldoAFavor}
-                      className="h-4 w-4 accent-[#175861]"
+                      className="accent-primary h-4 w-4"
                     />
                     <div className="flex-1">
-                      <span className="text-sm font-medium text-[#101828]">
+                      <span className="text-ink text-sm font-medium">
                         Usar saldo a favor disponible
                       </span>
                       <span className="ml-1 text-sm text-gray-400">
@@ -779,7 +782,7 @@ function NuevaCobranzaModal({
                       </span>
                     </div>
                     {usarSaldoAFavor && montoCredito > 0 && (
-                      <span className="text-sm font-semibold" style={{ color: '#175861' }}>
+                      <span className="text-sm font-semibold" style={{ color: 'var(--primary)' }}>
                         −{fmtMoney(montoCredito)}
                       </span>
                     )}
@@ -787,9 +790,9 @@ function NuevaCobranzaModal({
                   {/* Monto editable: se puede aplicar solo una parte del crédito
                       y cobrar el resto. Tope = lo disponible. */}
                   {usarSaldoAFavor && (
-                    <div className="border-t border-gray-100 px-4 py-3">
+                    <div className="border-line-faint border-t px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <span className="flex-1 text-xs font-semibold text-[#101828]">
+                        <span className="text-ink flex-1 text-xs font-semibold">
                           Cuánto saldo a favor aplicar
                         </span>
                         <input
@@ -797,21 +800,21 @@ function NuevaCobranzaModal({
                           placeholder="0,00"
                           value={saldoAFavorInput}
                           onChange={(e) => handleSaldoAFavorChange(e.target.value)}
-                          className={`h-10 w-28 rounded-[10px] border bg-white px-3 text-right text-sm text-[#101828] focus:ring-1 focus:outline-none ${
+                          className={`text-ink h-10 w-28 rounded-[12px] border bg-white px-3 text-right text-sm focus:ring-1 focus:outline-none ${
                             creditoExcedeDisponible
                               ? 'border-red-300 focus:border-red-400 focus:ring-red-400'
-                              : 'border-gray-200 focus:border-[#175861] focus:ring-[#175861]'
+                              : 'focus:border-primary focus:ring-primary border-gray-200'
                           }`}
                         />
                       </div>
                       {creditoExcedeDisponible ? (
-                        <p className="mt-1.5 text-xs text-red-600">
+                        <p className="text-danger mt-1.5 text-xs">
                           El saldo a favor disponible es {fmtMoney(saldoDisponible)}. No se puede
                           aplicar más que eso.
                         </p>
                       ) : (
                         creditoPedido > montoNum + 0.01 && (
-                          <p className="mt-1.5 text-xs text-amber-600">
+                          <p className="text-warning mt-1.5 text-xs">
                             El total a cobrar es {fmtMoney(montoNum)}: se aplican{' '}
                             {fmtMoney(montoCredito)} y el resto del crédito queda disponible.
                           </p>
@@ -827,10 +830,10 @@ function NuevaCobranzaModal({
                   {/* Reparto por comprobante: el club decide cuánto le paga a
                       cada factura tildada (pedido del cliente 2026-08-05). */}
                   <div>
-                    <p className="mb-2 text-xs font-semibold" style={{ color: '#101828' }}>
+                    <p className="mb-2 text-xs font-semibold" style={{ color: 'var(--ink)' }}>
                       Cuánto cobrás de cada comprobante
                     </p>
-                    <div className="divide-y divide-gray-100 rounded-[10px] border border-gray-200">
+                    <div className="border-line-soft divide-y divide-gray-100 rounded-[14px] border">
                       {seleccionados.map((c) => {
                         const pend = pendienteDe(c);
                         const monto = parseFloat(montoToNumberStr(montosPorComp[c.id] ?? '0')) || 0;
@@ -838,7 +841,7 @@ function NuevaCobranzaModal({
                         return (
                           <div key={c.id} className="flex items-center gap-3 px-4 py-3">
                             <div className="flex flex-1 flex-col">
-                              <span className="text-sm font-medium text-[#101828]">
+                              <span className="text-ink text-sm font-medium">
                                 {c.codigo ?? 'Sin código'}
                                 <span className="ml-2 text-xs font-normal text-gray-400">
                                   {TIPO_COMPROBANTE_LABEL[c.tipoFactura ?? ''] ?? c.tipoFactura}
@@ -851,10 +854,10 @@ function NuevaCobranzaModal({
                               placeholder="0,00"
                               value={montosPorComp[c.id] ?? ''}
                               onChange={(e) => handleMontoCompChange(c.id, e.target.value)}
-                              className={`h-10 w-24 rounded-[10px] border bg-white px-3 text-right text-sm text-[#101828] focus:ring-1 focus:outline-none ${
+                              className={`text-ink h-10 w-24 rounded-[12px] border bg-white px-3 text-right text-sm focus:ring-1 focus:outline-none ${
                                 excede
                                   ? 'border-red-300 focus:border-red-400 focus:ring-red-400'
-                                  : 'border-gray-200 focus:border-[#175861] focus:ring-[#175861]'
+                                  : 'focus:border-primary focus:ring-primary border-gray-200'
                               }`}
                             />
                           </div>
@@ -868,7 +871,10 @@ function NuevaCobranzaModal({
                       {ncAplicadas.map((n) => (
                         <div key={n.id} className="flex items-center gap-3 px-4 py-3">
                           <div className="flex flex-1 flex-col">
-                            <span className="text-sm font-medium" style={{ color: '#175861' }}>
+                            <span
+                              className="text-sm font-medium"
+                              style={{ color: 'var(--primary)' }}
+                            >
                               {n.codigo ?? 'Sin código'}
                               <span className="ml-2 text-xs font-normal text-gray-400">
                                 Nota de crédito
@@ -882,7 +888,7 @@ function NuevaCobranzaModal({
                           </div>
                           <span
                             className="w-24 text-right text-sm font-semibold"
-                            style={{ color: '#175861' }}
+                            style={{ color: 'var(--primary)' }}
                           >
                             −{fmtMoney(parseFloat(n.importe ?? '0'))}
                           </span>
@@ -890,20 +896,20 @@ function NuevaCobranzaModal({
                       ))}
                     </div>
                     {!repartoValido && (
-                      <p className="mt-1.5 text-xs text-red-600">
+                      <p className="text-danger mt-1.5 text-xs">
                         Algún comprobante tiene un monto mayor a lo que debe. Ajustalo para
                         continuar.
                       </p>
                     )}
                     {ncMayorQueTotal && (
-                      <p className="mt-1.5 text-xs text-red-600">
+                      <p className="text-danger mt-1.5 text-xs">
                         La nota de crédito ({fmtMoney(totalNc)}) es mayor que el total a aplicar (
                         {fmtMoney(montoNum)}): sobrarían {fmtMoney(totalNc - montoNum)} que se
                         perderían. Sumá comprobantes o destildá la nota.
                       </p>
                     )}
                     {ncConExcedente && !ncMayorQueTotal && (
-                      <p className="mt-1.5 text-xs text-red-600">
+                      <p className="text-danger mt-1.5 text-xs">
                         Estás aplicando {fmtMoney(montoNum - totalSeleccionado)} más que lo que
                         deben los comprobantes. Con una nota de crédito incluida ese excedente no
                         puede quedar como saldo a favor: se perdería. Bajá los montos.
@@ -918,13 +924,11 @@ function NuevaCobranzaModal({
                       onChange={(e) => setFecha(e.target.value)}
                     />
                   </Field>
-                  <div className="flex items-center justify-between rounded-[10px] bg-gray-50 px-4 py-3">
+                  <div className="bg-foam flex items-center justify-between rounded-[14px] px-4 py-3">
                     <span className="text-sm font-medium text-gray-600">
                       {montoCredito > 0 ? 'A cobrar en efectivo' : 'Total a cobrar'}
                     </span>
-                    <span className="text-base font-bold text-[#101828]">
-                      {fmtMoney(montoEfectivo)}
-                    </span>
+                    <span className="text-ink text-base font-bold">{fmtMoney(montoEfectivo)}</span>
                   </div>
                 </>
               ) : (
@@ -950,7 +954,7 @@ function NuevaCobranzaModal({
                   </div>
 
                   {selected.size === 0 ? (
-                    <p className="text-xs text-amber-600">
+                    <p className="text-warning text-xs">
                       Cobranza sin comprobantes: el monto se registra como adelanto y queda como
                       saldo a favor en la cuenta corriente del socio.
                     </p>
@@ -959,27 +963,27 @@ function NuevaCobranzaModal({
                       {/* Con NC tildadas el excedente NO queda a favor: el
                           resto de una nota se perdería, así que se bloquea. */}
                       {ncMayorQueTotal ? (
-                        <p className="text-xs text-red-600">
+                        <p className="text-danger text-xs">
                           La nota de crédito ({fmtMoney(totalNc)}) es mayor que el total a aplicar (
                           {fmtMoney(montoNum)}): sobrarían {fmtMoney(totalNc - montoNum)} que se
                           perderían. Subí el monto o destildá la nota.
                         </p>
                       ) : ncConExcedente ? (
-                        <p className="text-xs text-red-600">
+                        <p className="text-danger text-xs">
                           El excedente de {fmtMoney(montoNum - totalSeleccionado)} no puede quedar
                           como saldo a favor porque hay una nota de crédito incluida: se perdería.
                           Bajá el monto a {fmtMoney(totalSeleccionado)}.
                         </p>
                       ) : (
                         montoNum > totalSeleccionado + 0.01 && (
-                          <p className="text-xs text-amber-600">
+                          <p className="text-warning text-xs">
                             El excedente de {fmtMoney(montoNum - totalSeleccionado)} queda como
                             saldo a favor.
                           </p>
                         )
                       )}
                       {montoNum > 0 && montoNum < totalSeleccionado - 0.01 && (
-                        <p className="text-xs text-amber-600">
+                        <p className="text-warning text-xs">
                           Pago parcial: se aplica al comprobante seleccionado; lo que falte queda
                           pendiente en ese comprobante.
                         </p>
@@ -991,14 +995,14 @@ function NuevaCobranzaModal({
 
               {usarSaldoAFavor && montoNum > 0.005 && montoEfectivo <= 0.005 ? (
                 <p
-                  className="rounded-[10px] bg-teal-50 px-4 py-3 text-sm"
-                  style={{ color: '#175861' }}
+                  className="bg-teal-tint rounded-[14px] px-4 py-3 text-sm"
+                  style={{ color: 'var(--primary)' }}
                 >
                   Cubierto por completo con saldo a favor — no hace falta ninguna forma de pago.
                 </p>
               ) : (
                 <>
-                  <div className="border-t border-gray-100 pt-3">
+                  <div className="border-line-faint border-t pt-3">
                     <p className="mb-2 text-xs font-semibold text-gray-500">Formas de pago</p>
                     <FormasDePago
                       formas={formas}
@@ -1010,15 +1014,15 @@ function NuevaCobranzaModal({
                   </div>
 
                   <div
-                    className={`flex items-center justify-between rounded-[10px] px-4 py-3 ${
+                    className={`flex items-center justify-between rounded-[14px] px-4 py-3 ${
                       cuadra ? 'bg-gray-50' : 'bg-amber-50'
                     }`}
                   >
                     <span className="text-sm font-medium text-gray-600">Cargado</span>
-                    <span className="text-sm font-bold text-[#101828]">
+                    <span className="text-ink text-sm font-bold">
                       {fmtMoney(totalCargado)}
                       {!cuadra && (
-                        <span className="ml-2 text-xs font-normal text-amber-600">
+                        <span className="text-warning ml-2 text-xs font-normal">
                           ≠ {fmtMoney(montoEfectivo)}
                         </span>
                       )}
@@ -1029,11 +1033,11 @@ function NuevaCobranzaModal({
             </>
           )}
 
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-danger text-sm">{error}</p>}
         </div>
 
         {/* Footer */}
-        <div className="border-t border-gray-200 p-6">
+        <div className="border-line-soft border-t p-6">
           <div className="flex gap-3">
             {step === 'comprobantes' && (
               <>
@@ -1042,7 +1046,7 @@ function NuevaCobranzaModal({
                     setStep('socio');
                     setError(null);
                   }}
-                  className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+                  className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium transition"
                 >
                   Atrás
                 </button>
@@ -1050,8 +1054,8 @@ function NuevaCobranzaModal({
                     comprobante = adelanto (saldo a favor). */}
                 <button
                   onClick={irAPago}
-                  className="flex-1 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-                  style={{ background: '#175861' }}
+                  className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                  style={{ background: 'var(--primary)' }}
                 >
                   {selected.size === 0 ? 'Continuar sin comprobantes' : 'Continuar'}
                 </button>
@@ -1064,15 +1068,15 @@ function NuevaCobranzaModal({
                     setStep('comprobantes');
                     setError(null);
                   }}
-                  className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+                  className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium transition"
                 >
                   Atrás
                 </button>
                 <button
                   onClick={handleRegistrar}
                   disabled={isPending || !pagoValido}
-                  className="flex-1 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-                  style={{ background: '#175861' }}
+                  className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                  style={{ background: 'var(--primary)' }}
                 >
                   {isPending ? 'Guardando...' : 'Registrar cobranza'}
                 </button>
@@ -1081,7 +1085,7 @@ function NuevaCobranzaModal({
             {step === 'socio' && (
               <button
                 onClick={onClose}
-                className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+                className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium transition"
               >
                 Cancelar
               </button>
@@ -1095,7 +1099,7 @@ function NuevaCobranzaModal({
 
 function Overlay({ children }: { children: React.ReactNode }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
       {children}
     </div>
   );

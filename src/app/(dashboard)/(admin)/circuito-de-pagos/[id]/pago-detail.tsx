@@ -39,7 +39,7 @@ export function PagoDetail({ pago, club }: { pago: DetallePago; club: ClubOrdenP
             {pago.codigo}
             <span
               className={`rounded-full px-2.5 py-0.5 text-sm font-medium ${
-                anulado ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'
+                anulado ? 'bg-danger-bg text-danger' : 'bg-success-bg text-success'
               }`}
             >
               {anulado ? 'Anulado' : 'Pagado'}
@@ -62,7 +62,7 @@ export function PagoDetail({ pago, club }: { pago: DetallePago; club: ClubOrdenP
                 <span className="text-sm text-gray-600">¿Anular el pago?</span>
                 <button
                   type="button"
-                  className="rounded-[10px] border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
+                  className="rounded-full border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
                   disabled={pending}
                   onClick={() =>
                     ejecutar(
@@ -85,7 +85,7 @@ export function PagoDetail({ pago, club }: { pago: DetallePago; club: ClubOrdenP
             ) : (
               <button
                 type="button"
-                className="rounded-[10px] border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-700"
+                className="rounded-full border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-700"
                 onClick={() => setConfirmando(true)}
               >
                 Anular pago
@@ -95,7 +95,7 @@ export function PagoDetail({ pago, club }: { pago: DetallePago; club: ClubOrdenP
       </div>
 
       {anulado && (
-        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
+        <p className="bg-danger-bg text-danger rounded-[14px] px-4 py-3 text-sm">
           Pago anulado{pago.anuladoAt ? ` el ${formatArgentinaDate(pago.anuladoAt)}` : ''}
           {pago.anuladoPor ? ` por ${pago.anuladoPor}` : ''}. Los comprobantes que cancelaba
           volvieron a estado H para empezar de nuevo el circuito.
@@ -116,7 +116,7 @@ export function PagoDetail({ pago, club }: { pago: DetallePago; club: ClubOrdenP
               <div className="scroll-x-hint overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-gray-200 text-left text-xs tracking-wide text-gray-500 uppercase">
+                    <tr className="border-line-soft border-b text-left text-xs text-gray-500">
                       <th className="py-2 font-semibold">Comprobante</th>
                       <th className="py-2 pl-4 text-right font-semibold">Saldo previo</th>
                       <th className="py-2 pl-4 text-right font-semibold">Aplicado</th>
@@ -125,11 +125,11 @@ export function PagoDetail({ pago, club }: { pago: DetallePago; club: ClubOrdenP
                   </thead>
                   <tbody>
                     {pago.aplicaciones.map((a) => (
-                      <tr key={a.comprobanteId} className="border-b border-gray-100">
+                      <tr key={a.comprobanteId} className="border-line-faint border-b">
                         <td className="py-2">
                           <Link
                             href={`/cuentas-a-pagar/${a.comprobanteId}`}
-                            className="font-medium text-[#175861] hover:underline"
+                            className="text-primary font-medium hover:underline"
                           >
                             {a.origen === 'anticipo' ? 'Anticipo' : a.tipoLabel}{' '}
                             {a.origen === 'anticipo' ? '' : a.numeroCompleto}

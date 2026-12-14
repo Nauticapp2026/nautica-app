@@ -127,7 +127,7 @@ export function TabUbicacion({ det }: { det: ProveedorDetalle }) {
         {incompleto && (
           <p className="mb-4 text-sm text-gray-500">
             Todos los campos son obligatorios: completá los marcados con{' '}
-            <span className="text-red-500">*</span> para poder guardar.
+            <span className="text-danger">*</span> para poder guardar.
           </p>
         )}
         <div className="space-y-5">
@@ -151,7 +151,7 @@ export function TabUbicacion({ det }: { det: ProveedorDetalle }) {
             accion={
               <button
                 type="button"
-                className="text-xs font-semibold text-[#175861] hover:underline"
+                className="text-primary text-xs font-semibold hover:underline"
                 onClick={() =>
                   setF((x) => ({
                     ...x,
@@ -250,7 +250,7 @@ export function TabUbicacion({ det }: { det: ProveedorDetalle }) {
               maxLength={120}
               onChange={(e) => set('email', e.target.value)}
             />
-            {emailMal && <p className="mt-1 text-xs text-red-600">El correo no es válido.</p>}
+            {emailMal && <p className="text-danger mt-1 text-xs">El correo no es válido.</p>}
           </Campo>
           <Campo label="Notas" className="md:col-span-2">
             <textarea

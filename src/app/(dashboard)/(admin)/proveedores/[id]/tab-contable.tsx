@@ -174,7 +174,7 @@ function CuentasBancarias({
       }
     >
       {editando !== null && (
-        <div className="mb-4 rounded-[10px] border border-gray-200 bg-gray-50/60 p-4">
+        <div className="border-line-soft bg-foam/60 mb-4 rounded-[14px] border p-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Campo label="Banco">
               <CatalogoSelect
@@ -204,8 +204,8 @@ function CuentasBancarias({
                 placeholder="0000000000000000000000"
                 onChange={(e) => set('cbu', e.target.value)}
               />
-              {cbu && !cbu.ok && <p className="mt-1 text-xs text-red-600">{cbu.error}</p>}
-              {cbu?.ok && <p className="mt-1 text-xs text-[#175861]">CBU válido.</p>}
+              {cbu && !cbu.ok && <p className="text-danger mt-1 text-xs">{cbu.error}</p>}
+              {cbu?.ok && <p className="text-primary mt-1 text-xs">CBU válido.</p>}
             </Campo>
             <Campo label="Alias" ayuda="De 6 a 20 caracteres: letras, números, puntos o guiones.">
               <input
@@ -293,7 +293,7 @@ function CuentasBancarias({
               <button
                 type="button"
                 aria-label="Editar"
-                className="rounded-[8px] p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+                className="hover:bg-teal-wash rounded-[12px] p-2 text-gray-400 hover:text-gray-700"
                 onClick={() => abrir(c)}
               >
                 <Pencil className="h-4 w-4" />
@@ -302,7 +302,7 @@ function CuentasBancarias({
                 type="button"
                 aria-label="Eliminar"
                 disabled={pending}
-                className="rounded-[8px] p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                className="hover:bg-danger-bg hover:text-danger rounded-full p-2 text-gray-400"
                 onClick={() => {
                   if (window.confirm('¿Quitar esta cuenta bancaria?')) {
                     ejecutar(

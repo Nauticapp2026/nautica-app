@@ -173,7 +173,7 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
       </div>
 
       {filas.length === 0 ? (
-        <div className="rounded-2xl border border-gray-200 bg-white">
+        <div className="rounded-card shadow-marea bg-white">
           <EmptyState
             icon={<Receipt className="h-6 w-6 text-gray-400" />}
             text="Todavía no hay comprobantes cargados."
@@ -181,8 +181,8 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
           />
         </div>
       ) : (
-        <div className="rounded-2xl border border-gray-200 bg-white">
-          <div className="space-y-3 border-b border-gray-100 p-4">
+        <div className="rounded-card shadow-marea bg-white">
+          <div className="border-line-faint space-y-3 border-b p-4">
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative w-full">
                 <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
@@ -230,7 +230,7 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
               <ExportarMenu
                 onExportar={exportar}
                 disabled={visibles.length === 0}
-                className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-gray-200 bg-white px-4 text-sm font-medium whitespace-nowrap text-gray-700 hover:bg-gray-50"
+                className="border-line-strong text-nav-ink hover:bg-teal-wash inline-flex h-10 items-center gap-1.5 rounded-full border bg-white px-4 text-sm font-medium whitespace-nowrap"
               />
             </div>
 
@@ -339,7 +339,7 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
               {hayFiltros && (
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1 text-[#175861] hover:underline"
+                  className="text-primary inline-flex items-center gap-1 hover:underline"
                   onClick={() => setF(SIN_FILTROS)}
                 >
                   <FilterX className="h-4 w-4" />
@@ -378,7 +378,7 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
             <div className="scroll-x-hint overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-gray-200 text-left text-xs tracking-wide text-gray-500 uppercase">
+                  <tr className="border-line-soft border-b text-left text-xs text-gray-500">
                     <th className={th}>
                       <input
                         type="checkbox"
@@ -413,7 +413,7 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
                   {visibles.map((x) => (
                     <tr
                       key={x.id}
-                      className={`border-b border-gray-100 transition hover:bg-gray-50 ${
+                      className={`border-line-faint hover:bg-teal-wash border-b transition ${
                         x.estado === 'X' ? 'text-gray-400' : ''
                       }`}
                     >
@@ -432,7 +432,7 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
                             target="_blank"
                             rel="noopener noreferrer"
                             title={x.adjuntoNombre ?? 'Ver adjunto'}
-                            className="text-[#175861] hover:text-[#0f4249]"
+                            className="text-primary hover:text-primary-hover"
                           >
                             <Paperclip className="h-4 w-4" />
                           </a>
@@ -443,7 +443,7 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
                       <td className={td}>
                         <Link
                           href={`/cuentas-a-pagar/${x.id}`}
-                          className="font-semibold text-[#175861] hover:underline"
+                          className="text-primary font-semibold hover:underline"
                         >
                           {x.codigo}
                         </Link>

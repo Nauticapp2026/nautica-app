@@ -57,7 +57,7 @@ function formatFechaCorta(iso: string) {
 // tokens del design system (border-input, focus-visible:border-ring) y evita
 // los wrappers de radix dentro de filas de tabla.
 const selectCls =
-  'border-input focus-visible:border-ring focus-visible:ring-ring/50 dark:bg-input/30 h-8 rounded-md border bg-transparent px-2 py-1 text-xs shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50';
+  'border-input focus-visible:border-ring focus-visible:ring-ring/50 dark:bg-input/30 h-8 rounded-[12px] border bg-transparent px-2 py-1 text-xs shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50';
 
 export function UsuariosClient({ usuarios, actorId, versionVigente }: Props) {
   const [query, setQuery] = useState('');
@@ -87,7 +87,7 @@ export function UsuariosClient({ usuarios, actorId, versionVigente }: Props) {
       </div>
 
       {globalError && (
-        <div className="border-destructive/30 bg-destructive/5 text-destructive rounded-md border px-3 py-2 text-sm">
+        <div className="border-danger/20 bg-danger-bg text-danger rounded-[14px] border px-3 py-2 text-sm">
           {globalError}
         </div>
       )}
@@ -95,7 +95,7 @@ export function UsuariosClient({ usuarios, actorId, versionVigente }: Props) {
       <Card className="overflow-hidden p-0">
         <div className="scroll-x-hint overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200 text-sm">
-            <thead className="text-muted-foreground bg-gray-50 text-left text-xs font-semibold tracking-wider uppercase">
+            <thead className="text-muted-foreground text-left text-xs font-semibold">
               <tr>
                 <th className="px-4 py-3">Usuario</th>
                 <th className="px-4 py-3">Memberships</th>
@@ -180,7 +180,7 @@ function UsuarioFila({
   return (
     <tr className={pending ? 'opacity-50' : ''}>
       <td className="px-4 py-3 align-top">
-        <div className="font-semibold text-[#101828]">{usuario.email}</div>
+        <div className="text-ink font-semibold">{usuario.email}</div>
         {fullName && <div className="text-muted-foreground text-xs">{fullName}</div>}
       </td>
       <td className="px-4 py-3 align-top">
@@ -242,12 +242,12 @@ function TerminosCell({
   versionVigente: number | null;
 }) {
   if (!terminos) {
-    return <span className="text-xs font-semibold text-red-600">—</span>;
+    return <span className="text-danger text-xs font-semibold">—</span>;
   }
   const desactualizado = versionVigente != null && terminos.version < versionVigente;
   return (
     <span
-      className={`text-xs tabular-nums ${desactualizado ? 'text-amber-700' : 'text-[#175861]'}`}
+      className={`text-xs tabular-nums ${desactualizado ? 'text-warning' : 'text-primary'}`}
       title={
         desactualizado ? `Aceptó v${terminos.version} (vigente: v${versionVigente})` : undefined
       }
@@ -302,7 +302,7 @@ function MembershipFila({
 
   return (
     <li className={`flex flex-wrap items-center gap-2 ${pending ? 'opacity-50' : ''}`}>
-      <span className="font-medium text-[#101828]">{membership.guarderia.nombre}</span>
+      <span className="text-ink font-medium">{membership.guarderia.nombre}</span>
       <span className="text-muted-foreground">—</span>
       <select
         value={membership.rol}
@@ -323,7 +323,7 @@ function MembershipFila({
         onClick={handleRemove}
         disabled={pending}
         title="Quitar de esta guardería"
-        className="text-muted-foreground hover:bg-red-50 hover:text-red-600"
+        className="text-muted-foreground hover:bg-danger-bg hover:text-danger"
       >
         <X />
       </Button>

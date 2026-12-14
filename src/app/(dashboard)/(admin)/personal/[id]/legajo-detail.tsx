@@ -115,18 +115,18 @@ export function LegajoDetail({
           </p>
         </div>
         <span
-          className={`self-start rounded-full px-3 py-1 text-xs font-semibold ${estado?.clase ?? 'bg-gray-100 text-gray-600'}`}
+          className={`self-start rounded-full px-3 py-1 text-xs font-semibold ${estado?.clase ?? 'bg-foam text-mark-slate'}`}
         >
           {estado?.label ?? e.estado}
         </span>
       </div>
 
       {det.faltantes.length > 0 ? (
-        <div className="mb-6 rounded-[10px] border border-amber-200 bg-amber-50 p-3">
+        <div className="border-warning/20 bg-warning-bg mb-6 rounded-[14px] border p-3">
           <div className="flex gap-3">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+            <AlertTriangle className="text-warning mt-0.5 h-4 w-4 shrink-0" />
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-amber-900">
+              <p className="text-warning text-sm font-semibold">
                 Legajo incompleto: faltan {det.faltantes.length}{' '}
                 {det.faltantes.length === 1 ? 'dato' : 'datos'}
               </p>
@@ -136,7 +136,7 @@ export function LegajoDetail({
                     key={`${f.seccion}-${f.etiqueta}`}
                     type="button"
                     onClick={() => cambiarTab(SOLAPA_DE_SECCION[f.seccion] ?? 'personales')}
-                    className="rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-amber-800 ring-1 ring-amber-200 hover:bg-amber-100"
+                    className="text-warning ring-warning/30 hover:bg-warning-bg rounded-full bg-white px-2.5 py-0.5 text-xs font-medium ring-1"
                   >
                     {f.etiqueta}
                   </button>
@@ -147,7 +147,7 @@ export function LegajoDetail({
         </div>
       ) : (
         e.estado !== 'baja' && (
-          <div className="mb-6 flex items-center gap-2 rounded-[10px] border border-teal-200 bg-teal-50 p-3 text-sm font-medium text-[#175861]">
+          <div className="bg-teal-tint text-primary mb-6 flex items-center gap-2 rounded-[14px] border border-teal-200 p-3 text-sm font-medium">
             <CheckCircle2 className="h-4 w-4" />
             Legajo completo.
           </div>
@@ -158,24 +158,24 @@ export function LegajoDetail({
         <ul className="mb-6 space-y-1 text-sm text-gray-600">
           {det.avisos.map((a) => (
             <li key={a.etiqueta} className="flex items-center gap-2">
-              <AlertTriangle className="h-3.5 w-3.5 text-amber-500" />
+              <AlertTriangle className="text-warning h-3.5 w-3.5" />
               {a.etiqueta}
             </li>
           ))}
         </ul>
       )}
 
-      <div className="-mx-4 mb-6 overflow-x-auto border-b border-gray-200 md:mx-0">
-        <div className="flex min-w-max gap-0 px-4 whitespace-nowrap md:px-0">
+      <div className="-mx-4 mb-6 overflow-x-auto md:mx-0">
+        <div className="flex min-w-max gap-1.5 px-4 whitespace-nowrap md:px-0">
           {TABS.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               type="button"
               onClick={() => cambiarTab(id)}
-              className={`flex shrink-0 items-center gap-2 px-4 pb-3 text-sm font-medium transition ${
+              className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition ${
                 tab === id
-                  ? 'border-b-2 border-[#175861] text-[#175861]'
-                  : 'text-gray-500 hover:text-gray-700'
+                  ? 'border-deep bg-deep text-white'
+                  : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />

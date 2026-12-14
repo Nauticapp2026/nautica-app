@@ -103,12 +103,12 @@ function RecoveryForm({
 
   if (done) {
     return (
-      <div className="rounded-2xl border border-green-200 bg-green-50 p-6 text-center shadow-sm">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
+      <div className="rounded-card border-success/25 bg-success-bg shadow-marea border p-6 text-center">
+        <div className="bg-success-bg mx-auto flex h-12 w-12 items-center justify-center rounded-full">
           <CheckIcon />
         </div>
-        <h1 className="mt-4 text-lg font-bold text-green-800">¡Contraseña actualizada!</h1>
-        <p className="mt-2 text-sm text-green-700">
+        <h1 className="text-success mt-4 text-lg font-bold">¡Contraseña actualizada!</h1>
+        <p className="text-success mt-2 text-sm">
           Ya podés volver a la app NauticApp e iniciar sesión con tu nueva contraseña.
         </p>
         <p className="mt-4 text-xs text-gray-500">Ya podés cerrar esta pestaña.</p>
@@ -117,18 +117,18 @@ function RecoveryForm({
   }
 
   const inputCls =
-    'w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-[#101828] focus:border-[#175861] focus:outline-none focus:ring-1 focus:ring-[#175861]';
+    'w-full rounded-[14px] border border-line-strong bg-white px-4 py-3 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-      <h1 className="text-lg font-bold text-[#101828]">Nueva contraseña</h1>
+    <div className="rounded-card shadow-marea bg-white p-6">
+      <h1 className="text-ink text-lg font-bold">Nueva contraseña</h1>
       <p className="mt-1 text-sm text-gray-500">
         Ingresá tu nueva contraseña para acceder a NauticApp.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-semibold text-[#101828]">Nueva contraseña</label>
+          <label className="text-ink text-xs font-semibold">Nueva contraseña</label>
           <PasswordInput
             className={inputCls}
             placeholder="Mínimo 8 caracteres"
@@ -139,7 +139,7 @@ function RecoveryForm({
           />
         </div>
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-semibold text-[#101828]">Confirmá la contraseña</label>
+          <label className="text-ink text-xs font-semibold">Confirmá la contraseña</label>
           <PasswordInput
             className={inputCls}
             placeholder="Repetí la contraseña"
@@ -153,7 +153,7 @@ function RecoveryForm({
         <PasswordChecks password={password} confirm={confirm} />
 
         {error && (
-          <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p className="border-danger/20 bg-danger-bg text-danger rounded-[14px] border px-4 py-3 text-sm">
             {error}
           </p>
         )}
@@ -161,7 +161,7 @@ function RecoveryForm({
         <button
           type="submit"
           disabled={isPending}
-          className="mt-2 h-12 w-full rounded-xl bg-[#175861] text-sm font-semibold text-white transition-colors hover:bg-[#124850] disabled:cursor-not-allowed disabled:opacity-50"
+          className="bg-primary hover:bg-primary-hover mt-2 h-12 w-full rounded-full text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isPending ? 'Guardando...' : 'Guardar contraseña'}
         </button>
@@ -198,9 +198,9 @@ function ConfirmContent() {
   // ── Error de Supabase (link inválido, expirado, etc.) ──
   if (supabaseError) {
     return (
-      <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center">
-        <h1 className="text-lg font-bold text-red-700">No pudimos confirmar tu email</h1>
-        <p className="mt-2 text-sm text-red-700">
+      <div className="rounded-card border-danger/20 bg-danger-bg border p-6 text-center">
+        <h1 className="text-danger text-lg font-bold">No pudimos confirmar tu email</h1>
+        <p className="text-danger mt-2 text-sm">
           {supabaseErrorDesc?.replaceAll('+', ' ') ?? supabaseError}
         </p>
         <p className="mt-4 text-xs text-gray-500">
@@ -217,9 +217,9 @@ function ConfirmContent() {
 
     if (!accessToken || !refreshToken) {
       return (
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-center">
-          <h1 className="text-lg font-bold text-red-700">Link inválido</h1>
-          <p className="mt-2 text-sm text-red-700">
+        <div className="rounded-card border-danger/20 bg-danger-bg border p-6 text-center">
+          <h1 className="text-danger text-lg font-bold">Link inválido</h1>
+          <p className="text-danger mt-2 text-sm">
             El link de recuperación no es válido. Pedí uno nuevo desde la app NauticApp.
           </p>
         </div>
@@ -233,8 +233,8 @@ function ConfirmContent() {
 
   if (!deepLink) {
     return (
-      <div className="rounded-2xl border border-gray-200 bg-white p-6 text-center">
-        <h1 className="text-lg font-bold text-[#101828]">Link inválido</h1>
+      <div className="rounded-card shadow-marea bg-white p-6 text-center">
+        <h1 className="text-ink text-lg font-bold">Link inválido</h1>
         <p className="mt-2 text-sm text-gray-600">
           Este link no parece ser un mail de confirmación válido. Probá registrarte de nuevo desde
           la app NauticApp.
@@ -245,12 +245,12 @@ function ConfirmContent() {
 
   if (!isMobile) {
     return (
-      <div className="rounded-2xl border border-green-200 bg-green-50 p-6 text-center shadow-sm">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
+      <div className="rounded-card border-success/25 bg-success-bg shadow-marea border p-6 text-center">
+        <div className="bg-success-bg mx-auto flex h-12 w-12 items-center justify-center rounded-full">
           <CheckIcon />
         </div>
-        <h1 className="mt-4 text-lg font-bold text-green-800">¡Email confirmado!</h1>
-        <p className="mt-2 text-sm text-green-700">
+        <h1 className="text-success mt-4 text-lg font-bold">¡Email confirmado!</h1>
+        <p className="text-success mt-2 text-sm">
           Tu cuenta quedó verificada. Abrí la app NauticApp en tu celular e iniciá sesión con tu
           mail y contraseña.
         </p>
@@ -260,18 +260,18 @@ function ConfirmContent() {
   }
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-sm">
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#E8F0F0]">
+    <div className="rounded-card shadow-marea bg-white p-6 text-center">
+      <div className="bg-teal-tint mx-auto flex h-12 w-12 items-center justify-center rounded-full">
         <Spinner />
       </div>
-      <h1 className="mt-4 text-lg font-bold text-[#101828]">Abriendo NauticApp</h1>
+      <h1 className="text-ink mt-4 text-lg font-bold">Abriendo NauticApp</h1>
       <p className="mt-2 text-sm text-gray-600">
         Si la app no se abrió automáticamente, tocá el botón.
       </p>
 
       <a
         href={deepLink}
-        className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-xl bg-[#175861] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#124850]"
+        className="bg-primary hover:bg-primary-hover mt-6 inline-flex h-12 w-full items-center justify-center rounded-full px-6 text-sm font-semibold text-white transition-colors"
       >
         Abrir NauticApp
       </a>
@@ -290,7 +290,7 @@ function ConfirmContent() {
 function CheckIcon() {
   return (
     <svg
-      className="h-6 w-6 text-green-600"
+      className="text-success h-6 w-6"
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -309,7 +309,7 @@ function CheckIcon() {
 function Spinner() {
   return (
     <svg
-      className="h-6 w-6 animate-spin text-[#175861]"
+      className="text-primary h-6 w-6 animate-spin"
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -329,7 +329,7 @@ function Spinner() {
 
 export default function ConfirmPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#F9FAFB] px-4 py-10">
+    <main className="bg-foam flex min-h-screen items-center justify-center px-4 py-10">
       <div className="w-full max-w-md">
         <Suspense fallback={<p className="text-center text-sm text-gray-500">Cargando…</p>}>
           <ConfirmContent />

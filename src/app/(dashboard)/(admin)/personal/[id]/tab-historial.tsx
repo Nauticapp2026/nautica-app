@@ -26,7 +26,7 @@ export function TabHistorial({ det }: { det: LegajoDetalle }) {
         <div className="scroll-x-hint overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-gray-200 text-left text-xs tracking-wide text-gray-500 uppercase">
+              <tr className="border-line-soft border-b text-left text-xs text-gray-500">
                 <th className="py-2 pr-4 font-semibold">Cuándo</th>
                 <th className="py-2 pr-4 font-semibold">Quién</th>
                 <th className="py-2 pr-4 font-semibold">Campo</th>
@@ -36,7 +36,7 @@ export function TabHistorial({ det }: { det: LegajoDetalle }) {
             </thead>
             <tbody>
               {det.historial.map((h) => (
-                <tr key={h.id} className="border-b border-gray-100 align-top">
+                <tr key={h.id} className="border-line-faint border-b align-top">
                   <td className="py-2 pr-4 whitespace-nowrap text-gray-700">
                     {fmt.format(new Date(h.cuando))}
                   </td>

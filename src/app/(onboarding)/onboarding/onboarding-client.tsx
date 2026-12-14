@@ -100,7 +100,7 @@ function Shell({ step, children }: { step: number; children: React.ReactNode }) 
             <div
               key={i}
               className="h-1 flex-1 transition-colors duration-300"
-              style={{ background: i < step ? '#175861' : '#D1D5DB' }}
+              style={{ background: i < step ? 'var(--primary)' : 'var(--line-strong)' }}
             />
           ))}
         </div>
@@ -110,10 +110,11 @@ function Shell({ step, children }: { step: number; children: React.ReactNode }) 
       <div
         className="flex flex-1 items-center justify-center px-4 py-12"
         style={{
-          background: 'linear-gradient(180deg, #175861 0%, #669E9D 60%, #ABC2B3 100%)',
+          background:
+            'linear-gradient(180deg, var(--primary) 0%, var(--sea) 60%, var(--sage) 100%)',
         }}
       >
-        <div className="w-full max-w-3xl rounded-2xl bg-white px-4 py-6 shadow-2xl md:px-8 md:py-8">
+        <div className="rounded-modal w-full max-w-3xl bg-white px-4 py-6 shadow-2xl md:px-8 md:py-8">
           {children}
         </div>
       </div>
@@ -125,11 +126,11 @@ function StepHeader({ title, subtitle }: { title: string; subtitle?: React.React
   return (
     <div className="mb-6 flex flex-col items-center gap-2 text-center">
       <Image src="/logo-nauticapp.png" alt="NauticApp" width={155} height={54} />
-      <h1 className="mt-2 text-2xl font-bold" style={{ color: '#175861' }}>
+      <h1 className="mt-2 text-2xl font-bold" style={{ color: 'var(--primary)' }}>
         {title}
       </h1>
       {subtitle && (
-        <p className="text-sm" style={{ color: '#175861', opacity: 0.7 }}>
+        <p className="text-sm" style={{ color: 'var(--primary)', opacity: 0.7 }}>
           {subtitle}
         </p>
       )}
@@ -159,7 +160,7 @@ function NavButtons({
         <button
           type="button"
           onClick={onBack}
-          className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-3 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+          className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-3 text-sm font-medium transition"
         >
           Atrás
         </button>
@@ -169,8 +170,8 @@ function NavButtons({
         type="button"
         onClick={onNext}
         disabled={isDisabled}
-        className="flex flex-1 items-center justify-center gap-2 rounded-[10px] py-3 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-40"
-        style={{ background: '#175861' }}
+        className="flex flex-1 items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-40"
+        style={{ background: 'var(--primary)' }}
       >
         {nextLabel} <ChevronRight className="h-4 w-4" />
       </button>
@@ -193,7 +194,7 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <Label className="text-sm font-semibold" style={{ color: '#101828' }}>
+      <Label className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
         {label}
         {required && '*'}
       </Label>
@@ -203,7 +204,7 @@ function Field({
 }
 
 const inputCls =
-  '!h-12 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm focus:border-[#175861] focus:ring-1 focus:ring-[#175861] focus:outline-none';
+  '!h-12 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none';
 
 // ─── Steps ──────────────────────────────────────────────────────────────────
 
@@ -277,7 +278,7 @@ function Step1({
         </Field>
         {cuentaYaCreada ? (
           <Field label="Contraseña">
-            <p className="rounded-[8px] bg-gray-50 px-3 py-2 text-sm text-gray-600">
+            <p className="bg-foam rounded-[12px] px-3 py-2 text-sm text-gray-600">
               Tu cuenta ya está creada con la contraseña que elegiste. Seguí con el paso siguiente.
             </p>
           </Field>
@@ -306,14 +307,14 @@ function Step1({
               único lugar donde se aceptan los T&C desde que se sacó el paso
               dedicado, así que tiene que poder leerlos. Se abren en otra
               pestaña para no perder el progreso del alta. */}
-          <label htmlFor="terms" className="text-sm" style={{ color: '#101828' }}>
+          <label htmlFor="terms" className="text-sm" style={{ color: 'var(--ink)' }}>
             Acepto los{' '}
             <a
               href="/terminos"
               target="_blank"
               rel="noopener noreferrer"
               className="underline"
-              style={{ color: '#669E9D' }}
+              style={{ color: 'var(--ink-muted)' }}
             >
               Términos y Condiciones
             </a>{' '}
@@ -323,13 +324,13 @@ function Step1({
               target="_blank"
               rel="noopener noreferrer"
               className="underline"
-              style={{ color: '#669E9D' }}
+              style={{ color: 'var(--ink-muted)' }}
             >
               Política de Privacidad
             </a>
           </label>
         </div>
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="text-danger text-sm">{error}</p>}
         <NavButtons onNext={onNext} pending={pending} disabled={!isValid} />
       </FieldGroup>
     </>
@@ -368,8 +369,8 @@ function Step2({
         title="Datos de tu guardería"
         subtitle={
           <>
-            Configurá la <span style={{ color: '#669E9D' }}>información principal</span> de{' '}
-            <span style={{ color: '#669E9D' }}>tu</span> establecimiento
+            Configurá la <span style={{ color: 'var(--ink-muted)' }}>información principal</span> de{' '}
+            <span style={{ color: 'var(--ink-muted)' }}>tu</span> establecimiento
           </>
         }
       />
@@ -477,7 +478,7 @@ function Step2({
             />
           </Field>
         </div>
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="text-danger text-sm">{error}</p>}
         <NavButtons onBack={onBack} onNext={onNext} pending={pending} disabled={!isValid} />
       </FieldGroup>
     </>
@@ -502,7 +503,7 @@ function Step5({
         subtitle={
           <>
             ¿Cuántos espacios de guarda tenés en tu{' '}
-            <span style={{ color: '#669E9D' }}>guardería</span>?
+            <span style={{ color: 'var(--ink-muted)' }}>guardería</span>?
           </>
         }
       />
@@ -578,7 +579,8 @@ function Step6({
         title="Últimos ajustes"
         subtitle={
           <>
-            Configurá las <span style={{ color: '#669E9D' }}>funcionalidades</span> que necesitás
+            Configurá las <span style={{ color: 'var(--ink-muted)' }}>funcionalidades</span> que
+            necesitás
           </>
         }
       />
@@ -586,22 +588,20 @@ function Step6({
         {features.map((f) => (
           <div
             key={f.key}
-            className="flex items-center justify-between rounded-2xl border border-gray-200 px-4 py-4"
+            className="rounded-card shadow-marea flex items-center justify-between px-4 py-4"
           >
             <div>
-              <p className="text-sm font-bold" style={{ color: '#175861' }}>
+              <p className="text-sm font-bold" style={{ color: 'var(--primary)' }}>
                 {f.label}
               </p>
-              <p className="text-xs" style={{ color: '#669E9D' }}>
-                {f.desc}
-              </p>
+              <p className="text-ink-muted text-xs">{f.desc}</p>
             </div>
             <Switch
               checked={data[f.key] as boolean}
               onCheckedChange={(v) => onToggle(f.key, v)}
               style={
                 (data[f.key] as boolean)
-                  ? ({ '--switch-bg': '#175861' } as React.CSSProperties)
+                  ? ({ '--switch-bg': 'var(--primary)' } as React.CSSProperties)
                   : undefined
               }
             />
@@ -634,8 +634,8 @@ function Step7({
         title="Elegí tu plan de NauticApp"
         subtitle={
           <>
-            Seleccioná el plan que mejor se adapte a <span style={{ color: '#669E9D' }}>tu</span>{' '}
-            guardería
+            Seleccioná el plan que mejor se adapte a{' '}
+            <span style={{ color: 'var(--ink-muted)' }}>tu</span> guardería
           </>
         }
       />
@@ -647,12 +647,12 @@ function Step7({
           return (
             <div
               key={p}
-              className="flex flex-col overflow-hidden rounded-2xl border border-gray-200 transition"
-              style={selected ? { boxShadow: '0 0 0 2px #175861' } : undefined}
+              className="rounded-card shadow-marea flex flex-col overflow-hidden transition"
+              style={selected ? { boxShadow: '0 0 0 2px var(--primary)' } : undefined}
             >
               <div
                 className="px-4 py-4 text-center"
-                style={{ background: selected ? '#175861' : '#9CA3AF' }}
+                style={{ background: selected ? 'var(--primary)' : 'var(--ink-muted)' }}
               >
                 <p className="text-sm font-bold text-white">{info.label}</p>
                 <p className="mt-1 text-xs text-white/80">{info.precio}</p>
@@ -663,11 +663,11 @@ function Step7({
                     <li key={feat.text} className="flex items-start gap-1.5">
                       <Check
                         className="mt-0.5 h-3.5 w-3.5 shrink-0"
-                        style={{ color: selected ? '#669E9D' : '#9CA3AF' }}
+                        style={{ color: selected ? 'var(--sea)' : 'var(--ink-muted)' }}
                       />
                       <span
                         className={`text-xs ${feat.bold ? 'font-semibold' : ''}`}
-                        style={{ color: selected ? '#175861' : '#9CA3AF' }}
+                        style={{ color: selected ? 'var(--primary)' : 'var(--ink-muted)' }}
                       >
                         {feat.text}
                       </span>
@@ -677,8 +677,8 @@ function Step7({
                 <button
                   type="button"
                   onClick={() => onSelect(p)}
-                  className="w-full rounded-[10px] py-2.5 text-xs font-semibold text-white transition hover:opacity-90"
-                  style={{ background: selected ? '#175861' : '#9CA3AF' }}
+                  className="w-full rounded-full py-2.5 text-xs font-semibold text-white transition hover:opacity-90"
+                  style={{ background: selected ? 'var(--primary)' : 'var(--ink-muted)' }}
                 >
                   Seleccionar Plan
                 </button>
@@ -690,7 +690,7 @@ function Step7({
       <button
         type="button"
         onClick={onBack}
-        className="w-full rounded-[10px] border border-[#d1d5dc] bg-white py-3 text-sm font-medium text-[#364153] hover:bg-gray-50"
+        className="border-line-strong text-nav-ink hover:bg-teal-wash w-full rounded-full border bg-white py-3 text-sm font-medium"
       >
         Atrás
       </button>
@@ -717,22 +717,22 @@ function Step8({
         subtitle={
           <>
             Completá los datos para finalizar tu{' '}
-            <span style={{ color: '#669E9D' }}>suscripción</span>
+            <span style={{ color: 'var(--ink-muted)' }}>suscripción</span>
           </>
         }
       />
       <div className="mb-6">
-        <p className="mb-3 font-semibold" style={{ color: '#175861' }}>
+        <p className="mb-3 font-semibold" style={{ color: 'var(--primary)' }}>
           Resumen del plan
         </p>
         <div
-          className="flex items-center justify-between rounded-[10px] px-4 py-3"
-          style={{ background: '#FEF3E8' }}
+          className="flex items-center justify-between rounded-[14px] px-4 py-3"
+          style={{ background: 'var(--warning-bg)' }}
         >
-          <span className="text-sm" style={{ color: '#669E9D' }}>
+          <span className="text-sm" style={{ color: 'var(--ink-muted)' }}>
             {info.label}
           </span>
-          <span className="font-semibold" style={{ color: '#175861' }}>
+          <span className="font-semibold" style={{ color: 'var(--primary)' }}>
             {info.precio}
           </span>
         </div>
@@ -789,7 +789,7 @@ function Step9({ onNext, onBack }: { onNext: () => void; onBack: () => void }) {
       />
       <div
         ref={contenedor}
-        className="mb-6 rounded-2xl border border-gray-200"
+        className="rounded-card shadow-marea mb-6"
         style={{ minWidth: '320px', height: '700px' }}
       />
       <Script
@@ -809,27 +809,31 @@ function Step11Welcome() {
       <Image src="/logo-nauticapp.png" alt="NauticApp" width={155} height={54} />
       <div
         className="mt-2 flex h-16 w-16 items-center justify-center rounded-full"
-        style={{ background: '#E6F9F0' }}
+        style={{ background: 'var(--success-bg)' }}
       >
-        <Check className="h-8 w-8" style={{ color: '#1B9A5A' }} />
+        <Check className="h-8 w-8" style={{ color: 'var(--success)' }} />
       </div>
-      <h1 className="text-2xl font-bold" style={{ color: '#175861' }}>
+      <h1 className="text-2xl font-bold" style={{ color: 'var(--primary)' }}>
         ¡Bienvenido a NauticApp!
       </h1>
-      <p className="text-sm" style={{ color: '#101828' }}>
+      <p className="text-sm" style={{ color: 'var(--ink)' }}>
         Tu cuenta está lista. Es momento de comenzar a gestionar tu guardería náutica.
       </p>
       <button
         type="button"
         onClick={() => router.push('/dashboard')}
-        className="mt-2 flex items-center gap-2 rounded-[10px] px-8 py-3 text-sm font-semibold text-white transition hover:opacity-90"
-        style={{ background: '#175861' }}
+        className="mt-2 flex items-center gap-2 rounded-full px-8 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+        style={{ background: 'var(--primary)' }}
       >
         Ir al Dashboard <ChevronRight className="h-4 w-4" />
       </button>
       <p className="mt-2 text-xs text-gray-400">
         ¿Necesitás ayuda? Contactanos en{' '}
-        <a href="mailto:soporte@nauticapp.club" style={{ color: '#669E9D' }} className="underline">
+        <a
+          href="mailto:soporte@nauticapp.club"
+          style={{ color: 'var(--ink-muted)' }}
+          className="underline"
+        >
           soporte@nauticapp.club
         </a>
       </p>

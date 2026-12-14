@@ -57,21 +57,21 @@ export type PublicacionClub = {
 };
 
 const CATEGORIA_LABELS: Record<string, { label: string; cls: string }> = {
-  informacion: { label: 'Información', cls: 'bg-[#ECFDF3] text-[#027A48]' },
-  anuncio: { label: 'Anuncio', cls: 'bg-blue-50 text-blue-700' },
-  evento: { label: 'Evento', cls: 'bg-purple-50 text-purple-700' },
-  mantenimiento: { label: 'Mantenimiento', cls: 'bg-orange-50 text-orange-700' },
-  alerta: { label: 'Alerta', cls: 'bg-red-50 text-red-700' },
+  informacion: { label: 'Información', cls: 'bg-success-bg text-success' },
+  anuncio: { label: 'Anuncio', cls: 'bg-teal-tint text-primary' },
+  evento: { label: 'Evento', cls: 'bg-teal-wash text-deep' },
+  mantenimiento: { label: 'Mantenimiento', cls: 'bg-warning-bg text-warning' },
+  alerta: { label: 'Alerta', cls: 'bg-danger-bg text-danger' },
 };
 
 const TIPO_COM_LABELS: Record<string, { label: string; cls: string }> = {
-  socios: { label: 'Socios', cls: 'bg-purple-50 text-purple-700' },
-  publica: { label: 'Pública', cls: 'bg-sky-50 text-sky-700' },
+  socios: { label: 'Socios', cls: 'bg-teal-wash text-deep' },
+  publica: { label: 'Pública', cls: 'bg-teal-tint text-primary' },
 };
 
 const TIPO_PUB_LABELS: Record<string, { label: string; cls: string }> = {
-  amarra: { label: 'Amarra', cls: 'bg-blue-50 text-blue-700' },
-  cama: { label: 'Cama', cls: 'bg-amber-50 text-amber-700' },
+  amarra: { label: 'Amarra', cls: 'bg-teal-tint text-primary' },
+  cama: { label: 'Cama', cls: 'bg-warning-bg text-warning' },
 };
 
 const SERVICIO_LABELS: Record<string, string> = {
@@ -89,7 +89,7 @@ const SERVICIO_LABELS: Record<string, string> = {
 };
 
 const inputCls =
-  'h-11 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm text-[#101828] focus:border-[#175861] focus:outline-none focus:ring-1 focus:ring-[#175861]';
+  'h-11 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 type Tab = ModeracionTab;
 type DetailModal =
@@ -164,7 +164,7 @@ export function ModeracionClient({
   return (
     <div className="space-y-5">
       {/* Tabs */}
-      <div className="flex w-fit gap-1 rounded-[10px] border border-gray-200 bg-gray-50 p-1">
+      <div className="border-line-soft bg-foam flex w-fit gap-1 rounded-[14px] border p-1">
         {(
           [
             {
@@ -185,15 +185,17 @@ export function ModeracionClient({
             key={id}
             type="button"
             onClick={() => onTabChange(id)}
-            className={`flex items-center gap-2 rounded-[8px] px-4 py-2 text-sm font-medium transition-colors ${
-              tab === id ? 'bg-white text-[#101828] shadow-sm' : 'text-gray-500 hover:text-gray-700'
+            className={`flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-colors ${
+              tab === id
+                ? 'border-deep bg-deep text-white'
+                : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
             }`}
           >
             <Icon className="h-4 w-4" />
             {label}
             <span
               className={`rounded-full px-1.5 py-0.5 text-xs font-semibold ${
-                tab === id ? 'bg-[#E8F0F1] text-[#175861]' : 'bg-gray-200 text-gray-500'
+                tab === id ? 'bg-white/20 text-white' : 'bg-teal-tint text-primary'
               }`}
             >
               {count}
@@ -231,7 +233,7 @@ export function ModeracionClient({
             setClubFiltro('');
           }}
           title="Limpiar filtros"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-gray-200 text-gray-500 hover:bg-gray-50"
+          className="border-line-soft hover:bg-teal-wash flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border text-gray-500"
         >
           <FilterX className="h-4 w-4" />
         </button>
@@ -240,7 +242,7 @@ export function ModeracionClient({
       {/* Lista */}
       {tab === 'comunicaciones' &&
         (filteredCom.length === 0 ? (
-          <div className="rounded-2xl border border-gray-200 bg-white">
+          <div className="rounded-card shadow-marea bg-white">
             <EmptyState
               icon={<MessageSquare className="h-7 w-7 opacity-40" />}
               text={
@@ -263,7 +265,7 @@ export function ModeracionClient({
 
       {tab === 'publicaciones' &&
         (filteredPub.length === 0 ? (
-          <div className="rounded-2xl border border-gray-200 bg-white">
+          <div className="rounded-card shadow-marea bg-white">
             <EmptyState
               icon={<Newspaper className="h-7 w-7 opacity-40" />}
               text={
@@ -314,12 +316,12 @@ function Thumbnails({ urls }: { urls: string[] }) {
       {visible.map((url, i) => (
         <div
           key={url}
-          className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[8px] bg-gray-100"
+          className="bg-foam relative h-14 w-14 shrink-0 overflow-hidden rounded-[12px]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={url} alt="" className="h-full w-full object-cover" />
           {i === visible.length - 1 && extra > 0 && (
-            <div className="absolute inset-0 flex items-center justify-center bg-black/50 text-xs font-bold text-white">
+            <div className="bg-deep/45 absolute inset-0 flex items-center justify-center text-xs font-bold text-white">
               +{extra}
             </div>
           )}
@@ -358,38 +360,36 @@ function ComunicacionCard({
   };
 
   return (
-    <article className="rounded-2xl border border-gray-200 bg-white p-5">
+    <article className="rounded-card shadow-marea bg-white p-5">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           <div className="mb-2">
-            <span className="inline-block rounded-md bg-[#E8F0F1] px-2 py-0.5 text-xs font-semibold text-[#175861]">
+            <span className="bg-teal-tint text-primary inline-block rounded-full px-2 py-0.5 text-xs font-semibold">
               {c.guarderiaName}
             </span>
           </div>
-          <h3 className="text-base font-bold" style={{ color: '#101828' }}>
-            {c.titulo}
-          </h3>
+          <h3 className="text-deep text-base font-bold">{c.titulo}</h3>
           {c.texto && <p className="mt-1 line-clamp-2 text-sm text-gray-600">{c.texto}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
             {categoria && (
               <span
-                className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${categoria.cls}`}
+                className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${categoria.cls}`}
               >
                 {categoria.label}
               </span>
             )}
             <span
-              className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${tipo.cls}`}
+              className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${tipo.cls}`}
             >
               {tipo.label}
             </span>
             {!c.publicar && (
-              <span className="inline-block rounded-md bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-500">
+              <span className="bg-foam text-ink-muted inline-block rounded-full px-2 py-0.5 text-xs font-semibold">
                 Borrador
               </span>
             )}
             {c.imagenUrls.length > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-500">
+              <span className="bg-foam text-ink-muted inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold">
                 <ImageIcon className="h-3 w-3" />
                 {c.imagenUrls.length}
               </span>
@@ -403,15 +403,13 @@ function ComunicacionCard({
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-3">
-        <p className="text-xs" style={{ color: '#669E9D' }}>
-          Por: {c.autorNombre ?? '—'}
-        </p>
+      <div className="border-line-faint mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-3">
+        <p className="text-ink-muted text-xs">Por: {c.autorNombre ?? '—'}</p>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onView}
-            className="flex items-center gap-1.5 rounded-[8px] border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-600 hover:bg-gray-50"
+            className="border-line-soft hover:bg-teal-wash flex items-center gap-1.5 rounded-[12px] border px-3 py-1.5 text-xs font-semibold text-gray-600"
           >
             <Eye className="h-3.5 w-3.5" />
             Ver
@@ -441,7 +439,7 @@ function PublicacionCard({
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [pending, startTransition] = useTransition();
 
-  const tipo = TIPO_PUB_LABELS[p.tipo] ?? { label: p.tipo, cls: 'bg-gray-100 text-gray-600' };
+  const tipo = TIPO_PUB_LABELS[p.tipo] ?? { label: p.tipo, cls: 'bg-foam text-mark-slate' };
 
   const handleDelete = () => {
     startTransition(async () => {
@@ -464,31 +462,29 @@ function PublicacionCard({
       : null;
 
   return (
-    <article className="rounded-2xl border border-gray-200 bg-white p-5">
+    <article className="rounded-card shadow-marea bg-white p-5">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           <div className="mb-2">
-            <span className="inline-block rounded-md bg-[#E8F0F1] px-2 py-0.5 text-xs font-semibold text-[#175861]">
+            <span className="bg-teal-tint text-primary inline-block rounded-full px-2 py-0.5 text-xs font-semibold">
               {p.guarderiaName}
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${tipo.cls}`}
+              className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${tipo.cls}`}
             >
               {tipo.label}
             </span>
             <span
-              className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${
-                p.estado === 'publicada'
-                  ? 'bg-[#ECFDF3] text-[#027A48]'
-                  : 'bg-gray-100 text-gray-500'
+              className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${
+                p.estado === 'publicada' ? 'bg-success-bg text-success' : 'bg-foam text-mark-slate'
               }`}
             >
               {p.estado === 'publicada' ? 'Publicada' : 'Borrador'}
             </span>
             {p.imagenUrls.length > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-500">
+              <span className="bg-foam text-ink-muted inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold">
                 <ImageIcon className="h-3 w-3" />
                 {p.imagenUrls.length}
               </span>
@@ -509,8 +505,8 @@ function PublicacionCard({
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-3">
-        <p className="text-xs" style={{ color: '#669E9D' }}>
+      <div className="border-line-faint mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-3">
+        <p className="text-ink-muted text-xs">
           <Users className="mr-0.5 inline h-3 w-3" />
           {p.autorNombre ?? '—'}
         </p>
@@ -518,7 +514,7 @@ function PublicacionCard({
           <button
             type="button"
             onClick={onView}
-            className="flex items-center gap-1.5 rounded-[8px] border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-600 hover:bg-gray-50"
+            className="border-line-soft hover:bg-teal-wash flex items-center gap-1.5 rounded-[12px] border px-3 py-1.5 text-xs font-semibold text-gray-600"
           >
             <Eye className="h-3.5 w-3.5" />
             Ver
@@ -552,25 +548,25 @@ function ModalShell({
   footer: React.ReactNode;
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-4 py-8">
-      <div className="w-full max-w-2xl rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 py-8">
+      <div className="rounded-modal w-full max-w-2xl bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
+            <h2 className="text-lg font-bold" style={{ color: 'var(--ink)' }}>
               {title}
             </h2>
             {subtitle && <p className="mt-0.5 text-sm text-gray-500">{subtitle}</p>}
           </div>
           <button
             onClick={onClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
         <div className="space-y-5 p-6">{children}</div>
-        <div className="flex items-center justify-between border-t border-gray-200 p-6">
+        <div className="border-line-soft flex items-center justify-between border-t p-6">
           {footer}
         </div>
       </div>
@@ -586,7 +582,7 @@ function ImageGrid({ urls }: { urls: string[] }) {
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {urls.map((url) => (
           <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="block">
-            <div className="aspect-video overflow-hidden rounded-[8px] bg-gray-100">
+            <div className="bg-foam aspect-video overflow-hidden rounded-[12px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={url}
@@ -651,17 +647,17 @@ function ComunicacionDetailModal({
       <div className="flex flex-wrap gap-2">
         {categoria && (
           <span
-            className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${categoria.cls}`}
+            className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${categoria.cls}`}
           >
             {categoria.label}
           </span>
         )}
-        <span className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${tipo.cls}`}>
+        <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${tipo.cls}`}>
           {tipo.label}
         </span>
         <span
-          className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${
-            c.publicar ? 'bg-[#ECFDF3] text-[#027A48]' : 'bg-gray-100 text-gray-500'
+          className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${
+            c.publicar ? 'bg-success-bg text-success' : 'bg-foam text-mark-slate'
           }`}
         >
           {c.publicar ? 'Publicada' : 'Borrador'}
@@ -700,7 +696,7 @@ function PublicacionDetailModal({
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [pending, startTransition] = useTransition();
 
-  const tipo = TIPO_PUB_LABELS[p.tipo] ?? { label: p.tipo, cls: 'bg-gray-100 text-gray-600' };
+  const tipo = TIPO_PUB_LABELS[p.tipo] ?? { label: p.tipo, cls: 'bg-foam text-mark-slate' };
 
   const handleDelete = () => {
     startTransition(async () => {
@@ -734,12 +730,12 @@ function PublicacionDetailModal({
     >
       {/* Badges */}
       <div className="flex flex-wrap gap-2">
-        <span className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${tipo.cls}`}>
+        <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${tipo.cls}`}>
           {tipo.label}
         </span>
         <span
-          className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${
-            p.estado === 'publicada' ? 'bg-[#ECFDF3] text-[#027A48]' : 'bg-gray-100 text-gray-500'
+          className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${
+            p.estado === 'publicada' ? 'bg-success-bg text-success' : 'bg-foam text-mark-slate'
           }`}
         >
           {p.estado === 'publicada' ? 'Publicada' : 'Borrador'}
@@ -766,7 +762,7 @@ function PublicacionDetailModal({
             {p.servicios.map((s) => (
               <span
                 key={s}
-                className="rounded-md bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600"
+                className="bg-foam text-ink-muted rounded-full px-2 py-0.5 text-xs font-medium"
               >
                 {SERVICIO_LABELS[s] ?? s}
               </span>
@@ -789,9 +785,9 @@ function PublicacionDetailModal({
 
 function DetailField({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-[8px] bg-gray-50 p-3">
+    <div className="bg-foam rounded-[12px] p-3">
       <p className="text-xs text-gray-500">{label}</p>
-      <p className="mt-0.5 text-sm font-semibold text-[#101828]">{value}</p>
+      <p className="text-ink mt-0.5 text-sm font-semibold">{value}</p>
     </div>
   );
 }
@@ -817,7 +813,7 @@ function DeleteInline({
         type="button"
         onClick={onRequest}
         disabled={pending}
-        className="flex items-center gap-1.5 rounded-[8px] border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
+        className="flex items-center gap-1.5 rounded-full border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
       >
         <Trash2 className="h-3.5 w-3.5" />
         Eliminar
@@ -832,7 +828,7 @@ function DeleteInline({
         type="button"
         onClick={onConfirm}
         disabled={pending}
-        className="rounded-[8px] bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+        className="bg-danger hover:bg-danger/90 rounded-[12px] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
       >
         {pending ? 'Eliminando…' : 'Sí'}
       </button>
@@ -840,7 +836,7 @@ function DeleteInline({
         type="button"
         onClick={onCancel}
         disabled={pending}
-        className="rounded-[8px] border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-600 hover:bg-gray-50 disabled:opacity-60"
+        className="border-line-soft hover:bg-teal-wash rounded-[12px] border px-3 py-1.5 text-xs font-semibold text-gray-600 disabled:opacity-60"
       >
         No
       </button>

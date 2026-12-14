@@ -151,7 +151,7 @@ const GRUPO_ORDER: TipoTarifa[] = [
 ];
 
 const inputCls =
-  'h-11 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm text-[#101828] focus:border-[#175861] focus:outline-none focus:ring-1 focus:ring-[#175861]';
+  'h-11 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 function formatARS(n: number): string {
   return n.toLocaleString('es-AR', {
@@ -256,14 +256,14 @@ export function TarifarioClient({
           <button
             type="button"
             onClick={() => setAjusteOpen(true)}
-            className="flex items-center justify-center gap-2 rounded-[10px] border border-[#175861] px-4 py-2.5 text-sm font-semibold text-[#175861] transition-colors hover:bg-[#f0f7f7]"
+            className="border-primary text-primary hover:bg-teal-wash flex items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors"
           >
             Ajuste masivo
           </button>
           <button
             type="button"
             onClick={() => setModal({ mode: 'create' })}
-            className="flex items-center justify-center gap-2 rounded-[10px] bg-[#175861] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249]"
+            className="bg-primary hover:bg-primary-hover flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition-colors"
           >
             <Plus className="h-4 w-4" />
             Nueva tarifa
@@ -274,7 +274,7 @@ export function TarifarioClient({
       <section className="mb-6">
         <div
           className="mb-3 flex items-center gap-2 text-sm font-semibold"
-          style={{ color: '#175861' }}
+          style={{ color: 'var(--primary)' }}
         >
           <Tag className="h-4 w-4" />
           Filtrar por categoría
@@ -289,8 +289,8 @@ export function TarifarioClient({
                 onClick={() => setFiltro(cat.key)}
                 className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
                   active
-                    ? 'bg-[#175861] font-semibold text-white'
-                    : 'bg-white text-gray-600 hover:bg-gray-100'
+                    ? 'bg-primary font-semibold text-white'
+                    : 'hover:bg-teal-wash bg-white text-gray-600'
                 }`}
               >
                 {cat.label}
@@ -301,7 +301,7 @@ export function TarifarioClient({
       </section>
 
       {grupos.length === 0 ? (
-        <div className="rounded-2xl border border-gray-200 bg-white">
+        <div className="rounded-card shadow-marea bg-white">
           <EmptyState
             icon={<Tag className="h-7 w-7 opacity-40" />}
             text={
@@ -316,9 +316,9 @@ export function TarifarioClient({
           <section key={tipo} className="mb-8">
             <h3
               className="mb-3 flex items-center gap-2 text-base font-bold"
-              style={{ color: '#101828' }}
+              style={{ color: 'var(--ink)' }}
             >
-              <Tag className="h-4 w-4" style={{ color: '#669E9D' }} />
+              <Tag className="text-primary h-4 w-4" />
               {TIPO_LABELS[tipo]}
             </h3>
             <TablaTarifas
@@ -357,9 +357,9 @@ export function TarifarioClient({
       )}
 
       {pausarConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
-            <p className="mb-1 text-base font-bold" style={{ color: '#101828' }}>
+        <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="rounded-modal w-full max-w-sm bg-white p-6 shadow-xl">
+            <p className="mb-1 text-base font-bold" style={{ color: 'var(--ink)' }}>
               Pausar &quot;{pausarConfirm.tarifa.nombre}&quot;
             </p>
             {pausarConfirm.socios.length === 0 ? (
@@ -374,7 +374,7 @@ export function TarifarioClient({
                   {pausarConfirm.socios.length === 1 ? '' : 'n'} este servicio contratado hoy. No se
                   ven afectados: siguen facturándose igual.
                 </p>
-                <ul className="mb-5 max-h-40 space-y-1 overflow-y-auto rounded-xl border border-gray-100 bg-gray-50 p-3 text-sm text-gray-700">
+                <ul className="border-line-faint bg-foam mb-5 max-h-40 space-y-1 overflow-y-auto rounded-xl border p-3 text-sm text-gray-700">
                   {pausarConfirm.socios.map((s) => (
                     <li key={s.id}>
                       {[s.nombre, s.apellido].filter(Boolean).join(' ').trim() || 'Sin nombre'}
@@ -390,15 +390,15 @@ export function TarifarioClient({
               <button
                 onClick={() => setPausarConfirm(null)}
                 disabled={pausando}
-                className="flex-1 rounded-[10px] border border-gray-200 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-50 disabled:opacity-40"
+                className="border-line-strong hover:bg-teal-wash flex-1 rounded-full border py-2.5 text-sm font-medium text-gray-600 transition disabled:opacity-40"
               >
                 Cancelar
               </button>
               <button
                 onClick={confirmarPausar}
                 disabled={pausando}
-                className="flex-1 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-40"
-                style={{ background: '#175861' }}
+                className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-40"
+                style={{ background: 'var(--primary)' }}
               >
                 {pausando ? 'Pausando...' : 'Pausar'}
               </button>
@@ -428,7 +428,7 @@ function TablaTarifas({
   accionDisabled: boolean;
 }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
+    <div className="rounded-card shadow-marea overflow-hidden bg-white">
       <div className="scroll-x-hint overflow-x-auto">
         <table className="w-full min-w-[560px] table-fixed text-sm">
           {/* Anchos fijos para que las 3 tablas (Cuota, Servicios, Espacios) queden alineadas verticalmente. */}
@@ -440,7 +440,7 @@ function TablaTarifas({
             <col className="w-[12%]" />
           </colgroup>
           <thead>
-            <tr className="border-b border-gray-200 text-left text-xs text-gray-500">
+            <tr className="border-line-soft border-b text-left text-xs text-gray-500">
               <th className="px-5 py-3 font-semibold">Concepto</th>
               <th className="px-5 py-3 font-semibold">Vigencia</th>
               <th className="px-5 py-3 font-semibold">Precio actual</th>
@@ -450,15 +450,15 @@ function TablaTarifas({
           </thead>
           <tbody>
             {items.map((t) => (
-              <tr key={t.id} className="border-b border-gray-100 last:border-b-0">
-                <td className="px-5 py-3" style={{ color: '#101828' }}>
+              <tr key={t.id} className="border-line-faint border-b last:border-b-0">
+                <td className="px-5 py-3" style={{ color: 'var(--ink)' }}>
                   <div className="flex flex-wrap items-center gap-2">
                     <span>{t.nombre}</span>
                     <span
                       className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                         t.tipoCobro === 'fijo'
-                          ? 'bg-[#EFF8F7] text-[#175861]'
-                          : 'bg-[#FFF4E6] text-[#B45309]'
+                          ? 'bg-teal-wash text-primary'
+                          : 'bg-warning-bg text-warning'
                       }`}
                     >
                       {t.tipoCobro === 'fijo'
@@ -472,7 +472,7 @@ function TablaTarifas({
                 <td className="px-5 py-3 text-xs text-gray-500">
                   {formatDate(t.vigenciaDesde)} – {formatDate(t.vigenciaHasta)}
                 </td>
-                <td className="px-5 py-3" style={{ color: '#101828' }}>
+                <td className="px-5 py-3" style={{ color: 'var(--ink)' }}>
                   {/* El precio cargado ES el precio final que paga el socio.
                       La alícuota solo define cuánto de ese monto se discrimina
                       como IVA al emitir el comprobante (ver lib/iva.ts). */}
@@ -487,7 +487,7 @@ function TablaTarifas({
                       <span className="block text-xs text-gray-400">Exento / No gravado</span>
                     ))}
                   {t.ajusteProgramado && (
-                    <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">
+                    <span className="bg-warning-bg text-warning mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium">
                       <Clock className="h-3 w-3" />
                       {formatARS(t.ajusteProgramado.precioNuevo)} desde{' '}
                       {formatDate(t.ajusteProgramado.fechaAplicacion)}
@@ -505,7 +505,7 @@ function TablaTarifas({
                         onClick={() => onReactivar(t)}
                         disabled={accionDisabled}
                         title="Reactivar tarifa"
-                        className="rounded-[8px] p-1.5 text-[#027A48] hover:bg-green-50 disabled:opacity-40"
+                        className="text-success rounded-[12px] p-1.5 hover:bg-green-50 disabled:opacity-40"
                       >
                         <Play className="h-4 w-4" />
                       </button>
@@ -515,7 +515,7 @@ function TablaTarifas({
                         onClick={() => onPausar(t)}
                         disabled={accionDisabled}
                         title="Pausar tarifa"
-                        className="rounded-[8px] p-1.5 text-[#669E9D] hover:bg-gray-100 disabled:opacity-40"
+                        className="text-sea hover:bg-teal-wash rounded-[12px] p-1.5 disabled:opacity-40"
                       >
                         <Pause className="h-4 w-4" />
                       </button>
@@ -524,7 +524,7 @@ function TablaTarifas({
                       type="button"
                       onClick={() => onEdit(t)}
                       title="Editar tarifa"
-                      className="rounded-[8px] p-1.5 text-[#669E9D] hover:bg-gray-100"
+                      className="text-sea hover:bg-teal-wash rounded-[12px] p-1.5"
                     >
                       <Edit3 className="h-4 w-4" />
                     </button>
@@ -545,12 +545,12 @@ function EstadoBadge({ estado, vigenciaHasta }: { estado: EstadoTarifa; vigencia
 
   const cls =
     estado === 'pausado'
-      ? 'bg-blue-50 text-blue-700'
+      ? 'bg-teal-tint text-primary'
       : vencida
-        ? 'bg-amber-50 text-amber-700'
+        ? 'bg-warning-bg text-warning'
         : estado === 'activo'
-          ? 'bg-[#ECFDF3] text-[#027A48]'
-          : 'bg-gray-100 text-gray-500';
+          ? 'bg-success-bg text-success'
+          : 'bg-foam text-mark-slate';
 
   const label =
     estado === 'pausado'
@@ -717,26 +717,26 @@ function TarifaModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
+            <h2 className="text-deep text-lg font-bold">
               {isEdit ? 'Editar tarifa' : 'Nueva tarifa'}
             </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
+            <p className="text-ink-muted mt-0.5 text-sm">
               {isEdit ? 'Modificá los datos de la tarifa' : 'Completá los datos de la nueva tarifa'}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         <div className="flex-1 space-y-4 overflow-y-auto p-6">
           <div>
@@ -1039,17 +1039,17 @@ function TarifaModal({
             </div>
           </div>
 
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-danger text-sm">{error}</p>}
 
           {isEdit && <HistorialAccordion servicioId={state.tarifa.id} />}
         </div>
 
-        <div className="flex justify-end gap-3 border-t border-gray-200 p-6">
+        <div className="border-line-soft flex justify-end gap-3 border-t p-6">
           <button
             type="button"
             onClick={onClose}
             disabled={pending}
-            className="rounded-[10px] border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#101828] hover:bg-gray-50 disabled:opacity-60"
+            className="border-line-strong text-ink hover:bg-teal-wash rounded-full border bg-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
             Cancelar
           </button>
@@ -1057,7 +1057,7 @@ function TarifaModal({
             type="button"
             onClick={handleSubmit}
             disabled={pending}
-            className="rounded-[10px] bg-[#175861] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f4249] disabled:opacity-60"
+            className="bg-primary hover:bg-primary-hover rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
           >
             {pending ? 'Guardando…' : 'Guardar tarifa'}
           </button>
@@ -1105,23 +1105,23 @@ function HistorialAccordion({ servicioId }: { servicioId: string }) {
   };
 
   return (
-    <div className="rounded-[10px] border border-gray-200 bg-gray-50">
+    <div className="border-line-soft bg-foam rounded-[14px] border">
       <button
         type="button"
         onClick={handleToggle}
-        className="flex w-full items-center justify-between gap-2 px-4 py-3 text-sm font-semibold text-[#101828]"
+        className="text-ink flex w-full items-center justify-between gap-2 px-4 py-3 text-sm font-semibold"
       >
         <span className="flex items-center gap-2">
-          <History className="h-4 w-4 text-[#669E9D]" />
+          <History className="text-sea h-4 w-4" />
           Historial de cambios
         </span>
         {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
       </button>
 
       {open && (
-        <div className="border-t border-gray-200 px-4 py-3">
+        <div className="border-line-soft border-t px-4 py-3">
           {loading && <p className="text-xs text-gray-500">Cargando…</p>}
-          {error && <p className="text-xs text-red-600">{error}</p>}
+          {error && <p className="text-danger text-xs">{error}</p>}
           {!loading && !error && entries && entries.length === 0 && (
             <p className="text-xs text-gray-500">Esta tarifa todavía no registró cambios.</p>
           )}
@@ -1135,19 +1135,17 @@ function HistorialAccordion({ servicioId }: { servicioId: string }) {
                 return (
                   <li
                     key={e.id}
-                    className="flex flex-col gap-0.5 rounded-[8px] bg-white px-3 py-2 text-xs"
+                    className="flex flex-col gap-0.5 rounded-[12px] bg-white px-3 py-2 text-xs"
                   >
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <span className="font-semibold text-[#101828]">
+                      <span className="text-ink font-semibold">
                         {ant != null ? formatARS(ant) : '—'}{' '}
                         <span className="text-gray-400">→</span>{' '}
                         {nuevo != null ? formatARS(nuevo) : '—'}
                       </span>
                       {delta != null && (
                         <span
-                          className={`font-semibold ${
-                            delta >= 0 ? 'text-green-700' : 'text-red-600'
-                          }`}
+                          className={`font-semibold ${delta >= 0 ? 'text-success' : 'text-danger'}`}
                         >
                           {delta >= 0 ? '+' : ''}
                           {delta.toFixed(1)}%
@@ -1272,16 +1270,14 @@ function AjusteMasivoModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex w-full max-w-lg flex-col rounded-2xl bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-gray-100 p-6">
-          <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-            Ajuste masivo de tarifas
-          </h2>
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex w-full max-w-lg flex-col bg-white shadow-2xl">
+        <div className="border-line-faint flex items-center justify-between border-b p-6">
+          <h2 className="text-deep text-lg font-bold">Ajuste masivo de tarifas</h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-[8px] p-1.5 text-gray-400 hover:bg-gray-100"
+            className="hover:bg-foam rounded-full p-1.5 text-gray-400"
           >
             <X className="h-4 w-4" />
           </button>
@@ -1369,14 +1365,14 @@ function AjusteMasivoModal({
             />
           </div>
 
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-danger text-sm">{error}</p>}
         </div>
 
-        <div className="flex justify-end gap-3 border-t border-gray-200 p-6">
+        <div className="border-line-soft flex justify-end gap-3 border-t p-6">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-[10px] border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#101828] hover:bg-gray-50"
+            className="border-line-strong text-ink hover:bg-teal-wash rounded-full border bg-white px-5 py-2.5 text-sm font-semibold"
           >
             Cancelar
           </button>
@@ -1384,7 +1380,7 @@ function AjusteMasivoModal({
             type="button"
             onClick={handleAplicar}
             disabled={!valido || totalTarifas === 0 || pending}
-            className="rounded-[10px] bg-[#175861] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f4249] disabled:cursor-not-allowed disabled:opacity-60"
+            className="bg-primary hover:bg-primary-hover rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
           >
             Aplicar
           </button>
@@ -1392,12 +1388,10 @@ function AjusteMasivoModal({
       </div>
 
       {confirmOpen && tipo && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4">
-          <div className="flex w-full max-w-md flex-col rounded-2xl bg-white shadow-2xl">
+        <div className="bg-deep/45 fixed inset-0 z-[60] flex items-center justify-center p-4">
+          <div className="rounded-modal flex w-full max-w-md flex-col bg-white shadow-2xl">
             <div className="p-6">
-              <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-                Confirmar ajuste masivo
-              </h2>
+              <h2 className="text-deep text-lg font-bold">Confirmar ajuste masivo</h2>
               <p className="mt-2 text-sm text-gray-600">
                 Se va a aplicar <strong>{previewTexto}</strong> a{' '}
                 <strong>
@@ -1418,12 +1412,12 @@ function AjusteMasivoModal({
                 )}
               </p>
             </div>
-            <div className="flex justify-end gap-3 border-t border-gray-200 p-6">
+            <div className="border-line-soft flex justify-end gap-3 border-t p-6">
               <button
                 type="button"
                 onClick={() => setConfirmOpen(false)}
                 disabled={pending}
-                className="rounded-[10px] border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#101828] hover:bg-gray-50 disabled:opacity-60"
+                className="border-line-strong text-ink hover:bg-teal-wash rounded-full border bg-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
               >
                 Cancelar
               </button>
@@ -1431,7 +1425,7 @@ function AjusteMasivoModal({
                 type="button"
                 onClick={handleConfirm}
                 disabled={pending}
-                className="rounded-[10px] bg-[#175861] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f4249] disabled:opacity-60"
+                className="bg-primary hover:bg-primary-hover rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
               >
                 {pending ? 'Aplicando…' : 'Confirmar'}
               </button>

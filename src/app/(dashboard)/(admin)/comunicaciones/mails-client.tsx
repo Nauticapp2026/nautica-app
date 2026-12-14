@@ -26,7 +26,7 @@ export type EnvioMail = {
 };
 
 const inputCls =
-  'h-11 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm text-[#101828] focus:border-[#175861] focus:ring-1 focus:ring-[#175861] focus:outline-none';
+  'h-11 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none';
 
 /**
  * Mails masivos a los socios de un área de espacios.
@@ -123,8 +123,8 @@ export function MailsClient({ areas, envios }: { areas: AreaOption[]; envios: En
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-gray-200 bg-white p-5">
-        <h2 className="text-base font-bold text-[#101828]">Nuevo mail</h2>
+      <div className="rounded-card shadow-marea bg-white p-5">
+        <h2 className="text-ink text-base font-bold">Nuevo mail</h2>
         <p className="mt-0.5 text-sm text-gray-500">
           Le llega a los socios que tienen un espacio en las áreas que elijas. Un socio con espacios
           en varias áreas recibe un solo mail.
@@ -142,15 +142,15 @@ export function MailsClient({ areas, envios }: { areas: AreaOption[]; envios: En
                 {areas.map((a) => (
                   <label
                     key={a.id}
-                    className={`flex cursor-pointer items-center gap-2 rounded-[10px] border px-3 py-2.5 text-sm transition ${
+                    className={`flex cursor-pointer items-center gap-2 rounded-[14px] border px-3 py-2.5 text-sm transition ${
                       seleccionadas.has(a.id)
-                        ? 'border-[#175861] bg-[#D9EBE9] text-[#175861]'
-                        : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
+                        ? 'border-primary bg-teal-tint text-primary'
+                        : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
                     }`}
                   >
                     <input
                       type="checkbox"
-                      className="h-4 w-4 accent-[#175861]"
+                      className="accent-primary h-4 w-4"
                       checked={seleccionadas.has(a.id)}
                       onChange={() => toggleArea(a.id)}
                     />
@@ -163,7 +163,7 @@ export function MailsClient({ areas, envios }: { areas: AreaOption[]; envios: En
           </div>
 
           {areaIds.length > 0 && (
-            <div className="flex items-center gap-2 rounded-[10px] border border-[#C2DCDA] bg-[#D9EBE9] px-3 py-2.5 text-sm text-[#175861]">
+            <div className="border-teal-tint bg-teal-tint text-primary flex items-center gap-2 rounded-[14px] border px-3 py-2.5 text-sm">
               <Users className="h-4 w-4 shrink-0" />
               {contando ? (
                 <span>Calculando destinatarios…</span>
@@ -211,7 +211,7 @@ export function MailsClient({ areas, envios }: { areas: AreaOption[]; envios: En
               type="button"
               onClick={handleEnviar}
               disabled={!puedeEnviar}
-              className="flex items-center gap-2 rounded-[10px] bg-[#175861] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249] disabled:opacity-60"
+              className="bg-primary hover:bg-primary-hover flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white transition-colors disabled:opacity-60"
             >
               <Send className="h-4 w-4" />
               {enviando ? 'Enviando…' : 'Enviar'}
@@ -221,9 +221,9 @@ export function MailsClient({ areas, envios }: { areas: AreaOption[]; envios: En
       </div>
 
       <div>
-        <h2 className="mb-3 text-base font-bold text-[#101828]">Enviados</h2>
+        <h2 className="text-ink mb-3 text-base font-bold">Enviados</h2>
         {envios.length === 0 ? (
-          <div className="rounded-2xl border border-gray-200 bg-white">
+          <div className="rounded-card shadow-marea bg-white">
             <EmptyState
               icon={<Mail className="h-7 w-7 opacity-40" />}
               text="Todavía no mandaste ningún mail."
@@ -260,25 +260,23 @@ function EnvioCard({ envio }: { envio: EnvioMail }) {
   }
 
   return (
-    <article
-      className={`rounded-2xl border border-gray-200 bg-white p-5 ${borrando ? 'opacity-50' : ''}`}
-    >
+    <article className={`rounded-card shadow-marea bg-white p-5 ${borrando ? 'opacity-50' : ''}`}>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
-          <h3 className="text-base font-bold text-[#101828]">{envio.asunto}</h3>
+          <h3 className="text-ink text-base font-bold">{envio.asunto}</h3>
           <p className="mt-1 text-sm whitespace-pre-line text-gray-600">{envio.cuerpo}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {envio.areaNombres.map((n, i) => (
               <span
                 key={`${n}-${i}`}
-                className="inline-flex rounded-md bg-[#D9EBE9] px-2 py-0.5 text-xs font-semibold text-[#175861]"
+                className="bg-teal-tint text-primary inline-flex rounded-full px-2 py-0.5 text-xs font-semibold"
               >
                 {n}
               </span>
             ))}
             <span
-              className={`inline-flex rounded-md px-2 py-0.5 text-xs font-semibold ${
-                parcial ? 'bg-amber-50 text-amber-700' : 'bg-[#ECFDF3] text-[#027A48]'
+              className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${
+                parcial ? 'bg-warning-bg text-warning' : 'bg-success-bg text-success'
               }`}
             >
               {parcial
@@ -291,15 +289,13 @@ function EnvioCard({ envio }: { envio: EnvioMail }) {
           {formatArgentinaDateTime(envio.createdAt)}
         </span>
       </div>
-      <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-3">
-        <p className="text-xs" style={{ color: '#669E9D' }}>
-          Por: {envio.autor ?? '—'}
-        </p>
+      <div className="border-line-faint mt-4 flex items-center justify-between border-t pt-3">
+        <p className="text-ink-muted text-xs">Por: {envio.autor ?? '—'}</p>
         <button
           type="button"
           onClick={handleBorrar}
           disabled={borrando}
-          className="flex items-center gap-1 rounded-[8px] border border-red-200 bg-white px-2 py-1 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:opacity-50"
+          className="flex items-center gap-1 rounded-[12px] border border-red-200 bg-white px-2 py-1 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:opacity-50"
         >
           <Trash2 className="h-3.5 w-3.5" />
           Borrar

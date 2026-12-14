@@ -87,16 +87,16 @@ export function PersonalClient(props: Props) {
         </button>
       </div>
 
-      <div className="-mx-4 mb-6 overflow-x-auto border-b border-gray-200 md:mx-0">
-        <div className="flex min-w-max px-4 whitespace-nowrap md:px-0">
+      <div className="-mx-4 mb-6 overflow-x-auto md:mx-0">
+        <div className="flex min-w-max gap-1.5 px-4 whitespace-nowrap md:px-0">
           {VISTAS.map((v) => (
             <Link
               key={v.id}
               href={v.id === 'legajos' ? '/personal' : `/personal?vista=${v.id}`}
-              className={`shrink-0 px-4 pb-3 text-sm font-medium transition ${
+              className={`shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition ${
                 props.vista === v.id
-                  ? 'border-b-2 border-[#175861] text-[#175861]'
-                  : 'text-gray-500 hover:text-gray-700'
+                  ? 'border-deep bg-deep text-white'
+                  : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
               }`}
             >
               {v.label}
@@ -170,7 +170,7 @@ function ListaLegajos({ filas }: { filas: FilaLegajo[] }) {
 
   if (filas.length === 0) {
     return (
-      <div className="rounded-2xl border border-gray-200 bg-white">
+      <div className="rounded-card shadow-marea bg-white">
         <EmptyState
           icon={<Contact className="h-6 w-6 text-gray-400" />}
           text="Todavía no hay legajos cargados."
@@ -181,8 +181,8 @@ function ListaLegajos({ filas }: { filas: FilaLegajo[] }) {
   }
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white">
-      <div className="flex flex-col gap-3 border-b border-gray-100 p-4 sm:flex-row sm:items-center">
+    <div className="rounded-card shadow-marea bg-white">
+      <div className="border-line-faint flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center">
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
           <input
@@ -207,7 +207,7 @@ function ListaLegajos({ filas }: { filas: FilaLegajo[] }) {
         <ExportarMenu
           onExportar={exportar}
           disabled={visibles.length === 0}
-          className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-gray-200 bg-white px-4 text-sm font-medium whitespace-nowrap text-gray-700 hover:bg-gray-50"
+          className="border-line-strong text-nav-ink hover:bg-teal-wash inline-flex h-10 items-center gap-1.5 rounded-full border bg-white px-4 text-sm font-medium whitespace-nowrap"
         />
       </div>
 
@@ -219,7 +219,7 @@ function ListaLegajos({ filas }: { filas: FilaLegajo[] }) {
         <div className="scroll-x-hint overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-gray-200 text-left text-xs tracking-wide text-gray-500 uppercase">
+              <tr className="border-line-soft border-b text-left text-xs text-gray-500">
                 <th className="px-4 py-3 font-semibold">Nº</th>
                 <th className="px-4 py-3 font-semibold">Apellido y nombre</th>
                 <th className="px-4 py-3 font-semibold">Documento</th>
@@ -233,12 +233,15 @@ function ListaLegajos({ filas }: { filas: FilaLegajo[] }) {
               {visibles.map((f) => {
                 const est = ESTADOS_EMPLEADO.find((e) => e.value === f.estado);
                 return (
-                  <tr key={f.id} className="border-b border-gray-100 transition hover:bg-gray-50">
+                  <tr
+                    key={f.id}
+                    className="border-line-faint hover:bg-teal-wash border-b transition"
+                  >
                     <td className="px-4 py-3 text-gray-500">{f.numero}</td>
                     <td className="px-4 py-3">
                       <Link
                         href={`/personal/${f.id}`}
-                        className="font-semibold text-[#175861] hover:underline"
+                        className="text-primary font-semibold hover:underline"
                       >
                         {f.apellido}, {f.nombre}
                       </Link>
@@ -253,7 +256,7 @@ function ListaLegajos({ filas }: { filas: FilaLegajo[] }) {
                     <td className="px-4 py-3 text-gray-700">{fechaLegible(f.fechaIngreso)}</td>
                     <td className="px-4 py-3">
                       <span
-                        className={`rounded-full px-2 py-0.5 text-xs font-medium ${est?.clase ?? 'bg-gray-100 text-gray-600'}`}
+                        className={`rounded-full px-2 py-0.5 text-xs font-medium ${est?.clase ?? 'bg-foam text-mark-slate'}`}
                       >
                         {est?.label ?? f.estado}
                       </span>
@@ -262,12 +265,12 @@ function ListaLegajos({ filas }: { filas: FilaLegajo[] }) {
                       {f.estado === 'baja' ? (
                         <span className="text-xs text-gray-400">—</span>
                       ) : f.faltan === 0 ? (
-                        <span className="inline-flex items-center gap-1 text-xs font-medium text-[#175861]">
+                        <span className="text-primary inline-flex items-center gap-1 text-xs font-medium">
                           <CheckCircle2 className="h-3.5 w-3.5" />
                           Completo
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-700">
+                        <span className="text-warning inline-flex items-center gap-1 text-xs font-medium">
                           <AlertTriangle className="h-3.5 w-3.5" />
                           Faltan {f.faltan}
                         </span>
@@ -344,16 +347,14 @@ function NuevoLegajo({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-4"
+      className="bg-deep/45 fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
     >
-      <div className="max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-white p-5 shadow-xl sm:max-w-2xl sm:rounded-2xl md:p-6">
+      <div className="rounded-t-modal sm:rounded-modal max-h-[92vh] w-full overflow-y-auto bg-white p-5 shadow-xl sm:max-w-2xl md:p-6">
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-              Nuevo legajo
-            </h2>
+            <h2 className="text-deep text-lg font-bold">Nuevo legajo</h2>
             <p className="mt-0.5 text-sm text-gray-500">
               Solo lo mínimo para dar de alta. El resto se completa después, por solapas.
             </p>
@@ -361,7 +362,7 @@ function NuevoLegajo({
           <button
             type="button"
             aria-label="Cerrar"
-            className="rounded-[8px] p-2 text-gray-400 hover:bg-gray-100"
+            className="hover:bg-teal-wash rounded-[12px] p-2 text-gray-400"
             onClick={onCerrar}
           >
             <X className="h-5 w-5" />
@@ -369,7 +370,7 @@ function NuevoLegajo({
         </div>
 
         {vinculables.length > 0 && (
-          <div className="mb-4 rounded-[10px] border border-gray-200 bg-gray-50/60 p-3">
+          <div className="border-line-soft bg-foam/60 mb-4 rounded-[14px] border p-3">
             <Campo
               label="¿Ya usa el sistema? Vincular con su usuario (opcional)"
               ayuda="Solo lo reconoce: no cambia su acceso ni su rol."
@@ -391,7 +392,7 @@ function NuevoLegajo({
               <label className="mt-2 flex cursor-pointer items-center gap-2">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+                  className="accent-primary h-4 w-4 cursor-pointer rounded"
                   checked={f.copiarDatosUsuario}
                   onChange={(e) => set('copiarDatosUsuario', e.target.checked)}
                 />
@@ -433,7 +434,7 @@ function NuevoLegajo({
               maxLength={30}
               onChange={(e) => set('nroDocumento', e.target.value)}
             />
-            {doc && !doc.ok && <p className="mt-1 text-xs text-red-600">{doc.error}</p>}
+            {doc && !doc.ok && <p className="text-danger mt-1 text-xs">{doc.error}</p>}
           </Campo>
           <Campo label="Fecha de ingreso" requerido>
             <input
@@ -482,11 +483,11 @@ function NuevoLegajo({
 const NOMBRE_DIA_CORTO = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 
 const CLASE_CELDA: Record<string, string> = {
-  real: 'bg-teal-50 text-[#175861]',
-  plan: 'bg-gray-50 text-gray-600',
+  real: 'bg-teal-tint text-primary',
+  plan: 'bg-foam text-gray-600',
   vacaciones: 'bg-sky-50 text-sky-700',
-  licencia: 'bg-amber-50 text-amber-700',
-  novedad: 'bg-orange-50 text-orange-700',
+  licencia: 'bg-warning-bg text-warning',
+  novedad: 'bg-warning-bg text-warning',
   vacio: '',
 };
 
@@ -521,8 +522,8 @@ function PlanillaSemanal({
   }
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white">
-      <div className="flex flex-col gap-3 border-b border-gray-100 p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="rounded-card shadow-marea bg-white">
+      <div className="border-line-faint flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-sm font-semibold text-gray-900">{titulo}</p>
           <p className="text-xs text-gray-500">
@@ -553,7 +554,7 @@ function PlanillaSemanal({
           <ExportarMenu
             onExportar={exportar}
             disabled={semana.filas.length === 0}
-            className="ml-2 inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-gray-200 bg-white px-4 text-sm font-medium whitespace-nowrap text-gray-700 hover:bg-gray-50"
+            className="border-line-strong text-nav-ink hover:bg-teal-wash ml-2 inline-flex h-10 items-center gap-1.5 rounded-full border bg-white px-4 text-sm font-medium whitespace-nowrap"
           />
         </div>
       </div>
@@ -566,12 +567,12 @@ function PlanillaSemanal({
         <div className="scroll-x-hint overflow-x-auto">
           <table className="w-full min-w-[860px] text-sm">
             <thead>
-              <tr className="border-b border-gray-200 text-left text-xs tracking-wide text-gray-500 uppercase">
+              <tr className="border-line-soft border-b text-left text-xs text-gray-500">
                 <th className="px-4 py-3 font-semibold">Empleado</th>
                 {semana.dias.map((d, i) => (
                   <th
                     key={d}
-                    className={`px-2 py-3 text-center font-semibold ${d === todayArg() ? 'text-[#175861]' : ''}`}
+                    className={`px-2 py-3 text-center font-semibold ${d === todayArg() ? 'text-primary' : ''}`}
                   >
                     {NOMBRE_DIA_CORTO[i]} {d.slice(8)}
                   </th>
@@ -581,11 +582,11 @@ function PlanillaSemanal({
             </thead>
             <tbody>
               {semana.filas.map((f) => (
-                <tr key={f.empleadoId} className="border-b border-gray-100 align-top">
+                <tr key={f.empleadoId} className="border-line-faint border-b align-top">
                   <td className="px-4 py-2">
                     <Link
                       href={`/personal/${f.empleadoId}`}
-                      className="font-semibold text-[#175861] hover:underline"
+                      className="text-primary font-semibold hover:underline"
                     >
                       {f.nombre}
                     </Link>
@@ -611,7 +612,7 @@ function PlanillaSemanal({
           </table>
         </div>
       )}
-      <div className="flex flex-wrap gap-3 border-t border-gray-100 px-4 py-3 text-xs text-gray-500">
+      <div className="border-line-faint flex flex-wrap gap-3 border-t px-4 py-3 text-xs text-gray-500">
         <Leyenda clase={CLASE_CELDA.real} texto="Horas cargadas" />
         <Leyenda clase={CLASE_CELDA.plan} texto="Horario previsto" />
         <Leyenda clase={CLASE_CELDA.vacaciones} texto="Vacaciones" />
@@ -695,8 +696,8 @@ function NovedadesMes({ datos }: { datos: NonNullable<Props['novedades']> }) {
     });
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white">
-      <div className="flex flex-col gap-3 border-b border-gray-100 p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="rounded-card shadow-marea bg-white">
+      <div className="border-line-faint flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-sm font-semibold text-gray-900">{titulo}</p>
           <p className="text-xs text-gray-500">Resumen de Horario Laboral de Empleados</p>
@@ -728,7 +729,7 @@ function NovedadesMes({ datos }: { datos: NonNullable<Props['novedades']> }) {
           <ExportarMenu
             onExportar={exportar}
             disabled={datos.filas.length === 0}
-            className="ml-2 inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-gray-200 bg-white px-4 text-sm font-medium whitespace-nowrap text-gray-700 hover:bg-gray-50"
+            className="border-line-strong text-nav-ink hover:bg-teal-wash ml-2 inline-flex h-10 items-center gap-1.5 rounded-full border bg-white px-4 text-sm font-medium whitespace-nowrap"
           />
         </div>
       </div>
@@ -741,7 +742,7 @@ function NovedadesMes({ datos }: { datos: NonNullable<Props['novedades']> }) {
         <div className="scroll-x-hint overflow-x-auto">
           <table className="w-full min-w-[1000px] text-sm">
             <thead>
-              <tr className="border-b border-gray-200 text-left text-xs tracking-wide text-gray-500 uppercase">
+              <tr className="border-line-soft border-b text-left text-xs text-gray-500">
                 {columnas.map((c, i) => (
                   <th key={c} className={`px-3 py-3 font-semibold ${i > 1 ? 'text-right' : ''}`}>
                     {c}
@@ -751,7 +752,7 @@ function NovedadesMes({ datos }: { datos: NonNullable<Props['novedades']> }) {
             </thead>
             <tbody>
               {datos.filas.map((f) => (
-                <tr key={f.empleadoId} className="border-b border-gray-100">
+                <tr key={f.empleadoId} className="border-line-faint border-b">
                   {fila(f).map((v, i) => (
                     <td
                       key={i}
@@ -760,7 +761,7 @@ function NovedadesMes({ datos }: { datos: NonNullable<Props['novedades']> }) {
                       {i === 1 ? (
                         <Link
                           href={`/personal/${f.empleadoId}?tab=horas&mes=${datos.mes}`}
-                          className="font-semibold text-[#175861] hover:underline"
+                          className="text-primary font-semibold hover:underline"
                         >
                           {v}
                         </Link>

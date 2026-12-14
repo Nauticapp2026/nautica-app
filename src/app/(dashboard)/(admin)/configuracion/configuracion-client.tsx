@@ -230,7 +230,7 @@ const ROL_OPTS_ALTA: { value: Rol; label: string }[] = [
 ];
 
 const inputCls =
-  'h-11 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm text-[#101828] focus:border-[#175861] focus:outline-none focus:ring-1 focus:ring-[#175861]';
+  'h-11 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 export function ConfiguracionClient({
   infoGeneral,
@@ -304,7 +304,7 @@ export function ConfiguracionClient({
         <p className="page-subtitle mt-1">Administra la configuración de tu guardería náutica</p>
       </header>
 
-      <div className="mb-6 overflow-x-auto border-b border-gray-200">
+      <div className="mb-6 overflow-x-auto">
         <div className="flex min-w-max items-center gap-2 whitespace-nowrap">
           {visibleTabs.map(({ key, label, icon: Icon }) => {
             const isActive = activeTab === key;
@@ -313,10 +313,10 @@ export function ConfiguracionClient({
                 key={key}
                 type="button"
                 onClick={() => setActiveTab(key)}
-                className={`flex items-center gap-2 border-b-2 px-4 py-3 text-sm transition-colors ${
+                className={`flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-colors ${
                   isActive
-                    ? 'border-[#175861] font-semibold text-[#175861]'
-                    : 'border-transparent text-gray-500 hover:text-gray-700'
+                    ? 'border-deep bg-deep text-white'
+                    : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -411,10 +411,8 @@ function MorosidadSection({ initial }: { initial: number | null }) {
   }
 
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-4 md:p-8">
-      <h2 className="text-base font-bold" style={{ color: '#101828' }}>
-        Morosidad de socios
-      </h2>
+    <section className="rounded-card shadow-marea bg-white p-4 md:p-8">
+      <h2 className="text-deep text-[15px] font-bold">Morosidad de socios</h2>
       <p className="mt-1 mb-4 text-sm text-gray-500">
         Elegí a partir de cuántos días de vencida una factura vuelve moroso a un socio. Un socio
         moroso no puede crear una salida desde la app: en lugar del QR ve un aviso para que se
@@ -425,7 +423,7 @@ function MorosidadSection({ initial }: { initial: number | null }) {
       <label className="mb-3 flex cursor-pointer items-center gap-2">
         <input
           type="checkbox"
-          className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+          className="accent-primary h-4 w-4 cursor-pointer rounded"
           checked={activo}
           onChange={(e) => setActivo(e.target.checked)}
         />
@@ -456,7 +454,7 @@ function MorosidadSection({ initial }: { initial: number | null }) {
           type="button"
           onClick={guardar}
           disabled={pending}
-          className="rounded-[10px] bg-[#175861] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249] disabled:cursor-not-allowed disabled:opacity-60"
+          className="bg-primary hover:bg-primary-hover rounded-full px-5 py-3 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? 'Guardando…' : 'Guardar configuración'}
         </button>
@@ -491,10 +489,8 @@ function AccesoExternoArtSection({
   }
 
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-4 md:p-8">
-      <h2 className="text-base font-bold" style={{ color: '#101828' }}>
-        Solicitud de acceso externo
-      </h2>
+    <section className="rounded-card shadow-marea bg-white p-4 md:p-8">
+      <h2 className="text-deep text-[15px] font-bold">Solicitud de acceso externo</h2>
       <p className="mt-1 mb-4 text-sm text-gray-500">
         Si pedís ART a las personas que ingresan por acceso externo (técnicos, proveedores,
         visitas), activalo acá. El socio ve el aviso cuando crea el acceso, y la persona externa lo
@@ -504,7 +500,7 @@ function AccesoExternoArtSection({
       <label className="mb-3 flex cursor-pointer items-center gap-2">
         <input
           type="checkbox"
-          className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+          className="accent-primary h-4 w-4 cursor-pointer rounded"
           checked={requiere}
           onChange={(e) => setRequiere(e.target.checked)}
         />
@@ -532,7 +528,7 @@ function AccesoExternoArtSection({
           type="button"
           onClick={guardar}
           disabled={pending}
-          className="rounded-[10px] bg-[#175861] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249] disabled:cursor-not-allowed disabled:opacity-60"
+          className="bg-primary hover:bg-primary-hover rounded-full px-5 py-3 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? 'Guardando…' : 'Guardar configuración'}
         </button>
@@ -577,8 +573,8 @@ function InfoGeneralForm({ initial }: { initial: InfoGeneralData }) {
   };
 
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-4 md:p-8">
-      <h2 className="mb-6 text-base font-bold" style={{ color: '#101828' }}>
+    <section className="rounded-card shadow-marea bg-white p-4 md:p-8">
+      <h2 className="mb-6 text-base font-bold" style={{ color: 'var(--ink)' }}>
         Información general
       </h2>
 
@@ -661,7 +657,7 @@ function InfoGeneralForm({ initial }: { initial: InfoGeneralData }) {
           <label className="mb-2 flex cursor-pointer items-center gap-2">
             <input
               type="checkbox"
-              className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+              className="accent-primary h-4 w-4 cursor-pointer rounded"
               checked={data.facturacionPrimerHabil}
               onChange={(e) => onField('facturacionPrimerHabil', e.target.checked)}
             />
@@ -692,7 +688,7 @@ function InfoGeneralForm({ initial }: { initial: InfoGeneralData }) {
               </label>
               <div className="flex items-center gap-2">
                 <input
-                  className={`${inputCls} ${h.cerrado ? 'bg-gray-50 text-gray-400' : ''}`}
+                  className={`${inputCls} ${h.cerrado ? 'bg-foam text-gray-400' : ''}`}
                   placeholder="09:00 - 18:00"
                   value={h.horarios ?? ''}
                   disabled={h.cerrado}
@@ -702,10 +698,10 @@ function InfoGeneralForm({ initial }: { initial: InfoGeneralData }) {
                   type="button"
                   onClick={() => onHorario(h.dia, { cerrado: !h.cerrado })}
                   title={h.cerrado ? 'Marcar como abierto' : 'Marcar como cerrado'}
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border transition-colors ${
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border transition-colors ${
                     h.cerrado
-                      ? 'border-gray-300 bg-gray-100 text-gray-500'
-                      : 'border-gray-200 bg-white text-[#669E9D] hover:bg-gray-50'
+                      ? 'border-line-strong bg-foam text-ink-muted'
+                      : 'border-line-strong text-primary hover:bg-teal-wash bg-white'
                   }`}
                 >
                   <Minus className="h-4 w-4" />
@@ -732,7 +728,7 @@ function InfoGeneralForm({ initial }: { initial: InfoGeneralData }) {
         </div>
 
         {feedback && (
-          <p className={`text-sm ${feedback.type === 'error' ? 'text-red-600' : 'text-green-700'}`}>
+          <p className={`text-sm ${feedback.type === 'error' ? 'text-danger' : 'text-success'}`}>
             {feedback.msg}
           </p>
         )}
@@ -742,7 +738,7 @@ function InfoGeneralForm({ initial }: { initial: InfoGeneralData }) {
             type="button"
             onClick={onSubmit}
             disabled={pending}
-            className="rounded-[10px] bg-[#175861] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249] disabled:cursor-not-allowed disabled:opacity-60"
+            className="bg-primary hover:bg-primary-hover rounded-full px-5 py-3 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pending ? 'Guardando…' : 'Guardar cambios'}
           </button>
@@ -815,10 +811,8 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-gray-200 bg-white p-4 md:p-8">
-        <h2 className="text-base font-bold" style={{ color: '#101828' }}>
-          Reglamento del club
-        </h2>
+      <section className="rounded-card shadow-marea bg-white p-4 md:p-8">
+        <h2 className="text-deep text-[15px] font-bold">Reglamento del club</h2>
         <p className="mt-1 mb-4 text-sm text-gray-500">
           Cargá el reglamento con todos los términos y condiciones de contratación. Los socios lo
           leen y lo aceptan desde la app. Si lo actualizás, subí una versión nueva: todos los socios
@@ -826,10 +820,10 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
         </p>
 
         {vigente ? (
-          <div className="rounded-[10px] border border-gray-200 p-4">
+          <div className="border-line-soft rounded-[14px] border p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-sm font-semibold" style={{ color: '#101828' }}>
+                <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
                   {vigente.titulo}
                 </p>
                 <p className="text-xs text-gray-500">
@@ -842,7 +836,7 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
                   href={vigente.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-[10px] border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                  className="border-line-strong hover:bg-teal-wash rounded-full border px-4 py-2 text-sm font-medium text-gray-700"
                 >
                   Ver PDF
                 </a>
@@ -861,15 +855,15 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
             </p>
           </div>
         ) : (
-          <p className="rounded-[10px] border border-dashed border-gray-300 p-4 text-sm text-gray-500">
+          <p className="border-line-strong rounded-[14px] border border-dashed p-4 text-sm text-gray-500">
             Todavía no cargaste el reglamento. Subilo abajo y los socios van a poder leerlo y
             aceptarlo desde la app.
           </p>
         )}
       </section>
 
-      <section className="rounded-2xl border border-gray-200 bg-white p-4 md:p-8">
-        <h3 className="text-sm font-bold" style={{ color: '#101828' }}>
+      <section className="rounded-card shadow-marea bg-white p-4 md:p-8">
+        <h3 className="text-sm font-bold" style={{ color: 'var(--ink)' }}>
           {vigente ? 'Subir una actualización' : 'Cargar el reglamento'}
         </h3>
         <p className="mt-1 mb-4 text-sm text-gray-500">
@@ -893,7 +887,7 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
               type="file"
               accept="application/pdf"
               onChange={(e) => setArchivo(e.target.files?.[0] ?? null)}
-              className="block w-full text-sm text-gray-700 file:mr-3 file:rounded-[10px] file:border-0 file:bg-gray-100 file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-gray-700 hover:file:bg-gray-200"
+              className="file:bg-foam block w-full text-sm text-gray-700 file:mr-3 file:rounded-[10px] file:border-0 file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-gray-700 hover:file:bg-gray-200"
             />
           </Field>
           {vigente && (
@@ -913,7 +907,7 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
           <button
             type="submit"
             disabled={pending}
-            className="rounded-[10px] bg-[#175861] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249] disabled:cursor-not-allowed disabled:opacity-60"
+            className="bg-primary hover:bg-primary-hover rounded-full px-5 py-3 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pending ? 'Publicando…' : vigente ? 'Publicar nueva versión' : 'Publicar reglamento'}
           </button>
@@ -921,8 +915,8 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
       </section>
 
       {vigente && (
-        <section className="rounded-2xl border border-gray-200 bg-white p-4 md:p-8">
-          <h3 className="text-sm font-bold" style={{ color: '#101828' }}>
+        <section className="rounded-card shadow-marea bg-white p-4 md:p-8">
+          <h3 className="text-sm font-bold" style={{ color: 'var(--ink)' }}>
             Aceptaciones de la versión {vigente.version}
           </h3>
           <p className="mt-1 mb-4 text-sm text-gray-500">
@@ -939,7 +933,7 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
               placeholder="Buscar por nombre o email"
             />
             <select
-              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-11 rounded-[10px] border bg-transparent px-3 text-sm outline-none focus-visible:ring-[3px] sm:w-56"
+              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-11 rounded-[12px] border bg-transparent px-3 text-sm outline-none focus-visible:ring-[3px] sm:w-56"
               value={filtroEstado}
               onChange={(e) => setFiltroEstado(e.target.value as typeof filtroEstado)}
             >
@@ -955,10 +949,10 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
               text="No hay socios con ese filtro."
             />
           ) : (
-            <div className="scroll-x-hint overflow-x-auto rounded-xl border border-gray-200">
+            <div className="scroll-x-hint border-line-soft overflow-x-auto rounded-[14px] border">
               <table className="w-full min-w-[560px] text-sm">
                 <thead>
-                  <tr className="border-b border-gray-200 text-left text-xs font-medium text-gray-500">
+                  <tr className="border-line-soft border-b text-left text-xs font-medium text-gray-500">
                     <th className="px-4 py-3">Socio</th>
                     <th className="px-4 py-3">Email</th>
                     <th className="px-4 py-3">Estado</th>
@@ -966,18 +960,18 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
                 </thead>
                 <tbody>
                   {sociosFiltrados.map((s) => (
-                    <tr key={s.profileId} className="border-b border-gray-100 last:border-0">
+                    <tr key={s.profileId} className="border-line-faint border-b last:border-0">
                       <td className="px-4 py-3 text-gray-900">
                         {[s.apellido, s.nombre].filter(Boolean).join(', ') || '—'}
                       </td>
                       <td className="px-4 py-3 text-gray-600">{s.email ?? '—'}</td>
                       <td className="px-4 py-3">
                         {s.aceptadoEn ? (
-                          <span className="text-[#175861]">
+                          <span className="text-primary">
                             Aceptó el {fmtFechaReglamento(s.aceptadoEn)}
                           </span>
                         ) : (
-                          <span className="text-amber-700">Pendiente</span>
+                          <span className="text-warning">Pendiente</span>
                         )}
                       </td>
                     </tr>
@@ -990,14 +984,14 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
       )}
 
       {data.versiones.length > 0 && (
-        <section className="rounded-2xl border border-gray-200 bg-white p-4 md:p-8">
-          <h3 className="mb-4 text-sm font-bold" style={{ color: '#101828' }}>
+        <section className="rounded-card shadow-marea bg-white p-4 md:p-8">
+          <h3 className="mb-4 text-sm font-bold" style={{ color: 'var(--ink)' }}>
             Historial de versiones
           </h3>
-          <div className="scroll-x-hint overflow-x-auto rounded-xl border border-gray-200">
+          <div className="scroll-x-hint border-line-soft overflow-x-auto rounded-[14px] border">
             <table className="w-full min-w-[560px] text-sm">
               <thead>
-                <tr className="border-b border-gray-200 text-left text-xs font-medium text-gray-500">
+                <tr className="border-line-soft border-b text-left text-xs font-medium text-gray-500">
                   <th className="px-4 py-3">Versión</th>
                   <th className="px-4 py-3">Título</th>
                   <th className="px-4 py-3">Publicada</th>
@@ -1007,11 +1001,11 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
               </thead>
               <tbody>
                 {data.versiones.map((v, i) => (
-                  <tr key={v.id} className="border-b border-gray-100 last:border-0">
+                  <tr key={v.id} className="border-line-faint border-b last:border-0">
                     <td className="px-4 py-3 whitespace-nowrap text-gray-900">
                       {v.version}
                       {i === 0 && (
-                        <span className="ml-2 rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-medium text-[#175861]">
+                        <span className="bg-teal-tint text-primary ml-2 rounded-full px-2 py-0.5 text-[11px] font-medium">
                           Vigente
                         </span>
                       )}
@@ -1027,7 +1021,7 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
                           href={v.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-[#175861] hover:underline"
+                          className="text-primary font-medium hover:underline"
                         >
                           Ver
                         </a>
@@ -1081,20 +1075,18 @@ function EquipoTab({
   };
 
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-4 md:p-8">
+    <section className="rounded-card shadow-marea bg-white p-4 md:p-8">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="text-base font-bold" style={{ color: '#101828' }}>
-            Gestión de Equipo
-          </h2>
-          <p className="mt-1 text-sm" style={{ color: '#669E9D' }}>
+          <h2 className="text-deep text-[15px] font-bold">Gestión de Equipo</h2>
+          <p className="text-ink-muted mt-1 text-sm">
             Administra los miembros de tu equipo y sus roles
           </p>
         </div>
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="flex shrink-0 items-center justify-center gap-2 rounded-[10px] bg-[#175861] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249]"
+          className="bg-primary hover:bg-primary-hover flex shrink-0 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition-colors"
         >
           <Plus className="h-4 w-4" />
           Agregar miembro
@@ -1129,7 +1121,7 @@ function EquipoTab({
         <button
           type="button"
           onClick={clearFilters}
-          className="inline-flex h-11 items-center justify-center gap-2 rounded-[10px] border border-gray-200 px-4 text-sm font-medium text-gray-600 hover:bg-gray-50"
+          className="border-line-strong hover:bg-teal-wash inline-flex h-11 items-center justify-center gap-2 rounded-full border px-4 text-sm font-medium text-gray-600"
         >
           <FilterX className="h-4 w-4" />
           Limpiar filtros
@@ -1202,7 +1194,7 @@ function MiembroCard({
   const isActive = m.estadoMiembro === 'activo';
 
   return (
-    <div className="rounded-[14px] border border-gray-200 bg-white p-4">
+    <div className="border-line-soft rounded-[14px] border bg-white p-4">
       <div className="flex items-start gap-3">
         <div
           className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
@@ -1213,15 +1205,13 @@ function MiembroCard({
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold" style={{ color: '#101828' }}>
+              <p className="truncate text-sm font-bold" style={{ color: 'var(--ink)' }}>
                 {fullName}
               </p>
-              <p className="text-xs" style={{ color: '#669E9D' }}>
-                {ROL_LABELS[m.rol]}
-              </p>
+              <p className="text-ink-muted text-xs">{ROL_LABELS[m.rol]}</p>
             </div>
             {isActive && (
-              <span className="shrink-0 rounded-full bg-[#ECFDF3] px-2 py-0.5 text-xs font-semibold text-[#027A48]">
+              <span className="bg-success-bg text-success shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold">
                 Activo
               </span>
             )}
@@ -1231,13 +1221,13 @@ function MiembroCard({
         </div>
       </div>
       {(canEdit || canDelete) && (
-        <div className="mt-3 flex justify-end gap-1 border-t border-gray-100 pt-2">
+        <div className="border-line-faint mt-3 flex justify-end gap-1 border-t pt-2">
           {canEdit && (
             <button
               type="button"
               onClick={onEdit}
               title="Editar miembro"
-              className="rounded-[8px] p-1.5 text-[#669E9D] hover:bg-gray-100"
+              className="text-sea hover:bg-teal-wash rounded-[12px] p-1.5"
             >
               <Edit3 className="h-4 w-4" />
             </button>
@@ -1247,7 +1237,7 @@ function MiembroCard({
               type="button"
               onClick={onDelete}
               title="Eliminar miembro"
-              className="rounded-[8px] p-1.5 text-red-600 hover:bg-red-50"
+              className="text-danger hover:bg-danger-bg rounded-full p-1.5"
             >
               <Trash2 className="h-4 w-4" />
             </button>
@@ -1307,29 +1297,27 @@ function AltaEquipoModal({ open, onClose }: { open: boolean; onClose: () => void
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex w-full max-w-lg flex-col rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex w-full max-w-lg flex-col bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
+            <h2 className="text-lg font-bold" style={{ color: 'var(--ink)' }}>
               Alta de Equipo
             </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
-              Completá los datos del nuevo miembro
-            </p>
+            <p className="text-ink-muted mt-0.5 text-sm">Completá los datos del nuevo miembro</p>
           </div>
           <button
             onClick={handleClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         <div className="max-h-[65vh] overflow-y-auto p-6">
-          <p className="mb-4 text-sm font-bold" style={{ color: '#101828' }}>
+          <p className="mb-4 text-sm font-bold" style={{ color: 'var(--ink)' }}>
             Datos Personales
           </p>
           <div className="space-y-4">
@@ -1401,16 +1389,16 @@ function AltaEquipoModal({ open, onClose }: { open: boolean; onClose: () => void
                 onChange={(e) => set('sede', e.target.value)}
               />
             </Field>
-            {error && <p className="text-sm text-red-600">{error}</p>}
+            {error && <p className="text-danger text-sm">{error}</p>}
           </div>
         </div>
 
-        <div className="flex justify-end gap-3 border-t border-gray-200 p-6">
+        <div className="border-line-soft flex justify-end gap-3 border-t p-6">
           <button
             type="button"
             onClick={handleClose}
             disabled={pending}
-            className="rounded-[10px] border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#101828] hover:bg-gray-50 disabled:opacity-60"
+            className="border-line-strong text-ink hover:bg-teal-wash rounded-full border bg-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
             Cancelar
           </button>
@@ -1418,7 +1406,7 @@ function AltaEquipoModal({ open, onClose }: { open: boolean; onClose: () => void
             type="button"
             onClick={handleSubmit}
             disabled={pending}
-            className="rounded-[10px] bg-[#175861] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f4249] disabled:opacity-60"
+            className="bg-primary hover:bg-primary-hover rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
           >
             {pending ? 'Guardando…' : 'Guardar miembro'}
           </button>
@@ -1496,26 +1484,24 @@ function EditarMiembroModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex w-full max-w-lg flex-col rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex w-full max-w-lg flex-col bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
+            <h2 className="text-lg font-bold" style={{ color: 'var(--ink)' }}>
               Editar miembro
             </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
-              {miembro.email}
-            </p>
+            <p className="text-ink-muted mt-0.5 text-sm">{miembro.email}</p>
           </div>
           <button
             onClick={onClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         <div className="max-h-[65vh] overflow-y-auto p-6">
           <div className="space-y-4">
@@ -1538,7 +1524,7 @@ function EditarMiembroModal({
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="Email">
                 <input
-                  className={`${inputCls} cursor-not-allowed bg-gray-50 text-gray-500`}
+                  className={`${inputCls} bg-foam cursor-not-allowed text-gray-500`}
                   value={miembro.email}
                   disabled
                   readOnly
@@ -1559,7 +1545,7 @@ function EditarMiembroModal({
               </Field>
             </div>
             {isSelf && (
-              <p className="text-xs text-amber-700">
+              <p className="text-warning text-xs">
                 Estás editando tu propio miembro. No te podés cambiar a un rol no administrativo (te
                 quedarías sin acceso al panel).
               </p>
@@ -1587,16 +1573,16 @@ function EditarMiembroModal({
                 onChange={(e) => set('sede', e.target.value)}
               />
             </Field>
-            {error && <p className="text-sm text-red-600">{error}</p>}
+            {error && <p className="text-danger text-sm">{error}</p>}
           </div>
         </div>
 
-        <div className="flex justify-end gap-3 border-t border-gray-200 p-6">
+        <div className="border-line-soft flex justify-end gap-3 border-t p-6">
           <button
             type="button"
             onClick={onClose}
             disabled={pending}
-            className="rounded-[10px] border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#101828] hover:bg-gray-50 disabled:opacity-60"
+            className="border-line-strong text-ink hover:bg-teal-wash rounded-full border bg-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
             Cancelar
           </button>
@@ -1604,7 +1590,7 @@ function EditarMiembroModal({
             type="button"
             onClick={handleSubmit}
             disabled={pending}
-            className="rounded-[10px] bg-[#175861] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f4249] disabled:opacity-60"
+            className="bg-primary hover:bg-primary-hover rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
           >
             {pending ? 'Guardando…' : 'Guardar cambios'}
           </button>
@@ -1643,10 +1629,10 @@ function ConfirmDeleteMiembroModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex w-full max-w-md flex-col rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex w-full max-w-md flex-col bg-white shadow-2xl">
         <div className="p-6 pb-4">
-          <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
+          <h2 className="text-lg font-bold" style={{ color: 'var(--ink)' }}>
             Eliminar miembro
           </h2>
           <p className="mt-2 text-sm text-gray-600">
@@ -1654,14 +1640,14 @@ function ConfirmDeleteMiembroModal({
             plataforma. Si el usuario pertenece a otros clubes, también va a perder acceso ahí. Esta
             acción no se puede deshacer.
           </p>
-          {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+          {error && <p className="text-danger mt-3 text-sm">{error}</p>}
         </div>
-        <div className="flex justify-end gap-3 border-t border-gray-200 p-6">
+        <div className="border-line-soft flex justify-end gap-3 border-t p-6">
           <button
             type="button"
             onClick={onClose}
             disabled={pending}
-            className="rounded-[10px] border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#101828] hover:bg-gray-50 disabled:opacity-60"
+            className="border-line-strong text-ink hover:bg-teal-wash rounded-full border bg-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
             Cancelar
           </button>
@@ -1669,7 +1655,7 @@ function ConfirmDeleteMiembroModal({
             type="button"
             onClick={handleConfirm}
             disabled={pending}
-            className="rounded-[10px] border border-red-200 bg-white px-5 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
+            className="rounded-full border border-red-200 bg-white px-5 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
           >
             {pending ? 'Eliminando…' : 'Eliminar cuenta'}
           </button>
@@ -1756,10 +1742,8 @@ function NotificacionesTab({ initial }: { initial: GuarderiaFeatures }) {
   return (
     <section>
       <div className="mb-4">
-        <h2 className="text-base font-bold" style={{ color: '#101828' }}>
-          Configuraciones Generales
-        </h2>
-        <p className="mt-1 text-sm" style={{ color: '#669E9D' }}>
+        <h2 className="text-deep text-[15px] font-bold">Configuraciones Generales</h2>
+        <p className="text-ink-muted mt-1 text-sm">
           Activa o desactiva funcionalidades de tu guardería
         </p>
       </div>
@@ -1768,22 +1752,20 @@ function NotificacionesTab({ initial }: { initial: GuarderiaFeatures }) {
         {FEATURES_META.map((f) => (
           <div
             key={f.key}
-            className="flex items-start justify-between gap-4 rounded-2xl border border-gray-200 bg-white p-5"
+            className="rounded-card shadow-marea flex items-start justify-between gap-4 bg-white p-5"
           >
             <div className="min-w-0">
-              <p className="text-sm font-bold" style={{ color: '#101828' }}>
+              <p className="text-sm font-bold" style={{ color: 'var(--ink)' }}>
                 {f.title}
               </p>
-              <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
-                {f.desc}
-              </p>
+              <p className="text-ink-muted mt-0.5 text-sm">{f.desc}</p>
             </div>
             <Toggle checked={state[f.key]} onChange={() => toggle(f.key)} />
           </div>
         ))}
       </div>
 
-      {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+      {error && <p className="text-danger mt-3 text-sm">{error}</p>}
     </section>
   );
 }
@@ -1796,7 +1778,7 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: () => void 
       aria-checked={checked}
       onClick={onChange}
       className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
-        checked ? 'bg-[#175861]' : 'bg-gray-200'
+        checked ? 'bg-primary' : 'bg-gray-200'
       }`}
     >
       <span
@@ -1874,21 +1856,18 @@ function PlanTab({
   const currentName = planes.find((p) => p.slug === currentPlan)?.name ?? currentPlan;
 
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-4 md:p-8">
+    <section className="rounded-card shadow-marea bg-white p-4 md:p-8">
       <div className="mb-6">
-        <h2 className="text-base font-bold" style={{ color: '#101828' }}>
-          Plan del club
-        </h2>
-        <p className="mt-1 text-sm" style={{ color: '#669E9D' }}>
-          Estás en el plan <span className="font-semibold text-[#175861]">{currentName}</span>.
-          Podés cambiar a otro plan en cualquier momento. Los precios son por lugar de guarda al
-          mes.
+        <h2 className="text-deep text-[15px] font-bold">Plan del club</h2>
+        <p className="text-ink-muted mt-1 text-sm">
+          Estás en el plan <span className="text-primary font-semibold">{currentName}</span>. Podés
+          cambiar a otro plan en cualquier momento. Los precios son por lugar de guarda al mes.
         </p>
       </div>
 
       {pendingPlanInfo && (
-        <div className="mb-5 flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm">
-          <span className="text-amber-800">
+        <div className="border-warning/20 bg-warning-bg mb-5 flex items-center justify-between rounded-[14px] border px-4 py-3 text-sm">
+          <span className="text-warning">
             Cambio a <span className="font-semibold">{pendingPlanInfo.name}</span> programado.
             Entrará en vigencia el <span className="font-semibold">{firstDayNextMonth}</span>.
           </span>
@@ -1896,7 +1875,7 @@ function PlanTab({
             type="button"
             onClick={handleCancelPending}
             disabled={pending}
-            className="ml-4 shrink-0 text-xs font-semibold text-amber-700 underline hover:text-amber-900 disabled:opacity-60"
+            className="text-warning hover:text-warning ml-4 shrink-0 text-xs font-semibold underline disabled:opacity-60"
           >
             Cancelar cambio
           </button>
@@ -1916,10 +1895,10 @@ function PlanTab({
       </div>
 
       {confirmTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="flex w-full max-w-md flex-col rounded-2xl bg-white shadow-2xl">
+        <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="rounded-modal flex w-full max-w-md flex-col bg-white shadow-2xl">
             <div className="p-6 pb-4">
-              <h3 className="text-lg font-bold" style={{ color: '#101828' }}>
+              <h3 className="text-lg font-bold" style={{ color: 'var(--ink)' }}>
                 Cambiar a plan {confirmTarget.name}
               </h3>
               <p className="mt-2 text-sm text-gray-600">
@@ -1932,12 +1911,12 @@ function PlanTab({
                 .
               </p>
             </div>
-            <div className="flex justify-end gap-3 border-t border-gray-200 p-6">
+            <div className="border-line-soft flex justify-end gap-3 border-t p-6">
               <button
                 type="button"
                 onClick={() => setConfirmTarget(null)}
                 disabled={pending}
-                className="rounded-[10px] border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#101828] hover:bg-gray-50 disabled:opacity-60"
+                className="border-line-strong text-ink hover:bg-teal-wash rounded-full border bg-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
               >
                 Cancelar
               </button>
@@ -1945,7 +1924,7 @@ function PlanTab({
                 type="button"
                 onClick={() => handleChange(confirmTarget)}
                 disabled={pending}
-                className="rounded-[10px] bg-[#175861] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f4249] disabled:opacity-60"
+                className="bg-primary hover:bg-primary-hover rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
               >
                 {pending ? 'Guardando…' : 'Confirmar cambio'}
               </button>
@@ -1976,28 +1955,28 @@ function PlanCard({
     <div
       className={`flex flex-col rounded-[14px] border bg-white p-5 ${
         isCurrent
-          ? 'border-[#175861] ring-1 ring-[#175861]'
+          ? 'border-primary ring-primary ring-1'
           : isPending
-            ? 'border-amber-400 ring-1 ring-amber-300'
-            : 'border-gray-200'
+            ? 'border-warning ring-warning/30 ring-1'
+            : 'border-line-soft'
       }`}
     >
       <div className="flex items-center justify-between">
-        <h3 className="text-base font-bold tracking-wider" style={{ color: accent }}>
+        <h3 className="text-base font-bold" style={{ color: accent }}>
           {plan.name}
         </h3>
         {isCurrent && (
-          <span className="rounded-full bg-[#D9EBE9] px-2 py-0.5 text-xs font-semibold text-[#175861]">
+          <span className="bg-teal-tint text-primary rounded-full px-2 py-0.5 text-xs font-semibold">
             Plan actual
           </span>
         )}
         {isPending && !isCurrent && (
-          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-700">
+          <span className="bg-warning-bg text-warning rounded-full px-2 py-0.5 text-xs font-semibold">
             Cambio pendiente
           </span>
         )}
       </div>
-      <p className="mt-3 text-2xl font-bold" style={{ color: '#101828' }}>
+      <p className="mt-3 text-2xl font-bold" style={{ color: 'var(--ink)' }}>
         ${plan.rate.toLocaleString('es-AR')}
         <span className="ml-1 text-xs font-normal text-gray-500">/ espacio / mes</span>
       </p>
@@ -2015,10 +1994,10 @@ function PlanCard({
         type="button"
         onClick={onSelect}
         disabled={disabled}
-        className={`mt-5 rounded-[10px] px-4 py-2.5 text-sm font-semibold transition-colors ${
+        className={`mt-5 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${
           disabled
-            ? 'cursor-not-allowed bg-gray-100 text-gray-400'
-            : 'bg-[#175861] text-white hover:bg-[#0f4249]'
+            ? 'bg-foam cursor-not-allowed text-gray-400'
+            : 'bg-primary hover:bg-primary-hover text-white'
         }`}
       >
         {isCurrent ? 'Tu plan actual' : isPending ? 'Cambio pendiente' : `Cambiar a ${plan.name}`}
@@ -2095,13 +2074,13 @@ function PuntoVentaTab({
     CONDICION_IVA_OPTS.find((o) => o.value === data.condicionIva)?.label ?? null;
 
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-4 md:p-8">
-      <h2 className="mb-2 text-base font-bold" style={{ color: '#101828' }}>
+    <section className="rounded-card shadow-marea bg-white p-4 md:p-8">
+      <h2 className="mb-2 text-base font-bold" style={{ color: 'var(--ink)' }}>
         Datos Impositivos
       </h2>
 
       {yaConfigurado && (
-        <div className="mb-6 rounded-[10px] border border-[#CAE6E4] bg-[#ECFDF3] px-4 py-3 text-sm text-[#175861]">
+        <div className="border-teal-tint bg-success-bg text-primary mb-6 rounded-[14px] border px-4 py-3 text-sm">
           El número del centro emisor principal no se puede cambiar una vez creado. Podés actualizar
           el resto de los datos impositivos y, si facturás desde más de un punto de venta, agregar
           otros centros emisores más abajo.
@@ -2109,7 +2088,7 @@ function PuntoVentaTab({
       )}
 
       {!yaConfigurado && (
-        <div className="mb-6 rounded-[10px] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="border-warning/20 bg-warning-bg text-warning mb-6 rounded-[14px] border px-4 py-3 text-sm">
           <strong>Antes de continuar:</strong> el centro emisor tiene que estar dado de alta
           previamente en ARCA (Servicios → Administrador de Relaciones → POS de Facturación
           Electrónica). Si no existe en ARCA, las facturas van a ser rechazadas al emitirlas.
@@ -2120,7 +2099,7 @@ function PuntoVentaTab({
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Field label="Centro emisor" required>
             <input
-              className={`${inputCls} ${yaConfigurado ? 'bg-gray-50 text-gray-500' : ''}`}
+              className={`${inputCls} ${yaConfigurado ? 'bg-foam text-ink-muted' : ''}`}
               type="number"
               min={1}
               placeholder="1"
@@ -2181,9 +2160,9 @@ function PuntoVentaTab({
             </select>
           </Field>
           <Field label="Domicilio fiscal">
-            <div className="flex h-11 items-center rounded-[10px] border border-gray-200 bg-gray-50 px-4 text-sm">
+            <div className="border-line-soft bg-foam flex h-11 items-center rounded-[14px] border px-4 text-sm">
               {data.direccion ? (
-                <span className="text-[#101828]">{data.direccion}</span>
+                <span className="text-ink">{data.direccion}</span>
               ) : (
                 <span className="text-gray-400">
                   Sin configurar — completá en Información general
@@ -2203,7 +2182,7 @@ function PuntoVentaTab({
         </Field>
 
         {feedback && (
-          <p className={`text-sm ${feedback.type === 'error' ? 'text-red-600' : 'text-green-700'}`}>
+          <p className={`text-sm ${feedback.type === 'error' ? 'text-danger' : 'text-success'}`}>
             {feedback.msg}
           </p>
         )}
@@ -2213,33 +2192,33 @@ function PuntoVentaTab({
             type="button"
             onClick={onSubmit}
             disabled={pending}
-            className="rounded-[10px] bg-[#175861] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249] disabled:cursor-not-allowed disabled:opacity-60"
+            className="bg-primary hover:bg-primary-hover rounded-full px-5 py-3 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pending ? 'Sincronizando…' : 'Guardar cambios'}
           </button>
         </div>
 
-        <div className="mt-2 border-t border-gray-200 pt-6">
+        <div className="border-line-soft mt-2 border-t pt-6">
           <ConfiguracionCobranzasSection initial={mediosCobroInternos} />
         </div>
 
-        <div className="mt-2 border-t border-gray-200 pt-6">
+        <div className="border-line-soft mt-2 border-t pt-6">
           <PeriodoAnulacionSection initial={periodoAnulacionRecibo} />
         </div>
 
-        <div className="mt-2 border-t border-gray-200 pt-6">
+        <div className="border-line-soft mt-2 border-t pt-6">
           <PeriodoCargaTesoreriaSection initial={periodoCargaTesoreria} />
         </div>
 
-        <div className="mt-2 border-t border-gray-200 pt-6">
+        <div className="border-line-soft mt-2 border-t pt-6">
           <PeriodoEdicionTesoreriaSection initial={periodoEdicionTesoreria} />
         </div>
 
         {yaConfigurado && <CentrosEmisoresSection centros={centros} />}
 
         {yaConfigurado && (
-          <div className="mt-2 border-t border-gray-200 pt-6">
-            <h3 className="mb-1 text-sm font-bold" style={{ color: '#101828' }}>
+          <div className="border-line-soft mt-2 border-t pt-6">
+            <h3 className="mb-1 text-sm font-bold" style={{ color: 'var(--ink)' }}>
               Certificado de enlace con ARCA
             </h3>
             <CertificadoAfipSection
@@ -2296,13 +2275,13 @@ function ConfiguracionCobranzasSection({ initial }: { initial: string[] }) {
     <div>
       {/* Título pedido por el cliente 2026-08-03 (ex "Configuración de cobranzas"). */}
       <div className="mb-1 flex items-center justify-between gap-3">
-        <h3 className="text-sm font-bold" style={{ color: '#101828' }}>
+        <h3 className="text-sm font-bold" style={{ color: 'var(--ink)' }}>
           Gestión de cobranza (comprobantes internos)
         </h3>
         <button
           type="button"
           onClick={toggleTodos}
-          className="shrink-0 text-sm font-semibold text-[#175861] hover:underline"
+          className="text-primary shrink-0 text-sm font-semibold hover:underline"
         >
           {todosSeleccionados ? 'Quitar todos' : 'Seleccionar todos'}
         </button>
@@ -2316,11 +2295,11 @@ function ConfiguracionCobranzasSection({ initial }: { initial: string[] }) {
         {MEDIOS_PAGO.map((m) => (
           <label
             key={m.value}
-            className="flex cursor-pointer items-center gap-2.5 rounded-[10px] border border-gray-200 px-4 py-2.5 text-sm text-[#101828] hover:bg-gray-50"
+            className="border-line-soft text-ink hover:bg-teal-wash flex cursor-pointer items-center gap-2.5 rounded-[14px] border px-4 py-2.5 text-sm"
           >
             <input
               type="checkbox"
-              className="h-4 w-4 accent-[#175861]"
+              className="accent-primary h-4 w-4"
               checked={medios.includes(m.value)}
               onChange={() => toggleMedio(m.value)}
             />
@@ -2330,7 +2309,7 @@ function ConfiguracionCobranzasSection({ initial }: { initial: string[] }) {
       </div>
 
       {medios.length === 0 && (
-        <div className="mt-3 rounded-[10px] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="border-warning/20 bg-warning-bg text-warning mt-3 rounded-[14px] border px-4 py-3 text-sm">
           Sin ningún medio seleccionado, los comprobantes internos quedan deshabilitados: no se va a
           poder marcar el tilde en Datos Impositivos del socio, cargar servicios con facturación
           Interno, emitir comprobantes internos desde Ventas ni cobrarlos desde Cobranzas.
@@ -2338,9 +2317,7 @@ function ConfiguracionCobranzasSection({ initial }: { initial: string[] }) {
       )}
 
       {feedback && (
-        <p
-          className={`mt-3 text-sm ${feedback.type === 'error' ? 'text-red-600' : 'text-green-700'}`}
-        >
+        <p className={`mt-3 text-sm ${feedback.type === 'error' ? 'text-danger' : 'text-success'}`}>
           {feedback.msg}
         </p>
       )}
@@ -2350,7 +2327,7 @@ function ConfiguracionCobranzasSection({ initial }: { initial: string[] }) {
           type="button"
           onClick={onGuardar}
           disabled={pending}
-          className="rounded-[10px] bg-[#175861] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249] disabled:cursor-not-allowed disabled:opacity-60"
+          className="bg-primary hover:bg-primary-hover rounded-full px-5 py-3 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? 'Guardando…' : 'Guardar configuración'}
         </button>
@@ -2395,7 +2372,7 @@ function PeriodoAnulacionSection({ initial }: { initial: PeriodoAnulacion }) {
 
   return (
     <div>
-      <h3 className="mb-1 text-sm font-bold" style={{ color: '#101828' }}>
+      <h3 className="mb-1 text-sm font-bold" style={{ color: 'var(--ink)' }}>
         Período de anulación de recibo
       </h3>
       <p className="mb-4 text-sm text-gray-500">
@@ -2409,12 +2386,12 @@ function PeriodoAnulacionSection({ initial }: { initial: PeriodoAnulacion }) {
         {PERIODO_ANULACION_OPCIONES.map((o) => (
           <label
             key={o.value}
-            className="flex cursor-pointer items-center gap-2.5 rounded-[10px] border border-gray-200 px-4 py-2.5 text-sm text-[#101828] hover:bg-gray-50"
+            className="border-line-soft text-ink hover:bg-teal-wash flex cursor-pointer items-center gap-2.5 rounded-[14px] border px-4 py-2.5 text-sm"
           >
             <input
               type="radio"
               name="periodo-anulacion"
-              className="h-4 w-4 accent-[#175861]"
+              className="accent-primary h-4 w-4"
               checked={valor === o.value}
               onChange={() => setValor(o.value)}
             />
@@ -2428,7 +2405,7 @@ function PeriodoAnulacionSection({ initial }: { initial: PeriodoAnulacion }) {
           type="button"
           onClick={guardar}
           disabled={pending}
-          className="rounded-[10px] bg-[#175861] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249] disabled:cursor-not-allowed disabled:opacity-60"
+          className="bg-primary hover:bg-primary-hover rounded-full px-5 py-3 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? 'Guardando…' : 'Guardar configuración'}
         </button>
@@ -2458,7 +2435,7 @@ function PeriodoCargaTesoreriaSection({ initial }: { initial: PeriodoCarga }) {
 
   return (
     <div>
-      <h3 className="mb-1 text-sm font-bold" style={{ color: '#101828' }}>
+      <h3 className="mb-1 text-sm font-bold" style={{ color: 'var(--ink)' }}>
         Período de carga de movimientos de Tesorería
       </h3>
       <p className="mb-4 text-sm text-gray-500">
@@ -2472,12 +2449,12 @@ function PeriodoCargaTesoreriaSection({ initial }: { initial: PeriodoCarga }) {
         {PERIODO_CARGA_OPCIONES.map((o) => (
           <label
             key={o.value}
-            className="flex cursor-pointer items-center gap-2.5 rounded-[10px] border border-gray-200 px-4 py-2.5 text-sm text-[#101828] hover:bg-gray-50"
+            className="border-line-soft text-ink hover:bg-teal-wash flex cursor-pointer items-center gap-2.5 rounded-[14px] border px-4 py-2.5 text-sm"
           >
             <input
               type="radio"
               name="periodo-carga-tesoreria"
-              className="h-4 w-4 accent-[#175861]"
+              className="accent-primary h-4 w-4"
               checked={valor === o.value}
               onChange={() => setValor(o.value)}
             />
@@ -2491,7 +2468,7 @@ function PeriodoCargaTesoreriaSection({ initial }: { initial: PeriodoCarga }) {
           type="button"
           onClick={guardar}
           disabled={pending}
-          className="rounded-[10px] bg-[#175861] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249] disabled:cursor-not-allowed disabled:opacity-60"
+          className="bg-primary hover:bg-primary-hover rounded-full px-5 py-3 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? 'Guardando…' : 'Guardar configuración'}
         </button>
@@ -2521,7 +2498,7 @@ function PeriodoEdicionTesoreriaSection({ initial }: { initial: PeriodoEdicion }
 
   return (
     <div>
-      <h3 className="mb-1 text-sm font-bold" style={{ color: '#101828' }}>
+      <h3 className="mb-1 text-sm font-bold" style={{ color: 'var(--ink)' }}>
         Período de anulación y modificación de movimientos de Tesorería
       </h3>
       <p className="mb-4 text-sm text-gray-500">
@@ -2535,12 +2512,12 @@ function PeriodoEdicionTesoreriaSection({ initial }: { initial: PeriodoEdicion }
         {PERIODO_EDICION_OPCIONES.map((o) => (
           <label
             key={o.value}
-            className="flex cursor-pointer items-center gap-2.5 rounded-[10px] border border-gray-200 px-4 py-2.5 text-sm text-[#101828] hover:bg-gray-50"
+            className="border-line-soft text-ink hover:bg-teal-wash flex cursor-pointer items-center gap-2.5 rounded-[14px] border px-4 py-2.5 text-sm"
           >
             <input
               type="radio"
               name="periodo-edicion-tesoreria"
-              className="h-4 w-4 accent-[#175861]"
+              className="accent-primary h-4 w-4"
               checked={valor === o.value}
               onChange={() => setValor(o.value)}
             />
@@ -2554,7 +2531,7 @@ function PeriodoEdicionTesoreriaSection({ initial }: { initial: PeriodoEdicion }
           type="button"
           onClick={guardar}
           disabled={pending}
-          className="rounded-[10px] bg-[#175861] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249] disabled:cursor-not-allowed disabled:opacity-60"
+          className="bg-primary hover:bg-primary-hover rounded-full px-5 py-3 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? 'Guardando…' : 'Guardar configuración'}
         </button>
@@ -2637,10 +2614,10 @@ function CentrosEmisoresSection({ centros }: { centros: CentroEmisor[] }) {
   }
 
   return (
-    <div className="mt-2 border-t border-gray-200 pt-6">
+    <div className="border-line-soft mt-2 border-t pt-6">
       <div className="mb-3 flex items-center justify-between">
         <div>
-          <h3 className="text-sm font-bold" style={{ color: '#101828' }}>
+          <h3 className="text-sm font-bold" style={{ color: 'var(--ink)' }}>
             Centros emisores
           </h3>
           <p className="text-xs text-gray-500">
@@ -2653,7 +2630,7 @@ function CentrosEmisoresSection({ centros }: { centros: CentroEmisor[] }) {
           <button
             type="button"
             onClick={() => setShowAlta(true)}
-            className="flex shrink-0 items-center gap-1.5 rounded-[10px] border border-gray-200 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            className="border-line-strong hover:bg-teal-wash flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-2 text-sm font-medium text-gray-700"
           >
             <Plus className="h-4 w-4" />
             Agregar centro emisor
@@ -2661,15 +2638,15 @@ function CentrosEmisoresSection({ centros }: { centros: CentroEmisor[] }) {
         )}
       </div>
 
-      <div className="overflow-hidden rounded-[10px] border border-gray-200">
+      <div className="border-line-soft overflow-hidden rounded-[14px] border">
         {centros.map((c, i) => (
           <div
             key={c.id}
-            className={`flex flex-wrap items-center gap-3 px-4 py-3 ${i > 0 ? 'border-t border-gray-100' : ''}`}
+            className={`flex flex-wrap items-center gap-3 px-4 py-3 ${i > 0 ? 'border-line-faint border-t' : ''}`}
           >
             {editandoId === c.id ? (
               <input
-                className="h-9 flex-1 rounded-[8px] border border-gray-200 px-3 text-sm"
+                className="border-line-soft h-9 flex-1 rounded-[12px] border px-3 text-sm"
                 value={editNombre}
                 autoFocus
                 onChange={(e) => setEditNombre(e.target.value)}
@@ -2679,14 +2656,14 @@ function CentrosEmisoresSection({ centros }: { centros: CentroEmisor[] }) {
                 }}
               />
             ) : (
-              <p className="flex-1 truncate text-sm font-medium" style={{ color: '#101828' }}>
+              <p className="flex-1 truncate text-sm font-medium" style={{ color: 'var(--ink)' }}>
                 {c.nombre}
               </p>
             )}
             <span className="text-xs text-gray-500">N.º {c.puntoDeVenta}</span>
             {!c.activo && (
               <span
-                className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-gray-500"
+                className="bg-foam text-ink-muted rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap"
                 title={
                   c.bajaAt
                     ? `Dado de baja el ${formatArgentinaDateTime(c.bajaAt)}`
@@ -2701,7 +2678,7 @@ function CentrosEmisoresSection({ centros }: { centros: CentroEmisor[] }) {
               </span>
             )}
             {c.esPrincipal ? (
-              <span className="rounded-full bg-[#ECFDF3] px-2 py-0.5 text-xs font-semibold text-[#175861]">
+              <span className="bg-success-bg text-primary rounded-full px-2 py-0.5 text-xs font-semibold">
                 Principal
               </span>
             ) : (
@@ -2712,7 +2689,7 @@ function CentrosEmisoresSection({ centros }: { centros: CentroEmisor[] }) {
                   disabled={pending}
                   onClick={() => handlePrincipal(c.id)}
                   className="text-xs font-medium underline underline-offset-2 disabled:opacity-50"
-                  style={{ color: '#175861' }}
+                  style={{ color: 'var(--primary)' }}
                 >
                   Hacer principal
                 </button>
@@ -2724,7 +2701,7 @@ function CentrosEmisoresSection({ centros }: { centros: CentroEmisor[] }) {
                 disabled={pending}
                 onClick={() => handleRenombrar(c.id)}
                 className="text-xs font-medium underline underline-offset-2 disabled:opacity-50"
-                style={{ color: '#175861' }}
+                style={{ color: 'var(--primary)' }}
               >
                 Guardar
               </button>
@@ -2735,7 +2712,7 @@ function CentrosEmisoresSection({ centros }: { centros: CentroEmisor[] }) {
                   setEditandoId(c.id);
                   setEditNombre(c.nombre);
                 }}
-                className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100"
+                className="hover:bg-foam rounded-full p-1 text-gray-400"
                 title="Renombrar"
               >
                 <Edit3 className="h-4 w-4" />
@@ -2756,7 +2733,7 @@ function CentrosEmisoresSection({ centros }: { centros: CentroEmisor[] }) {
                     : 'Reactivar'
               }
               className="text-xs font-medium underline underline-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
-              style={{ color: c.activo ? '#B42318' : '#175861' }}
+              style={{ color: c.activo ? 'var(--danger)' : 'var(--primary)' }}
             >
               {c.activo ? 'Dar de baja' : 'Reactivar'}
             </button>
@@ -2765,8 +2742,8 @@ function CentrosEmisoresSection({ centros }: { centros: CentroEmisor[] }) {
       </div>
 
       {showAlta && (
-        <div className="mt-3 space-y-3 rounded-[10px] border border-gray-200 bg-gray-50 p-4">
-          <div className="rounded-[10px] border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+        <div className="border-line-soft bg-foam mt-3 space-y-3 rounded-[14px] border p-4">
+          <div className="border-warning/20 bg-warning-bg text-warning rounded-[14px] border px-4 py-3 text-xs">
             El punto de venta tiene que estar dado de alta previamente en ARCA (Servicios →
             Administrador de Relaciones → POS de Facturación Electrónica). Si no existe en ARCA, las
             facturas emitidas por este centro van a ser rechazadas.
@@ -2796,7 +2773,7 @@ function CentrosEmisoresSection({ centros }: { centros: CentroEmisor[] }) {
               type="button"
               onClick={handleAgregar}
               disabled={pending}
-              className="rounded-[10px] bg-[#175861] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249] disabled:cursor-not-allowed disabled:opacity-60"
+              className="bg-primary hover:bg-primary-hover rounded-full px-4 py-2.5 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
             >
               {pending ? 'Sincronizando…' : 'Agregar'}
             </button>
@@ -2804,7 +2781,7 @@ function CentrosEmisoresSection({ centros }: { centros: CentroEmisor[] }) {
               type="button"
               onClick={() => setShowAlta(false)}
               disabled={pending}
-              className="rounded-[10px] border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+              className="border-line-strong hover:bg-teal-wash rounded-full border px-4 py-2.5 text-sm font-medium text-gray-700"
             >
               Cancelar
             </button>
@@ -2870,12 +2847,12 @@ function CertificadoAfipSection({
   return (
     <>
       {ok ? (
-        <div className="mb-3 flex items-center gap-2 rounded-[10px] border border-[#CAE6E4] bg-[#ECFDF3] px-4 py-3 text-sm text-[#175861]">
+        <div className="border-teal-tint bg-success-bg text-primary mb-3 flex items-center gap-2 rounded-[14px] border px-4 py-3 text-sm">
           <span className="font-semibold">✓ Certificado instalado.</span>
           <span>La emisión de facturas está habilitada.</span>
         </div>
       ) : (
-        <div className="mb-3 rounded-[10px] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="border-warning/20 bg-warning-bg text-warning mb-3 rounded-[14px] border px-4 py-3 text-sm">
           <strong>Pendiente:</strong> hasta que el certificado esté instalado, la emisión de
           facturas (manual y automática) queda bloqueada.
         </div>
@@ -2892,7 +2869,7 @@ function CertificadoAfipSection({
           type="button"
           onClick={handleSolicitar}
           disabled={pendingSolicitar}
-          className="rounded-[10px] border border-[#175861] bg-white px-5 py-3 text-sm font-semibold text-[#175861] transition-colors hover:bg-[#175861] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+          className="border-primary text-primary hover:bg-primary rounded-full border bg-white px-5 py-3 text-sm font-semibold transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pendingSolicitar ? 'Solicitando…' : 'Solicitar certificado ARCA'}
         </button>
@@ -2902,7 +2879,7 @@ function CertificadoAfipSection({
             type="button"
             onClick={() => handleConfirmar(false)}
             disabled={pendingConfirmar}
-            className="rounded-[10px] border border-red-200 bg-white px-5 py-3 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-full border border-red-200 bg-white px-5 py-3 text-sm font-medium text-red-600 transition-colors hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pendingConfirmar ? 'Guardando…' : 'Marcar como pendiente'}
           </button>
@@ -2911,7 +2888,7 @@ function CertificadoAfipSection({
             type="button"
             onClick={() => handleConfirmar(true)}
             disabled={pendingConfirmar}
-            className="rounded-[10px] bg-[#175861] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249] disabled:cursor-not-allowed disabled:opacity-60"
+            className="bg-primary hover:bg-primary-hover rounded-full px-5 py-3 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pendingConfirmar ? 'Guardando…' : 'Confirmar instalación'}
           </button>
@@ -2924,7 +2901,7 @@ function CertificadoAfipSection({
 function TabPlaceholder({ title }: { title: string }) {
   return (
     <div className="flex flex-col items-center justify-center py-16 text-center">
-      <h2 className="text-lg font-semibold" style={{ color: '#101828' }}>
+      <h2 className="text-lg font-semibold" style={{ color: 'var(--ink)' }}>
         {title}
       </h2>
       <p className="mt-2 text-sm text-gray-500">Próximamente</p>
@@ -2974,8 +2951,8 @@ function PaywayTab({ initial }: { initial: PaywayData }) {
   };
 
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-4 md:p-8">
-      <h2 className="mb-1 text-base font-bold" style={{ color: '#101828' }}>
+    <section className="rounded-card shadow-marea bg-white p-4 md:p-8">
+      <h2 className="mb-1 text-base font-bold" style={{ color: 'var(--ink)' }}>
         Payway — débito automático
       </h2>
       <p className="mb-6 text-sm text-gray-500">
@@ -2984,13 +2961,13 @@ function PaywayTab({ initial }: { initial: PaywayData }) {
       </p>
 
       {yaConfigurado && (
-        <div className="mb-6 rounded-[10px] border border-[#CAE6E4] bg-[#ECFDF3] px-4 py-3 text-sm text-[#175861]">
+        <div className="border-teal-tint bg-success-bg text-primary mb-6 rounded-[14px] border px-4 py-3 text-sm">
           Payway está conectado. Podés actualizar las claves o desconectarlo.
         </div>
       )}
 
       {!yaConfigurado && (
-        <div className="mb-6 rounded-[10px] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="border-warning/20 bg-warning-bg text-warning mb-6 rounded-[14px] border px-4 py-3 text-sm">
           <strong>Antes de continuar:</strong> necesitás una cuenta activa en{' '}
           <span className="font-medium">Payway (ventasonline.payway.com.ar)</span>. Las claves las
           encontrás en el panel de tu cuenta bajo Integración → Credenciales.
@@ -3029,9 +3006,7 @@ function PaywayTab({ initial }: { initial: PaywayData }) {
       </div>
 
       {feedback && (
-        <p
-          className={`mt-4 text-sm ${feedback.type === 'error' ? 'text-red-600' : 'text-[#175861]'}`}
-        >
+        <p className={`mt-4 text-sm ${feedback.type === 'error' ? 'text-danger' : 'text-primary'}`}>
           {feedback.msg}
         </p>
       )}
@@ -3041,7 +3016,7 @@ function PaywayTab({ initial }: { initial: PaywayData }) {
           type="button"
           onClick={onSubmit}
           disabled={pending}
-          className="bg-primary hover:bg-primary/90 rounded-[10px] px-6 py-3 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
+          className="bg-primary hover:bg-primary/90 rounded-full px-6 py-3 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? 'Guardando…' : yaConfigurado ? 'Actualizar claves' : 'Conectar Payway'}
         </button>
@@ -3051,7 +3026,7 @@ function PaywayTab({ initial }: { initial: PaywayData }) {
             type="button"
             onClick={onDelete}
             disabled={pendingDelete}
-            className="rounded-[10px] border border-red-200 px-5 py-3 text-sm font-semibold text-red-600 transition-colors hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-full border border-red-200 px-5 py-3 text-sm font-semibold text-red-600 transition-colors hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pendingDelete ? 'Desconectando…' : 'Desconectar'}
           </button>

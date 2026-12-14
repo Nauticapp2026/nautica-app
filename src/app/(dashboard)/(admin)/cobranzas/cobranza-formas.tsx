@@ -67,7 +67,7 @@ export function FormasDePago({
   const tipos = tiposCobranzaPermitidos(tiposPermitidos);
   if (tipos.length === 0) {
     return (
-      <p className="rounded-[10px] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+      <p className="border-warning/20 bg-warning-bg text-warning rounded-[14px] border px-4 py-3 text-sm">
         Ninguno de los medios habilitados para comprobantes internos permite un cobro manual. Revisá
         la Gestión de cobranza en Mi Perfil → Datos Impositivos.
       </p>
@@ -103,7 +103,7 @@ export function FormasDePago({
       <button
         type="button"
         onClick={() => setFormas((prev) => [...prev, nuevaForma(tiposPermitidos)])}
-        className="inline-flex items-center gap-1.5 rounded-[10px] border border-dashed border-gray-300 px-3 py-2 text-sm font-medium text-[#175861] transition hover:bg-gray-50"
+        className="border-line-strong text-primary hover:bg-teal-wash inline-flex items-center gap-1.5 rounded-full border border-dashed px-3 py-2 text-sm font-medium transition"
       >
         <Plus className="h-4 w-4" />
         Agregar forma de pago
@@ -150,13 +150,13 @@ function Linea({
   }
 
   return (
-    <div className="rounded-[12px] border border-gray-200 p-3">
+    <div className="border-line-soft rounded-[12px] border p-3">
       {canRemove && (
         <div className="mb-2 flex items-center justify-end">
           <button
             type="button"
             onClick={onRemove}
-            className="rounded p-1 text-gray-400 transition hover:bg-red-50 hover:text-red-600"
+            className="hover:bg-danger-bg hover:text-danger rounded-full p-1 text-gray-400 transition"
           >
             <Trash2 className="h-4 w-4" />
           </button>
@@ -201,9 +201,9 @@ function Linea({
                 />
               </Field>
             </div>
-            <div className="rounded-[8px] bg-gray-50 px-3 py-2 text-sm text-gray-600">
+            <div className="bg-foam rounded-[12px] px-3 py-2 text-sm text-gray-600">
               Equivale a{' '}
-              <span className="font-semibold text-[#101828]">
+              <span className="text-ink font-semibold">
                 ${num(forma.monto).toLocaleString('es-AR', { minimumFractionDigits: 2 })}
               </span>
             </div>
@@ -226,7 +226,7 @@ function Linea({
           (soloUnaForma ? (
             <Field label="Importe (pesos)">
               <input
-                className={`${inputCls} bg-gray-50 text-gray-500`}
+                className={`${inputCls} bg-foam text-gray-500`}
                 value={forma.monto}
                 disabled
                 title="Sigue al Monto a cobrar de arriba"
@@ -270,7 +270,7 @@ function CamposPorTipo({
           <label className="flex items-center gap-2 text-sm text-gray-700">
             <input
               type="checkbox"
-              className="h-4 w-4 accent-[#175861]"
+              className="accent-primary h-4 w-4"
               checked={usarGuardada}
               onChange={(e) => {
                 if (e.target.checked) {

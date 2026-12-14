@@ -165,7 +165,7 @@ export function PublicacionesClient({
         </div>
 
         {limit === 0 ? (
-          <div className="rounded-[10px] border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-700">
+          <div className="border-warning/20 bg-warning-bg text-warning rounded-[14px] border px-4 py-2.5 text-sm">
             {mensajeUpsell}
           </div>
         ) : (
@@ -174,7 +174,7 @@ export function PublicacionesClient({
             onClick={() => setModal({ mode: 'create' })}
             disabled={atLimit}
             title={atLimit ? `Límite de ${limit} publicaciones alcanzado` : undefined}
-            className="flex shrink-0 items-center justify-center gap-2 rounded-[10px] bg-[#175861] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249] disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-primary hover:bg-primary-hover flex shrink-0 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Plus className="h-4 w-4" />
             Nueva publicación
@@ -196,7 +196,7 @@ export function PublicacionesClient({
           </Pill>
         ))}
 
-        <div className="h-6 w-px self-center bg-gray-200" />
+        <div className="bg-line-strong h-6 w-px self-center" />
 
         {(
           [
@@ -210,7 +210,7 @@ export function PublicacionesClient({
           </Pill>
         ))}
 
-        <div className="h-6 w-px self-center bg-gray-200" />
+        <div className="bg-line-strong h-6 w-px self-center" />
 
         {(
           [
@@ -227,7 +227,7 @@ export function PublicacionesClient({
 
       {/* Grid */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-gray-200 bg-white">
+        <div className="rounded-card shadow-marea bg-white">
           <EmptyState
             icon={<Layers className="h-7 w-7 opacity-40" />}
             text={
@@ -284,8 +284,8 @@ function Pill({
       onClick={onClick}
       className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
         active
-          ? 'bg-[#175861] text-white'
-          : 'border border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+          ? 'bg-deep text-white'
+          : 'border-line-strong text-nav-ink hover:bg-teal-wash border bg-white'
       }`}
     >
       {children}
@@ -302,9 +302,9 @@ function PublicacionCard({ item, onEdit }: { item: PublicacionItem; onEdit: () =
   const manga = fmtNum(item.manga, item.unidadMetraje);
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl bg-white shadow-md">
+    <article className="rounded-card shadow-marea flex flex-col overflow-hidden bg-white">
       {/* Foto */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
+      <div className="bg-foam relative aspect-[4/3] w-full overflow-hidden">
         {foto ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={foto} alt="" className="h-full w-full object-cover" />
@@ -315,14 +315,14 @@ function PublicacionCard({ item, onEdit }: { item: PublicacionItem; onEdit: () =
         )}
         {/* Badge tipo */}
         <div className="absolute top-2 left-2">
-          <span className="rounded-md bg-[#175861] px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">
+          <span className="bg-primary rounded-full px-2 py-0.5 text-[10px] font-bold text-white">
             {esAmarra ? 'Amarra' : 'Cama'}
           </span>
         </div>
         {/* Badge borrador */}
         {item.estado === 'borrador' && (
           <div className="absolute top-2 right-2">
-            <span className="rounded-md bg-black/50 px-2 py-0.5 text-[10px] font-semibold text-white">
+            <span className="bg-deep/45 rounded-full px-2 py-0.5 text-[10px] font-semibold text-white">
               Borrador
             </span>
           </div>
@@ -332,7 +332,7 @@ function PublicacionCard({ item, onEdit }: { item: PublicacionItem; onEdit: () =
       {/* Info */}
       <div className="flex flex-1 flex-col gap-1.5 px-3 pt-3 pb-2">
         {/* Precio */}
-        <p className="text-base font-bold text-[#101828]">
+        <p className="text-ink text-base font-bold">
           {fmtPrecio(item.precio)}
           {item.precio && <span className="text-xs font-normal text-gray-500"> /mes</span>}
         </p>
@@ -364,7 +364,7 @@ function PublicacionCard({ item, onEdit }: { item: PublicacionItem; onEdit: () =
                 <span
                   key={s}
                   title={cfg.label}
-                  className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F4F8F8] text-[#175861]"
+                  className="bg-teal-wash text-primary flex h-6 w-6 items-center justify-center rounded-full"
                 >
                   <Icon className="h-3 w-3" />
                 </span>
@@ -384,7 +384,7 @@ function PublicacionCard({ item, onEdit }: { item: PublicacionItem; onEdit: () =
         <button
           type="button"
           onClick={onEdit}
-          className="flex w-full items-center justify-center gap-1.5 rounded-[10px] bg-[#175861] py-2.5 text-xs font-bold tracking-wide text-white transition-colors hover:bg-[#0f4249]"
+          className="bg-primary hover:bg-primary-hover flex w-full items-center justify-center gap-1.5 rounded-full py-2.5 text-xs font-bold text-white transition-colors"
         >
           <Edit3 className="h-3.5 w-3.5" />
           EDITAR
@@ -397,7 +397,7 @@ function PublicacionCard({ item, onEdit }: { item: PublicacionItem; onEdit: () =
 // ─── Modal ────────────────────────────────────────────────────────────────────
 
 const inputCls =
-  'h-11 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm text-[#101828] focus:border-[#175861] focus:outline-none focus:ring-1 focus:ring-[#175861]';
+  'h-11 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 const labelCls = 'mb-1 block text-sm font-semibold text-gray-700';
 
@@ -473,22 +473,22 @@ function PublicacionModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-4">
-      <div className="flex w-full max-w-xl flex-col rounded-t-2xl bg-white shadow-2xl sm:max-h-[90vh] sm:rounded-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
+      <div className="rounded-t-modal sm:rounded-modal flex w-full max-w-xl flex-col bg-white shadow-2xl sm:max-h-[90vh]">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4">
-          <h2 className="text-lg font-bold text-[#101828]">
+          <h2 className="text-ink text-lg font-bold">
             {isEdit ? 'Editar publicación' : 'Nueva publicación'}
           </h2>
           <button
             onClick={onClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         {/* Body — scrollable */}
         <div className="flex-1 space-y-5 overflow-y-auto p-6">
@@ -510,8 +510,8 @@ function PublicacionModal({
                     onClick={() => setTipo(value)}
                     className={`flex flex-col items-center gap-2 rounded-[12px] border-2 py-5 transition-colors ${
                       selected
-                        ? 'border-[#175861] bg-[#F0F9FA] text-[#175861]'
-                        : 'border-gray-200 bg-white text-gray-400 hover:border-gray-300 hover:bg-gray-50'
+                        ? 'border-primary bg-teal-wash text-primary'
+                        : 'border-line-strong hover:bg-teal-wash bg-white text-gray-400'
                     }`}
                   >
                     {value === 'amarra' ? (
@@ -557,7 +557,7 @@ function PublicacionModal({
             <div className="mb-2 flex items-center justify-between">
               <p className={labelCls + ' mb-0'}>Dimensiones</p>
               {/* Toggle metros / pies */}
-              <div className="flex rounded-[8px] border border-gray-200 bg-gray-50 p-0.5 text-xs font-semibold">
+              <div className="border-line-soft bg-foam flex rounded-[12px] border p-0.5 text-xs font-semibold">
                 {(['metros', 'pies'] as const).map((u) => (
                   <button
                     key={u}
@@ -565,7 +565,7 @@ function PublicacionModal({
                     onClick={() => setUnidadMetraje(u)}
                     className={`rounded-[6px] px-3 py-1 transition-colors ${
                       unidadMetraje === u
-                        ? 'bg-[#175861] text-white'
+                        ? 'bg-primary text-white'
                         : 'text-gray-500 hover:text-gray-700'
                     }`}
                   >
@@ -647,10 +647,10 @@ function PublicacionModal({
                     key={s}
                     type="button"
                     onClick={() => toggleServicio(s)}
-                    className={`flex flex-col items-center gap-1.5 rounded-[10px] border p-3 text-center transition-colors ${
+                    className={`flex flex-col items-center gap-1.5 rounded-[14px] border p-3 text-center transition-colors ${
                       selected
-                        ? 'border-[#175861] bg-[#F0F9FA] text-[#175861]'
-                        : 'border-gray-200 bg-white text-gray-400 hover:border-gray-300'
+                        ? 'border-primary bg-teal-wash text-primary'
+                        : 'border-line-strong hover:bg-teal-wash bg-white text-gray-400'
                     }`}
                   >
                     <Icon className="h-5 w-5" />
@@ -661,11 +661,11 @@ function PublicacionModal({
             </div>
           </div>
 
-          {error && <p className="rounded-[8px] bg-red-50 p-3 text-sm text-red-600">{error}</p>}
+          {error && <p className="bg-danger-bg text-danger rounded-[12px] p-3 text-sm">{error}</p>}
         </div>
 
         {/* Footer */}
-        <div className="border-t border-gray-200 p-4">
+        <div className="border-line-soft border-t p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Eliminar */}
             {isEdit ? (
@@ -676,7 +676,7 @@ function PublicacionModal({
                     type="button"
                     disabled={pending}
                     onClick={handleDelete}
-                    className="rounded-[8px] bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+                    className="bg-danger hover:bg-danger/90 rounded-[12px] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
                   >
                     Sí, eliminar
                   </button>
@@ -692,7 +692,7 @@ function PublicacionModal({
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(true)}
-                  className="flex items-center gap-1.5 rounded-[8px] border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
+                  className="flex items-center gap-1.5 rounded-[12px] border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Eliminar
@@ -708,7 +708,7 @@ function PublicacionModal({
                 type="button"
                 onClick={() => submit('borrador')}
                 disabled={pending || !tipo}
-                className="rounded-[10px] border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#101828] hover:bg-gray-50 disabled:opacity-60"
+                className="border-line-strong text-ink hover:bg-teal-wash rounded-full border bg-white px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
               >
                 {pending ? 'Guardando…' : 'Guardar borrador'}
               </button>
@@ -716,7 +716,7 @@ function PublicacionModal({
                 type="button"
                 onClick={() => submit('publicada')}
                 disabled={pending || !tipo}
-                className="rounded-[10px] bg-[#175861] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0f4249] disabled:opacity-60"
+                className="bg-primary hover:bg-primary-hover rounded-full px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
               >
                 {pending ? 'Publicando…' : 'Publicar'}
               </button>

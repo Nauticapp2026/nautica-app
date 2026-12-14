@@ -118,8 +118,8 @@ export function TabPersonales({
               placeholder="20-40123456-0"
               onChange={(x) => set('cuilCuit', x.target.value)}
             />
-            {cuil && !cuil.ok && <p className="mt-1 text-xs text-red-600">{cuil.error}</p>}
-            {cuil?.ok && <p className="mt-1 text-xs text-[#175861]">CUIL/CUIT válido.</p>}
+            {cuil && !cuil.ok && <p className="text-danger mt-1 text-xs">{cuil.error}</p>}
+            {cuil?.ok && <p className="text-primary mt-1 text-xs">CUIL/CUIT válido.</p>}
           </Campo>
           <Campo label="Fecha de nacimiento" requerido>
             <input
@@ -224,7 +224,7 @@ function UsuarioDelSistema({
       {det.usuario ? (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <Link2 className="mt-0.5 h-5 w-5 shrink-0 text-[#175861]" />
+            <Link2 className="text-primary mt-0.5 h-5 w-5 shrink-0" />
             <div>
               <p className="text-sm font-semibold text-gray-900">{det.usuario.nombre}</p>
               <p className="text-xs text-gray-500">
@@ -278,7 +278,7 @@ function UsuarioDelSistema({
           <label className="flex cursor-pointer items-center gap-2">
             <input
               type="checkbox"
-              className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+              className="accent-primary h-4 w-4 cursor-pointer rounded"
               checked={copiar}
               onChange={(x) => setCopiar(x.target.checked)}
             />

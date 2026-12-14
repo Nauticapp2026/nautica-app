@@ -73,14 +73,15 @@ function formatShortDate(date: Date | null): string {
 
 function MetricCard({
   icon,
-  iconBg,
+  iconCls,
   value,
   label,
   sublabel,
   href,
 }: {
   icon: React.ReactNode;
-  iconBg: string;
+  /** Clases de fondo y color del ícono, según el tema del indicador (marca, plata, problema). */
+  iconCls: string;
   value: string;
   label: string;
   sublabel?: string;
@@ -88,19 +89,16 @@ function MetricCard({
 }) {
   const inner = (
     <>
-      <div
-        className="mb-3 flex h-10 w-10 items-center justify-center rounded-[10px]"
-        style={{ background: iconBg }}
-      >
+      <div className={`mb-3 flex h-10 w-10 items-center justify-center rounded-[14px] ${iconCls}`}>
         {icon}
       </div>
-      <p className="text-2xl font-bold" style={{ color: '#101828' }}>
-        {value}
-      </p>
-      <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
-        {label}
-      </p>
-      {sublabel && <p className="mt-1 text-xs text-gray-400">{sublabel}</p>}
+      <p className="text-deep text-[26px] font-extrabold">{value}</p>
+      <p className="text-ink-muted mt-0.5 text-[13px]">{label}</p>
+      {sublabel && (
+        <p className="bg-danger-bg text-danger mt-2 inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold">
+          {sublabel}
+        </p>
+      )}
     </>
   );
 
@@ -108,14 +106,14 @@ function MetricCard({
     return (
       <Link
         href={href}
-        className="block rounded-2xl border border-gray-200 bg-white p-5 transition hover:border-[#175861] hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#175861]"
+        className="rounded-card shadow-marea hover:shadow-marea-lift focus-visible:ring-primary block bg-white p-5 transition focus:outline-none focus-visible:ring-2"
       >
         {inner}
       </Link>
     );
   }
 
-  return <div className="rounded-2xl border border-gray-200 bg-white p-5">{inner}</div>;
+  return <div className="rounded-card shadow-marea bg-white p-5">{inner}</div>;
 }
 
 const TIPO_LABEL: Record<string, string> = {
@@ -124,8 +122,8 @@ const TIPO_LABEL: Record<string, string> = {
 };
 
 const TIPO_CLS: Record<string, string> = {
-  socios: 'bg-purple-100 text-purple-700',
-  publica: 'bg-blue-100 text-blue-700',
+  socios: 'bg-teal-tint text-primary',
+  publica: 'bg-sage/40 text-deep',
 };
 
 const ROL_LABELS: Record<string, string> = {
@@ -396,42 +394,43 @@ export default async function DashboardPage() {
       {/* Seis tarjetas: 3 por fila en desktop. Con 5 columnas la sexta quedaba
           sola en una segunda fila. */}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+        {/* Ícono por tema: operación en teal, plata en salvia, problemas en rojo y naranja. */}
         <MetricCard
-          icon={<Ship className="h-5 w-5 text-white" />}
-          iconBg="#175861"
+          icon={<Ship className="h-5 w-5" />}
+          iconCls="bg-primary text-white"
           value={String(totalEmbarcaciones)}
           label="Embarcaciones en guardería"
         />
         <MetricCard
-          icon={<Users className="h-5 w-5 text-white" />}
-          iconBg="#669E9D"
+          icon={<Users className="h-5 w-5" />}
+          iconCls="bg-sea text-deep"
           value={String(totalSocios)}
           label="Socios activos"
         />
         <MetricCard
-          icon={<TrendingUp className="h-5 w-5 text-white" />}
-          iconBg="#ABC2B3"
+          icon={<TrendingUp className="h-5 w-5" />}
+          iconCls="bg-sage text-deep"
           value={formatCurrency(totalIngresos)}
           label="Ingresos del mes"
         />
         <MetricCard
-          icon={<AlertTriangle className="h-5 w-5 text-white" />}
-          iconBg="#B42318"
+          icon={<AlertTriangle className="h-5 w-5" />}
+          iconCls="bg-danger-bg text-danger"
           value={String(morososIds.length)}
           label="Socios con deuda 2+ meses"
           sublabel={`${formatCurrency(deudaTotal)} a cobrar`}
           href="/usuarios?filtro=morosos"
         />
         <MetricCard
-          icon={<CalendarClock className="h-5 w-5 text-white" />}
-          iconBg="#D92D20"
+          icon={<CalendarClock className="h-5 w-5" />}
+          iconCls="bg-warning-bg text-warning"
           value={String(sociosFacturasVencidas)}
           label="Socios con facturas vencidas"
           href="/usuarios?filtro=facturas-vencidas"
         />
         <MetricCard
-          icon={<FileText className="h-5 w-5 text-white" />}
-          iconBg="#B54708"
+          icon={<FileText className="h-5 w-5" />}
+          iconCls="bg-teal-tint text-primary"
           value={String(sociosDocsIncompletos)}
           label="Socios con documentación incompleta"
           href="/usuarios?filtro=docs-incompletas"
@@ -441,24 +440,20 @@ export default async function DashboardPage() {
       {/* Alertas + Operarios */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Alertas operativas — monitoreo de retorno de embarcaciones */}
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
+        <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
           <div className="mb-4 flex items-center gap-2">
-            <Bell className="h-4 w-4" style={{ color: '#175861' }} />
-            <h2 className="text-base font-semibold" style={{ color: '#101828' }}>
-              Alertas
-            </h2>
+            <Bell className="h-4 w-4" style={{ color: 'var(--primary)' }} />
+            <h2 className="text-deep text-[15px] font-bold">Alertas</h2>
           </div>
           <AlertasOperativasList alertas={alertasOperativas} />
         </div>
 
         {/* Operarios / Marineros */}
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
+        <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Anchor className="h-4 w-4" style={{ color: '#175861' }} />
-              <h2 className="text-base font-semibold" style={{ color: '#101828' }}>
-                Operarios / Marineros
-              </h2>
+              <Anchor className="h-4 w-4" style={{ color: 'var(--primary)' }} />
+              <h2 className="text-deep text-[15px] font-bold">Operarios / Marineros</h2>
             </div>
           </div>
           {operariosList.length === 0 ? (
@@ -474,21 +469,18 @@ export default async function DashboardPage() {
                 return (
                   <div
                     key={o.id}
-                    className="flex items-center gap-3 rounded-[10px] border border-gray-100 bg-gray-50 px-4 py-3"
+                    className="bg-foam flex items-center gap-3 rounded-[14px] px-4 py-3"
                   >
-                    <div
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
-                      style={{ background: '#669E9D' }}
-                    >
+                    <div className="bg-sea text-deep flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold">
                       {inicial}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium" style={{ color: '#101828' }}>
+                      <p className="truncate text-sm font-medium" style={{ color: 'var(--ink)' }}>
                         {nombre}
                       </p>
                       <p className="truncate text-xs text-gray-400">{o.email}</p>
                     </div>
-                    <span className="shrink-0 rounded-full border border-gray-200 bg-white px-2 py-0.5 text-xs font-medium text-gray-500">
+                    <span className="bg-teal-tint text-primary shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium">
                       {ROL_LABELS[o.rol] ?? o.rol}
                     </span>
                   </div>
@@ -500,12 +492,10 @@ export default async function DashboardPage() {
       </div>
 
       {/* Documentación con vencimiento próximo — solo seguros, fecha cargada por el club */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
+      <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
         <div className="mb-1 flex items-center gap-2">
-          <FileText className="h-4 w-4" style={{ color: '#175861' }} />
-          <h2 className="text-base font-semibold" style={{ color: '#101828' }}>
-            Documentación con vencimiento próximo
-          </h2>
+          <FileText className="h-4 w-4" style={{ color: 'var(--primary)' }} />
+          <h2 className="text-deep text-[15px] font-bold">Documentación con vencimiento próximo</h2>
         </div>
         <p className="mb-4 text-xs text-gray-500">
           Seguros de socios que vencen en los próximos {DIAS_AVISO_VENCIMIENTO} días o que ya
@@ -525,10 +515,10 @@ export default async function DashboardPage() {
                 <Link
                   key={s.documentoId}
                   href={`/usuarios/${s.socioId}?tab=documentacion`}
-                  className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[10px] border border-gray-100 bg-gray-50 px-4 py-3 transition hover:bg-gray-100"
+                  className="bg-foam hover:bg-teal-tint flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[14px] px-4 py-3 transition"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium" style={{ color: '#101828' }}>
+                    <p className="truncate text-sm font-medium" style={{ color: 'var(--ink)' }}>
                       {nombre}
                     </p>
                     <p className="text-xs text-gray-500">
@@ -537,7 +527,7 @@ export default async function DashboardPage() {
                   </div>
                   <span
                     className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                      vencido ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700'
+                      vencido ? 'bg-danger-bg text-danger' : 'bg-warning-bg text-warning'
                     }`}
                   >
                     {textoVencimiento(s.vencimiento, hoyArg)}
@@ -550,12 +540,10 @@ export default async function DashboardPage() {
       </div>
 
       {/* Comunicaciones recientes */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
+      <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
         <div className="mb-4 flex items-center gap-2">
-          <MessageSquare className="h-4 w-4" style={{ color: '#175861' }} />
-          <h2 className="text-base font-semibold" style={{ color: '#101828' }}>
-            Comunicaciones recientes
-          </h2>
+          <MessageSquare className="h-4 w-4" style={{ color: 'var(--primary)' }} />
+          <h2 className="text-deep text-[15px] font-bold">Comunicaciones recientes</h2>
         </div>
         {comunicacionesList.length === 0 ? (
           <EmptyState
@@ -567,13 +555,10 @@ export default async function DashboardPage() {
             {comunicacionesList.map((c) => {
               const tipoKey = c.tipo ?? 'socios';
               return (
-                <div
-                  key={c.id}
-                  className="rounded-[10px] border border-gray-100 bg-gray-50 px-4 py-3"
-                >
+                <div key={c.id} className="bg-foam rounded-[14px] px-4 py-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold" style={{ color: '#101828' }}>
+                      <p className="truncate text-sm font-semibold" style={{ color: 'var(--ink)' }}>
                         {c.titulo}
                       </p>
                       <p className="mt-0.5 text-xs text-gray-400">{formatShortDate(c.fecha)}</p>

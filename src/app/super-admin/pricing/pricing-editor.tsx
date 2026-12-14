@@ -28,7 +28,7 @@ export function PricingEditor({ plans, capacities, featuresGrid }: Props) {
     <div className="space-y-8">
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-[#101828]">Planes</h2>
+          <h2 className="text-ink text-base font-semibold">Planes</h2>
           <p className="text-muted-foreground mt-0.5 text-sm">
             El <strong>rate</strong> es el precio por lugar de guarda. Ej: rate 900 con capacidad
             500 ⇒ $450.000.
@@ -44,7 +44,7 @@ export function PricingEditor({ plans, capacities, featuresGrid }: Props) {
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-[#101828]">Capacidades del slider</h2>
+          <h2 className="text-ink text-base font-semibold">Capacidades del slider</h2>
           <p className="text-muted-foreground mt-0.5 text-sm">
             Lista de números (lugares de guarda) que aparecen como pasos en el slider de la landing.
             Mínimo 2.
@@ -55,7 +55,7 @@ export function PricingEditor({ plans, capacities, featuresGrid }: Props) {
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-base font-semibold text-[#101828]">Features por plan</h2>
+          <h2 className="text-ink text-base font-semibold">Features por plan</h2>
           <p className="text-muted-foreground mt-0.5 text-sm">
             Lo que cada plan incluye. Dejá la celda <strong>vacía</strong> para marcar que el plan
             no la incluye. Usá <strong>✓</strong> para indicar incluido sin detalle, o escribí un
@@ -99,9 +99,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-muted-foreground text-xs tracking-wider uppercase">
-          {plan.slug}
-        </CardTitle>
+        <CardTitle className="text-muted-foreground text-xs">{plan.slug}</CardTitle>
         <CardDescription className="sr-only">Editar nombre y rate de {plan.slug}</CardDescription>
       </CardHeader>
       <CardContent>
@@ -134,7 +132,7 @@ function PlanCard({ plan }: { plan: PricingPlan }) {
           {message && (
             <p
               className={`text-xs font-medium ${
-                message.type === 'ok' ? 'text-[#669E9D]' : 'text-destructive'
+                message.type === 'ok' ? 'text-primary' : 'text-destructive'
               }`}
             >
               {message.text}
@@ -191,7 +189,7 @@ function CapacitiesEditor({ capacities }: { capacities: number[] }) {
         {message && (
           <p
             className={`text-xs font-medium ${
-              message.type === 'ok' ? 'text-[#669E9D]' : 'text-destructive'
+              message.type === 'ok' ? 'text-primary' : 'text-destructive'
             }`}
           >
             {message.text}
@@ -220,17 +218,15 @@ function FeaturesGridEditor({ rows }: { rows: PricingFeatureRow[] }) {
   }, []);
 
   return (
-    <div className="overflow-hidden rounded-lg border border-gray-200">
+    <div className="rounded-card shadow-marea overflow-hidden">
       <table className="w-full text-sm">
-        <thead className="bg-gray-50">
+        <thead className="bg-foam">
           <tr>
-            <th className="px-4 py-2 text-left text-xs font-semibold tracking-wider text-gray-600 uppercase">
-              Feature
-            </th>
+            <th className="px-4 py-2 text-left text-xs font-semibold text-gray-600">Feature</th>
             {PLAN_COLS.map((p) => (
               <th
                 key={p.slug}
-                className="w-[180px] px-3 py-2 text-left text-xs font-semibold tracking-wider text-gray-600 uppercase"
+                className="w-[180px] px-3 py-2 text-left text-xs font-semibold text-gray-600"
               >
                 {p.label}
               </th>
@@ -250,13 +246,13 @@ function FeaturesGridEditor({ rows }: { rows: PricingFeatureRow[] }) {
 function FeaturesGridGroup({ group, items }: { group: string; items: PricingFeatureRow[] }) {
   return (
     <>
-      <tr className="border-t border-b border-gray-200 bg-gray-100">
-        <td colSpan={4} className="px-4 py-1.5 text-xs font-bold tracking-wider text-[#175861]">
+      <tr className="border-line-soft bg-foam border-t border-b">
+        <td colSpan={4} className="text-primary px-4 py-1.5 text-xs font-bold">
           {group}
         </td>
       </tr>
       {items.map((row, idx) => (
-        <tr key={row.id} className={idx > 0 ? 'border-t border-gray-100' : undefined}>
+        <tr key={row.id} className={idx > 0 ? 'border-line-faint border-t' : undefined}>
           <td className="px-4 py-2 text-gray-800">{row.label}</td>
           {PLAN_COLS.map((p) => (
             <td key={p.slug} className="px-3 py-2 align-top">
@@ -325,7 +321,7 @@ function FeatureCell({
           onClick={() => quickSet('✓')}
           disabled={pending}
           aria-label="Incluido"
-          className="rounded-md border border-gray-200 bg-white px-2 text-sm text-[#175861] hover:bg-gray-50 disabled:opacity-50"
+          className="border-line-strong text-primary hover:bg-teal-wash rounded-full border bg-white px-2 text-sm disabled:opacity-50"
         >
           ✓
         </button>
@@ -334,13 +330,13 @@ function FeatureCell({
           onClick={() => quickSet('')}
           disabled={pending}
           aria-label="No incluido"
-          className="rounded-md border border-gray-200 bg-white px-2 text-sm text-gray-500 hover:bg-gray-50 disabled:opacity-50"
+          className="border-line-strong hover:bg-teal-wash rounded-full border bg-white px-2 text-sm text-gray-500 disabled:opacity-50"
         >
           —
         </button>
       </div>
       {error && <p className="text-destructive text-xs">{error}</p>}
-      {justSaved && !error && <p className="text-xs font-medium text-[#669E9D]">Guardado ✓</p>}
+      {justSaved && !error && <p className="text-sea text-xs font-medium">Guardado ✓</p>}
     </div>
   );
 }

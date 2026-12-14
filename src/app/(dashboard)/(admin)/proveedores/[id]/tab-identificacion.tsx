@@ -86,7 +86,7 @@ export function TabIdentificacion({
         {identIncompleta && (
           <p className="mb-4 text-sm text-gray-500">
             Todos los datos de identificación son obligatorios: completá los campos marcados con{' '}
-            <span className="text-red-500">*</span>.
+            <span className="text-danger">*</span>.
           </p>
         )}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -157,7 +157,7 @@ export function TabIdentificacion({
           <label className="flex cursor-pointer items-center gap-2 md:col-span-2">
             <input
               type="checkbox"
-              className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+              className="accent-primary h-4 w-4 cursor-pointer rounded"
               checked={f.esExterior}
               onChange={(e) => set('esExterior', e.target.checked)}
             />
@@ -176,8 +176,8 @@ export function TabIdentificacion({
               maxLength={20}
               onChange={(e) => set('cuit', e.target.value)}
             />
-            {cuit && !cuit.ok && <p className="mt-1 text-xs text-red-600">{cuit.error}</p>}
-            {cuit?.ok && <p className="mt-1 text-xs text-[#175861]">CUIT válido.</p>}
+            {cuit && !cuit.ok && <p className="text-danger mt-1 text-xs">{cuit.error}</p>}
+            {cuit?.ok && <p className="text-primary mt-1 text-xs">CUIT válido.</p>}
           </Campo>
           <Campo label="Condición frente al IVA">
             <Selector
@@ -237,7 +237,7 @@ export function TabIdentificacion({
             <label key={r.value} className="flex cursor-pointer items-center gap-2">
               <input
                 type="checkbox"
-                className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+                className="accent-primary h-4 w-4 cursor-pointer rounded"
                 checked={f.retenciones.includes(r.value)}
                 onChange={(e) =>
                   set(
@@ -262,7 +262,7 @@ export function TabIdentificacion({
         <label className="flex cursor-pointer items-center gap-2">
           <input
             type="checkbox"
-            className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+            className="accent-primary h-4 w-4 cursor-pointer rounded"
             checked={f.certificadoRetencion}
             onChange={(e) => set('certificadoRetencion', e.target.checked)}
           />
@@ -323,10 +323,8 @@ export function TabIdentificacion({
         )}
       </Tarjeta>
 
-      <section className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
-        <h2 className="text-base font-bold" style={{ color: '#101828' }}>
-          Eliminar proveedor
-        </h2>
+      <section className="rounded-card shadow-marea bg-white p-4 md:p-6">
+        <h2 className="text-deep text-[15px] font-bold">Eliminar proveedor</h2>
         <p className="mt-0.5 text-sm text-gray-500">
           Para un proveedor cargado por error. Si ya tiene reparaciones registradas, pasalo a
           Inactivo en lugar de eliminarlo.
@@ -334,7 +332,7 @@ export function TabIdentificacion({
         <button
           type="button"
           disabled={pending}
-          className="mt-3 rounded-[10px] border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
+          className="mt-3 rounded-full border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 transition hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
           onClick={() => {
             if (
               window.confirm(

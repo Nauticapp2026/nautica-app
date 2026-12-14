@@ -9,7 +9,7 @@ export function BloqueoPorBaja({ baja, children }: { baja: boolean; children: Re
   if (!baja) return <>{children}</>;
   return (
     <div className="space-y-4">
-      <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+      <div className="border-warning/20 bg-warning-bg text-warning flex items-start gap-2 rounded-[14px] border px-4 py-3 text-sm">
         <Info className="mt-0.5 h-4 w-4 shrink-0" />
         <p>
           Este legajo está <strong>dado de baja</strong>: no se pueden cargar horas, licencias ni

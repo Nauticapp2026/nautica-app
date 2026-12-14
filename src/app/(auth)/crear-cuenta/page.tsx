@@ -8,7 +8,7 @@ import { getPostSignupAccess } from '@/app/actions/auth';
 import { PasswordChecks, PasswordInput } from '@/components/shared/password-input';
 
 const inputCls =
-  'h-12 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm text-[#101828] focus:border-[#175861] focus:outline-none focus:ring-1 focus:ring-[#175861]';
+  'h-12 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 type DoneState = null | 'mobile' | 'no_membership';
 
@@ -74,15 +74,15 @@ export default function CrearCuentaPage() {
 
   if (done === 'mobile') {
     return (
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
+      <div className="rounded-modal w-full max-w-md bg-white p-8 shadow-xl">
         <div className="flex flex-col items-center gap-4 text-center">
           <div
             className="flex h-16 w-16 items-center justify-center rounded-full"
-            style={{ background: '#E6F4F1' }}
+            style={{ background: 'var(--teal-tint)' }}
           >
-            <Smartphone className="h-8 w-8" style={{ color: '#175861' }} />
+            <Smartphone className="h-8 w-8" style={{ color: 'var(--primary)' }} />
           </div>
-          <h1 className="text-xl font-bold" style={{ color: '#101828' }}>
+          <h1 className="text-xl font-bold" style={{ color: 'var(--ink)' }}>
             ¡Listo!
           </h1>
           <p className="text-sm text-gray-600">
@@ -99,15 +99,15 @@ export default function CrearCuentaPage() {
 
   if (done === 'no_membership') {
     return (
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
+      <div className="rounded-modal w-full max-w-md bg-white p-8 shadow-xl">
         <div className="flex flex-col items-center gap-4 text-center">
           <div
             className="flex h-16 w-16 items-center justify-center rounded-full"
-            style={{ background: '#E6F4F1' }}
+            style={{ background: 'var(--teal-tint)' }}
           >
-            <CheckCircle className="h-8 w-8" style={{ color: '#175861' }} />
+            <CheckCircle className="h-8 w-8" style={{ color: 'var(--primary)' }} />
           </div>
-          <h1 className="text-xl font-bold" style={{ color: '#101828' }}>
+          <h1 className="text-xl font-bold" style={{ color: 'var(--ink)' }}>
             ¡Contraseña configurada!
           </h1>
           <p className="text-sm text-gray-600">
@@ -120,15 +120,15 @@ export default function CrearCuentaPage() {
   }
 
   return (
-    <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
-      <h1 className="mb-1 text-xl font-bold" style={{ color: '#101828' }}>
+    <div className="rounded-modal w-full max-w-md bg-white p-8 shadow-xl">
+      <h1 className="mb-1 text-xl font-bold" style={{ color: 'var(--ink)' }}>
         Configurá tu contraseña
       </h1>
       <p className="mb-6 text-sm text-gray-400">Elegí una contraseña para acceder a NauticApp.</p>
 
       <div className="space-y-4">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+          <label className="mb-1.5 block text-xs font-semibold" style={{ color: 'var(--ink)' }}>
             Nueva contraseña
           </label>
           <PasswordInput
@@ -140,7 +140,7 @@ export default function CrearCuentaPage() {
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+          <label className="mb-1.5 block text-xs font-semibold" style={{ color: 'var(--ink)' }}>
             Confirmar contraseña
           </label>
           <PasswordInput
@@ -154,13 +154,13 @@ export default function CrearCuentaPage() {
 
         <PasswordChecks password={password} confirm={confirm} />
 
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="text-danger text-sm">{error}</p>}
 
         <button
           onClick={handleSubmit}
           disabled={!isValid || loading}
-          className="mt-2 h-12 w-full rounded-[10px] text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-          style={{ background: '#175861' }}
+          className="mt-2 h-12 w-full rounded-[14px] text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          style={{ background: 'var(--primary)' }}
         >
           {loading ? 'Guardando...' : 'Confirmar contraseña'}
         </button>

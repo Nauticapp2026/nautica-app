@@ -49,7 +49,7 @@ function AccionesFila({
       <button
         type="button"
         aria-label="Editar"
-        className="rounded-[8px] p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+        className="hover:bg-teal-wash rounded-[12px] p-2 text-gray-400 hover:text-gray-700"
         onClick={onEditar}
       >
         <Pencil className="h-4 w-4" />
@@ -58,7 +58,7 @@ function AccionesFila({
         type="button"
         aria-label="Eliminar"
         disabled={deshabilitado}
-        className="rounded-[8px] p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"
+        className="hover:bg-danger-bg hover:text-danger rounded-full p-2 text-gray-400"
         onClick={onEliminar}
       >
         <Trash2 className="h-4 w-4" />
@@ -223,7 +223,7 @@ export function Intervenciones({
       }
     >
       {editando !== null && (
-        <div className="mb-4 rounded-[10px] border border-gray-200 bg-gray-50/60 p-4">
+        <div className="border-line-soft bg-foam/60 mb-4 rounded-[14px] border p-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <Campo label="Fecha" requerido>
               <input
@@ -356,7 +356,7 @@ export function Intervenciones({
                   href={i.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-[8px] border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#175861] hover:bg-gray-50"
+                  className="border-line-soft text-primary hover:bg-teal-wash rounded-[12px] border bg-white px-3 py-1.5 text-xs font-semibold"
                 >
                   Ver comprobante
                 </a>
@@ -423,7 +423,7 @@ export function Fallas({ det, catalogos }: { det: BienDetalle; catalogos: Catalo
       }
     >
       {editando !== null && (
-        <div className="mb-4 rounded-[10px] border border-gray-200 bg-gray-50/60 p-4">
+        <div className="border-line-soft bg-foam/60 mb-4 rounded-[14px] border p-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <Campo label="Fecha de la falla" requerido>
               <input
@@ -496,11 +496,11 @@ export function Fallas({ det, catalogos }: { det: BienDetalle; catalogos: Catalo
                     {x.tipo && <span className="font-normal text-gray-600"> · {x.tipo}</span>}
                   </p>
                   {x.fechaResolucion ? (
-                    <span className="rounded-full bg-teal-50 px-2 py-0.5 text-xs font-medium text-[#175861]">
+                    <span className="bg-teal-tint text-primary rounded-full px-2 py-0.5 text-xs font-medium">
                       Resuelta el {fechaLegible(x.fechaResolucion)}
                     </span>
                   ) : (
-                    <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
+                    <span className="bg-warning-bg text-warning rounded-full px-2 py-0.5 text-xs font-medium">
                       Abierta
                     </span>
                   )}
@@ -579,7 +579,7 @@ export function Insumos({
       }
     >
       {editando !== null && (
-        <div className="mb-4 rounded-[10px] border border-gray-200 bg-gray-50/60 p-4">
+        <div className="border-line-soft bg-foam/60 mb-4 rounded-[14px] border p-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <Campo label="Tipo de insumo" requerido>
               <CatalogoSelect
@@ -668,12 +668,12 @@ export function Insumos({
                       )}
                     </p>
                     {plazo === 'vencido' && (
-                      <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">
+                      <span className="bg-danger-bg text-danger rounded-full px-2 py-0.5 text-xs font-medium">
                         Cambio vencido
                       </span>
                     )}
                     {plazo === 'proximo' && (
-                      <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
+                      <span className="bg-warning-bg text-warning rounded-full px-2 py-0.5 text-xs font-medium">
                         Cambio próximo
                       </span>
                     )}
@@ -768,7 +768,7 @@ export function Inspecciones({
       }
     >
       {editando !== null && (
-        <div className="mb-4 rounded-[10px] border border-gray-200 bg-gray-50/60 p-4">
+        <div className="border-line-soft bg-foam/60 mb-4 rounded-[14px] border p-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <Campo label="Fecha" requerido>
               <input
@@ -845,7 +845,7 @@ export function Inspecciones({
                       {x.tipo && <span className="font-normal text-gray-600"> · {x.tipo}</span>}
                     </p>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-xs font-medium ${res?.clase ?? 'bg-gray-100 text-gray-600'}`}
+                      className={`rounded-full px-2 py-0.5 text-xs font-medium ${res?.clase ?? 'bg-foam text-mark-slate'}`}
                     >
                       {res?.label ?? x.resultado}
                     </span>
@@ -858,7 +858,7 @@ export function Inspecciones({
                     href={x.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-[8px] border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#175861] hover:bg-gray-50"
+                    className="border-line-soft text-primary hover:bg-teal-wash rounded-[12px] border bg-white px-3 py-1.5 text-xs font-semibold"
                   >
                     Ver comprobante
                   </a>

@@ -161,7 +161,7 @@ export function ComprobanteDetail({
                 <span className="text-sm text-gray-600">¿Anular el comprobante?</span>
                 <button
                   type="button"
-                  className="rounded-[10px] border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
+                  className="rounded-full border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
                   disabled={pending}
                   onClick={anular}
                 >
@@ -178,7 +178,7 @@ export function ComprobanteDetail({
             ) : (
               <button
                 type="button"
-                className="rounded-[10px] border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-700"
+                className="rounded-full border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-700"
                 onClick={() => setConfirmandoAnular(true)}
               >
                 Anular
@@ -188,7 +188,7 @@ export function ComprobanteDetail({
       </div>
 
       {!puedeEditar && !esAnticipo && det.estado !== 'X' && (
-        <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <p className="bg-warning-bg text-warning rounded-[14px] px-4 py-3 text-sm">
           {det.estado === 'P'
             ? 'El comprobante está pagado: no se puede modificar ni anular. Para anularlo, primero anulá el pago en el Circuito de pagos.'
             : det.aplicado > 0
@@ -197,7 +197,7 @@ export function ComprobanteDetail({
         </p>
       )}
       {esAnticipo && (
-        <p className="rounded-xl bg-blue-50 px-4 py-3 text-sm text-blue-800">
+        <p className="bg-teal-tint text-primary rounded-[14px] px-4 py-3 text-sm">
           Es un anticipo a proveedor generado por una orden de pago. Se aplica a comprobantes desde
           el Circuito de pagos.
         </p>
@@ -245,7 +245,7 @@ export function ComprobanteDetail({
                   {det.lineasIva.length > 0 && (
                     <table className="w-full">
                       <thead>
-                        <tr className="border-b border-gray-200 text-left text-xs text-gray-500 uppercase">
+                        <tr className="border-line-soft border-b text-left text-xs text-gray-500">
                           <th className="py-2 font-semibold">Neto gravado</th>
                           <th className="py-2 font-semibold">Alícuota</th>
                           <th className="py-2 text-right font-semibold">IVA liquidado</th>
@@ -253,7 +253,7 @@ export function ComprobanteDetail({
                       </thead>
                       <tbody>
                         {det.lineasIva.map((l, i) => (
-                          <tr key={i} className="border-b border-gray-100">
+                          <tr key={i} className="border-line-faint border-b">
                             <td className="py-2">{formatoImporte(l.neto)}</td>
                             <td className="py-2">{String(l.alicuota).replace('.', ',')} %</td>
                             <td className="py-2 text-right">{formatoImporte(l.iva)}</td>
@@ -278,7 +278,7 @@ export function ComprobanteDetail({
                   </dl>
                 </div>
               )}
-              <p className="mt-4 flex items-baseline justify-between border-t border-gray-200 pt-3 text-base font-bold text-gray-900">
+              <p className="border-line-soft mt-4 flex items-baseline justify-between border-t pt-3 text-base font-bold text-gray-900">
                 <span>Importe total</span>
                 <span>{formatoMoneda(det.totalConSigno, det.moneda)}</span>
               </p>
@@ -311,7 +311,7 @@ export function ComprobanteDetail({
                 href={det.adjuntoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium text-[#175861] hover:underline"
+                className="text-primary inline-flex items-center gap-2 text-sm font-medium hover:underline"
               >
                 <Paperclip className="h-4 w-4" />
                 {det.adjuntoNombre ?? 'Ver adjunto'}

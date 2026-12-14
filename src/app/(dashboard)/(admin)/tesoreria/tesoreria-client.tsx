@@ -103,10 +103,10 @@ function ymdALegible(ymd: string): string {
 
 // Mismas clases que los filtros de Cobranzas (cobranzas-tabs-client.tsx).
 const filtroCls =
-  'h-10 rounded-[10px] border border-gray-200 bg-white px-3 text-sm focus:border-[#175861] focus:ring-1 focus:ring-[#175861] focus:outline-none';
+  'h-10 rounded-[12px] border border-line-strong bg-white px-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none';
 // Mismas clases que el disparador de ExportarMenu.
 const botonExportCls =
-  'flex h-10 items-center gap-1.5 rounded-[10px] border border-gray-200 bg-white px-3 text-sm font-medium text-gray-600 transition hover:bg-gray-50 disabled:opacity-40';
+  'flex h-10 items-center gap-1.5 rounded-full border border-line-strong bg-white px-3 text-sm font-medium text-gray-600 transition hover:bg-teal-wash disabled:opacity-40';
 
 const TODOS: Instrumento[] = INSTRUMENTOS.map((i) => i.value as Instrumento);
 
@@ -450,8 +450,8 @@ export function TesoreriaClient({
         <div>
           <button
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-[10px] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
-            style={{ background: '#175861' }}
+            className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+            style={{ background: 'var(--primary)' }}
           >
             <Plus className="h-4 w-4" />
             Nuevo movimiento
@@ -462,9 +462,7 @@ export function TesoreriaClient({
       <div className="space-y-4">
         {/* ── Bloque 1: Cierre de caja ───────────────────────────────────── */}
         <div>
-          <h2 className="text-base font-bold" style={{ color: '#101828' }}>
-            Cierre de caja
-          </h2>
+          <h2 className="text-deep text-[15px] font-bold">Cierre de caja</h2>
           <p className="text-sm text-gray-500">
             Saldos por instrumento del período elegido. Lo anterior al Desde queda en el saldo
             inicial.
@@ -502,8 +500,8 @@ export function TesoreriaClient({
               type="button"
               onClick={buscar}
               disabled={isPending}
-              className="inline-flex h-10 items-center gap-1.5 rounded-[10px] px-4 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-              style={{ background: '#175861' }}
+              className="inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              style={{ background: 'var(--primary)' }}
             >
               <Search className="h-4 w-4" />
               {isPending ? 'Buscando…' : 'Buscar'}
@@ -512,7 +510,7 @@ export function TesoreriaClient({
               <button
                 type="button"
                 onClick={limpiarFiltros}
-                className="inline-flex h-10 items-center gap-1 rounded-[10px] border border-gray-200 bg-white px-3 text-sm font-medium text-gray-600 transition hover:bg-gray-50"
+                className="border-line-strong hover:bg-teal-wash inline-flex h-10 items-center gap-1 rounded-full border bg-white px-3 text-sm font-medium text-gray-600 transition"
               >
                 <X className="h-4 w-4" />
                 Limpiar
@@ -532,8 +530,8 @@ export function TesoreriaClient({
                 onClick={() => toggleInstrumento(i.value as Instrumento)}
                 className={
                   activo
-                    ? 'rounded-full border border-[#175861] bg-teal-50 px-3 py-1 text-xs font-medium text-[#175861]'
-                    : 'rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-500 transition hover:bg-gray-50'
+                    ? 'border-primary text-primary bg-teal-tint rounded-full border px-3 py-1 text-xs font-medium'
+                    : 'border-line-strong hover:bg-teal-wash rounded-full border bg-white px-3 py-1 text-xs font-medium text-gray-500 transition'
                 }
               >
                 {i.label}
@@ -544,7 +542,7 @@ export function TesoreriaClient({
 
         {/* ── Saldos por instrumento ────────────────────────────────────── */}
         {/* En celular: una tarjeta por instrumento, para ver los cuatro importes sin deslizar. */}
-        <div className="divide-y divide-gray-100 rounded-2xl border border-gray-200 bg-white sm:hidden">
+        <div className="rounded-card shadow-marea divide-y divide-gray-100 bg-white sm:hidden">
           {resumen.map((r) => (
             <div key={r.instrumento} className="space-y-2 px-4 py-3">
               <div className="text-sm font-medium text-gray-900">
@@ -563,8 +561,8 @@ export function TesoreriaClient({
                     ars: r.saldoInicial,
                     cls: 'text-gray-700',
                   },
-                  { k: 'Ingresos', usd: r.usd?.ingresos, ars: r.ingresos, cls: 'text-[#175861]' },
-                  { k: 'Egresos', usd: r.usd?.egresos, ars: r.egresos, cls: 'text-red-600' },
+                  { k: 'Ingresos', usd: r.usd?.ingresos, ars: r.ingresos, cls: 'text-primary' },
+                  { k: 'Egresos', usd: r.usd?.egresos, ars: r.egresos, cls: 'text-danger' },
                   {
                     k: 'Saldo final',
                     usd: r.usd?.saldoFinal,
@@ -585,7 +583,7 @@ export function TesoreriaClient({
               </dl>
             </div>
           ))}
-          <div className="space-y-2 rounded-b-2xl bg-[#F4F8F8] px-4 py-3">
+          <div className="bg-teal-wash space-y-2 rounded-b-2xl px-4 py-3">
             <div className="text-sm font-semibold text-gray-900">Consolidado</div>
             <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm font-semibold">
               <div>
@@ -594,11 +592,11 @@ export function TesoreriaClient({
               </div>
               <div>
                 <dt className="text-xs font-normal text-gray-500">Ingresos</dt>
-                <dd className="text-[#175861]">{fmtMoney(consolidado.ingresos)}</dd>
+                <dd className="text-primary">{fmtMoney(consolidado.ingresos)}</dd>
               </div>
               <div>
                 <dt className="text-xs font-normal text-gray-500">Egresos</dt>
-                <dd className="text-red-600">{fmtMoney(consolidado.egresos)}</dd>
+                <dd className="text-danger">{fmtMoney(consolidado.egresos)}</dd>
               </div>
               <div>
                 <dt className="text-xs font-normal text-gray-500">Saldo final</dt>
@@ -607,10 +605,10 @@ export function TesoreriaClient({
             </dl>
           </div>
         </div>
-        <div className="scroll-x-hint hidden overflow-x-auto rounded-2xl border border-gray-200 bg-white sm:block">
+        <div className="scroll-x-hint rounded-card shadow-marea hidden overflow-x-auto bg-white sm:block">
           <table className="w-full min-w-[720px] text-sm">
             <thead>
-              <tr className="border-b border-gray-200 text-left text-xs font-medium text-gray-500">
+              <tr className="border-line-soft border-b text-left text-xs font-medium text-gray-500">
                 <th className="px-4 py-3">Instrumento</th>
                 <th className="px-4 py-3 text-right">Saldo inicial</th>
                 <th className="px-4 py-3 text-right">Ingresos</th>
@@ -620,7 +618,7 @@ export function TesoreriaClient({
             </thead>
             <tbody>
               {resumen.map((r) => (
-                <tr key={r.instrumento} className="border-b border-gray-100">
+                <tr key={r.instrumento} className="border-line-faint border-b">
                   <td className="px-4 py-3 text-gray-700">
                     {labelInstrumento(r.instrumento)}
                     {r.usd && (
@@ -636,11 +634,11 @@ export function TesoreriaClient({
                       <div className="text-xs text-gray-400">{fmtMoney(r.saldoInicial)}</div>
                     )}
                   </td>
-                  <td className="px-4 py-3 text-right whitespace-nowrap text-[#175861]">
+                  <td className="text-primary px-4 py-3 text-right whitespace-nowrap">
                     {r.usd ? fmtUsd(r.usd.ingresos) : fmtMoney(r.ingresos)}
                     {r.usd && <div className="text-xs text-gray-400">{fmtMoney(r.ingresos)}</div>}
                   </td>
-                  <td className="px-4 py-3 text-right whitespace-nowrap text-red-600">
+                  <td className="text-danger px-4 py-3 text-right whitespace-nowrap">
                     {r.usd ? fmtUsd(r.usd.egresos) : fmtMoney(r.egresos)}
                     {r.usd && <div className="text-xs text-gray-400">{fmtMoney(r.egresos)}</div>}
                   </td>
@@ -654,15 +652,15 @@ export function TesoreriaClient({
                   </td>
                 </tr>
               ))}
-              <tr className="bg-[#F4F8F8] font-semibold text-gray-900">
+              <tr className="bg-teal-wash font-semibold text-gray-900">
                 <td className="px-4 py-3">Consolidado</td>
                 <td className="px-4 py-3 text-right whitespace-nowrap">
                   {fmtMoney(consolidado.saldoInicial)}
                 </td>
-                <td className="px-4 py-3 text-right whitespace-nowrap text-[#175861]">
+                <td className="text-primary px-4 py-3 text-right whitespace-nowrap">
                   {fmtMoney(consolidado.ingresos)}
                 </td>
-                <td className="px-4 py-3 text-right whitespace-nowrap text-red-600">
+                <td className="text-danger px-4 py-3 text-right whitespace-nowrap">
                   {fmtMoney(consolidado.egresos)}
                 </td>
                 <td className="px-4 py-3 text-right whitespace-nowrap">
@@ -720,10 +718,8 @@ export function TesoreriaClient({
         </div>
 
         {/* ── Bloque 2: Registro de Movimientos (independiente del cierre) ── */}
-        <div className="border-t border-gray-200 pt-6">
-          <h2 className="text-base font-bold" style={{ color: '#101828' }}>
-            Registro de Movimientos
-          </h2>
+        <div className="border-line-soft border-t pt-6">
+          <h2 className="text-deep text-[15px] font-bold">Registro de Movimientos</h2>
           <p className="text-sm text-gray-500">
             Todos los movimientos registrados. Filtrá por instrumento y fechas; el cierre de arriba
             no cambia.
@@ -782,8 +778,8 @@ export function TesoreriaClient({
               type="button"
               onClick={buscarRegistro}
               disabled={isPending}
-              className="inline-flex h-10 items-center gap-1.5 rounded-[10px] px-4 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-              style={{ background: '#175861' }}
+              className="inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              style={{ background: 'var(--primary)' }}
             >
               <Search className="h-4 w-4" />
               {isPending ? 'Buscando…' : 'Buscar'}
@@ -792,7 +788,7 @@ export function TesoreriaClient({
               <button
                 type="button"
                 onClick={limpiarRegistro}
-                className="inline-flex h-10 items-center gap-1 rounded-[10px] border border-gray-200 bg-white px-3 text-sm font-medium text-gray-600 transition hover:bg-gray-50"
+                className="border-line-strong hover:bg-teal-wash inline-flex h-10 items-center gap-1 rounded-full border bg-white px-3 text-sm font-medium text-gray-600 transition"
               >
                 <X className="h-4 w-4" />
                 Limpiar
@@ -834,7 +830,7 @@ export function TesoreriaClient({
             </button>
           </div>
         </div>
-        <div className="scroll-x-hint overflow-x-auto rounded-2xl border border-gray-200 bg-white">
+        <div className="scroll-x-hint rounded-card shadow-marea overflow-x-auto bg-white">
           {filtradas.length === 0 ? (
             <EmptyState
               icon={<Landmark className="h-6 w-6" />}
@@ -844,7 +840,7 @@ export function TesoreriaClient({
           ) : (
             <table className="w-full min-w-[1000px] text-sm">
               <thead>
-                <tr className="border-b border-gray-200 text-left text-xs font-medium text-gray-500">
+                <tr className="border-line-soft border-b text-left text-xs font-medium text-gray-500">
                   <th className="px-4 py-3">Fecha</th>
                   <th className="px-4 py-3">Nº</th>
                   <th className="px-4 py-3">Detalle</th>
@@ -860,7 +856,7 @@ export function TesoreriaClient({
                 {filtradas.map((l) => (
                   <tr
                     key={l.id}
-                    className={`border-b border-gray-100 last:border-0 ${
+                    className={`border-line-faint border-b last:border-0 ${
                       l.anulado ? 'text-gray-400 line-through' : ''
                     }`}
                   >
@@ -871,14 +867,14 @@ export function TesoreriaClient({
                       {l.reciboId ? (
                         <Link
                           href={`/ventas/recibo/${l.reciboId}?from=tesoreria`}
-                          className="font-medium text-[#175861] hover:underline"
+                          className="text-primary font-medium hover:underline"
                         >
                           {l.numero}
                         </Link>
                       ) : l.pagoId ? (
                         <Link
                           href={`/circuito-de-pagos/${l.pagoId}`}
-                          className="font-medium text-[#175861] hover:underline"
+                          className="text-primary font-medium hover:underline"
                         >
                           {l.numero}
                         </Link>
@@ -887,7 +883,7 @@ export function TesoreriaClient({
                       )}
                       {l.anulado && (
                         <span
-                          className="ml-2 inline-flex rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-medium text-red-700 no-underline"
+                          className="bg-danger-bg text-danger ml-2 inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium no-underline"
                           title={
                             l.anuladoFecha ? `Anulado el ${ymdALegible(l.anuladoFecha)}` : 'Anulado'
                           }
@@ -916,7 +912,7 @@ export function TesoreriaClient({
                       {l.anulado && (
                         // inline-block: el tachado de la fila no se propaga a este texto.
                         <div className="mt-1">
-                          <span className="inline-block text-xs text-red-600">
+                          <span className="text-danger inline-block text-xs">
                             {l.anuladoFecha
                               ? `Anulado el ${ymdALegible(l.anuladoFecha)}`
                               : 'Anulado'}
@@ -955,7 +951,7 @@ export function TesoreriaClient({
                     </td>
                     <td
                       className={`px-4 py-3 text-right font-semibold whitespace-nowrap ${
-                        l.tipo === 'ingreso' ? 'text-[#175861]' : 'text-red-600'
+                        l.tipo === 'ingreso' ? 'text-primary' : 'text-danger'
                       }`}
                     >
                       {l.tipo === 'ingreso' ? '+' : '-'}
@@ -977,7 +973,7 @@ export function TesoreriaClient({
                           target="_blank"
                           rel="noopener noreferrer"
                           title={l.adjuntoNombre ?? 'Ver adjunto'}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[#175861] hover:underline"
+                          className="text-primary inline-flex items-center gap-1 text-xs font-medium hover:underline"
                         >
                           <Paperclip className="h-3.5 w-3.5" />
                           Ver
@@ -994,7 +990,7 @@ export function TesoreriaClient({
                               type="button"
                               onClick={() => anular(l)}
                               disabled={anulando || motivoAnulacion.trim().length < 3}
-                              className="rounded-[8px] bg-red-600 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-red-700 disabled:opacity-50"
+                              className="bg-danger hover:bg-danger/90 rounded-[12px] px-2.5 py-1.5 text-xs font-semibold text-white transition disabled:opacity-50"
                             >
                               {anulando ? 'Anulando…' : 'Confirmar'}
                             </button>
@@ -1002,7 +998,7 @@ export function TesoreriaClient({
                               type="button"
                               onClick={cerrarAnulacion}
                               disabled={anulando}
-                              className="rounded-[8px] border border-gray-200 px-2.5 py-1.5 text-xs font-medium text-gray-600 transition hover:bg-gray-50"
+                              className="border-line-soft hover:bg-teal-wash rounded-[12px] border px-2.5 py-1.5 text-xs font-medium text-gray-600 transition"
                             >
                               Cancelar
                             </button>
@@ -1021,7 +1017,7 @@ export function TesoreriaClient({
                                   ? undefined
                                   : motivoBloqueoEdicion(periodoEdicion)
                               }
-                              className="rounded-[8px] border border-gray-200 px-2.5 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:text-gray-400 disabled:hover:bg-transparent"
+                              className="border-line-soft hover:bg-teal-wash rounded-[12px] border px-2.5 py-1.5 text-xs font-medium text-gray-700 transition disabled:cursor-not-allowed disabled:text-gray-400 disabled:hover:bg-transparent"
                             >
                               Editar
                             </button>
@@ -1037,7 +1033,7 @@ export function TesoreriaClient({
                                   ? undefined
                                   : motivoBloqueoEdicion(periodoEdicion)
                               }
-                              className="rounded-[8px] border border-red-200 px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:border-gray-200 disabled:text-gray-400 disabled:hover:bg-transparent"
+                              className="rounded-[12px] border border-red-200 px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:border-gray-200 disabled:text-gray-400 disabled:hover:bg-transparent"
                             >
                               Anular
                             </button>
@@ -1152,18 +1148,18 @@ function NuevoMovimientoModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
       <form
         ref={formRef}
         onSubmit={guardar}
-        className="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-2xl bg-white shadow-2xl"
+        className="rounded-modal flex max-h-[90vh] w-full max-w-2xl flex-col bg-white shadow-2xl"
       >
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-[18px] font-bold" style={{ color: '#101828' }}>
+            <h2 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
               {editar ? `Modificar movimiento ${editar.numero}` : 'Nuevo movimiento'}
             </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
+            <p className="text-ink-muted mt-0.5 text-sm">
               {editar
                 ? 'El tipo y el código no cambian. Si no cargás un adjunto nuevo, se conserva el que tenía.'
                 : 'Retiros, gastos, depósitos o ingresos que no son cobranzas. Las cobranzas entran solas desde los recibos.'}
@@ -1172,12 +1168,12 @@ function NuevoMovimientoModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100"
+            className="hover:bg-foam rounded-full p-1 text-gray-400"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         <div className="flex-1 space-y-4 overflow-y-auto p-6">
           <div className="grid gap-4 sm:grid-cols-2">
@@ -1242,8 +1238,8 @@ function NuevoMovimientoModal({
               />
             </Field>
             {camposInstrumento.length > 0 && (
-              <div className="rounded-[10px] border border-gray-200 bg-[#F4F8F8] p-4 sm:col-span-2">
-                <p className="mb-3 text-xs font-semibold" style={{ color: '#101828' }}>
+              <div className="border-line-soft bg-teal-wash rounded-[14px] border p-4 sm:col-span-2">
+                <p className="mb-3 text-xs font-semibold" style={{ color: 'var(--ink)' }}>
                   Datos de {labelInstrumento(instrumento).toLowerCase()}
                 </p>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -1336,7 +1332,7 @@ function NuevoMovimientoModal({
                   maxLength={1000}
                   rows={2}
                   defaultValue={editar?.observaciones ?? ''}
-                  className="w-full rounded-[10px] border border-gray-200 bg-white px-4 py-2.5 text-sm text-[#101828] focus:border-[#175861] focus:ring-1 focus:ring-[#175861] focus:outline-none"
+                  className="border-line-strong text-ink focus:border-primary focus:ring-primary w-full rounded-[12px] border bg-white px-4 py-2.5 text-sm focus:ring-1 focus:outline-none"
                 />
               </Field>
             </div>
@@ -1363,26 +1359,26 @@ function NuevoMovimientoModal({
             </div>
           </div>
           {error && (
-            <div className="rounded-[10px] border border-red-200 bg-red-50 p-3">
-              <p className="text-sm font-medium text-red-700">{error}</p>
+            <div className="border-danger/20 bg-danger-bg rounded-[14px] border p-3">
+              <p className="text-danger text-sm font-medium">{error}</p>
             </div>
           )}
         </div>
 
-        <div className="border-t border-gray-200 p-6">
+        <div className="border-line-soft border-t p-6">
           <div className="flex gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+              className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium transition"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={guardando}
-              className="flex-1 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-              style={{ background: '#175861' }}
+              className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              style={{ background: 'var(--primary)' }}
             >
               {guardando ? 'Guardando…' : editar ? 'Guardar cambios' : 'Guardar movimiento'}
             </button>

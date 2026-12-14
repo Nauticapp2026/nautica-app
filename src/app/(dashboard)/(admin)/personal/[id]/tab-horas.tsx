@@ -136,7 +136,7 @@ export function TabHoras({
               onChange={(x) => set('fecha', x.target.value)}
             />
             {antesDelIngreso && (
-              <p className="mt-1 text-xs text-red-600">
+              <p className="text-danger mt-1 text-xs">
                 No se puede cargar antes de la fecha de ingreso ({fechaLegible(fechaIngreso)}).
               </p>
             )}
@@ -243,7 +243,7 @@ export function TabHoras({
             <div className="scroll-x-hint overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-gray-200 text-left text-xs tracking-wide text-gray-500 uppercase">
+                  <tr className="border-line-soft border-b text-left text-xs text-gray-500">
                     <th className="py-2 pr-4 font-semibold">Fecha</th>
                     <th className="py-2 pr-4 font-semibold">Novedad</th>
                     <th className="py-2 pr-4 font-semibold">Horario</th>
@@ -257,11 +257,11 @@ export function TabHoras({
                   {horas.map((h) => {
                     const nov = NOVEDADES_HORA.find((n) => n.value === h.novedad);
                     return (
-                      <tr key={h.id} className="border-b border-gray-100">
+                      <tr key={h.id} className="border-line-faint border-b">
                         <td className="py-2 pr-4 text-gray-900">{fechaLegible(h.fecha)}</td>
                         <td className="py-2 pr-4">
                           <span
-                            className={`rounded-full px-2 py-0.5 text-xs font-medium ${nov?.clase ?? 'bg-gray-100 text-gray-600'}`}
+                            className={`rounded-full px-2 py-0.5 text-xs font-medium ${nov?.clase ?? 'bg-foam text-mark-slate'}`}
                           >
                             {nov?.label ?? h.novedad}
                           </span>
@@ -282,7 +282,7 @@ export function TabHoras({
                           <button
                             type="button"
                             aria-label="Editar"
-                            className="rounded-[8px] p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+                            className="hover:bg-foam rounded-full p-1.5 text-gray-400 hover:text-gray-700"
                             onClick={() => editar(h)}
                           >
                             <Pencil className="h-4 w-4" />
@@ -291,7 +291,7 @@ export function TabHoras({
                             type="button"
                             aria-label="Eliminar"
                             disabled={pending}
-                            className="rounded-[8px] p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                            className="hover:bg-danger-bg hover:text-danger rounded-full p-1.5 text-gray-400"
                             onClick={() => {
                               if (window.confirm('¿Eliminar este registro?')) {
                                 ejecutar(

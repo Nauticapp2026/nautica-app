@@ -68,23 +68,23 @@ export function ProveedorDetail({
           </p>
         </div>
         <span
-          className={`self-start rounded-full px-3 py-1 text-xs font-semibold ${estado?.clase ?? 'bg-gray-100 text-gray-600'}`}
+          className={`self-start rounded-full px-3 py-1 text-xs font-semibold ${estado?.clase ?? 'bg-foam text-mark-slate'}`}
         >
           {estado?.label ?? p.estado}
         </span>
       </div>
 
-      <div className="-mx-4 mb-6 overflow-x-auto border-b border-gray-200 md:mx-0">
-        <div className="flex min-w-max gap-0 px-4 whitespace-nowrap md:px-0">
+      <div className="-mx-4 mb-6 overflow-x-auto md:mx-0">
+        <div className="flex min-w-max gap-1.5 px-4 whitespace-nowrap md:px-0">
           {TABS.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               type="button"
               onClick={() => cambiarTab(id)}
-              className={`flex shrink-0 items-center gap-2 px-4 pb-3 text-sm font-medium transition ${
+              className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition ${
                 tab === id
-                  ? 'border-b-2 border-[#175861] text-[#175861]'
-                  : 'text-gray-500 hover:text-gray-700'
+                  ? 'border-deep bg-deep text-white'
+                  : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />

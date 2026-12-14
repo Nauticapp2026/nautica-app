@@ -95,7 +95,7 @@ function ConfigMantenimiento({ det, personal }: { det: BienDetalle; personal: Pe
               {emails.map((e) => (
                 <span
                   key={e}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#D9EBE9] px-2.5 py-1 text-xs font-medium text-[#175861]"
+                  className="bg-teal-tint text-primary inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium"
                 >
                   {e}
                   <button
@@ -134,7 +134,7 @@ function ConfigMantenimiento({ det, personal }: { det: BienDetalle; personal: Pe
               Agregar
             </button>
           </div>
-          {nuevoMal && <p className="mt-1 text-xs text-red-600">El correo no es válido.</p>}
+          {nuevoMal && <p className="text-danger mt-1 text-xs">El correo no es válido.</p>}
         </Campo>
         <Campo
           label="Responsables de mantenimiento"
@@ -212,7 +212,7 @@ function Planes({ det, hoy }: { det: BienDetalle; hoy: string }) {
       }
     >
       {editando !== null && (
-        <div className="mb-4 rounded-[10px] border border-gray-200 bg-gray-50/60 p-4">
+        <div className="border-line-soft bg-foam/60 mb-4 rounded-[14px] border p-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Campo label="Qué se revisa" requerido className="md:col-span-2">
               <input
@@ -278,7 +278,7 @@ function Planes({ det, hoy }: { det: BienDetalle; hoy: string }) {
             <label className="flex cursor-pointer items-center gap-2">
               <input
                 type="checkbox"
-                className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+                className="accent-primary h-4 w-4 cursor-pointer rounded"
                 checked={f.activo}
                 onChange={(e) => set('activo', e.target.checked)}
               />
@@ -319,18 +319,18 @@ function Planes({ det, hoy }: { det: BienDetalle; hoy: string }) {
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-semibold text-gray-900">{p.descripcion}</p>
                     {!p.activo && (
-                      <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
+                      <span className="bg-foam text-mark-slate rounded-full px-2 py-0.5 text-xs font-medium">
                         Inactivo
                       </span>
                     )}
                     {plazo === 'vencido' && p.proximaFecha && (
-                      <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">
+                      <span className="bg-danger-bg text-danger rounded-full px-2 py-0.5 text-xs font-medium">
                         Vencido hace {Math.abs(diasHasta(p.proximaFecha, hoy))}{' '}
                         {Math.abs(diasHasta(p.proximaFecha, hoy)) === 1 ? 'día' : 'días'}
                       </span>
                     )}
                     {plazo === 'proximo' && (
-                      <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
+                      <span className="bg-warning-bg text-warning rounded-full px-2 py-0.5 text-xs font-medium">
                         Próximo
                       </span>
                     )}
@@ -346,7 +346,7 @@ function Planes({ det, hoy }: { det: BienDetalle; hoy: string }) {
                 <button
                   type="button"
                   aria-label="Editar"
-                  className="rounded-[8px] p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+                  className="hover:bg-teal-wash rounded-[12px] p-2 text-gray-400 hover:text-gray-700"
                   onClick={() => abrir(p)}
                 >
                   <Pencil className="h-4 w-4" />
@@ -355,7 +355,7 @@ function Planes({ det, hoy }: { det: BienDetalle; hoy: string }) {
                   type="button"
                   aria-label="Eliminar"
                   disabled={pending}
-                  className="rounded-[8px] p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                  className="hover:bg-danger-bg hover:text-danger rounded-full p-2 text-gray-400"
                   onClick={() => {
                     if (window.confirm(`¿Eliminar el plan “${p.descripcion}”?`)) {
                       ejecutar(() => eliminarPlanAction(bienId, p.id), 'Plan eliminado.');

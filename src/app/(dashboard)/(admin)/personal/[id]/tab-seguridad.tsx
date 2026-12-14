@@ -98,7 +98,7 @@ function SeguridadSocial({
           <label className="flex cursor-pointer items-center gap-2">
             <input
               type="checkbox"
-              className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+              className="accent-primary h-4 w-4 cursor-pointer rounded"
               checked={f.aptoMedico}
               onChange={(x) => set('aptoMedico', x.target.checked)}
             />
@@ -173,8 +173,8 @@ function Financiero({ det, catalogos }: { det: LegajoDetalle; catalogos: Catalog
             placeholder="0000000000000000000000"
             onChange={(x) => set('cbu', x.target.value)}
           />
-          {cbu && !cbu.ok && <p className="mt-1 text-xs text-red-600">{cbu.error}</p>}
-          {cbu?.ok && <p className="mt-1 text-xs text-[#175861]">CBU válido.</p>}
+          {cbu && !cbu.ok && <p className="text-danger mt-1 text-xs">{cbu.error}</p>}
+          {cbu?.ok && <p className="text-primary mt-1 text-xs">CBU válido.</p>}
         </Campo>
       </div>
       <div className="mt-4">

@@ -85,7 +85,7 @@ function QuitarArchivo({ empleadoId, tipo }: { empleadoId: string; tipo: string 
           ejecutar(() => quitarArchivoDocumentoLegajoAction(empleadoId, tipo), 'Archivo quitado.');
         }
       }}
-      className="rounded-[8px] p-2 text-gray-400 transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+      className="hover:bg-danger-bg hover:text-danger rounded-full p-2 text-gray-400 transition disabled:opacity-50"
     >
       <Trash2 className="h-4 w-4" />
     </button>
@@ -106,8 +106,8 @@ export function AdjuntoInline({
 }) {
   const def = defDe(tipo);
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-[10px] border border-dashed border-gray-300 bg-gray-50/60 px-3 py-2">
-      <FileText className="h-4 w-4 shrink-0 text-[#669E9D]" />
+    <div className="border-line-strong bg-foam/60 flex flex-wrap items-center gap-2 rounded-[14px] border border-dashed px-3 py-2">
+      <FileText className="text-sea h-4 w-4 shrink-0" />
       <span className="min-w-0 flex-1 truncate text-sm text-gray-700">
         {doc?.archivoNombre ?? rotulo ?? def.label}
         {!doc?.archivoNombre && <span className="ml-1 text-xs text-gray-400">(sin archivo)</span>}
@@ -117,7 +117,7 @@ export function AdjuntoInline({
           href={doc.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-[8px] border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#175861] hover:bg-gray-50"
+          className="border-line-soft text-primary hover:bg-teal-wash rounded-[12px] border bg-white px-3 py-1.5 text-xs font-semibold"
         >
           Ver
         </a>
@@ -155,14 +155,14 @@ export function FilaDocumento({
   }
 
   return (
-    <div className="flex flex-col gap-2 rounded-[10px] border border-gray-200 bg-white px-4 py-3 md:flex-row md:items-center">
+    <div className="border-line-soft flex flex-col gap-2 rounded-[14px] border bg-white px-4 py-3 md:flex-row md:items-center">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           {def.conCheck && (
             <label className="flex cursor-pointer items-center gap-2">
               <input
                 type="checkbox"
-                className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+                className="accent-primary h-4 w-4 cursor-pointer rounded"
                 checked={doc?.posee ?? false}
                 disabled={pending}
                 onChange={(e) => guardarCampos(e.target.checked, venc)}
@@ -172,12 +172,12 @@ export function FilaDocumento({
           )}
           {!def.conCheck && <span className="text-sm font-medium text-gray-800">{def.label}</span>}
           {def.conCheck && doc?.posee && !doc.url && (
-            <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
+            <span className="bg-warning-bg text-warning rounded-full px-2 py-0.5 text-xs font-medium">
               Falta adjuntar
             </span>
           )}
           {vencido && (
-            <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">
+            <span className="bg-danger-bg text-danger rounded-full px-2 py-0.5 text-xs font-medium">
               Vencido el {fechaLegible(doc!.vencimiento!)}
             </span>
           )}
@@ -209,7 +209,7 @@ export function FilaDocumento({
             href={doc.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-[8px] border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#175861] hover:bg-gray-50"
+            className="border-line-soft text-primary hover:bg-teal-wash rounded-[12px] border bg-white px-3 py-1.5 text-xs font-semibold"
           >
             Ver
           </a>

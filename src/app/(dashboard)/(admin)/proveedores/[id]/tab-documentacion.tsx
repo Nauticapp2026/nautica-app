@@ -78,7 +78,7 @@ export function TabDocumentacion({
         descripcion="Lo que el proveedor debe presentar para ingresar o trabajar en el recinto. Enumerá todos los requisitos que necesites."
       >
         {det.requisitos.length > 0 && pendientes > 0 && (
-          <p className="mb-3 rounded-[10px] border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+          <p className="bg-warning-bg text-warning mb-3 rounded-[14px] border border-amber-200 px-3 py-2 text-sm">
             Faltan presentar {pendientes}{' '}
             {pendientes === 1 ? 'requisito obligatorio' : 'requisitos obligatorios'}.
           </p>
@@ -94,7 +94,7 @@ export function TabDocumentacion({
           </div>
         )}
 
-        <div className="rounded-[10px] border border-gray-200 bg-gray-50/60 p-4">
+        <div className="border-line-soft bg-foam/60 rounded-[14px] border p-4">
           <p className="mb-3 text-sm font-semibold text-gray-800">Agregar un requisito</p>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Campo label="Documento" requerido>
@@ -116,7 +116,7 @@ export function TabDocumentacion({
             <label className="flex cursor-pointer items-center gap-2">
               <input
                 type="checkbox"
-                className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+                className="accent-primary h-4 w-4 cursor-pointer rounded"
                 checked={nuevo.obligatorio}
                 onChange={(e) => setNuevo((x) => ({ ...x, obligatorio: e.target.checked }))}
               />
@@ -196,13 +196,13 @@ function FilaRequisito({ proveedorId, r }: { proveedorId: string; r: Requisito }
   }
 
   return (
-    <div className="flex flex-col gap-2 rounded-[10px] border border-gray-200 bg-white px-4 py-3 lg:flex-row lg:items-center">
+    <div className="border-line-soft flex flex-col gap-2 rounded-[14px] border bg-white px-4 py-3 lg:flex-row lg:items-center">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <label className="flex cursor-pointer items-center gap-2">
             <input
               type="checkbox"
-              className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+              className="accent-primary h-4 w-4 cursor-pointer rounded"
               checked={r.presentado}
               disabled={pending}
               onChange={(e) => guardar({ presentado: e.target.checked })}
@@ -211,17 +211,17 @@ function FilaRequisito({ proveedorId, r }: { proveedorId: string; r: Requisito }
           </label>
           {r.obligatorio ? (
             !r.presentado && (
-              <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
+              <span className="bg-warning-bg text-warning rounded-full px-2 py-0.5 text-xs font-medium">
                 Falta presentar
               </span>
             )
           ) : (
-            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
+            <span className="bg-foam text-mark-slate rounded-full px-2 py-0.5 text-xs font-medium">
               Opcional
             </span>
           )}
           {vencido && (
-            <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">
+            <span className="bg-danger-bg text-danger rounded-full px-2 py-0.5 text-xs font-medium">
               Vencido el {fechaLegible(r.vencimiento!)}
             </span>
           )}
@@ -251,7 +251,7 @@ function FilaRequisito({ proveedorId, r }: { proveedorId: string; r: Requisito }
             href={r.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-[8px] border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#175861] hover:bg-gray-50"
+            className="border-line-soft text-primary hover:bg-teal-wash rounded-[12px] border bg-white px-3 py-1.5 text-xs font-semibold"
           >
             Ver
           </a>
@@ -284,7 +284,7 @@ function FilaRequisito({ proveedorId, r }: { proveedorId: string; r: Requisito }
             disabled={pending}
             title="Quitar el archivo"
             aria-label="Quitar el archivo"
-            className="rounded-[8px] px-2 py-1 text-xs font-medium text-gray-500 hover:bg-gray-100"
+            className="hover:bg-teal-wash rounded-[12px] px-2 py-1 text-xs font-medium text-gray-500"
             onClick={() => {
               if (window.confirm('¿Quitar el archivo adjunto? El requisito queda sin archivo.')) {
                 ejecutar(() => quitarArchivoDocumentoAction(proveedorId, r.id), 'Archivo quitado.');
@@ -299,7 +299,7 @@ function FilaRequisito({ proveedorId, r }: { proveedorId: string; r: Requisito }
           disabled={pending}
           aria-label="Eliminar requisito"
           title="Eliminar el requisito"
-          className="rounded-[8px] p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"
+          className="hover:bg-danger-bg hover:text-danger rounded-full p-2 text-gray-400"
           onClick={() => {
             if (window.confirm(`¿Eliminar el requisito “${r.requisito}”?`)) {
               ejecutar(() => eliminarRequisitoAction(proveedorId, r.id), 'Requisito eliminado.');

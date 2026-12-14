@@ -79,13 +79,13 @@ const AUDIENCIA_OPCIONES: NotificacionAudiencia[] = [
 ];
 
 const ESTADO_LABELS: Record<NotificacionEstado, { label: string; cls: string }> = {
-  pendiente: { label: 'Pendiente', cls: 'bg-amber-50 text-amber-700' },
-  enviada: { label: 'Enviada', cls: 'bg-[#ECFDF3] text-[#027A48]' },
-  fallida: { label: 'Fallida', cls: 'bg-red-50 text-red-700' },
+  pendiente: { label: 'Pendiente', cls: 'bg-warning-bg text-warning' },
+  enviada: { label: 'Enviada', cls: 'bg-success-bg text-success' },
+  fallida: { label: 'Fallida', cls: 'bg-danger-bg text-danger' },
 };
 
 const inputCls =
-  'h-11 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm text-[#101828] focus:border-[#175861] focus:outline-none focus:ring-1 focus:ring-[#175861]';
+  'h-11 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 /**
  * Una notificación programada vive en estado 'pendiente' hasta que sale, pero
@@ -163,17 +163,17 @@ export function PlatformNotificacionesClient({
         <button
           type="button"
           onClick={() => setModal({ mode: 'create' })}
-          className="flex shrink-0 items-center justify-center gap-2 rounded-[10px] bg-[#175861] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249]"
+          className="bg-primary hover:bg-primary-hover flex shrink-0 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition-colors"
         >
           <Plus className="h-4 w-4" />
           Nueva notificación
         </button>
       </header>
 
-      <div className="mb-6 rounded-2xl border border-[#C2DCDA] bg-[#D9EBE9] p-4">
+      <div className="rounded-card bg-teal-tint mb-6 p-4">
         <div className="flex gap-3">
-          <Bell className="h-5 w-5 shrink-0 text-[#175861]" />
-          <div className="text-sm text-[#175861]">
+          <Bell className="text-primary h-5 w-5 shrink-0" />
+          <div className="text-primary text-sm">
             <p className="font-semibold">Cómo funcionan</p>
             <p className="mt-0.5">
               La notificación llega a los usuarios de la audiencia que tengan la app mobile
@@ -236,7 +236,7 @@ export function PlatformNotificacionesClient({
         />
       </div>
 
-      <p className="mb-2 text-xs font-semibold tracking-wide text-gray-400 uppercase">
+      <p className="mb-2 text-xs font-semibold text-gray-400">
         Engagement — notificaciones transaccionales (app mobile)
       </p>
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -273,20 +273,20 @@ export function PlatformNotificacionesClient({
           type="button"
           onClick={() => setQuery('')}
           title="Limpiar búsqueda"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-gray-200 text-gray-500 hover:bg-gray-50"
+          className="border-line-soft hover:bg-teal-wash flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] border text-gray-500"
         >
           <FilterX className="h-4 w-4" />
         </button>
       </div>
 
       {globalError && (
-        <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div className="border-danger/20 bg-danger-bg text-danger mb-4 rounded-[14px] border px-3 py-2 text-sm">
           {globalError}
         </div>
       )}
 
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-gray-200 bg-white">
+        <div className="rounded-card shadow-marea bg-white">
           <EmptyState
             icon={<Bell className="h-7 w-7 opacity-40" />}
             text={
@@ -327,12 +327,12 @@ function StatCard({
   value: number | string;
 }) {
   return (
-    <div className="flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4">
-      <div className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-gray-100 text-[#669E9D]">
+    <div className="rounded-card shadow-marea flex items-center gap-4 bg-white p-4">
+      <div className="bg-foam text-sea flex h-10 w-10 items-center justify-center rounded-[14px]">
         {icon}
       </div>
       <div>
-        <p className="text-xl font-bold" style={{ color: '#101828' }}>
+        <p className="text-xl font-bold" style={{ color: 'var(--ink)' }}>
           {value}
         </p>
         <p className="text-xs text-gray-500">{label}</p>
@@ -370,24 +370,20 @@ function NotificacionCard({
   const audienciaLabel = AUDIENCIA_LABELS[n.audiencia];
 
   return (
-    <article
-      className={`rounded-2xl border border-gray-200 bg-white p-5 ${deleting ? 'opacity-50' : ''}`}
-    >
+    <article className={`rounded-card shadow-marea bg-white p-5 ${deleting ? 'opacity-50' : ''}`}>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
-          <h3 className="text-base font-bold" style={{ color: '#101828' }}>
-            {n.titulo}
-          </h3>
+          <h3 className="text-deep text-base font-bold">{n.titulo}</h3>
           <p className="mt-1 text-sm whitespace-pre-line text-gray-600">{n.cuerpo}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {programada ? (
-              <span className="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700">
+              <span className="bg-teal-tint text-primary inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold">
                 <CalendarClock className="h-3 w-3" />
                 Programada para {formatArgentinaDateTime(n.programadaPara)}
               </span>
             ) : interrumpida ? (
               <span
-                className="inline-flex items-center gap-1 rounded-md bg-orange-50 px-2 py-0.5 text-xs font-semibold text-orange-700"
+                className="bg-warning-bg text-warning inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold"
                 title="El envío se cortó a mitad de camino. No se reintenta para no mandar la misma push dos veces."
               >
                 <AlertTriangle className="h-3 w-3" />
@@ -395,18 +391,18 @@ function NotificacionCard({
               </span>
             ) : (
               <span
-                className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold ${estado.cls}`}
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${estado.cls}`}
               >
                 {estado.label}
               </span>
             )}
-            <span className="inline-flex items-center gap-1 rounded-md bg-[#D9EBE9] px-2 py-0.5 text-xs font-semibold text-[#175861]">
+            <span className="bg-teal-tint text-primary inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold">
               <Globe className="h-3 w-3" />
               {audienciaLabel}
             </span>
           </div>
           {n.error && (
-            <p className="mt-2 rounded-md bg-red-50 px-2 py-1 text-xs text-red-700">
+            <p className="bg-danger-bg text-danger mt-2 rounded-[12px] px-2 py-1 text-xs">
               <span className="font-semibold">Error:</span> {n.error}
             </p>
           )}
@@ -417,16 +413,14 @@ function NotificacionCard({
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-3">
-        <p className="text-xs" style={{ color: '#669E9D' }}>
-          Por: {n.autor ?? '—'}
-        </p>
+      <div className="border-line-faint mt-4 flex items-center justify-between border-t pt-3">
+        <p className="text-ink-muted text-xs">Por: {n.autor ?? '—'}</p>
         <button
           type="button"
           onClick={handleDelete}
           disabled={deleting}
           title="Eliminar notificación"
-          className="flex items-center gap-1 rounded-[8px] border border-red-200 bg-white px-2 py-1 text-xs font-semibold text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
+          className="flex items-center gap-1 rounded-full border border-red-200 bg-white px-2 py-1 text-xs font-semibold text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
         >
           <Trash2 className="h-3.5 w-3.5" />
           Eliminar
@@ -476,21 +470,21 @@ function NotificacionModal({ onClose, onSaved }: { onClose: () => void; onSaved:
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
-          <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
+          <h2 className="text-lg font-bold" style={{ color: 'var(--ink)' }}>
             Nueva notificación
           </h2>
           <button
             onClick={onClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         <div className="space-y-4 overflow-y-auto p-6">
           <div>
@@ -521,16 +515,16 @@ function NotificacionModal({ onClose, onSaved }: { onClose: () => void; onSaved:
               {AUDIENCIA_OPCIONES.map((a) => (
                 <label
                   key={a}
-                  className={`flex cursor-pointer items-center gap-2 rounded-[10px] border px-3 py-2.5 text-sm ${
+                  className={`flex cursor-pointer items-center gap-2 rounded-[14px] border px-3 py-2.5 text-sm ${
                     audiencia === a
-                      ? 'border-[#175861] bg-[#D9EBE9] text-[#175861]'
-                      : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
+                      ? 'border-primary bg-teal-tint text-primary'
+                      : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
                   }`}
                 >
                   <input
                     type="radio"
                     name="audiencia"
-                    className="accent-[#175861]"
+                    className="accent-primary"
                     checked={audiencia === a}
                     onChange={() => setAudiencia(a)}
                   />
@@ -546,32 +540,32 @@ function NotificacionModal({ onClose, onSaved }: { onClose: () => void; onSaved:
             </label>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <label
-                className={`flex cursor-pointer items-center gap-2 rounded-[10px] border px-3 py-2.5 text-sm ${
+                className={`flex cursor-pointer items-center gap-2 rounded-[14px] border px-3 py-2.5 text-sm ${
                   !programar
-                    ? 'border-[#175861] bg-[#D9EBE9] text-[#175861]'
-                    : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
+                    ? 'border-primary bg-teal-tint text-primary'
+                    : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
                 }`}
               >
                 <input
                   type="radio"
                   name="cuando"
-                  className="accent-[#175861]"
+                  className="accent-primary"
                   checked={!programar}
                   onChange={() => setProgramar(false)}
                 />
                 Ahora
               </label>
               <label
-                className={`flex cursor-pointer items-center gap-2 rounded-[10px] border px-3 py-2.5 text-sm ${
+                className={`flex cursor-pointer items-center gap-2 rounded-[14px] border px-3 py-2.5 text-sm ${
                   programar
-                    ? 'border-[#175861] bg-[#D9EBE9] text-[#175861]'
-                    : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
+                    ? 'border-primary bg-teal-tint text-primary'
+                    : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
                 }`}
               >
                 <input
                   type="radio"
                   name="cuando"
-                  className="accent-[#175861]"
+                  className="accent-primary"
                   checked={programar}
                   onChange={() => setProgramar(true)}
                 />
@@ -609,15 +603,15 @@ function NotificacionModal({ onClose, onSaved }: { onClose: () => void; onSaved:
             </div>
           )}
 
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-danger text-sm">{error}</p>}
         </div>
 
-        <div className="flex justify-end gap-3 border-t border-gray-200 p-6">
+        <div className="border-line-soft flex justify-end gap-3 border-t p-6">
           <button
             type="button"
             onClick={onClose}
             disabled={pending}
-            className="rounded-[10px] border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#101828] hover:bg-gray-50 disabled:opacity-60"
+            className="border-line-strong text-ink hover:bg-teal-wash rounded-full border bg-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
             Cancelar
           </button>
@@ -625,7 +619,7 @@ function NotificacionModal({ onClose, onSaved }: { onClose: () => void; onSaved:
             type="button"
             onClick={submit}
             disabled={pending || !titulo.trim() || !cuerpo.trim()}
-            className="rounded-[10px] bg-[#175861] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f4249] disabled:opacity-60"
+            className="bg-primary hover:bg-primary-hover rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
           >
             {pending
               ? programar

@@ -77,7 +77,7 @@ function CallbackHandler() {
     <div className="text-center">
       {errorMsg ? (
         <>
-          <p className="text-sm font-semibold text-red-600">No se pudo completar el ingreso</p>
+          <p className="text-danger text-sm font-semibold">No se pudo completar el ingreso</p>
           <p className="mt-2 text-xs text-gray-500">{errorMsg}</p>
         </>
       ) : (

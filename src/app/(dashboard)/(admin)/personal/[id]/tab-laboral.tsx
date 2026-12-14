@@ -336,12 +336,12 @@ function HorarioEditor({
           const dia = Number(d.value);
           const lista = deDia(dia);
           return (
-            <div key={d.value} className="rounded-[10px] border border-gray-200 px-4 py-3">
+            <div key={d.value} className="border-line-soft rounded-[14px] border px-4 py-3">
               <div className="flex flex-wrap items-center gap-3">
                 <label className="flex w-32 cursor-pointer items-center gap-2">
                   <input
                     type="checkbox"
-                    className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+                    className="accent-primary h-4 w-4 cursor-pointer rounded"
                     checked={lista.length > 0}
                     onChange={(x) => alternarDia(dia, x.target.checked)}
                   />
@@ -384,7 +384,7 @@ function HorarioEditor({
                         type="button"
                         aria-label="Quitar tramo"
                         onClick={() => quitar(dia, i)}
-                        className="rounded-[8px] p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                        className="hover:bg-danger-bg hover:text-danger rounded-full p-1.5 text-gray-400"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -393,7 +393,7 @@ function HorarioEditor({
                   <button
                     type="button"
                     onClick={() => agregar(dia)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#175861] hover:underline"
+                    className="text-primary inline-flex items-center gap-1 text-xs font-semibold hover:underline"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Agregar otro tramo

@@ -100,7 +100,7 @@ export default async function GuestInvitadoQrPage({ params }: { params: Promise<
   return (
     <main
       className="flex min-h-screen items-start justify-center px-4 py-6"
-      style={{ background: '#175861' }}
+      style={{ background: 'var(--primary)' }}
     >
       <GuestInvitadoQrView
         id={id}
