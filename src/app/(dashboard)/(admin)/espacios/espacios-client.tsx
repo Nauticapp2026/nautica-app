@@ -801,7 +801,7 @@ export function EspaciosClient({
             onChange={(e) => setExportArea(e.target.value)}
             aria-label="Área a exportar"
             title="Elegí qué área exportar"
-            className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-10 max-w-[200px] rounded-[12px] border bg-white px-3 text-sm text-gray-700 outline-none focus-visible:ring-[3px]"
+            className="border-input focus-visible:border-ring focus-visible:ring-ring/50 text-nav-ink h-10 max-w-[200px] rounded-[12px] border bg-white px-3 text-sm outline-none focus-visible:ring-[3px]"
           >
             <option value="todas">Todas las áreas</option>
             {areas.map((a) => (
@@ -918,7 +918,7 @@ export function EspaciosClient({
 
         {hayFiltroActivo && (
           <div className="mt-5">
-            <p className="mb-2 text-xs text-gray-500">
+            <p className="text-ink-muted/85 mb-2 text-xs">
               {searchResults.length === 0
                 ? 'No se encontraron espacios que cumplan los criterios.'
                 : `${searchResults.length} espacio${searchResults.length === 1 ? '' : 's'} encontrado${searchResults.length === 1 ? '' : 's'}.`}
@@ -941,12 +941,12 @@ export function EspaciosClient({
                         <td className="px-4 py-3 font-medium" style={{ color: 'var(--primary)' }}>
                           {r.lugarLabel}
                         </td>
-                        <td className="px-4 py-3 text-right text-gray-600">
+                        <td className="text-ink-muted px-4 py-3 text-right">
                           {r.cell.eslora != null
                             ? `${r.cell.eslora} ${searchUnidad === 'm' ? 'm' : 'pies'}`
                             : '—'}
                         </td>
-                        <td className="px-4 py-3 text-right text-gray-600">
+                        <td className="text-ink-muted px-4 py-3 text-right">
                           {r.cell.manga != null
                             ? `${r.cell.manga} ${searchUnidad === 'm' ? 'm' : 'pies'}`
                             : '—'}
@@ -1355,7 +1355,7 @@ function AreaCard({
       <div className="flex items-start justify-between">
         <div>
           <p className="text-deep text-sm font-bold">{area.nombre}</p>
-          <p className="mt-0.5 text-xs text-gray-500">{counts.total} Espacios</p>
+          <p className="text-ink-muted/85 mt-0.5 text-xs">{counts.total} Espacios</p>
         </div>
         <button
           type="button"
@@ -1375,7 +1375,7 @@ function AreaCard({
       {/* Operarios del área */}
       <div className="border-line-faint relative mt-3 border-t pt-3">
         <div className="flex items-center justify-between">
-          <span className="flex items-center gap-1.5 text-xs font-semibold text-gray-500">
+          <span className="text-ink-muted/85 flex items-center gap-1.5 text-xs font-semibold">
             <Users className="h-3.5 w-3.5" />
             {rolAreaLabel(area.tipo)}
           </span>
@@ -1389,7 +1389,7 @@ function AreaCard({
         </div>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {asignados.length === 0 ? (
-            <span className="text-xs text-gray-400">
+            <span className="text-ink-muted/60 text-xs">
               Sin {rolAreaLabel(area.tipo).toLowerCase()} asignados
             </span>
           ) : (
@@ -1404,7 +1404,7 @@ function AreaCard({
         {open && (
           <div className="border-line-soft shadow-marea-lift absolute top-full right-0 left-0 z-20 mt-1 rounded-[16px] border bg-white p-2">
             {personal.length === 0 ? (
-              <p className="px-2 py-3 text-xs text-gray-400">
+              <p className="text-ink-muted/60 px-2 py-3 text-xs">
                 No hay {rolAreaLabel(area.tipo).toLowerCase()} en esta guardería.
               </p>
             ) : (
@@ -1455,7 +1455,7 @@ function AreaCard({
 
 function CountChip({ color, label }: { color: string; label: string }) {
   return (
-    <span className="flex items-center gap-1.5 text-gray-600">
+    <span className="text-ink-muted flex items-center gap-1.5">
       <span className={`h-2 w-2 rounded-sm ${color}`} />
       {label}
     </span>
@@ -1491,7 +1491,7 @@ function FiltroButton({
 
 function LeyendaItem({ color, label }: { color: string; label: string }) {
   return (
-    <span className="flex items-center gap-2 text-gray-600">
+    <span className="text-ink-muted flex items-center gap-2">
       <span className={`h-3 w-3 rounded-sm ${color}`} />
       {label}
     </span>
@@ -1537,11 +1537,11 @@ function MarinaSection({
       {collapsed ? null : (
         <div className="space-y-5 p-5">
           {area.peines.length === 0 ? (
-            <p className="py-4 text-center text-xs text-gray-400">Sin peines cargados.</p>
+            <p className="text-ink-muted/60 py-4 text-center text-xs">Sin peines cargados.</p>
           ) : (
             area.peines.map((p) => (
               <div key={p.marinaId}>
-                <div className="mb-2 flex items-center justify-between gap-2 text-xs text-gray-500">
+                <div className="text-ink-muted/85 mb-2 flex items-center justify-between gap-2 text-xs">
                   <div className="flex min-w-0 items-center gap-2">
                     <Anchor className="h-3.5 w-3.5 shrink-0" />
                     <NombreEditable
@@ -1626,12 +1626,12 @@ function NaveSection({
       {collapsed ? null : (
         <div className="p-5">
           {area.lados.length === 0 ? (
-            <p className="py-4 text-center text-xs text-gray-400">Sin lados cargados.</p>
+            <p className="text-ink-muted/60 py-4 text-center text-xs">Sin lados cargados.</p>
           ) : (
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {area.lados.map((l) => (
                 <div key={l.ladoId}>
-                  <div className="mb-2 flex items-center gap-2 text-xs text-gray-500">
+                  <div className="text-ink-muted/85 mb-2 flex items-center gap-2 text-xs">
                     <Anchor className="h-3.5 w-3.5" />
                     {l.nombre}
                   </div>
@@ -1658,7 +1658,7 @@ function NaveSection({
                     type="button"
                     onClick={() => onAddPiso(l.ladoId)}
                     disabled={pendingAddPiso}
-                    className="border-line-strong hover:border-primary hover:text-primary mt-1 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-dashed bg-white px-3 py-2 text-xs font-medium text-gray-500 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+                    className="border-line-strong hover:border-primary hover:text-primary text-ink-muted/85 mt-1 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-dashed bg-white px-3 py-2 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     {pendingAddPiso ? 'Agregando...' : 'Agregar piso'}
@@ -1783,7 +1783,7 @@ function NombreEditable({
         disabled={pending}
         aria-label="Cancelar"
         title="Cancelar"
-        className="hover:bg-foam rounded-full p-1 text-gray-400 disabled:opacity-50"
+        className="hover:bg-foam text-ink-muted/60 rounded-full p-1 disabled:opacity-50"
       >
         <X className="h-3 w-3" />
       </button>
@@ -1817,7 +1817,7 @@ function DroppablePiso({
         <NombreEditable
           nombre={nombre}
           ariaLabel={`el piso ${nombre}`}
-          textoClassName="text-[11px] text-gray-400"
+          textoClassName="text-[11px] text-ink-muted/60"
           onGuardar={(nuevo) => renamePisoAction(pisoId, nuevo)}
         />
         <button
@@ -1837,7 +1837,7 @@ function DroppablePiso({
       >
         <div className="flex flex-wrap items-center gap-2">
           {espacios.length === 0 ? (
-            <p className="px-1 py-1 text-[11px] text-gray-400">Sin espacios.</p>
+            <p className="text-ink-muted/60 px-1 py-1 text-[11px]">Sin espacios.</p>
           ) : (
             <SortableContext
               items={espacios.map((e) => `nave:${e.id}`)}
@@ -1887,7 +1887,7 @@ function DroppablePeine({
     >
       <div className="flex flex-wrap items-center gap-2">
         {espacios.length === 0 ? (
-          <p className="px-1 py-1 text-[11px] text-gray-400">Sin espacios.</p>
+          <p className="text-ink-muted/60 px-1 py-1 text-[11px]">Sin espacios.</p>
         ) : (
           <SortableContext
             items={espacios.map((e) => `marina:${e.id}`)}
@@ -1976,7 +1976,7 @@ function AddEspacioButton({ onAdd }: { onAdd: () => Promise<void> }) {
       disabled={pending}
       title="Agregar espacio"
       aria-label="Agregar espacio"
-      className="border-line-strong hover:border-primary hover:text-primary inline-flex h-8 min-w-[2.5rem] items-center justify-center rounded-[10px] border border-dashed bg-white px-2 text-gray-400 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+      className="border-line-strong hover:border-primary hover:text-primary text-ink-muted/60 inline-flex h-8 min-w-[2.5rem] items-center justify-center rounded-[10px] border border-dashed bg-white px-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
     >
       <Plus className="h-3.5 w-3.5" />
     </button>
@@ -2109,7 +2109,7 @@ function NuevaAreaModal({
           <h2 className="text-deep text-lg font-bold">Nueva área</h2>
           <button
             onClick={onClose}
-            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
@@ -2146,10 +2146,10 @@ function NuevaAreaModal({
 
           <div>
             <label className="text-nav-ink mb-1 block text-sm font-semibold">
-              {rolAreaLabel(tipo)} <span className="font-normal text-gray-400">(opcional)</span>
+              {rolAreaLabel(tipo)} <span className="text-ink-muted/60 font-normal">(opcional)</span>
             </label>
             {personalModal.length === 0 ? (
-              <p className="text-xs text-gray-400">
+              <p className="text-ink-muted/60 text-xs">
                 No hay {rolAreaLabel(tipo).toLowerCase()} en esta guardería.
               </p>
             ) : (
@@ -2174,7 +2174,7 @@ function NuevaAreaModal({
                 ))}
               </div>
             )}
-            <p className="mt-1 text-xs text-gray-400">
+            <p className="text-ink-muted/60 mt-1 text-xs">
               Los {rolAreaLabel(tipo).toLowerCase()} verán y podrán tomar las tareas de esta área.
               Después podés cambiarlos desde la tarjeta del área.
             </p>
@@ -2255,7 +2255,7 @@ function NuevaAreaModal({
                       className={`flex h-10 w-10 items-center justify-center rounded-full border ${
                         l.confirmado
                           ? 'border-success/30 bg-success-bg text-success'
-                          : 'border-line-strong hover:bg-teal-wash bg-white text-gray-400'
+                          : 'border-line-strong hover:bg-teal-wash text-ink-muted/60 bg-white'
                       }`}
                     >
                       <Check className="h-4 w-4" />
@@ -2333,7 +2333,7 @@ function ConfirmDeleteModal({
       <div className="rounded-modal flex w-full max-w-md flex-col bg-white shadow-2xl">
         <div className="p-6">
           <h2 className="text-deep text-lg font-bold">Eliminar área</h2>
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="text-ink-muted mt-2 text-sm">
             ¿Seguro querés eliminar <strong>{area.nombre}</strong>? Se borran también todos los
             peines, lados, pisos y espacios asociados. Esta acción no se puede deshacer.
           </p>
@@ -2349,7 +2349,7 @@ function ConfirmDeleteModal({
               autoFocus
               autoComplete="off"
               placeholder="ELIMINAR"
-              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 mt-2 w-full rounded-[12px] border bg-transparent px-3 py-2 text-sm outline-none placeholder:text-gray-400 focus-visible:ring-[3px]"
+              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 placeholder:text-ink-muted/60 mt-2 w-full rounded-[12px] border bg-transparent px-3 py-2 text-sm outline-none focus-visible:ring-[3px]"
             />
           </div>
           {error && <p className="text-danger mt-3 text-sm">{error}</p>}
@@ -2395,7 +2395,7 @@ function ConfirmDeleteEspacioModal({
       <div className="rounded-modal flex w-full max-w-md flex-col bg-white shadow-2xl">
         <div className="p-6">
           <h2 className="text-deep text-lg font-bold">Eliminar espacio</h2>
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="text-ink-muted mt-2 text-sm">
             ¿Seguro querés eliminar el espacio <strong>{espacio.nomenclatura}</strong>? Esta acción
             no se puede deshacer.
           </p>
@@ -2451,7 +2451,7 @@ function ConfirmDeleteContenedorModal({
       <div className="rounded-modal flex w-full max-w-md flex-col bg-white shadow-2xl">
         <div className="p-6">
           <h2 className="text-deep text-lg font-bold">Eliminar {tipoLabel}</h2>
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="text-ink-muted mt-2 text-sm">
             ¿Seguro querés eliminar el {tipoLabel} <strong>{contenedor.nombre}</strong>? Se van a
             borrar también <strong>{contenedor.espaciosCount}</strong>{' '}
             {contenedor.espaciosCount === 1 ? 'espacio' : 'espacios'}
@@ -2472,7 +2472,7 @@ function ConfirmDeleteContenedorModal({
               autoFocus
               autoComplete="off"
               placeholder="ELIMINAR"
-              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 mt-2 w-full rounded-[12px] border bg-transparent px-3 py-2 text-sm outline-none placeholder:text-gray-400 focus-visible:ring-[3px]"
+              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 placeholder:text-ink-muted/60 mt-2 w-full rounded-[12px] border bg-transparent px-3 py-2 text-sm outline-none focus-visible:ring-[3px]"
             />
           </div>
           {error && <p className="text-danger mt-3 text-sm">{error}</p>}
@@ -2598,7 +2598,7 @@ function EditarEspacioModal({
           </div>
           <button
             onClick={onClose}
-            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
@@ -2657,7 +2657,8 @@ function EditarEspacioModal({
 
           <div>
             <label className="text-nav-ink mb-1 block text-sm font-semibold">
-              Nomenclatura <span className="font-normal text-gray-400">(Nombre del espacio)</span>
+              Nomenclatura{' '}
+              <span className="text-ink-muted/60 font-normal">(Nombre del espacio)</span>
             </label>
             <input
               className={inputCls}
@@ -2838,7 +2839,7 @@ function CambiarUbicacionModal({
           </div>
           <button
             onClick={onClose}
-            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
@@ -2851,13 +2852,13 @@ function CambiarUbicacionModal({
             <label className="text-nav-ink mb-1 block text-sm font-semibold">
               Ubicación actual
             </label>
-            <p className="text-sm text-gray-600">{origenLabel}</p>
+            <p className="text-ink-muted text-sm">{origenLabel}</p>
           </div>
 
           <div>
             <label className="text-nav-ink mb-1 block text-sm font-semibold">Nueva ubicación</label>
             {destinos.length === 0 ? (
-              <p className="text-sm text-gray-500">
+              <p className="text-ink-muted/85 text-sm">
                 No hay espacios disponibles para mudar al cliente.
               </p>
             ) : (

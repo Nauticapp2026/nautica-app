@@ -84,7 +84,7 @@ export function TabIdentificacion({
         acciones={botonGuardar}
       >
         {identIncompleta && (
-          <p className="mb-4 text-sm text-gray-500">
+          <p className="text-ink-muted/85 mb-4 text-sm">
             Todos los datos de identificación son obligatorios: completá los campos marcados con{' '}
             <span className="text-danger">*</span>.
           </p>
@@ -161,7 +161,7 @@ export function TabIdentificacion({
               checked={f.esExterior}
               onChange={(e) => set('esExterior', e.target.checked)}
             />
-            <span className="text-sm font-medium text-gray-800">
+            <span className="text-ink text-sm font-medium">
               Es un proveedor del exterior (no tiene CUIT argentino)
             </span>
           </label>
@@ -216,7 +216,7 @@ export function TabIdentificacion({
           </Campo>
 
           <div className="md:col-span-2">
-            <p className="mb-2 text-sm font-medium text-gray-700">Legajo impositivo</p>
+            <p className="text-nav-ink mb-2 text-sm font-medium">Legajo impositivo</p>
             <AdjuntoFijo
               proveedorId={p.id}
               clave="legajo_impositivo"
@@ -248,7 +248,7 @@ export function TabIdentificacion({
                   )
                 }
               />
-              <span className="text-sm text-gray-700">{r.label}</span>
+              <span className="text-nav-ink text-sm">{r.label}</span>
             </label>
           ))}
         </div>
@@ -266,7 +266,7 @@ export function TabIdentificacion({
             checked={f.certificadoRetencion}
             onChange={(e) => set('certificadoRetencion', e.target.checked)}
           />
-          <span className="text-sm font-medium text-gray-800">
+          <span className="text-ink text-sm font-medium">
             Tiene certificado de exclusión de retenciones
           </span>
         </label>
@@ -325,7 +325,7 @@ export function TabIdentificacion({
 
       <section className="rounded-card shadow-marea bg-white p-4 md:p-6">
         <h2 className="text-deep text-[15px] font-bold">Eliminar proveedor</h2>
-        <p className="mt-0.5 text-sm text-gray-500">
+        <p className="text-ink-muted/85 mt-0.5 text-sm">
           Para un proveedor cargado por error. Si ya tiene reparaciones registradas, pasalo a
           Inactivo en lugar de eliminarlo.
         </p>

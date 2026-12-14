@@ -290,7 +290,7 @@ export function TarifarioClient({
                 className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
                   active
                     ? 'bg-primary font-semibold text-white'
-                    : 'hover:bg-teal-wash bg-white text-gray-600'
+                    : 'hover:bg-teal-wash text-ink-muted bg-white'
                 }`}
               >
                 {cat.label}
@@ -363,18 +363,18 @@ export function TarifarioClient({
               Pausar &quot;{pausarConfirm.tarifa.nombre}&quot;
             </p>
             {pausarConfirm.socios.length === 0 ? (
-              <p className="mb-5 text-sm text-gray-600">
+              <p className="text-ink-muted mb-5 text-sm">
                 Ningún socio tiene este servicio contratado hoy.
               </p>
             ) : (
               <>
-                <p className="mb-3 text-sm text-gray-600">
+                <p className="text-ink-muted mb-3 text-sm">
                   <strong>{pausarConfirm.socios.length}</strong> socio
                   {pausarConfirm.socios.length === 1 ? '' : 's'} tiene
                   {pausarConfirm.socios.length === 1 ? '' : 'n'} este servicio contratado hoy. No se
                   ven afectados: siguen facturándose igual.
                 </p>
-                <ul className="border-line-faint bg-foam mb-5 max-h-40 space-y-1 overflow-y-auto rounded-xl border p-3 text-sm text-gray-700">
+                <ul className="border-line-faint bg-foam text-nav-ink mb-5 max-h-40 space-y-1 overflow-y-auto rounded-xl border p-3 text-sm">
                   {pausarConfirm.socios.map((s) => (
                     <li key={s.id}>
                       {[s.nombre, s.apellido].filter(Boolean).join(' ').trim() || 'Sin nombre'}
@@ -383,14 +383,14 @@ export function TarifarioClient({
                 </ul>
               </>
             )}
-            <p className="mb-5 text-sm text-gray-600">
+            <p className="text-ink-muted mb-5 text-sm">
               Mientras esté pausada, no se va a poder contratar de nuevo a otros socios.
             </p>
             <div className="flex gap-2">
               <button
                 onClick={() => setPausarConfirm(null)}
                 disabled={pausando}
-                className="border-line-strong hover:bg-teal-wash flex-1 rounded-full border py-2.5 text-sm font-medium text-gray-600 transition disabled:opacity-40"
+                className="border-line-strong hover:bg-teal-wash text-ink-muted flex-1 rounded-full border py-2.5 text-sm font-medium transition disabled:opacity-40"
               >
                 Cancelar
               </button>
@@ -440,7 +440,7 @@ function TablaTarifas({
             <col className="w-[12%]" />
           </colgroup>
           <thead>
-            <tr className="border-line-soft border-b text-left text-xs text-gray-500">
+            <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs">
               <th className="px-5 py-3 font-semibold">Concepto</th>
               <th className="px-5 py-3 font-semibold">Vigencia</th>
               <th className="px-5 py-3 font-semibold">Precio actual</th>
@@ -469,7 +469,7 @@ function TablaTarifas({
                     </span>
                   </div>
                 </td>
-                <td className="px-5 py-3 text-xs text-gray-500">
+                <td className="text-ink-muted/85 px-5 py-3 text-xs">
                   {formatDate(t.vigenciaDesde)} – {formatDate(t.vigenciaHasta)}
                 </td>
                 <td className="px-5 py-3" style={{ color: 'var(--ink)' }}>
@@ -479,12 +479,12 @@ function TablaTarifas({
                   <span className="block text-sm font-medium">{formatARS(t.precio)}</span>
                   {!clubMonotributo &&
                     (t.alicuotaIva > 0 ? (
-                      <span className="block text-xs text-gray-500">
+                      <span className="text-ink-muted/85 block text-xs">
                         {formatARS(precioSinIva(t.precio, t.alicuotaIva))}
-                        <span className="ml-1 text-gray-400">neto + IVA {t.alicuotaIva}%</span>
+                        <span className="text-ink-muted/60 ml-1">neto + IVA {t.alicuotaIva}%</span>
                       </span>
                     ) : (
-                      <span className="block text-xs text-gray-400">Exento / No gravado</span>
+                      <span className="text-ink-muted/60 block text-xs">Exento / No gravado</span>
                     ))}
                   {t.ajusteProgramado && (
                     <span className="bg-warning-bg text-warning mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium">
@@ -730,7 +730,7 @@ function TarifaModal({
           </div>
           <button
             onClick={onClose}
-            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
@@ -740,7 +740,7 @@ function TarifaModal({
 
         <div className="flex-1 space-y-4 overflow-y-auto p-6">
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">
               Tipo de servicio
             </label>
             <div className="flex gap-5">
@@ -765,7 +765,7 @@ function TarifaModal({
 
           {tipoCobro === 'variable' && (
             <div>
-              <label className="mb-1 block text-sm font-semibold text-gray-700">
+              <label className="text-nav-ink mb-1 block text-sm font-semibold">
                 Tipo de tarifa
               </label>
               <div className="flex gap-5">
@@ -787,7 +787,7 @@ function TarifaModal({
                 </label>
               </div>
               {tarifaVariable === 'diaria' && (
-                <p className="mt-1 text-xs text-gray-400">
+                <p className="text-ink-muted/60 mt-1 text-xs">
                   El precio es por día: al cargar el servicio a un socio se pide la cantidad de días
                   y se cobra precio × días.
                 </p>
@@ -796,7 +796,7 @@ function TarifaModal({
           )}
 
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">Categoría</label>
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">Categoría</label>
             <select
               className={inputCls}
               value={tipo}
@@ -815,7 +815,7 @@ function TarifaModal({
           {tipo === 'espacio_guarda' && (
             <>
               <div>
-                <label className="mb-1 block text-sm font-semibold text-gray-700">Locación</label>
+                <label className="text-nav-ink mb-1 block text-sm font-semibold">Locación</label>
                 <div className="flex gap-5">
                   <label className="flex items-center gap-2 text-sm">
                     <input
@@ -837,7 +837,7 @@ function TarifaModal({
               </div>
 
               <div>
-                <label className="mb-1 block text-sm font-semibold text-gray-700">
+                <label className="text-nav-ink mb-1 block text-sm font-semibold">
                   ¿Cómo desea cargar el metraje?
                 </label>
                 <div className="flex gap-5">
@@ -862,7 +862,7 @@ function TarifaModal({
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-gray-700">
+                  <label className="text-nav-ink mb-1 block text-xs font-semibold">
                     Eslora ({unidadMetraje})
                   </label>
                   <input
@@ -875,7 +875,7 @@ function TarifaModal({
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-gray-700">Manga</label>
+                  <label className="text-nav-ink mb-1 block text-xs font-semibold">Manga</label>
                   <input
                     className={inputCls}
                     type="number"
@@ -886,7 +886,7 @@ function TarifaModal({
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-gray-700">Puntual</label>
+                  <label className="text-nav-ink mb-1 block text-xs font-semibold">Puntual</label>
                   <input
                     className={inputCls}
                     type="number"
@@ -897,12 +897,12 @@ function TarifaModal({
                   />
                 </div>
               </div>
-              <p className="-mt-2 text-xs text-gray-500">{conversion}</p>
+              <p className="text-ink-muted/85 -mt-2 text-xs">{conversion}</p>
             </>
           )}
 
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">Concepto</label>
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">Concepto</label>
             <input
               className={inputCls}
               placeholder={
@@ -917,10 +917,10 @@ function TarifaModal({
           muestra (la alícuota queda forzada a 0) y el precio va sin leyendas. */}
           <div className={`grid gap-3 ${clubMonotributo ? 'grid-cols-1' : 'grid-cols-2'}`}>
             <div>
-              <label className="mb-1 block text-sm font-semibold text-gray-700">
+              <label className="text-nav-ink mb-1 block text-sm font-semibold">
                 Precio
                 {!clubMonotributo && (
-                  <span className="font-normal text-gray-400"> (final, IVA incluido)</span>
+                  <span className="text-ink-muted/60 font-normal"> (final, IVA incluido)</span>
                 )}
               </label>
               <input
@@ -935,7 +935,7 @@ function TarifaModal({
               {/* El socio paga siempre este precio. La alícuota solo define
                   cuánto se discrimina como IVA dentro del comprobante. */}
               {!clubMonotributo && alicuotaIva > 0 && Number(precio) > 0 && (
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="text-ink-muted/85 mt-1 text-xs">
                   Neto {formatARS(precioSinIva(Number(precio), alicuotaIva))} + IVA{' '}
                   {formatARS(ivaContenido(Number(precio), alicuotaIva))}
                 </p>
@@ -943,7 +943,7 @@ function TarifaModal({
             </div>
             {!clubMonotributo && (
               <div>
-                <label className="mb-1 block text-sm font-semibold text-gray-700">IVA</label>
+                <label className="text-nav-ink mb-1 block text-sm font-semibold">IVA</label>
                 <select
                   className={inputCls}
                   value={alicuotaIva}
@@ -958,8 +958,9 @@ function TarifaModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">
-              Plazo de cobro <span className="font-normal text-gray-400">(fecha de factura)</span>
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">
+              Plazo de cobro{' '}
+              <span className="text-ink-muted/60 font-normal">(fecha de factura)</span>
             </label>
             <select
               className={inputCls}
@@ -977,7 +978,7 @@ function TarifaModal({
 
           {tipoCobro !== 'variable' && (
             <div>
-              <label className="flex items-center gap-2 text-sm font-semibold text-gray-700">
+              <label className="text-nav-ink flex items-center gap-2 text-sm font-semibold">
                 <input
                   type="checkbox"
                   checked={politicaBajaAnticipada !== null}
@@ -989,7 +990,7 @@ function TarifaModal({
               </label>
               {politicaBajaAnticipada !== null && (
                 <div className="mt-1.5 ml-6 space-y-1.5">
-                  <label className="flex items-center gap-2 text-sm text-gray-700">
+                  <label className="text-nav-ink flex items-center gap-2 text-sm">
                     <input
                       type="radio"
                       checked={politicaBajaAnticipada === 'mes_completo'}
@@ -997,7 +998,7 @@ function TarifaModal({
                     />
                     Cobrar mes completo.
                   </label>
-                  <label className="flex items-center gap-2 text-sm text-gray-700">
+                  <label className="text-nav-ink flex items-center gap-2 text-sm">
                     <input
                       type="radio"
                       checked={politicaBajaAnticipada === 'proporcional'}
@@ -1005,7 +1006,7 @@ function TarifaModal({
                     />
                     Cobrar días proporcionales de uso.
                   </label>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-ink-muted/85 text-xs">
                     Esta política también aplica cuando el servicio se contrata a mitad de mes: con
                     &quot;mes completo&quot; el primer mes se cobra entero, sin proporcional.
                   </p>
@@ -1016,7 +1017,7 @@ function TarifaModal({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-sm font-semibold text-gray-700">
+              <label className="text-nav-ink mb-1 block text-sm font-semibold">
                 Vigencia desde
               </label>
               <input
@@ -1028,7 +1029,7 @@ function TarifaModal({
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-semibold text-gray-700">Hasta</label>
+              <label className="text-nav-ink mb-1 block text-sm font-semibold">Hasta</label>
               <input
                 className={inputCls}
                 type="date"
@@ -1120,10 +1121,10 @@ function HistorialAccordion({ servicioId }: { servicioId: string }) {
 
       {open && (
         <div className="border-line-soft border-t px-4 py-3">
-          {loading && <p className="text-xs text-gray-500">Cargando…</p>}
+          {loading && <p className="text-ink-muted/85 text-xs">Cargando…</p>}
           {error && <p className="text-danger text-xs">{error}</p>}
           {!loading && !error && entries && entries.length === 0 && (
-            <p className="text-xs text-gray-500">Esta tarifa todavía no registró cambios.</p>
+            <p className="text-ink-muted/85 text-xs">Esta tarifa todavía no registró cambios.</p>
           )}
           {!loading && !error && entries && entries.length > 0 && (
             <ul className="space-y-2">
@@ -1140,7 +1141,7 @@ function HistorialAccordion({ servicioId }: { servicioId: string }) {
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="text-ink font-semibold">
                         {ant != null ? formatARS(ant) : '—'}{' '}
-                        <span className="text-gray-400">→</span>{' '}
+                        <span className="text-ink-muted/60">→</span>{' '}
                         {nuevo != null ? formatARS(nuevo) : '—'}
                       </span>
                       {delta != null && (
@@ -1152,7 +1153,7 @@ function HistorialAccordion({ servicioId }: { servicioId: string }) {
                         </span>
                       )}
                     </div>
-                    <div className="flex flex-wrap items-center gap-x-3 text-gray-500">
+                    <div className="text-ink-muted/85 flex flex-wrap items-center gap-x-3">
                       <span>{FECHA_FMT.format(new Date(e.createdAt))}</span>
                       <span>·</span>
                       <span>{ORIGEN_LABELS[e.origen] ?? e.origen}</span>
@@ -1277,7 +1278,7 @@ function AjusteMasivoModal({
           <button
             type="button"
             onClick={onClose}
-            className="hover:bg-foam rounded-full p-1.5 text-gray-400"
+            className="hover:bg-foam text-ink-muted/60 rounded-full p-1.5"
           >
             <X className="h-4 w-4" />
           </button>
@@ -1285,7 +1286,7 @@ function AjusteMasivoModal({
 
         <div className="flex flex-col gap-4 p-6">
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">Categoría</label>
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">Categoría</label>
             <select
               className={inputCls}
               value={categoria}
@@ -1301,7 +1302,7 @@ function AjusteMasivoModal({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-sm font-semibold text-gray-700">
+              <label className="text-nav-ink mb-1 block text-sm font-semibold">
                 Tipo de ajuste
               </label>
               <select
@@ -1322,7 +1323,7 @@ function AjusteMasivoModal({
 
             {tipo === 'porcentaje' && (
               <div>
-                <label className="mb-1 block text-sm font-semibold text-gray-700">Acción</label>
+                <label className="text-nav-ink mb-1 block text-sm font-semibold">Acción</label>
                 <select
                   className={inputCls}
                   value={direccion}
@@ -1337,7 +1338,7 @@ function AjusteMasivoModal({
 
           {tipo && (
             <div>
-              <label className="mb-1 block text-sm font-semibold text-gray-700">
+              <label className="text-nav-ink mb-1 block text-sm font-semibold">
                 {tipo === 'porcentaje' ? 'Porcentaje (%)' : 'Monto ($)'}
               </label>
               <input
@@ -1356,7 +1357,7 @@ function AjusteMasivoModal({
           )}
 
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">Vigencia desde</label>
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">Vigencia desde</label>
             <input
               className={inputCls}
               type="date"
@@ -1392,7 +1393,7 @@ function AjusteMasivoModal({
           <div className="rounded-modal flex w-full max-w-md flex-col bg-white shadow-2xl">
             <div className="p-6">
               <h2 className="text-deep text-lg font-bold">Confirmar ajuste masivo</h2>
-              <p className="mt-2 text-sm text-gray-600">
+              <p className="text-ink-muted mt-2 text-sm">
                 Se va a aplicar <strong>{previewTexto}</strong> a{' '}
                 <strong>
                   {categoriaLabel === 'Todos' ? 'todas las categorías' : categoriaLabel}

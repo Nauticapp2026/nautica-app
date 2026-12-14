@@ -132,7 +132,7 @@ const inputCls =
 // Inputs de filtro por columna (Nº socio / Nombre / Embarcación), en la barra
 // superior al lado del buscador.
 const colFilterCls =
-  'h-10 w-full rounded-[12px] border border-line-strong bg-white px-3 text-sm text-ink placeholder:text-gray-400 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
+  'h-10 w-full rounded-[12px] border border-line-strong bg-white px-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 const EMPTY_FORM = {
   nombre: '',
@@ -338,7 +338,7 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
           </div>
           <button
             onClick={handleClose}
-            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
@@ -500,7 +500,7 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
                       onChange={(e) => setFacturaFiscal(e.target.checked)}
                       className="accent-primary h-3.5 w-3.5 cursor-pointer"
                     />
-                    <span className="text-xs text-gray-500">
+                    <span className="text-ink-muted/85 text-xs">
                       Usar datos personales para facturación
                     </span>
                   </label>
@@ -513,13 +513,13 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
                   onChange={(e) => setComprobanteInterno(e.target.checked)}
                   className="accent-primary h-3.5 w-3.5 cursor-pointer"
                 />
-                <span className="text-xs text-gray-500">
+                <span className="text-ink-muted/85 text-xs">
                   Comprobante interno — los servicios que se le carguen arrancan como Interno (no
                   van por ARCA)
                 </span>
               </label>
               {facturaFiscal ? (
-                <p className="text-xs text-gray-500">
+                <p className="text-ink-muted/85 text-xs">
                   Se facturará con los datos personales (Generales). Completá la condición frente al
                   IVA en la sección Datos Personales.
                 </p>
@@ -731,16 +731,16 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
             {/* Adjuntos */}
             <div className="space-y-4">
               <SectionHeader title="Documentación del socio" />
-              <p className="text-xs text-gray-400">
+              <p className="text-ink-muted/60 text-xs">
                 Certificado náutico, matrícula, seguro u otros documentos.
               </p>
 
-              <label className="border-line-strong hover:border-primary hover:text-primary flex min-h-16 cursor-pointer flex-col items-center justify-center gap-1 rounded-[14px] border-2 border-dashed px-4 py-3 text-sm text-gray-500">
+              <label className="border-line-strong hover:border-primary hover:text-primary text-ink-muted/85 flex min-h-16 cursor-pointer flex-col items-center justify-center gap-1 rounded-[14px] border-2 border-dashed px-4 py-3 text-sm">
                 <div className="flex items-center gap-2">
                   <Paperclip className="h-4 w-4" />
                   <span>Seleccionar documentos</span>
                 </div>
-                <span className="text-xs text-gray-400">
+                <span className="text-ink-muted/60 text-xs">
                   PDF, Word, Excel, imágenes — varios archivos
                 </span>
                 <input
@@ -763,7 +763,7 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
                       className="border-line-soft bg-foam flex items-center gap-2 rounded-[12px] border px-3 py-2"
                     >
                       <FileText className="text-sea h-4 w-4 shrink-0" />
-                      <span className="min-w-0 flex-1 truncate text-xs text-gray-700">
+                      <span className="text-nav-ink min-w-0 flex-1 truncate text-xs">
                         {a.file.name}
                       </span>
                       <select
@@ -783,7 +783,7 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
                         type="button"
                         onClick={() => removeAdjunto(idx)}
                         title="Quitar"
-                        className="rounded-[6px] p-1 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                        className="text-ink-muted/60 rounded-[6px] p-1 hover:bg-red-50 hover:text-red-600"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -1086,7 +1086,7 @@ export function UsuariosClient({
                 con el filtro Nombre; ahora Nombre es el buscador y también
                 encuentra por email. */}
             <div className="relative w-full sm:w-56">
-              <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
+              <Search className="text-ink-muted/60 absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <input
                 value={colNombre}
                 onChange={(e) => setColNombre(e.target.value)}
@@ -1137,7 +1137,7 @@ export function UsuariosClient({
 
           {filtro && (
             <div className="border-line-faint bg-foam flex items-center gap-2 border-b px-4 py-2.5 text-xs">
-              <span className="text-gray-500">Filtrando:</span>
+              <span className="text-ink-muted/85">Filtrando:</span>
               <span className="bg-primary inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium text-white">
                 {FILTRO_LABEL[filtro]}
                 <button
@@ -1210,7 +1210,10 @@ export function UsuariosClient({
                   <tbody>
                     {filtered.length === 0 ? (
                       <tr>
-                        <td colSpan={9} className="px-4 py-12 text-center text-sm text-gray-400">
+                        <td
+                          colSpan={9}
+                          className="text-ink-muted/60 px-4 py-12 text-center text-sm"
+                        >
                           No se encontraron socios con ese criterio.
                         </td>
                       </tr>
@@ -1232,7 +1235,7 @@ export function UsuariosClient({
                           <Fragment key={s.membresiaId}>
                             <tr
                               className={`border-line-faint hover:bg-teal-wash cursor-pointer border-t transition ${
-                                isExpanded ? 'bg-gray-50/40' : ''
+                                isExpanded ? 'bg-teal-wash/40' : ''
                               }`}
                               onClick={() => abrirFicha(s.profileId)}
                             >
@@ -1244,7 +1247,7 @@ export function UsuariosClient({
                                     toggleExpand(s.profileId);
                                   }}
                                   title={isExpanded ? 'Ocultar detalle' : 'Ver invitados y accesos'}
-                                  className="hover:text-primary text-gray-400 transition"
+                                  className="hover:text-primary text-ink-muted/60 transition"
                                 >
                                   {isExpanded ? (
                                     <ChevronDown className="h-4 w-4" />
@@ -1253,7 +1256,7 @@ export function UsuariosClient({
                                   )}
                                 </button>
                               </td>
-                              <td className="w-14 px-4 py-3 text-center text-xs font-medium text-gray-400">
+                              <td className="text-ink-muted/60 w-14 px-4 py-3 text-center text-xs font-medium">
                                 {s.numeroSocio != null ? `#${s.numeroSocio}` : '—'}
                               </td>
                               <td className="px-4 py-3">
@@ -1274,7 +1277,7 @@ export function UsuariosClient({
                                   como el resto de la fila, solo que en la solapa
                                   que corresponde a lo que el usuario clickeó. */}
                               <td
-                                className="px-4 py-3 text-gray-500"
+                                className="text-ink-muted/85 px-4 py-3"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   abrirFicha(s.profileId, 'embarcacion');
@@ -1285,7 +1288,7 @@ export function UsuariosClient({
                                   {s.embarcacion ?? '—'}
                                 </span>
                               </td>
-                              <td className="px-4 py-3 text-gray-500">{s.ubicacion ?? '—'}</td>
+                              <td className="text-ink-muted/85 px-4 py-3">{s.ubicacion ?? '—'}</td>
                               <td className="px-4 py-3 text-center">
                                 {s.membershipStatus === 'inactivo' ? (
                                   <span
@@ -1308,7 +1311,7 @@ export function UsuariosClient({
                                   </span>
                                 )}
                               </td>
-                              <td className="px-4 py-3 text-center text-xs text-gray-400">
+                              <td className="text-ink-muted/60 px-4 py-3 text-center text-xs">
                                 {s.fechaIngreso ? formatArgentinaDate(s.fechaIngreso) : '—'}
                               </td>
                               {/* El MISMO número que la card de la ficha y que la
@@ -1377,7 +1380,7 @@ export function UsuariosClient({
                                     href={`mailto:${s.email}`}
                                     title={`Enviar email a ${s.email}`}
                                     aria-label={`Enviar email a ${nombre}`}
-                                    className="hover:text-primary text-gray-400 transition"
+                                    className="hover:text-primary text-ink-muted/60 transition"
                                   >
                                     <Mail className="h-4 w-4" />
                                   </a>
@@ -1390,14 +1393,14 @@ export function UsuariosClient({
                                         rel="noopener noreferrer"
                                         title={`WhatsApp ${s.telefono}`}
                                         aria-label={`Enviar WhatsApp a ${nombre}`}
-                                        className="text-gray-400 transition hover:text-[#25D366]"
+                                        className="text-ink-muted/60 transition hover:text-[#25D366]"
                                       >
                                         <MessageCircle className="h-4 w-4" />
                                       </a>
                                     ) : (
                                       <span
                                         title="Sin teléfono cargado"
-                                        className="text-gray-200"
+                                        className="text-line-strong"
                                         aria-hidden
                                       >
                                         <MessageCircle className="h-4 w-4" />
@@ -1421,24 +1424,24 @@ export function UsuariosClient({
                                   <div className="flex flex-col gap-0">
                                     {/* Invitados autorizados */}
                                     <div className="pb-4">
-                                      <p className="mb-2 text-xs font-semibold text-gray-400">
+                                      <p className="text-ink-muted/60 mb-2 text-xs font-semibold">
                                         Invitados autorizados
                                       </p>
                                       {s.invitados.length === 0 ? (
-                                        <p className="text-xs text-gray-400">
+                                        <p className="text-ink-muted/60 text-xs">
                                           Sin invitados registrados
                                         </p>
                                       ) : (
                                         <div className="space-y-1.5">
                                           {s.invitados.map((inv) => (
                                             <div key={inv.id} className="flex items-center gap-2">
-                                              <span className="text-xs text-gray-700">
+                                              <span className="text-nav-ink text-xs">
                                                 {[inv.nombre, inv.apellido]
                                                   .filter(Boolean)
                                                   .join(' ')}
                                               </span>
                                               {inv.validoHasta && (
-                                                <span className="text-xs text-gray-400">
+                                                <span className="text-ink-muted/60 text-xs">
                                                   · válido hasta{' '}
                                                   {formatArgentinaDate(new Date(inv.validoHasta))}
                                                 </span>
@@ -1450,22 +1453,22 @@ export function UsuariosClient({
                                     </div>
 
                                     <div className="border-line-soft border-t pt-4">
-                                      <p className="mb-2 text-xs font-semibold text-gray-400">
+                                      <p className="text-ink-muted/60 mb-2 text-xs font-semibold">
                                         Accesos externos recientes
                                       </p>
                                       {s.accesosExternos.length === 0 ? (
-                                        <p className="text-xs text-gray-400">
+                                        <p className="text-ink-muted/60 text-xs">
                                           Sin accesos registrados
                                         </p>
                                       ) : (
                                         <div className="space-y-1.5">
                                           {s.accesosExternos.map((acc) => (
                                             <div key={acc.id} className="flex items-center gap-2">
-                                              <span className="text-xs text-gray-700">
+                                              <span className="text-nav-ink text-xs">
                                                 {acc.nombre ?? '—'}
                                               </span>
                                               {acc.desde && (
-                                                <span className="text-xs text-gray-400">
+                                                <span className="text-ink-muted/60 text-xs">
                                                   · desde {formatArgentinaDate(new Date(acc.desde))}
                                                 </span>
                                               )}

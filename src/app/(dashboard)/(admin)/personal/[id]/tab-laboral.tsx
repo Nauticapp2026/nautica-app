@@ -345,9 +345,11 @@ function HorarioEditor({
                     checked={lista.length > 0}
                     onChange={(x) => alternarDia(dia, x.target.checked)}
                   />
-                  <span className="text-sm font-medium text-gray-800">{d.label}</span>
+                  <span className="text-ink text-sm font-medium">{d.label}</span>
                 </label>
-                {lista.length === 0 && <span className="text-xs text-gray-400">No trabaja</span>}
+                {lista.length === 0 && (
+                  <span className="text-ink-muted/60 text-xs">No trabaja</span>
+                )}
               </div>
               {lista.length > 0 && (
                 <div className="mt-2 space-y-2 pl-0 sm:pl-[8.75rem]">
@@ -359,7 +361,7 @@ function HorarioEditor({
                         value={t.desde}
                         onChange={(x) => cambiar(dia, i, { desde: x.target.value })}
                       />
-                      <span className="text-xs text-gray-400">a</span>
+                      <span className="text-ink-muted/60 text-xs">a</span>
                       <input
                         type="time"
                         className={`${inputCls} !h-9 !w-28`}
@@ -377,14 +379,14 @@ function HorarioEditor({
                           </option>
                         ))}
                       </select>
-                      <span className="text-xs text-gray-500">
+                      <span className="text-ink-muted/85 text-xs">
                         {formatearHoras(calcularHoras(t.desde, t.hasta))}
                       </span>
                       <button
                         type="button"
                         aria-label="Quitar tramo"
                         onClick={() => quitar(dia, i)}
-                        className="hover:bg-danger-bg hover:text-danger rounded-full p-1.5 text-gray-400"
+                        className="hover:bg-danger-bg hover:text-danger text-ink-muted/60 rounded-full p-1.5"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -413,7 +415,7 @@ function HorarioEditor({
         >
           Copiar el lunes a martes–viernes
         </button>
-        <p className="text-sm text-gray-600">
+        <p className="text-ink-muted text-sm">
           Total semanal previsto:{' '}
           <span className="font-semibold">{formatearHoras(horasTotales)}</span>
         </p>

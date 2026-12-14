@@ -85,7 +85,7 @@ function QuitarArchivo({ empleadoId, tipo }: { empleadoId: string; tipo: string 
           ejecutar(() => quitarArchivoDocumentoLegajoAction(empleadoId, tipo), 'Archivo quitado.');
         }
       }}
-      className="hover:bg-danger-bg hover:text-danger rounded-full p-2 text-gray-400 transition disabled:opacity-50"
+      className="hover:bg-danger-bg hover:text-danger text-ink-muted/60 rounded-full p-2 transition disabled:opacity-50"
     >
       <Trash2 className="h-4 w-4" />
     </button>
@@ -108,9 +108,11 @@ export function AdjuntoInline({
   return (
     <div className="border-line-strong bg-foam/60 flex flex-wrap items-center gap-2 rounded-[14px] border border-dashed px-3 py-2">
       <FileText className="text-sea h-4 w-4 shrink-0" />
-      <span className="min-w-0 flex-1 truncate text-sm text-gray-700">
+      <span className="text-nav-ink min-w-0 flex-1 truncate text-sm">
         {doc?.archivoNombre ?? rotulo ?? def.label}
-        {!doc?.archivoNombre && <span className="ml-1 text-xs text-gray-400">(sin archivo)</span>}
+        {!doc?.archivoNombre && (
+          <span className="text-ink-muted/60 ml-1 text-xs">(sin archivo)</span>
+        )}
       </span>
       {doc?.url && (
         <a
@@ -167,10 +169,10 @@ export function FilaDocumento({
                 disabled={pending}
                 onChange={(e) => guardarCampos(e.target.checked, venc)}
               />
-              <span className="text-sm font-medium text-gray-800">{def.label}</span>
+              <span className="text-ink text-sm font-medium">{def.label}</span>
             </label>
           )}
-          {!def.conCheck && <span className="text-sm font-medium text-gray-800">{def.label}</span>}
+          {!def.conCheck && <span className="text-ink text-sm font-medium">{def.label}</span>}
           {def.conCheck && doc?.posee && !doc.url && (
             <span className="bg-warning-bg text-warning rounded-full px-2 py-0.5 text-xs font-medium">
               Falta adjuntar
@@ -183,12 +185,12 @@ export function FilaDocumento({
           )}
         </div>
         {doc?.archivoNombre && (
-          <p className="mt-0.5 truncate text-xs text-gray-500">{doc.archivoNombre}</p>
+          <p className="text-ink-muted/85 mt-0.5 truncate text-xs">{doc.archivoNombre}</p>
         )}
       </div>
 
       {def.conVencimiento && (
-        <label className="flex items-center gap-1.5 text-xs text-gray-500">
+        <label className="text-ink-muted/85 flex items-center gap-1.5 text-xs">
           Vence
           <input
             type="date"

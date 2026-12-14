@@ -37,12 +37,12 @@ export function Campo({
 }) {
   return (
     <div className={className}>
-      <label className="mb-1 block text-sm font-medium text-gray-700">
+      <label className="text-nav-ink mb-1 block text-sm font-medium">
         {label}
         {requerido && <span className="text-red-500"> *</span>}
       </label>
       {children}
-      {ayuda && <p className="mt-1 text-xs text-gray-500">{ayuda}</p>}
+      {ayuda && <p className="text-ink-muted/85 mt-1 text-xs">{ayuda}</p>}
     </div>
   );
 }
@@ -63,7 +63,7 @@ export function Tarjeta({
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 className="text-deep text-base font-bold">{titulo}</h2>
-          {descripcion && <p className="mt-0.5 text-sm text-gray-500">{descripcion}</p>}
+          {descripcion && <p className="text-ink-muted/85 mt-0.5 text-sm">{descripcion}</p>}
         </div>
         {acciones && <div className="shrink-0">{acciones}</div>}
       </div>
@@ -327,7 +327,7 @@ export function PersonasMulti({
         </div>
       )}
       {personas.length === 0 ? (
-        <p className="text-xs text-gray-500">{vacio}</p>
+        <p className="text-ink-muted/85 text-xs">{vacio}</p>
       ) : (
         <select
           className={inputCls}

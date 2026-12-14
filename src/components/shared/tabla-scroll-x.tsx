@@ -180,7 +180,7 @@ export function TablaScrollX({
               e.stopPropagation();
               handlePointerDownThumb(e);
             }}
-            className="bg-sea hover:bg-primary absolute top-1/2 h-2 -translate-y-1/2 cursor-grab rounded-full transition-colors active:cursor-grabbing active:bg-gray-600"
+            className="bg-sea hover:bg-primary active:bg-deep absolute top-1/2 h-2 -translate-y-1/2 cursor-grab rounded-full transition-colors active:cursor-grabbing"
             style={{ width: thumbWidth, left: thumbLeft }}
           />
         </div>

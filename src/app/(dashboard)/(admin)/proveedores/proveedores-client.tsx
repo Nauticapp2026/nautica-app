@@ -79,7 +79,7 @@ export function ProveedoresClient({ filas, areas }: { filas: FilaProveedor[]; ar
       {filas.length === 0 ? (
         <div className="rounded-card shadow-marea bg-white">
           <EmptyState
-            icon={<Truck className="h-6 w-6 text-gray-400" />}
+            icon={<Truck className="text-ink-muted/60 h-6 w-6" />}
             text="Todavía no hay proveedores cargados."
             description="Con “Nuevo proveedor” cargás la razón social y el CUIT; el resto de los datos es opcional y se completa cuando lo necesites."
           />
@@ -88,7 +88,7 @@ export function ProveedoresClient({ filas, areas }: { filas: FilaProveedor[]; ar
         <div className="rounded-card shadow-marea bg-white">
           <div className="border-line-faint flex flex-col gap-3 border-b p-4 lg:flex-row lg:items-center">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
+              <Search className="text-ink-muted/60 pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <input
                 className={`${inputCls} pl-9`}
                 placeholder="Buscar por código, razón social, nombre comercial o CUIT"
@@ -128,14 +128,14 @@ export function ProveedoresClient({ filas, areas }: { filas: FilaProveedor[]; ar
           </div>
 
           {visibles.length === 0 ? (
-            <p className="p-8 text-center text-sm text-gray-500">
+            <p className="text-ink-muted/85 p-8 text-center text-sm">
               No hay proveedores que coincidan con la búsqueda.
             </p>
           ) : (
             <div className="scroll-x-hint overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-line-soft border-b text-left text-xs text-gray-500">
+                  <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs">
                     <th className="px-4 py-3 font-semibold">Código</th>
                     <th className="px-4 py-3 font-semibold">Razón social</th>
                     <th className="px-4 py-3 font-semibold">CUIT</th>
@@ -153,7 +153,7 @@ export function ProveedoresClient({ filas, areas }: { filas: FilaProveedor[]; ar
                         key={f.id}
                         className="border-line-faint hover:bg-teal-wash border-b transition"
                       >
-                        <td className="px-4 py-3 text-gray-500">{f.codigo}</td>
+                        <td className="text-ink-muted/85 px-4 py-3">{f.codigo}</td>
                         <td className="px-4 py-3">
                           <Link
                             href={`/proveedores/${f.id}`}
@@ -162,12 +162,12 @@ export function ProveedoresClient({ filas, areas }: { filas: FilaProveedor[]; ar
                             {f.nombre}
                           </Link>
                           {f.nombreComercial && (
-                            <p className="text-xs text-gray-500">{f.nombreComercial}</p>
+                            <p className="text-ink-muted/85 text-xs">{f.nombreComercial}</p>
                           )}
                         </td>
-                        <td className="px-4 py-3 text-gray-700">{f.cuit ?? '—'}</td>
-                        <td className="px-4 py-3 text-gray-700">{f.areaSector ?? '—'}</td>
-                        <td className="px-4 py-3 text-gray-700">{f.telefono ?? '—'}</td>
+                        <td className="text-nav-ink px-4 py-3">{f.cuit ?? '—'}</td>
+                        <td className="text-nav-ink px-4 py-3">{f.areaSector ?? '—'}</td>
+                        <td className="text-nav-ink px-4 py-3">{f.telefono ?? '—'}</td>
                         <td className="px-4 py-3">
                           <span
                             className={`rounded-full px-2 py-0.5 text-xs font-medium ${est?.clase ?? 'bg-foam text-mark-slate'}`}
@@ -188,7 +188,7 @@ export function ProveedoresClient({ filas, areas }: { filas: FilaProveedor[]; ar
                               {f.requisitosPendientes === 1 ? '' : 's'}
                             </span>
                           ) : (
-                            <span className="text-xs text-gray-400">—</span>
+                            <span className="text-ink-muted/60 text-xs">—</span>
                           )}
                         </td>
                       </tr>
@@ -240,14 +240,14 @@ function NuevoProveedor({ onCerrar }: { onCerrar: () => void }) {
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
             <h2 className="text-deep text-lg font-bold">Nuevo proveedor</h2>
-            <p className="mt-0.5 text-sm text-gray-500">
+            <p className="text-ink-muted/85 mt-0.5 text-sm">
               Alcanza con la razón social. El resto se completa por solapas.
             </p>
           </div>
           <button
             type="button"
             aria-label="Cerrar"
-            className="hover:bg-teal-wash rounded-[12px] p-2 text-gray-400"
+            className="hover:bg-teal-wash text-ink-muted/60 rounded-[12px] p-2"
             onClick={onCerrar}
           >
             <X className="h-5 w-5" />

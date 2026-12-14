@@ -111,7 +111,7 @@ export function ImportAreasModal({ open, onClose }: { open: boolean; onClose: ()
           </div>
           <button
             onClick={handleClose}
-            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
             aria-label="Cerrar"
           >
             <X className="h-5 w-5" />
@@ -158,7 +158,7 @@ export function ImportAreasModal({ open, onClose }: { open: boolean; onClose: ()
                 ← Volver
               </button>
               <div className="flex items-center gap-3">
-                <span className="text-sm text-gray-600">
+                <span className="text-ink-muted text-sm">
                   Se van a crear <strong>{aProcesar}</strong> área(s) (
                   {resumen?.totalEspaciosACrear ?? 0} espacios)
                 </span>
@@ -205,8 +205,8 @@ function PickStep({
         <div className="flex items-start gap-3">
           <FileSpreadsheet className="text-primary mt-0.5 h-5 w-5 shrink-0" />
           <div className="text-nav-ink flex-1 text-sm">
-            <p className="font-semibold text-gray-900">¿No tenés la plantilla?</p>
-            <p className="mt-1 text-gray-600">
+            <p className="text-ink font-semibold">¿No tenés la plantilla?</p>
+            <p className="text-ink-muted mt-1">
               Descargá el archivo y completalo. Cada fila es un área entera (Marina o Nave) y el
               sistema autogenera todos los peines/lados, pisos y espacios numerados — igual que el
               botón &quot;Nueva área&quot;.
@@ -230,19 +230,19 @@ function PickStep({
           onClick={() => fileInputRef.current?.click()}
           className="border-line-strong hover:border-primary flex w-full items-center gap-3 rounded-[14px] border-2 border-dashed bg-white px-4 py-6 text-left transition hover:bg-[#F0F8F8]"
         >
-          <Upload className="h-5 w-5 text-gray-400" />
+          <Upload className="text-ink-muted/60 h-5 w-5" />
           <div className="flex-1">
             {file ? (
               <>
-                <p className="text-sm font-medium text-gray-900">{file.name}</p>
-                <p className="text-xs text-gray-500">
+                <p className="text-ink text-sm font-medium">{file.name}</p>
+                <p className="text-ink-muted/85 text-xs">
                   {(file.size / 1024).toFixed(1)} KB · Hacé clic para elegir otro archivo
                 </p>
               </>
             ) : (
               <>
-                <p className="text-sm font-medium text-gray-900">Elegir archivo .xlsx</p>
-                <p className="text-xs text-gray-500">Hacé clic acá para seleccionar tu Excel</p>
+                <p className="text-ink text-sm font-medium">Elegir archivo .xlsx</p>
+                <p className="text-ink-muted/85 text-xs">Hacé clic acá para seleccionar tu Excel</p>
               </>
             )}
           </div>
@@ -292,9 +292,9 @@ function PreviewStep({
               const tone = STATUS_TONE[r.status];
               return (
                 <tr key={r.rowIndex} className="border-line-faint border-t">
-                  <td className="px-3 py-2 text-gray-500">{r.rowIndex}</td>
-                  <td className="px-3 py-2 text-gray-700">{r.raw.tipo || '—'}</td>
-                  <td className="px-3 py-2 text-gray-900">{r.raw.nombre || '—'}</td>
+                  <td className="text-ink-muted/85 px-3 py-2">{r.rowIndex}</td>
+                  <td className="text-nav-ink px-3 py-2">{r.raw.tipo || '—'}</td>
+                  <td className="text-ink px-3 py-2">{r.raw.nombre || '—'}</td>
                   <td className="px-3 py-2">
                     <span
                       className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${TONE_CLASSES[tone]}`}
@@ -302,7 +302,7 @@ function PreviewStep({
                       {STATUS_LABEL[r.status]}
                     </span>
                   </td>
-                  <td className="px-3 py-2 text-xs text-gray-600">{r.mensaje}</td>
+                  <td className="text-ink-muted px-3 py-2 text-xs">{r.mensaje}</td>
                 </tr>
               );
             })}
@@ -345,8 +345,8 @@ function DoneStep({
     <div className="space-y-5">
       <div className="flex flex-col items-center gap-2 py-4 text-center">
         <CheckCircle2 className="h-12 w-12 text-emerald-500" />
-        <h3 className="text-xl font-bold text-gray-900">Importación completada</h3>
-        <p className="text-sm text-gray-600">
+        <h3 className="text-ink text-xl font-bold">Importación completada</h3>
+        <p className="text-ink-muted text-sm">
           Las áreas y todos sus espacios quedaron creados. Podés configurar tarifas, ocupantes y
           dimensiones desde el panel.
         </p>

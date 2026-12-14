@@ -123,7 +123,7 @@ export function AlertasOperativasList({ alertas }: { alertas: AlertaOperativa[] 
 function SectionTitle({ label, count }: { label: string; count: number }) {
   return (
     <h3 className="text-nav-ink mb-3 text-sm font-semibold">
-      {label} <span className="ml-1 text-gray-400">({count})</span>
+      {label} <span className="text-ink-muted/60 ml-1">({count})</span>
     </h3>
   );
 }
@@ -160,11 +160,11 @@ function AlertaCard({
           <div className="flex items-center gap-2">
             <p className="text-ink truncate text-sm font-semibold">{alerta.socioNombre}</p>
             {alerta.embarcacion && (
-              <span className="truncate text-xs text-gray-500">· {alerta.embarcacion}</span>
+              <span className="text-ink-muted/85 truncate text-xs">· {alerta.embarcacion}</span>
             )}
           </div>
 
-          <div className="mt-1 grid grid-cols-1 gap-x-4 gap-y-1 text-xs text-gray-600 sm:grid-cols-2">
+          <div className="text-ink-muted mt-1 grid grid-cols-1 gap-x-4 gap-y-1 text-xs sm:grid-cols-2">
             <Field label="Hora prometida" value={fmtNaive(alerta.hasta)} />
             <Field label="Alerta creada" value={fmtRelative(alerta.createdAt)} />
             {isCritica && alerta.hasta && (
@@ -173,7 +173,7 @@ function AlertaCard({
             {alerta.socioTelefono && <Field label="Teléfono" value={alerta.socioTelefono} />}
           </div>
 
-          {alerta.mensaje && <p className="mt-2 text-xs text-gray-500">{alerta.mensaje}</p>}
+          {alerta.mensaje && <p className="text-ink-muted/85 mt-2 text-xs">{alerta.mensaje}</p>}
         </div>
 
         <div className="flex shrink-0 flex-row flex-wrap gap-2 sm:flex-col">
@@ -219,7 +219,7 @@ function AlertaCard({
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <span className="text-gray-400">{label}: </span>
+      <span className="text-ink-muted/60">{label}: </span>
       <span className="text-nav-ink font-medium">{value}</span>
     </div>
   );
@@ -232,7 +232,7 @@ function EmptyState() {
         <Check className="h-5 w-5" />
       </div>
       <p className="text-ink mt-3 text-sm font-medium">Sin alertas pendientes</p>
-      <p className="mt-1 text-xs text-gray-500">
+      <p className="text-ink-muted/85 mt-1 text-xs">
         Todas las embarcaciones activas están dentro de horario o ya confirmaron arribo.
       </p>
     </div>

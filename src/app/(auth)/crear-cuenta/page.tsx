@@ -85,11 +85,11 @@ export default function CrearCuentaPage() {
           <h1 className="text-xl font-bold" style={{ color: 'var(--ink)' }}>
             ¡Listo!
           </h1>
-          <p className="text-sm text-gray-600">
+          <p className="text-ink-muted text-sm">
             Descargá la app <strong>NauticApp</strong> en tu celular y entrá con tu email y la
             contraseña que acabás de crear.
           </p>
-          <p className="text-xs text-gray-400">
+          <p className="text-ink-muted/60 text-xs">
             Esta versión web está reservada para el equipo administrativo de la guardería.
           </p>
         </div>
@@ -110,7 +110,7 @@ export default function CrearCuentaPage() {
           <h1 className="text-xl font-bold" style={{ color: 'var(--ink)' }}>
             ¡Contraseña configurada!
           </h1>
-          <p className="text-sm text-gray-600">
+          <p className="text-ink-muted text-sm">
             Tu cuenta está lista. En cuanto un administrador te agregue a su guardería vas a poder
             ingresar.
           </p>
@@ -124,7 +124,9 @@ export default function CrearCuentaPage() {
       <h1 className="mb-1 text-xl font-bold" style={{ color: 'var(--ink)' }}>
         Configurá tu contraseña
       </h1>
-      <p className="mb-6 text-sm text-gray-400">Elegí una contraseña para acceder a NauticApp.</p>
+      <p className="text-ink-muted/60 mb-6 text-sm">
+        Elegí una contraseña para acceder a NauticApp.
+      </p>
 
       <div className="space-y-4">
         <div>

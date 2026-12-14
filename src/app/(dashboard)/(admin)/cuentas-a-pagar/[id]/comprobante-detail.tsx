@@ -158,7 +158,7 @@ export function ComprobanteDetail({
           {puedeAnular &&
             (confirmandoAnular ? (
               <span className="flex items-center gap-2">
-                <span className="text-sm text-gray-600">¿Anular el comprobante?</span>
+                <span className="text-ink-muted text-sm">¿Anular el comprobante?</span>
                 <button
                   type="button"
                   className="rounded-full border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
@@ -245,7 +245,7 @@ export function ComprobanteDetail({
                   {det.lineasIva.length > 0 && (
                     <table className="w-full">
                       <thead>
-                        <tr className="border-line-soft border-b text-left text-xs text-gray-500">
+                        <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs">
                           <th className="py-2 font-semibold">Neto gravado</th>
                           <th className="py-2 font-semibold">Alícuota</th>
                           <th className="py-2 text-right font-semibold">IVA liquidado</th>
@@ -278,7 +278,7 @@ export function ComprobanteDetail({
                   </dl>
                 </div>
               )}
-              <p className="border-line-soft mt-4 flex items-baseline justify-between border-t pt-3 text-base font-bold text-gray-900">
+              <p className="border-line-soft text-ink mt-4 flex items-baseline justify-between border-t pt-3 text-base font-bold">
                 <span>Importe total</span>
                 <span>{formatoMoneda(det.totalConSigno, det.moneda)}</span>
               </p>
@@ -288,10 +288,8 @@ export function ComprobanteDetail({
 
         <div className="min-w-0 space-y-6">
           <Tarjeta titulo="Saldo a pagar">
-            <p className="text-2xl font-bold text-gray-900">
-              {formatoMoneda(det.saldo, det.moneda)}
-            </p>
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="text-ink text-2xl font-bold">{formatoMoneda(det.saldo, det.moneda)}</p>
+            <p className="text-ink-muted/85 mt-1 text-xs">
               {det.estado === 'X'
                 ? 'Comprobante anulado.'
                 : det.estado === 'P'
@@ -300,7 +298,7 @@ export function ComprobanteDetail({
                     ? `Pago parcial: ya se aplicaron ${formatoImporte(det.aplicado)}.`
                     : 'Total del comprobante, sin pagos aplicados.'}
             </p>
-            <p className="mt-2 text-xs text-gray-500">
+            <p className="text-ink-muted/85 mt-2 text-xs">
               Las facturas y notas de débito suman; las notas de crédito y los anticipos restan.
             </p>
           </Tarjeta>
@@ -317,7 +315,7 @@ export function ComprobanteDetail({
                 {det.adjuntoNombre ?? 'Ver adjunto'}
               </a>
             ) : (
-              <p className="text-sm text-gray-500">Todavía no tiene archivo adjunto.</p>
+              <p className="text-ink-muted/85 text-sm">Todavía no tiene archivo adjunto.</p>
             )}
             {det.estado !== 'X' && !esAnticipo && (
               <div className="mt-3">
@@ -340,7 +338,9 @@ export function ComprobanteDetail({
                       ? 'Reemplazar archivo'
                       : 'Adjuntar archivo'}
                 </button>
-                <p className="mt-1 text-xs text-gray-500">PDF, JPG, PNG o WebP de hasta 8 MB.</p>
+                <p className="text-ink-muted/85 mt-1 text-xs">
+                  PDF, JPG, PNG o WebP de hasta 8 MB.
+                </p>
               </div>
             )}
           </Tarjeta>
@@ -349,15 +349,15 @@ export function ComprobanteDetail({
             <ol className="space-y-3 text-sm">
               {det.historial.map((h, i) => (
                 <li key={i}>
-                  <p className="font-medium text-gray-900">
+                  <p className="text-ink font-medium">
                     {h.detalle ?? `${h.desde ?? '—'} → ${h.hasta}`}
                     {h.desde !== h.hasta && h.desde && (
-                      <span className="ml-1 text-gray-500">
+                      <span className="text-ink-muted/85 ml-1">
                         ({h.desde} → {h.hasta})
                       </span>
                     )}
                   </p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-ink-muted/85 text-xs">
                     {formatArgentinaDateTime(h.fecha)}
                     {h.usuario ? ` · ${h.usuario}` : ''}
                   </p>
@@ -365,7 +365,7 @@ export function ComprobanteDetail({
               ))}
             </ol>
             {det.autorizadoPor && det.estado !== 'H' && (
-              <p className="mt-3 text-xs text-gray-500">
+              <p className="text-ink-muted/85 mt-3 text-xs">
                 Autorizado por {det.autorizadoPor}
                 {det.autorizadoAt ? ` el ${formatArgentinaDateTime(det.autorizadoAt)}` : ''}.
               </p>
@@ -380,8 +380,8 @@ export function ComprobanteDetail({
 function Dato({ r, v }: { r: string; v: string }) {
   return (
     <div>
-      <dt className="text-xs text-gray-500">{r}</dt>
-      <dd className="font-medium text-gray-900">{v}</dd>
+      <dt className="text-ink-muted/85 text-xs">{r}</dt>
+      <dd className="text-ink font-medium">{v}</dd>
     </div>
   );
 }

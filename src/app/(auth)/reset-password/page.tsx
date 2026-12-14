@@ -109,7 +109,7 @@ function ResetPasswordForm() {
   }
 
   if (!sessionReady) {
-    return <p className="text-center text-sm text-gray-500">Verificando link…</p>;
+    return <p className="text-ink-muted/85 text-center text-sm">Verificando link…</p>;
   }
 
   if (done) {
@@ -118,7 +118,9 @@ function ResetPasswordForm() {
         <h1 className="text-lg font-semibold" style={{ color: 'var(--ink)' }}>
           ¡Contraseña actualizada!
         </h1>
-        <p className="text-sm text-gray-500">Ya podés iniciar sesión con tu nueva contraseña.</p>
+        <p className="text-ink-muted/85 text-sm">
+          Ya podés iniciar sesión con tu nueva contraseña.
+        </p>
         <Link
           href="/login"
           className="inline-block text-sm font-medium underline"
@@ -136,7 +138,7 @@ function ResetPasswordForm() {
         <h1 className="text-lg font-semibold" style={{ color: 'var(--ink)' }}>
           Elegí una nueva contraseña
         </h1>
-        <p className="text-sm text-gray-500">Mínimo 8 caracteres.</p>
+        <p className="text-ink-muted/85 text-sm">Mínimo 8 caracteres.</p>
       </div>
 
       <div className="space-y-1.5">
@@ -201,7 +203,7 @@ export default function ResetPasswordPage() {
       <div className="mb-6 flex justify-center">
         <Logo size={52} />
       </div>
-      <Suspense fallback={<p className="text-center text-sm text-gray-500">Cargando…</p>}>
+      <Suspense fallback={<p className="text-ink-muted/85 text-center text-sm">Cargando…</p>}>
         <ResetPasswordForm />
       </Suspense>
     </div>

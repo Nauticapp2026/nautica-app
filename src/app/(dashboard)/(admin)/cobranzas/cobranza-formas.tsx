@@ -156,7 +156,7 @@ function Linea({
           <button
             type="button"
             onClick={onRemove}
-            className="hover:bg-danger-bg hover:text-danger rounded-full p-1 text-gray-400 transition"
+            className="hover:bg-danger-bg hover:text-danger text-ink-muted/60 rounded-full p-1 transition"
           >
             <Trash2 className="h-4 w-4" />
           </button>
@@ -201,7 +201,7 @@ function Linea({
                 />
               </Field>
             </div>
-            <div className="bg-foam rounded-[12px] px-3 py-2 text-sm text-gray-600">
+            <div className="bg-foam text-ink-muted rounded-[12px] px-3 py-2 text-sm">
               Equivale a{' '}
               <span className="text-ink font-semibold">
                 ${num(forma.monto).toLocaleString('es-AR', { minimumFractionDigits: 2 })}
@@ -226,7 +226,7 @@ function Linea({
           (soloUnaForma ? (
             <Field label="Importe (pesos)">
               <input
-                className={`${inputCls} bg-foam text-gray-500`}
+                className={`${inputCls} bg-foam text-ink-muted/85`}
                 value={forma.monto}
                 disabled
                 title="Sigue al Monto a cobrar de arriba"
@@ -267,7 +267,7 @@ function CamposPorTipo({
     return (
       <>
         {tarjetaGuardada && (
-          <label className="flex items-center gap-2 text-sm text-gray-700">
+          <label className="text-nav-ink flex items-center gap-2 text-sm">
             <input
               type="checkbox"
               className="accent-primary h-4 w-4"

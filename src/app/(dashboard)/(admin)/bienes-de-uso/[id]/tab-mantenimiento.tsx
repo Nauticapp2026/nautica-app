@@ -282,7 +282,7 @@ function Planes({ det, hoy }: { det: BienDetalle; hoy: string }) {
                 checked={f.activo}
                 onChange={(e) => set('activo', e.target.checked)}
               />
-              <span className="text-sm text-gray-700">Plan activo (se avisa por mail)</span>
+              <span className="text-nav-ink text-sm">Plan activo (se avisa por mail)</span>
             </label>
           </div>
           <div className="mt-4 flex justify-end gap-2">
@@ -308,16 +308,18 @@ function Planes({ det, hoy }: { det: BienDetalle; hoy: string }) {
       )}
 
       {det.planes.length === 0 ? (
-        <p className="text-sm text-gray-500">Todavía no hay planes de mantenimiento cargados.</p>
+        <p className="text-ink-muted/85 text-sm">
+          Todavía no hay planes de mantenimiento cargados.
+        </p>
       ) : (
-        <ul className="divide-y divide-gray-100">
+        <ul className="divide-line-faint divide-y">
           {det.planes.map((p) => {
             const plazo = p.activo ? estadoPlazo(p.proximaFecha, hoy) : 'sin_fecha';
             return (
               <li key={p.id} className="flex flex-wrap items-center gap-3 py-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-semibold text-gray-900">{p.descripcion}</p>
+                    <p className="text-ink text-sm font-semibold">{p.descripcion}</p>
                     {!p.activo && (
                       <span className="bg-foam text-mark-slate rounded-full px-2 py-0.5 text-xs font-medium">
                         Inactivo
@@ -335,7 +337,7 @@ function Planes({ det, hoy }: { det: BienDetalle; hoy: string }) {
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-ink-muted/85 text-xs">
                     Cada {p.frecuenciaValor} {labelDe(FRECUENCIAS, p.frecuenciaTipo).toLowerCase()}
                     {p.ultimaFecha && ` · Último: ${fechaLegible(p.ultimaFecha)}`}
                     {p.proximaFecha
@@ -346,7 +348,7 @@ function Planes({ det, hoy }: { det: BienDetalle; hoy: string }) {
                 <button
                   type="button"
                   aria-label="Editar"
-                  className="hover:bg-teal-wash rounded-[12px] p-2 text-gray-400 hover:text-gray-700"
+                  className="hover:bg-teal-wash text-ink-muted/60 hover:text-nav-ink rounded-[12px] p-2"
                   onClick={() => abrir(p)}
                 >
                   <Pencil className="h-4 w-4" />
@@ -355,7 +357,7 @@ function Planes({ det, hoy }: { det: BienDetalle; hoy: string }) {
                   type="button"
                   aria-label="Eliminar"
                   disabled={pending}
-                  className="hover:bg-danger-bg hover:text-danger rounded-full p-2 text-gray-400"
+                  className="hover:bg-danger-bg hover:text-danger text-ink-muted/60 rounded-full p-2"
                   onClick={() => {
                     if (window.confirm(`¿Eliminar el plan “${p.descripcion}”?`)) {
                       ejecutar(() => eliminarPlanAction(bienId, p.id), 'Plan eliminado.');

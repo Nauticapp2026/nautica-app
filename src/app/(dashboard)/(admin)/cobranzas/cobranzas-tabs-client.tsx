@@ -152,7 +152,7 @@ export function CobranzasTabsClient({
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
+          <Search className="text-ink-muted/60 pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
           <input
             value={busqueda}
             onChange={(e) => setBusqueda(e.target.value)}
@@ -162,7 +162,7 @@ export function CobranzasTabsClient({
           />
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <label className="text-xs font-medium text-gray-500" htmlFor="cobranzas-desde">
+          <label className="text-ink-muted/85 text-xs font-medium" htmlFor="cobranzas-desde">
             Desde
           </label>
           <input
@@ -173,7 +173,7 @@ export function CobranzasTabsClient({
             onChange={(e) => setDesde(e.target.value)}
             className={inputCls}
           />
-          <label className="text-xs font-medium text-gray-500" htmlFor="cobranzas-hasta">
+          <label className="text-ink-muted/85 text-xs font-medium" htmlFor="cobranzas-hasta">
             Hasta
           </label>
           <input
@@ -188,7 +188,7 @@ export function CobranzasTabsClient({
             <button
               type="button"
               onClick={limpiarFiltros}
-              className="border-line-strong hover:bg-teal-wash inline-flex h-10 items-center gap-1 rounded-full border bg-white px-3 text-sm font-medium text-gray-600 transition"
+              className="border-line-strong hover:bg-teal-wash text-ink-muted inline-flex h-10 items-center gap-1 rounded-full border bg-white px-3 text-sm font-medium transition"
             >
               <X className="h-4 w-4" />
               Limpiar
@@ -219,7 +219,7 @@ export function CobranzasTabsClient({
       {activeTab === 'todas' &&
         (filasTodas.length === 0 ? (
           <EmptyState
-            icon={<Receipt className="h-6 w-6 text-gray-400" />}
+            icon={<Receipt className="text-ink-muted/60 h-6 w-6" />}
             text={
               hayFiltros
                 ? 'Ningún cobro coincide con los filtros.'
@@ -236,7 +236,7 @@ export function CobranzasTabsClient({
           <div className="scroll-x-hint rounded-card shadow-marea overflow-x-auto bg-white">
             <table className="w-full min-w-[760px] text-sm">
               <thead>
-                <tr className="border-line-soft border-b text-left text-xs font-medium text-gray-500">
+                <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs font-medium">
                   <th className="px-4 py-3">Fecha</th>
                   <th className="px-4 py-3">Socio</th>
                   <th className="px-4 py-3">Origen</th>
@@ -248,12 +248,12 @@ export function CobranzasTabsClient({
               <tbody>
                 {filasTodas.map((f) => (
                   <tr key={f.id} className="border-line-faint border-b last:border-0">
-                    <td className="px-4 py-3 text-gray-700">
+                    <td className="text-nav-ink px-4 py-3">
                       {f.fecha ? formatArgentinaDate(f.fecha) : '—'}
                     </td>
                     <td className="text-ink px-4 py-3 font-medium">{f.socio}</td>
-                    <td className="px-4 py-3 text-gray-700">{f.origen}</td>
-                    <td className="px-4 py-3 text-gray-700">{f.referencia}</td>
+                    <td className="text-nav-ink px-4 py-3">{f.origen}</td>
+                    <td className="text-nav-ink px-4 py-3">{f.referencia}</td>
                     <td className="text-ink px-4 py-3 text-right font-semibold">
                       {fmtMoney(f.monto)}
                     </td>

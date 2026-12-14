@@ -413,7 +413,7 @@ function MorosidadSection({ initial }: { initial: number | null }) {
   return (
     <section className="rounded-card shadow-marea bg-white p-4 md:p-8">
       <h2 className="text-deep text-[15px] font-bold">Morosidad de socios</h2>
-      <p className="mt-1 mb-4 text-sm text-gray-500">
+      <p className="text-ink-muted/85 mt-1 mb-4 text-sm">
         Elegí a partir de cuántos días de vencida una factura vuelve moroso a un socio. Un socio
         moroso no puede crear una salida desde la app: en lugar del QR ve un aviso para que se
         acerque a administración. Apenas regulariza el pago, vuelve a poder salir. Si no lo activás,
@@ -427,7 +427,7 @@ function MorosidadSection({ initial }: { initial: number | null }) {
           checked={activo}
           onChange={(e) => setActivo(e.target.checked)}
         />
-        <span className="text-sm text-gray-700">Bloquear las salidas de socios morosos</span>
+        <span className="text-nav-ink text-sm">Bloquear las salidas de socios morosos</span>
       </label>
 
       {activo && (
@@ -441,7 +441,7 @@ function MorosidadSection({ initial }: { initial: number | null }) {
             value={dias}
             onChange={(e) => setDias(e.target.value)}
           />
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="text-ink-muted/85 mt-1 text-xs">
             El socio es moroso cuando tiene una factura vencida hace más de estos días. Con 0, es
             moroso desde el día siguiente al vencimiento. Cuentan facturas, notas de débito y
             comprobantes con fecha de vencimiento que todavía no se cobraron.
@@ -491,7 +491,7 @@ function AccesoExternoArtSection({
   return (
     <section className="rounded-card shadow-marea bg-white p-4 md:p-8">
       <h2 className="text-deep text-[15px] font-bold">Solicitud de acceso externo</h2>
-      <p className="mt-1 mb-4 text-sm text-gray-500">
+      <p className="text-ink-muted/85 mt-1 mb-4 text-sm">
         Si pedís ART a las personas que ingresan por acceso externo (técnicos, proveedores,
         visitas), activalo acá. El socio ve el aviso cuando crea el acceso, y la persona externa lo
         ve en el QR que recibe, así ya sabe que se lo van a pedir para ingresar.
@@ -504,7 +504,7 @@ function AccesoExternoArtSection({
           checked={requiere}
           onChange={(e) => setRequiere(e.target.checked)}
         />
-        <span className="text-sm text-gray-700">Solicitar ART</span>
+        <span className="text-nav-ink text-sm">Solicitar ART</span>
       </label>
 
       {requiere && (
@@ -516,7 +516,7 @@ function AccesoExternoArtSection({
             onChange={(e) => setCondicion(e.target.value)}
             placeholder="Ej: Debe incluir cláusula de no repetición a nombre de…"
           />
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="text-ink-muted/85 mt-1 text-xs">
             Se muestra tal cual junto al aviso. Si lo dejás vacío, solo se avisa que se va a pedir
             la ART.
           </p>
@@ -661,7 +661,7 @@ function InfoGeneralForm({ initial }: { initial: InfoGeneralData }) {
               checked={data.facturacionPrimerHabil}
               onChange={(e) => onField('facturacionPrimerHabil', e.target.checked)}
             />
-            <span className="text-sm text-gray-700">Primer día hábil del mes</span>
+            <span className="text-nav-ink text-sm">Primer día hábil del mes</span>
           </label>
           {!data.facturacionPrimerHabil && (
             <input
@@ -673,7 +673,7 @@ function InfoGeneralForm({ initial }: { initial: InfoGeneralData }) {
               onChange={(e) => onField('diaFacturacion', parseInt(e.target.value, 10) || 1)}
             />
           )}
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="text-ink-muted/85 mt-1 text-xs">
             {data.facturacionPrimerHabil
               ? 'Se facturará el primer lunes del mes (o el martes si hay feriado). Cubre los meses en que el 1º cae sábado o domingo.'
               : 'Día del mes (1 a 28) en que se generan los movimientos mensuales y se emiten las facturas automáticas. La primera factura de cada socio se emite manualmente; las siguientes se generan ese día automáticamente.'}
@@ -683,12 +683,12 @@ function InfoGeneralForm({ initial }: { initial: InfoGeneralData }) {
         <div className="grid grid-cols-1 gap-4 pt-2 md:grid-cols-2">
           {data.horarios.map((h) => (
             <div key={h.dia}>
-              <label className="mb-1 block text-sm font-semibold text-gray-700">
+              <label className="text-nav-ink mb-1 block text-sm font-semibold">
                 {DIAS_LABELS[h.dia]}
               </label>
               <div className="flex items-center gap-2">
                 <input
-                  className={`${inputCls} ${h.cerrado ? 'bg-foam text-gray-400' : ''}`}
+                  className={`${inputCls} ${h.cerrado ? 'bg-foam text-ink-muted/60' : ''}`}
                   placeholder="09:00 - 18:00"
                   value={h.horarios ?? ''}
                   disabled={h.cerrado}
@@ -712,7 +712,7 @@ function InfoGeneralForm({ initial }: { initial: InfoGeneralData }) {
         </div>
 
         <div className="pt-2">
-          <label className="mb-2 block text-sm font-semibold text-gray-700">
+          <label className="text-nav-ink mb-2 block text-sm font-semibold">
             Fotos de la guardería
           </label>
           <ImagesUploader
@@ -813,7 +813,7 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
     <div className="space-y-6">
       <section className="rounded-card shadow-marea bg-white p-4 md:p-8">
         <h2 className="text-deep text-[15px] font-bold">Reglamento del club</h2>
-        <p className="mt-1 mb-4 text-sm text-gray-500">
+        <p className="text-ink-muted/85 mt-1 mb-4 text-sm">
           Cargá el reglamento con todos los términos y condiciones de contratación. Los socios lo
           leen y lo aceptan desde la app. Si lo actualizás, subí una versión nueva: todos los socios
           tienen que volver a aceptarla.
@@ -826,7 +826,7 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
                 <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
                   {vigente.titulo}
                 </p>
-                <p className="text-xs text-gray-500">
+                <p className="text-ink-muted/85 text-xs">
                   Versión {vigente.version} vigente · publicada el{' '}
                   {fmtFechaReglamento(vigente.publicadoEn)}
                 </p>
@@ -836,26 +836,26 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
                   href={vigente.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border-line-strong hover:bg-teal-wash rounded-full border px-4 py-2 text-sm font-medium text-gray-700"
+                  className="border-line-strong hover:bg-teal-wash text-nav-ink rounded-full border px-4 py-2 text-sm font-medium"
                 >
                   Ver PDF
                 </a>
               )}
             </div>
             {vigente.novedades && (
-              <p className="mt-3 text-sm text-gray-600">
+              <p className="text-ink-muted mt-3 text-sm">
                 <span className="font-semibold">Qué cambió: </span>
                 {vigente.novedades}
               </p>
             )}
-            <p className="mt-3 text-sm text-gray-700">
+            <p className="text-nav-ink mt-3 text-sm">
               {aceptaron} de {data.socios.length}{' '}
               {data.socios.length === 1 ? 'socio activo aceptó' : 'socios activos aceptaron'} esta
               versión.
             </p>
           </div>
         ) : (
-          <p className="border-line-strong rounded-[14px] border border-dashed p-4 text-sm text-gray-500">
+          <p className="border-line-strong text-ink-muted/85 rounded-[14px] border border-dashed p-4 text-sm">
             Todavía no cargaste el reglamento. Subilo abajo y los socios van a poder leerlo y
             aceptarlo desde la app.
           </p>
@@ -866,7 +866,7 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
         <h3 className="text-sm font-bold" style={{ color: 'var(--ink)' }}>
           {vigente ? 'Subir una actualización' : 'Cargar el reglamento'}
         </h3>
-        <p className="mt-1 mb-4 text-sm text-gray-500">
+        <p className="text-ink-muted/85 mt-1 mb-4 text-sm">
           {vigente
             ? `Se publica como versión ${vigente.version + 1}. La versión actual queda guardada en el historial. Los socios van a ver un aviso en la app para leer y aceptar la nueva.`
             : 'Subí el reglamento en PDF (hasta 8 MB).'}
@@ -887,7 +887,7 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
               type="file"
               accept="application/pdf"
               onChange={(e) => setArchivo(e.target.files?.[0] ?? null)}
-              className="file:bg-foam hover:file:bg-teal-tint block w-full text-sm text-gray-700 file:mr-3 file:rounded-full file:border-0 file:px-4 file:py-2.5 file:text-sm file:font-medium file:text-gray-700"
+              className="file:bg-foam hover:file:bg-teal-tint text-nav-ink file:text-nav-ink block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:px-4 file:py-2.5 file:text-sm file:font-medium"
             />
           </Field>
           {vigente && (
@@ -899,7 +899,7 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
                 onChange={(e) => setNovedades(e.target.value)}
                 placeholder="Ej: Se actualizaron las tarifas por mora y el horario de retiro de embarcaciones."
               />
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="text-ink-muted/85 mt-1 text-xs">
                 Se le muestra al socio cuando tiene que volver a aceptar.
               </p>
             </Field>
@@ -919,7 +919,7 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
           <h3 className="text-sm font-bold" style={{ color: 'var(--ink)' }}>
             Aceptaciones de la versión {vigente.version}
           </h3>
-          <p className="mt-1 mb-4 text-sm text-gray-500">
+          <p className="text-ink-muted/85 mt-1 mb-4 text-sm">
             {pendientes === 0
               ? 'Todos los socios activos aceptaron la versión vigente.'
               : `Faltan aceptar ${pendientes} ${pendientes === 1 ? 'socio' : 'socios'}.`}
@@ -952,7 +952,7 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
             <div className="scroll-x-hint border-line-soft overflow-x-auto rounded-[14px] border">
               <table className="w-full min-w-[560px] text-sm">
                 <thead>
-                  <tr className="border-line-soft border-b text-left text-xs font-medium text-gray-500">
+                  <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs font-medium">
                     <th className="px-4 py-3">Socio</th>
                     <th className="px-4 py-3">Email</th>
                     <th className="px-4 py-3">Estado</th>
@@ -961,10 +961,10 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
                 <tbody>
                   {sociosFiltrados.map((s) => (
                     <tr key={s.profileId} className="border-line-faint border-b last:border-0">
-                      <td className="px-4 py-3 text-gray-900">
+                      <td className="text-ink px-4 py-3">
                         {[s.apellido, s.nombre].filter(Boolean).join(', ') || '—'}
                       </td>
-                      <td className="px-4 py-3 text-gray-600">{s.email ?? '—'}</td>
+                      <td className="text-ink-muted px-4 py-3">{s.email ?? '—'}</td>
                       <td className="px-4 py-3">
                         {s.aceptadoEn ? (
                           <span className="text-primary">
@@ -991,7 +991,7 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
           <div className="scroll-x-hint border-line-soft overflow-x-auto rounded-[14px] border">
             <table className="w-full min-w-[560px] text-sm">
               <thead>
-                <tr className="border-line-soft border-b text-left text-xs font-medium text-gray-500">
+                <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs font-medium">
                   <th className="px-4 py-3">Versión</th>
                   <th className="px-4 py-3">Título</th>
                   <th className="px-4 py-3">Publicada</th>
@@ -1002,7 +1002,7 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
               <tbody>
                 {data.versiones.map((v, i) => (
                   <tr key={v.id} className="border-line-faint border-b last:border-0">
-                    <td className="px-4 py-3 whitespace-nowrap text-gray-900">
+                    <td className="text-ink px-4 py-3 whitespace-nowrap">
                       {v.version}
                       {i === 0 && (
                         <span className="bg-teal-tint text-primary ml-2 rounded-full px-2 py-0.5 text-[11px] font-medium">
@@ -1010,11 +1010,11 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-gray-700">{v.titulo}</td>
-                    <td className="px-4 py-3 whitespace-nowrap text-gray-600">
+                    <td className="text-nav-ink px-4 py-3">{v.titulo}</td>
+                    <td className="text-ink-muted px-4 py-3 whitespace-nowrap">
                       {fmtFechaReglamento(v.publicadoEn)}
                     </td>
-                    <td className="px-4 py-3 text-right text-gray-700">{v.aceptaciones}</td>
+                    <td className="text-nav-ink px-4 py-3 text-right">{v.aceptaciones}</td>
                     <td className="px-4 py-3 text-right">
                       {v.url ? (
                         <a
@@ -1026,7 +1026,7 @@ function ReglamentoTab({ data }: { data: ReglamentoData }) {
                           Ver
                         </a>
                       ) : (
-                        <span className="text-gray-300">—</span>
+                        <span className="text-line-strong">—</span>
                       )}
                     </td>
                   </tr>
@@ -1216,8 +1216,8 @@ function MiembroCard({
               </span>
             )}
           </div>
-          <p className="mt-2 truncate text-xs text-gray-500">✉ {m.email}</p>
-          {m.telefono && <p className="mt-1 truncate text-xs text-gray-500">☎ {m.telefono}</p>}
+          <p className="text-ink-muted/85 mt-2 truncate text-xs">✉ {m.email}</p>
+          {m.telefono && <p className="text-ink-muted/85 mt-1 truncate text-xs">☎ {m.telefono}</p>}
         </div>
       </div>
       {(canEdit || canDelete) && (
@@ -1308,7 +1308,7 @@ function AltaEquipoModal({ open, onClose }: { open: boolean; onClose: () => void
           </div>
           <button
             onClick={handleClose}
-            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
@@ -1495,7 +1495,7 @@ function EditarMiembroModal({
           </div>
           <button
             onClick={onClose}
-            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
@@ -1524,7 +1524,7 @@ function EditarMiembroModal({
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Field label="Email">
                 <input
-                  className={`${inputCls} bg-foam cursor-not-allowed text-gray-500`}
+                  className={`${inputCls} bg-foam text-ink-muted/85 cursor-not-allowed`}
                   value={miembro.email}
                   disabled
                   readOnly
@@ -1635,7 +1635,7 @@ function ConfirmDeleteMiembroModal({
           <h2 className="text-lg font-bold" style={{ color: 'var(--ink)' }}>
             Eliminar miembro
           </h2>
-          <p className="mt-2 text-sm text-gray-600">
+          <p className="text-ink-muted mt-2 text-sm">
             Vas a eliminar la cuenta de <span className="font-semibold">{fullName}</span> de toda la
             plataforma. Si el usuario pertenece a otros clubes, también va a perder acceso ahí. Esta
             acción no se puede deshacer.
@@ -1676,7 +1676,7 @@ function Field({
 }) {
   return (
     <div>
-      <label className="mb-1 block text-sm font-semibold text-gray-700">
+      <label className="text-nav-ink mb-1 block text-sm font-semibold">
         {label}
         {required && '*'}
       </label>
@@ -1778,7 +1778,7 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: () => void 
       aria-checked={checked}
       onClick={onChange}
       className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
-        checked ? 'bg-primary' : 'bg-gray-200'
+        checked ? 'bg-primary' : 'bg-line-strong'
       }`}
     >
       <span
@@ -1901,7 +1901,7 @@ function PlanTab({
               <h3 className="text-lg font-bold" style={{ color: 'var(--ink)' }}>
                 Cambiar a plan {confirmTarget.name}
               </h3>
-              <p className="mt-2 text-sm text-gray-600">
+              <p className="text-ink-muted mt-2 text-sm">
                 Tu plan cambiará a <span className="font-semibold">{confirmTarget.name}</span> ($
                 {confirmTarget.rate.toLocaleString('es-AR')} / lugar de guarda al mes) y entrará en
                 vigencia el{' '}
@@ -1978,12 +1978,12 @@ function PlanCard({
       </div>
       <p className="mt-3 text-2xl font-bold" style={{ color: 'var(--ink)' }}>
         ${plan.rate.toLocaleString('es-AR')}
-        <span className="ml-1 text-xs font-normal text-gray-500">/ espacio / mes</span>
+        <span className="text-ink-muted/85 ml-1 text-xs font-normal">/ espacio / mes</span>
       </p>
 
       <ul className="mt-4 flex-1 space-y-2">
         {features.map((f) => (
-          <li key={f.text} className="flex items-start gap-2 text-sm text-gray-700">
+          <li key={f.text} className="text-nav-ink flex items-start gap-2 text-sm">
             <Check className="mt-0.5 h-4 w-4 shrink-0" style={{ color: accent }} />
             <span className={f.bold ? 'font-semibold' : undefined}>{f.text}</span>
           </li>
@@ -1996,7 +1996,7 @@ function PlanCard({
         disabled={disabled}
         className={`mt-5 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${
           disabled
-            ? 'bg-foam cursor-not-allowed text-gray-400'
+            ? 'bg-foam text-ink-muted/60 cursor-not-allowed'
             : 'bg-primary hover:bg-primary-hover text-white'
         }`}
       >
@@ -2164,7 +2164,7 @@ function PuntoVentaTab({
               {data.direccion ? (
                 <span className="text-ink">{data.direccion}</span>
               ) : (
-                <span className="text-gray-400">
+                <span className="text-ink-muted/60">
                   Sin configurar — completá en Información general
                 </span>
               )}
@@ -2286,7 +2286,7 @@ function ConfiguracionCobranzasSection({ initial }: { initial: string[] }) {
           {todosSeleccionados ? 'Quitar todos' : 'Seleccionar todos'}
         </button>
       </div>
-      <p className="mb-4 text-sm text-gray-500">
+      <p className="text-ink-muted/85 mb-4 text-sm">
         Medios de pago que el club admite para cobrar comprobantes internos. Al no ser comprobantes
         legales, lo ideal es admitir solo Efectivo.
       </p>
@@ -2375,7 +2375,7 @@ function PeriodoAnulacionSection({ initial }: { initial: PeriodoAnulacion }) {
       <h3 className="mb-1 text-sm font-bold" style={{ color: 'var(--ink)' }}>
         Período de anulación de recibo
       </h3>
-      <p className="mb-4 text-sm text-gray-500">
+      <p className="text-ink-muted/85 mb-4 text-sm">
         Hasta cuándo se puede anular un recibo de cobranza, para que no se toquen períodos ya
         cerrados. La semana va de lunes a domingo. &quot;Mes anterior&quot; admite el mes en curso y
         el anterior: en agosto se puede anular julio, pero no junio. Los recibos que queden fuera
@@ -2438,7 +2438,7 @@ function PeriodoCargaTesoreriaSection({ initial }: { initial: PeriodoCarga }) {
       <h3 className="mb-1 text-sm font-bold" style={{ color: 'var(--ink)' }}>
         Período de carga de movimientos de Tesorería
       </h3>
-      <p className="mb-4 text-sm text-gray-500">
+      <p className="text-ink-muted/85 mb-4 text-sm">
         Hasta qué fecha hacia atrás se puede cargar un movimiento manual en Tesorería, para que no
         se toquen cajas ya cerradas. Nunca se puede cargar con fecha posterior a hoy. &quot;Mes
         anterior&quot; admite el mes en curso y el anterior: en agosto se puede cargar julio, pero
@@ -2501,7 +2501,7 @@ function PeriodoEdicionTesoreriaSection({ initial }: { initial: PeriodoEdicion }
       <h3 className="mb-1 text-sm font-bold" style={{ color: 'var(--ink)' }}>
         Período de anulación y modificación de movimientos de Tesorería
       </h3>
-      <p className="mb-4 text-sm text-gray-500">
+      <p className="text-ink-muted/85 mb-4 text-sm">
         Hasta cuándo se puede anular o modificar un movimiento manual ya cargado en el Registro de
         Movimientos, contado desde la fecha del movimiento. Misma lógica que el período de anulación
         de recibos: la semana va de lunes a domingo y &quot;Mes anterior&quot; admite el mes en
@@ -2620,7 +2620,7 @@ function CentrosEmisoresSection({ centros }: { centros: CentroEmisor[] }) {
           <h3 className="text-sm font-bold" style={{ color: 'var(--ink)' }}>
             Centros emisores
           </h3>
-          <p className="text-xs text-gray-500">
+          <p className="text-ink-muted/85 text-xs">
             Si facturás desde más de un punto de venta de ARCA, agregalos acá. Al emitir un
             comprobante vas a poder elegir por cuál sale; la facturación mensual automática usa
             siempre el principal.
@@ -2630,7 +2630,7 @@ function CentrosEmisoresSection({ centros }: { centros: CentroEmisor[] }) {
           <button
             type="button"
             onClick={() => setShowAlta(true)}
-            className="border-line-strong hover:bg-teal-wash flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-2 text-sm font-medium text-gray-700"
+            className="border-line-strong hover:bg-teal-wash text-nav-ink flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-2 text-sm font-medium"
           >
             <Plus className="h-4 w-4" />
             Agregar centro emisor
@@ -2660,7 +2660,7 @@ function CentrosEmisoresSection({ centros }: { centros: CentroEmisor[] }) {
                 {c.nombre}
               </p>
             )}
-            <span className="text-xs text-gray-500">N.º {c.puntoDeVenta}</span>
+            <span className="text-ink-muted/85 text-xs">N.º {c.puntoDeVenta}</span>
             {!c.activo && (
               <span
                 className="bg-foam text-ink-muted rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap"
@@ -2712,7 +2712,7 @@ function CentrosEmisoresSection({ centros }: { centros: CentroEmisor[] }) {
                   setEditandoId(c.id);
                   setEditNombre(c.nombre);
                 }}
-                className="hover:bg-foam rounded-full p-1 text-gray-400"
+                className="hover:bg-foam text-ink-muted/60 rounded-full p-1"
                 title="Renombrar"
               >
                 <Edit3 className="h-4 w-4" />
@@ -2781,7 +2781,7 @@ function CentrosEmisoresSection({ centros }: { centros: CentroEmisor[] }) {
               type="button"
               onClick={() => setShowAlta(false)}
               disabled={pending}
-              className="border-line-strong hover:bg-teal-wash rounded-full border px-4 py-2.5 text-sm font-medium text-gray-700"
+              className="border-line-strong hover:bg-teal-wash text-nav-ink rounded-full border px-4 py-2.5 text-sm font-medium"
             >
               Cancelar
             </button>
@@ -2858,7 +2858,7 @@ function CertificadoAfipSection({
         </div>
       )}
 
-      <p className="mb-3 text-xs text-gray-500">
+      <p className="text-ink-muted/85 mb-3 text-xs">
         Pedile a TusFacturas que genere el certificado de enlace y, una vez que sigas las
         instrucciones del mail e instales el certificado en TusFacturas/ARCA, confirmá la
         instalación con el botón de la derecha.
@@ -2904,7 +2904,7 @@ function TabPlaceholder({ title }: { title: string }) {
       <h2 className="text-lg font-semibold" style={{ color: 'var(--ink)' }}>
         {title}
       </h2>
-      <p className="mt-2 text-sm text-gray-500">Próximamente</p>
+      <p className="text-ink-muted/85 mt-2 text-sm">Próximamente</p>
     </div>
   );
 }
@@ -2955,7 +2955,7 @@ function PaywayTab({ initial }: { initial: PaywayData }) {
       <h2 className="mb-1 text-base font-bold" style={{ color: 'var(--ink)' }}>
         Payway — débito automático
       </h2>
-      <p className="mb-6 text-sm text-gray-500">
+      <p className="text-ink-muted/85 mb-6 text-sm">
         Ingresá las claves de tu cuenta Payway para habilitar el cobro automático mensual con
         tarjeta a los socios que lo activen.
       </p>
@@ -2997,7 +2997,7 @@ function PaywayTab({ initial }: { initial: PaywayData }) {
             <button
               type="button"
               onClick={() => setShowPrivate((v) => !v)}
-              className="absolute top-1/2 right-3 -translate-y-1/2 text-xs text-gray-400 hover:text-gray-600"
+              className="text-ink-muted/60 hover:text-ink-muted absolute top-1/2 right-3 -translate-y-1/2 text-xs"
             >
               {showPrivate ? 'Ocultar' : 'Mostrar'}
             </button>

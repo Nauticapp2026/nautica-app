@@ -21,7 +21,7 @@ function renderBlocks(source: string): ReactNode[] {
   const flushList = () => {
     if (listItems && listItems.length > 0) {
       blocks.push(
-        <ul key={`ul-${key++}`} className="my-3 list-disc space-y-1 pl-6 text-sm text-gray-700">
+        <ul key={`ul-${key++}`} className="text-nav-ink my-3 list-disc space-y-1 pl-6 text-sm">
           {listItems.map((it, i) => (
             <li key={i}>{renderInline(it)}</li>
           ))}
@@ -35,7 +35,7 @@ function renderBlocks(source: string): ReactNode[] {
     if (paragraphLines && paragraphLines.length > 0) {
       const text = paragraphLines.join(' ');
       blocks.push(
-        <p key={`p-${key++}`} className="my-2 text-sm leading-relaxed text-gray-700">
+        <p key={`p-${key++}`} className="text-nav-ink my-2 text-sm leading-relaxed">
           {renderInline(text)}
         </p>,
       );

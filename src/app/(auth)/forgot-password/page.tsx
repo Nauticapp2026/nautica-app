@@ -44,7 +44,7 @@ export default function ForgotPasswordPage() {
           <h1 className="text-lg font-semibold" style={{ color: 'var(--ink)' }}>
             Revisá tu mail
           </h1>
-          <p className="text-sm text-gray-500">
+          <p className="text-ink-muted/85 text-sm">
             Si existe una cuenta con ese email, te enviamos un link para elegir una nueva
             contraseña.
           </p>
@@ -62,7 +62,7 @@ export default function ForgotPasswordPage() {
             <h1 className="text-lg font-semibold" style={{ color: 'var(--ink)' }}>
               Restablecé tu contraseña
             </h1>
-            <p className="text-sm text-gray-500">
+            <p className="text-ink-muted/85 text-sm">
               Ingresá tu email y te mandamos un link para elegir una nueva.
             </p>
           </div>

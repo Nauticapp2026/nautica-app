@@ -513,7 +513,7 @@ function NuevaCobranzaModal({
               {step === 'socio' ? 'Elegí el socio a cobrar' : `Socio: ${socio?.nombre ?? ''}`}
             </p>
           </div>
-          <button onClick={onClose} className="hover:bg-foam rounded-full p-1 text-gray-400">
+          <button onClick={onClose} className="hover:bg-foam text-ink-muted/60 rounded-full p-1">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -557,7 +557,7 @@ function NuevaCobranzaModal({
                 </div>
               )}
               <div className="relative">
-                <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                <Search className="text-ink-muted/60 absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
                 <input
                   autoFocus
                   className={`${inputCls} pl-9`}
@@ -566,9 +566,9 @@ function NuevaCobranzaModal({
                   onChange={(e) => setQuery(e.target.value)}
                 />
               </div>
-              <div className="border-line-soft max-h-[50vh] divide-y divide-gray-100 overflow-y-auto rounded-[14px] border">
+              <div className="border-line-soft divide-line-faint max-h-[50vh] divide-y overflow-y-auto rounded-[14px] border">
                 {sociosFiltrados.length === 0 ? (
-                  <p className="p-4 text-center text-sm text-gray-400">Sin resultados.</p>
+                  <p className="text-ink-muted/60 p-4 text-center text-sm">Sin resultados.</p>
                 ) : (
                   sociosFiltrados.map((s) => (
                     <button
@@ -577,7 +577,7 @@ function NuevaCobranzaModal({
                       className="hover:bg-teal-wash flex w-full flex-col items-start px-4 py-3 text-left transition"
                     >
                       <span className="text-ink text-sm font-medium">{s.nombre}</span>
-                      <span className="text-xs text-gray-400">
+                      <span className="text-ink-muted/60 text-xs">
                         {s.numeroSocio != null ? `Socio #${s.numeroSocio}` : 'Sin nº'}
                         {s.embarcaciones.length > 0 ? ` · ${s.embarcaciones.join(', ')}` : ''}
                       </span>
@@ -592,14 +592,14 @@ function NuevaCobranzaModal({
           {step === 'comprobantes' && (
             <>
               {loadingComps ? (
-                <p className="py-8 text-center text-sm text-gray-400">Cargando comprobantes…</p>
+                <p className="text-ink-muted/60 py-8 text-center text-sm">Cargando comprobantes…</p>
               ) : comprobantesCanal.length === 0 ? (
                 <div className="space-y-2 py-8 text-center">
-                  <p className="text-sm text-gray-400">
+                  <p className="text-ink-muted/60 text-sm">
                     Este socio no tiene comprobantes {canal === 'interno' ? 'internos' : 'ARCA'}{' '}
                     pendientes de cobro.
                   </p>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-ink-muted/60 text-xs">
                     Podés continuar igual para registrar un adelanto: el monto queda como saldo a
                     favor en su cuenta corriente.
                   </p>
@@ -615,11 +615,11 @@ function NuevaCobranzaModal({
                         ? 'Deseleccionar todos'
                         : 'Seleccionar todos'}
                     </button>
-                    <span className="text-xs text-gray-400">
+                    <span className="text-ink-muted/60 text-xs">
                       {selected.size} de {comprobantesCanal.length}
                     </span>
                   </div>
-                  <div className="border-line-soft divide-y divide-gray-100 rounded-[14px] border">
+                  <div className="border-line-soft divide-line-faint divide-y rounded-[14px] border">
                     {comprobantesCanal.map((c) => (
                       <label
                         key={c.id}
@@ -634,11 +634,11 @@ function NuevaCobranzaModal({
                         <div className="flex flex-1 flex-col">
                           <span className="text-ink text-sm font-medium">
                             {c.codigo ?? 'Sin código'}
-                            <span className="ml-2 text-xs font-normal text-gray-400">
+                            <span className="text-ink-muted/60 ml-2 text-xs font-normal">
                               {TIPO_COMPROBANTE_LABEL[c.tipoFactura ?? ''] ?? c.tipoFactura}
                             </span>
                           </span>
-                          <span className="text-xs text-gray-400">
+                          <span className="text-ink-muted/60 text-xs">
                             {c.emision ? formatArgentinaDate(c.emision) : '—'}
                             {c.estado === 'vencida' ? ' · Vencida' : ''}
                             {c.cobradoParcial
@@ -676,11 +676,11 @@ function NuevaCobranzaModal({
                           <div className="flex min-w-0 flex-1 flex-col">
                             <span className="text-ink text-sm font-medium">
                               {n.codigo ?? 'Sin código'}
-                              <span className="ml-2 text-xs font-normal text-gray-400">
+                              <span className="text-ink-muted/60 ml-2 text-xs font-normal">
                                 {TIPO_COMPROBANTE_LABEL[n.tipoFactura ?? ''] ?? 'Nota de crédito'}
                               </span>
                             </span>
-                            <span className="text-xs text-gray-400">
+                            <span className="text-ink-muted/60 text-xs">
                               {n.emision ? formatArgentinaDate(n.emision) : '—'}
                               {/* Referencia documental: no ata la aplicación —
                                   la nota puede usarse en cualquier factura. */}
@@ -736,7 +736,7 @@ function NuevaCobranzaModal({
                       el numero recien cerraba en el paso siguiente (pedido
                       2026-08-27). */}
                   <div className="bg-foam flex items-center justify-between rounded-[14px] px-4 py-3">
-                    <span className="text-sm font-medium text-gray-600">
+                    <span className="text-ink-muted text-sm font-medium">
                       {totalNc > 0 ? 'Total a cobrar' : 'Total seleccionado'}
                     </span>
                     <span className="text-ink text-[18px] font-bold">
@@ -755,7 +755,7 @@ function NuevaCobranzaModal({
                   totales; el resumen de arriba sería redundante. */}
               {!modoReparto && (
                 <div className="bg-foam flex items-center justify-between rounded-[14px] px-4 py-3">
-                  <span className="text-sm font-medium text-gray-600">Total seleccionado</span>
+                  <span className="text-ink-muted text-sm font-medium">Total seleccionado</span>
                   <span className="text-ink text-base font-bold">
                     {fmtMoney(totalSeleccionado)}
                   </span>
@@ -777,7 +777,7 @@ function NuevaCobranzaModal({
                       <span className="text-ink text-sm font-medium">
                         Usar saldo a favor disponible
                       </span>
-                      <span className="ml-1 text-sm text-gray-400">
+                      <span className="text-ink-muted/60 ml-1 text-sm">
                         ({fmtMoney(saldoDisponible)})
                       </span>
                     </div>
@@ -833,7 +833,7 @@ function NuevaCobranzaModal({
                     <p className="mb-2 text-xs font-semibold" style={{ color: 'var(--ink)' }}>
                       Cuánto cobrás de cada comprobante
                     </p>
-                    <div className="border-line-soft divide-y divide-gray-100 rounded-[14px] border">
+                    <div className="border-line-soft divide-line-faint divide-y rounded-[14px] border">
                       {seleccionados.map((c) => {
                         const pend = pendienteDe(c);
                         const monto = parseFloat(montoToNumberStr(montosPorComp[c.id] ?? '0')) || 0;
@@ -843,11 +843,13 @@ function NuevaCobranzaModal({
                             <div className="flex flex-1 flex-col">
                               <span className="text-ink text-sm font-medium">
                                 {c.codigo ?? 'Sin código'}
-                                <span className="ml-2 text-xs font-normal text-gray-400">
+                                <span className="text-ink-muted/60 ml-2 text-xs font-normal">
                                   {TIPO_COMPROBANTE_LABEL[c.tipoFactura ?? ''] ?? c.tipoFactura}
                                 </span>
                               </span>
-                              <span className="text-xs text-gray-400">debe {fmtMoney(pend)}</span>
+                              <span className="text-ink-muted/60 text-xs">
+                                debe {fmtMoney(pend)}
+                              </span>
                             </div>
                             <input
                               inputMode="decimal"
@@ -876,11 +878,11 @@ function NuevaCobranzaModal({
                               style={{ color: 'var(--primary)' }}
                             >
                               {n.codigo ?? 'Sin código'}
-                              <span className="ml-2 text-xs font-normal text-gray-400">
+                              <span className="text-ink-muted/60 ml-2 text-xs font-normal">
                                 Nota de crédito
                               </span>
                             </span>
-                            <span className="text-xs text-gray-400">
+                            <span className="text-ink-muted/60 text-xs">
                               {n.facturaOriginalCodigo
                                 ? `Relacionada a ${n.facturaOriginalCodigo} · cubre parte del total`
                                 : 'cubre parte del total'}
@@ -925,7 +927,7 @@ function NuevaCobranzaModal({
                     />
                   </Field>
                   <div className="bg-foam flex items-center justify-between rounded-[14px] px-4 py-3">
-                    <span className="text-sm font-medium text-gray-600">
+                    <span className="text-ink-muted text-sm font-medium">
                       {montoCredito > 0 ? 'A cobrar en efectivo' : 'Total a cobrar'}
                     </span>
                     <span className="text-ink text-base font-bold">{fmtMoney(montoEfectivo)}</span>
@@ -1003,7 +1005,7 @@ function NuevaCobranzaModal({
               ) : (
                 <>
                   <div className="border-line-faint border-t pt-3">
-                    <p className="mb-2 text-xs font-semibold text-gray-500">Formas de pago</p>
+                    <p className="text-ink-muted/85 mb-2 text-xs font-semibold">Formas de pago</p>
                     <FormasDePago
                       formas={formas}
                       setFormas={setFormas}
@@ -1015,10 +1017,10 @@ function NuevaCobranzaModal({
 
                   <div
                     className={`flex items-center justify-between rounded-[14px] px-4 py-3 ${
-                      cuadra ? 'bg-gray-50' : 'bg-amber-50'
+                      cuadra ? 'bg-foam' : 'bg-amber-50'
                     }`}
                   >
-                    <span className="text-sm font-medium text-gray-600">Cargado</span>
+                    <span className="text-ink-muted text-sm font-medium">Cargado</span>
                     <span className="text-ink text-sm font-bold">
                       {fmtMoney(totalCargado)}
                       {!cuadra && (

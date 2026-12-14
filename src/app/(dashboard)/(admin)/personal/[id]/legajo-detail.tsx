@@ -97,7 +97,7 @@ export function LegajoDetail({
     <div className="p-4 md:p-8">
       <Link
         href="/personal"
-        className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-gray-800"
+        className="text-ink-muted/85 hover:text-ink mb-4 inline-flex items-center gap-1.5 text-sm font-medium"
       >
         <ArrowLeft className="h-4 w-4" />
         Volver a Personal
@@ -147,7 +147,7 @@ export function LegajoDetail({
         </div>
       ) : (
         e.estado !== 'baja' && (
-          <div className="bg-teal-tint text-primary mb-6 flex items-center gap-2 rounded-[14px] border border-teal-200 p-3 text-sm font-medium">
+          <div className="bg-teal-tint text-primary border-primary/20 mb-6 flex items-center gap-2 rounded-[14px] border p-3 text-sm font-medium">
             <CheckCircle2 className="h-4 w-4" />
             Legajo completo.
           </div>
@@ -155,7 +155,7 @@ export function LegajoDetail({
       )}
 
       {det.avisos.length > 0 && (
-        <ul className="mb-6 space-y-1 text-sm text-gray-600">
+        <ul className="text-ink-muted mb-6 space-y-1 text-sm">
           {det.avisos.map((a) => (
             <li key={a.etiqueta} className="flex items-center gap-2">
               <AlertTriangle className="text-warning h-3.5 w-3.5" />

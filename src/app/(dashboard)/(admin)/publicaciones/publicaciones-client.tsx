@@ -157,7 +157,7 @@ export function PublicacionesClient({
           <p className="page-subtitle mt-1">
             Amarras y camas publicadas en la app
             {limit > 0 && (
-              <span className="ml-2 text-xs font-medium text-gray-400">
+              <span className="text-ink-muted/60 ml-2 text-xs font-medium">
                 {used}/{limit} publicaciones
               </span>
             )}
@@ -309,7 +309,7 @@ function PublicacionCard({ item, onEdit }: { item: PublicacionItem; onEdit: () =
           // eslint-disable-next-line @next/next/no-img-element
           <img src={foto} alt="" className="h-full w-full object-cover" />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-gray-300">
+          <div className="text-line-strong flex h-full w-full items-center justify-center">
             {esAmarra ? <Anchor className="h-10 w-10" /> : <BedDouble className="h-10 w-10" />}
           </div>
         )}
@@ -334,12 +334,12 @@ function PublicacionCard({ item, onEdit }: { item: PublicacionItem; onEdit: () =
         {/* Precio */}
         <p className="text-ink text-base font-bold">
           {fmtPrecio(item.precio)}
-          {item.precio && <span className="text-xs font-normal text-gray-500"> /mes</span>}
+          {item.precio && <span className="text-ink-muted/85 text-xs font-normal"> /mes</span>}
         </p>
 
         {/* Ubicación */}
         {item.ubicacion && (
-          <div className="flex items-start gap-1 text-xs text-gray-500">
+          <div className="text-ink-muted/85 flex items-start gap-1 text-xs">
             <MapPin className="mt-px h-3 w-3 shrink-0" />
             <span className="line-clamp-2 leading-snug">{item.ubicacion}</span>
           </div>
@@ -347,7 +347,7 @@ function PublicacionCard({ item, onEdit }: { item: PublicacionItem; onEdit: () =
 
         {/* Dimensiones */}
         {(eslora || manga) && (
-          <div className="flex items-center gap-1 text-xs text-gray-400">
+          <div className="text-ink-muted/60 flex items-center gap-1 text-xs">
             <Ruler className="h-3 w-3 shrink-0" />
             <span>{[eslora, manga].filter(Boolean).join(' × ')}</span>
           </div>
@@ -371,7 +371,7 @@ function PublicacionCard({ item, onEdit }: { item: PublicacionItem; onEdit: () =
               );
             })}
             {item.servicios.length > 6 && (
-              <span className="flex h-6 items-center px-1 text-[10px] text-gray-400">
+              <span className="text-ink-muted/60 flex h-6 items-center px-1 text-[10px]">
                 +{item.servicios.length - 6}
               </span>
             )}
@@ -399,7 +399,7 @@ function PublicacionCard({ item, onEdit }: { item: PublicacionItem; onEdit: () =
 const inputCls =
   'h-10 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
-const labelCls = 'mb-1 block text-sm font-semibold text-gray-700';
+const labelCls = 'mb-1 block text-sm font-semibold text-nav-ink';
 
 function PublicacionModal({
   state,
@@ -482,7 +482,7 @@ function PublicacionModal({
           </h2>
           <button
             onClick={onClose}
-            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
@@ -511,7 +511,7 @@ function PublicacionModal({
                     className={`flex flex-col items-center gap-2 rounded-[12px] border-2 py-5 transition-colors ${
                       selected
                         ? 'border-primary bg-teal-wash text-primary'
-                        : 'border-line-strong hover:bg-teal-wash bg-white text-gray-400'
+                        : 'border-line-strong hover:bg-teal-wash text-ink-muted/60 bg-white'
                     }`}
                   >
                     {value === 'amarra' ? (
@@ -566,7 +566,7 @@ function PublicacionModal({
                     className={`rounded-[6px] px-3 py-1 transition-colors ${
                       unidadMetraje === u
                         ? 'bg-primary text-white'
-                        : 'text-gray-500 hover:text-gray-700'
+                        : 'text-ink-muted/85 hover:text-nav-ink'
                     }`}
                   >
                     {u === 'metros' ? 'm' : 'pies'}
@@ -650,7 +650,7 @@ function PublicacionModal({
                     className={`flex flex-col items-center gap-1.5 rounded-[14px] border p-3 text-center transition-colors ${
                       selected
                         ? 'border-primary bg-teal-wash text-primary'
-                        : 'border-line-strong hover:bg-teal-wash bg-white text-gray-400'
+                        : 'border-line-strong hover:bg-teal-wash text-ink-muted/60 bg-white'
                     }`}
                   >
                     <Icon className="h-5 w-5" />
@@ -671,7 +671,7 @@ function PublicacionModal({
             {isEdit ? (
               confirmDelete ? (
                 <div className="flex items-center gap-2">
-                  <span className="text-sm text-gray-600">¿Confirmar?</span>
+                  <span className="text-ink-muted text-sm">¿Confirmar?</span>
                   <button
                     type="button"
                     disabled={pending}
@@ -683,7 +683,7 @@ function PublicacionModal({
                   <button
                     type="button"
                     onClick={() => setConfirmDelete(false)}
-                    className="text-xs text-gray-500 hover:text-gray-700"
+                    className="text-ink-muted/85 hover:text-nav-ink text-xs"
                   >
                     Cancelar
                   </button>

@@ -62,7 +62,7 @@ export default function LoginPage() {
 
         <div className="space-y-1 pt-1 text-center">
           <p className="text-sm">
-            <span className="text-gray-500">¿No tienes cuenta? </span>
+            <span className="text-ink-muted/85">¿No tienes cuenta? </span>
             <Link
               href="/onboarding"
               className="font-medium underline transition hover:opacity-80"

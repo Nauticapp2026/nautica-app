@@ -85,7 +85,7 @@ export function TabDocumentacion({
         )}
 
         {det.requisitos.length === 0 ? (
-          <p className="mb-4 text-sm text-gray-500">Todavía no hay requisitos cargados.</p>
+          <p className="text-ink-muted/85 mb-4 text-sm">Todavía no hay requisitos cargados.</p>
         ) : (
           <div className="mb-5 space-y-2">
             {det.requisitos.map((r) => (
@@ -95,7 +95,7 @@ export function TabDocumentacion({
         )}
 
         <div className="border-line-soft bg-foam/60 rounded-[14px] border p-4">
-          <p className="mb-3 text-sm font-semibold text-gray-800">Agregar un requisito</p>
+          <p className="text-ink mb-3 text-sm font-semibold">Agregar un requisito</p>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Campo label="Documento" requerido>
               <CatalogoSelect
@@ -120,7 +120,7 @@ export function TabDocumentacion({
                 checked={nuevo.obligatorio}
                 onChange={(e) => setNuevo((x) => ({ ...x, obligatorio: e.target.checked }))}
               />
-              <span className="text-sm text-gray-700">Es obligatorio para ingresar</span>
+              <span className="text-nav-ink text-sm">Es obligatorio para ingresar</span>
             </label>
             <div className="flex items-center gap-2">
               <input
@@ -143,7 +143,7 @@ export function TabDocumentacion({
               {archivo && (
                 <button
                   type="button"
-                  className="text-xs font-semibold text-gray-500 hover:text-red-600 hover:underline"
+                  className="text-ink-muted/85 text-xs font-semibold hover:text-red-600 hover:underline"
                   onClick={limpiarArchivo}
                 >
                   Quitar archivo
@@ -163,7 +163,7 @@ export function TabDocumentacion({
           </div>
         </div>
       </Tarjeta>
-      <p className="text-xs text-gray-500">
+      <p className="text-ink-muted/85 text-xs">
         Archivos PDF, JPG, PNG o WebP de hasta 8 MB, en un espacio privado: solo los ve la
         administración del club.
       </p>
@@ -207,7 +207,7 @@ function FilaRequisito({ proveedorId, r }: { proveedorId: string; r: Requisito }
               disabled={pending}
               onChange={(e) => guardar({ presentado: e.target.checked })}
             />
-            <span className="text-sm font-medium text-gray-800">{r.requisito}</span>
+            <span className="text-ink text-sm font-medium">{r.requisito}</span>
           </label>
           {r.obligatorio ? (
             !r.presentado && (
@@ -227,11 +227,11 @@ function FilaRequisito({ proveedorId, r }: { proveedorId: string; r: Requisito }
           )}
         </div>
         {r.archivoNombre && (
-          <p className="mt-0.5 truncate text-xs text-gray-500">{r.archivoNombre}</p>
+          <p className="text-ink-muted/85 mt-0.5 truncate text-xs">{r.archivoNombre}</p>
         )}
       </div>
 
-      <label className="flex items-center gap-1.5 text-xs text-gray-500">
+      <label className="text-ink-muted/85 flex items-center gap-1.5 text-xs">
         Vence
         <input
           type="date"
@@ -284,7 +284,7 @@ function FilaRequisito({ proveedorId, r }: { proveedorId: string; r: Requisito }
             disabled={pending}
             title="Quitar el archivo"
             aria-label="Quitar el archivo"
-            className="hover:bg-teal-wash rounded-[12px] px-2 py-1 text-xs font-medium text-gray-500"
+            className="hover:bg-teal-wash text-ink-muted/85 rounded-[12px] px-2 py-1 text-xs font-medium"
             onClick={() => {
               if (window.confirm('¿Quitar el archivo adjunto? El requisito queda sin archivo.')) {
                 ejecutar(() => quitarArchivoDocumentoAction(proveedorId, r.id), 'Archivo quitado.');
@@ -299,7 +299,7 @@ function FilaRequisito({ proveedorId, r }: { proveedorId: string; r: Requisito }
           disabled={pending}
           aria-label="Eliminar requisito"
           title="Eliminar el requisito"
-          className="hover:bg-danger-bg hover:text-danger rounded-full p-2 text-gray-400"
+          className="hover:bg-danger-bg hover:text-danger text-ink-muted/60 rounded-full p-2"
           onClick={() => {
             if (window.confirm(`¿Eliminar el requisito “${r.requisito}”?`)) {
               ejecutar(() => eliminarRequisitoAction(proveedorId, r.id), 'Requisito eliminado.');

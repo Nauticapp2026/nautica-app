@@ -236,7 +236,7 @@ export function SalidasClient({
 
       <Card className="overflow-hidden p-0">
         <div className="scroll-x-hint overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200 text-sm">
+          <table className="divide-line-faint min-w-full divide-y text-sm">
             <thead className="text-muted-foreground text-left text-xs font-semibold">
               <tr>
                 <th className="px-4 py-3">Club</th>
@@ -251,7 +251,7 @@ export function SalidasClient({
                 <th className="px-4 py-3 text-right">Estado</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-line-faint divide-y">
               {visibles.length === 0 ? (
                 <tr>
                   <td colSpan={10} className="text-muted-foreground px-4 py-6 text-center text-sm">
@@ -265,7 +265,7 @@ export function SalidasClient({
                   const est = estadoSalida(s);
                   return (
                     <tr key={s.id}>
-                      <td className="px-4 py-3 text-gray-600">{s.club}</td>
+                      <td className="text-ink-muted px-4 py-3">{s.club}</td>
                       <td className="px-4 py-3">
                         <span className="text-ink font-semibold">{s.socio}</span>
                         {s.numeroSocio != null && (
@@ -274,17 +274,17 @@ export function SalidasClient({
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-gray-600">{s.embarcacion ?? '—'}</td>
+                      <td className="text-ink-muted px-4 py-3">{s.embarcacion ?? '—'}</td>
                       <td className="text-muted-foreground px-4 py-3">{s.matricula ?? '—'}</td>
                       {/* Naive: se muestran los dígitos tal cual se cargaron. */}
-                      <td className="px-4 py-3 whitespace-nowrap text-gray-600">
+                      <td className="text-ink-muted px-4 py-3 whitespace-nowrap">
                         {s.desde ? formatNaiveDateTime(s.desde) : '—'}
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap text-gray-600">
+                      <td className="text-ink-muted px-4 py-3 whitespace-nowrap">
                         {s.hasta ? formatNaiveDateTime(s.hasta) : '—'}
                       </td>
                       {/* timestamptz real: se convierte a hora Argentina. */}
-                      <td className="px-4 py-3 whitespace-nowrap text-gray-600">
+                      <td className="text-ink-muted px-4 py-3 whitespace-nowrap">
                         {s.arribadaEn ? formatArgentinaDateTime(s.arribadaEn) : '—'}
                       </td>
                       <td className="text-muted-foreground px-4 py-3">

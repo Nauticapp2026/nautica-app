@@ -111,7 +111,7 @@ function RecoveryForm({
         <p className="text-success mt-2 text-sm">
           Ya podés volver a la app NauticApp e iniciar sesión con tu nueva contraseña.
         </p>
-        <p className="mt-4 text-xs text-gray-500">Ya podés cerrar esta pestaña.</p>
+        <p className="text-ink-muted/85 mt-4 text-xs">Ya podés cerrar esta pestaña.</p>
       </div>
     );
   }
@@ -122,7 +122,7 @@ function RecoveryForm({
   return (
     <div className="rounded-card shadow-marea bg-white p-6">
       <h1 className="text-ink text-lg font-bold">Nueva contraseña</h1>
-      <p className="mt-1 text-sm text-gray-500">
+      <p className="text-ink-muted/85 mt-1 text-sm">
         Ingresá tu nueva contraseña para acceder a NauticApp.
       </p>
 
@@ -203,7 +203,7 @@ function ConfirmContent() {
         <p className="text-danger mt-2 text-sm">
           {supabaseErrorDesc?.replaceAll('+', ' ') ?? supabaseError}
         </p>
-        <p className="mt-4 text-xs text-gray-500">
+        <p className="text-ink-muted/85 mt-4 text-xs">
           Probá registrarte de nuevo desde la app NauticApp.
         </p>
       </div>
@@ -235,7 +235,7 @@ function ConfirmContent() {
     return (
       <div className="rounded-card shadow-marea bg-white p-6 text-center">
         <h1 className="text-ink text-lg font-bold">Link inválido</h1>
-        <p className="mt-2 text-sm text-gray-600">
+        <p className="text-ink-muted mt-2 text-sm">
           Este link no parece ser un mail de confirmación válido. Probá registrarte de nuevo desde
           la app NauticApp.
         </p>
@@ -254,7 +254,7 @@ function ConfirmContent() {
           Tu cuenta quedó verificada. Abrí la app NauticApp en tu celular e iniciá sesión con tu
           mail y contraseña.
         </p>
-        <p className="mt-4 text-xs text-gray-500">Ya podés cerrar esta pestaña.</p>
+        <p className="text-ink-muted/85 mt-4 text-xs">Ya podés cerrar esta pestaña.</p>
       </div>
     );
   }
@@ -265,7 +265,7 @@ function ConfirmContent() {
         <Spinner />
       </div>
       <h1 className="text-ink mt-4 text-lg font-bold">Abriendo NauticApp</h1>
-      <p className="mt-2 text-sm text-gray-600">
+      <p className="text-ink-muted mt-2 text-sm">
         Si la app no se abrió automáticamente, tocá el botón.
       </p>
 
@@ -277,7 +277,7 @@ function ConfirmContent() {
       </a>
 
       {showFallback ? (
-        <p className="mt-4 text-xs text-gray-400">
+        <p className="text-ink-muted/60 mt-4 text-xs">
           ¿No tenés la app instalada? Pedila al equipo de NauticApp para descargarla.
         </p>
       ) : null}
@@ -331,7 +331,7 @@ export default function ConfirmPage() {
   return (
     <main className="bg-foam flex min-h-screen items-center justify-center px-4 py-10">
       <div className="w-full max-w-md">
-        <Suspense fallback={<p className="text-center text-sm text-gray-500">Cargando…</p>}>
+        <Suspense fallback={<p className="text-ink-muted/85 text-center text-sm">Cargando…</p>}>
           <ConfirmContent />
         </Suspense>
       </div>

@@ -125,16 +125,16 @@ export function MailsClient({ areas, envios }: { areas: AreaOption[]; envios: En
     <div className="space-y-6">
       <div className="rounded-card shadow-marea bg-white p-5">
         <h2 className="text-ink text-base font-bold">Nuevo mail</h2>
-        <p className="mt-0.5 text-sm text-gray-500">
+        <p className="text-ink-muted/85 mt-0.5 text-sm">
           Le llega a los socios que tienen un espacio en las áreas que elijas. Un socio con espacios
           en varias áreas recibe un solo mail.
         </p>
 
         <div className="mt-4 space-y-4">
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-gray-700">Áreas</label>
+            <label className="text-nav-ink mb-1.5 block text-sm font-semibold">Áreas</label>
             {areas.length === 0 ? (
-              <p className="text-sm text-gray-400">
+              <p className="text-ink-muted/60 text-sm">
                 Este club todavía no tiene áreas de espacios cargadas.
               </p>
             ) : (
@@ -155,7 +155,7 @@ export function MailsClient({ areas, envios }: { areas: AreaOption[]; envios: En
                       onChange={() => toggleArea(a.id)}
                     />
                     <span className="flex-1 truncate">{a.nombre}</span>
-                    <span className="text-xs text-gray-400">{a.espacios}</span>
+                    <span className="text-ink-muted/60 text-xs">{a.espacios}</span>
                   </label>
                 ))}
               </div>
@@ -182,7 +182,7 @@ export function MailsClient({ areas, envios }: { areas: AreaOption[]; envios: En
           )}
 
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-gray-700">Asunto</label>
+            <label className="text-nav-ink mb-1.5 block text-sm font-semibold">Asunto</label>
             <input
               className={inputCls}
               value={asunto}
@@ -193,7 +193,7 @@ export function MailsClient({ areas, envios }: { areas: AreaOption[]; envios: En
           </div>
 
           <div>
-            <label className="mb-1.5 block text-sm font-semibold text-gray-700">Mensaje</label>
+            <label className="text-nav-ink mb-1.5 block text-sm font-semibold">Mensaje</label>
             <textarea
               className={`${inputCls} h-40 py-3`}
               value={cuerpo}
@@ -201,7 +201,7 @@ export function MailsClient({ areas, envios }: { areas: AreaOption[]; envios: En
               maxLength={5000}
               placeholder="Escribí el mensaje como se lo querés mandar al socio."
             />
-            <p className="mt-1 text-xs text-gray-400">
+            <p className="text-ink-muted/60 mt-1 text-xs">
               {cuerpo.length}/5000 · El mail sale con el logo y el nombre del club.
             </p>
           </div>
@@ -264,7 +264,7 @@ function EnvioCard({ envio }: { envio: EnvioMail }) {
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           <h3 className="text-ink text-base font-bold">{envio.asunto}</h3>
-          <p className="mt-1 text-sm whitespace-pre-line text-gray-600">{envio.cuerpo}</p>
+          <p className="text-ink-muted mt-1 text-sm whitespace-pre-line">{envio.cuerpo}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {envio.areaNombres.map((n, i) => (
               <span
@@ -285,7 +285,7 @@ function EnvioCard({ envio }: { envio: EnvioMail }) {
             </span>
           </div>
         </div>
-        <span className="shrink-0 text-xs text-gray-400">
+        <span className="text-ink-muted/60 shrink-0 text-xs">
           {formatArgentinaDateTime(envio.createdAt)}
         </span>
       </div>

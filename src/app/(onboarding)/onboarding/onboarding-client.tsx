@@ -90,7 +90,7 @@ function Shell({ step, children }: { step: number; children: React.ReactNode }) 
       <div className="bg-white">
         <div className="flex items-center justify-between px-6 py-3">
           <Image src="/logo-nauticapp.png" alt="NauticApp" width={120} height={42} priority />
-          <span className="text-xs text-gray-400">
+          <span className="text-ink-muted/60 text-xs">
             Paso {step} de {TOTAL_STEPS}
           </span>
         </div>
@@ -278,7 +278,7 @@ function Step1({
         </Field>
         {cuentaYaCreada ? (
           <Field label="Contraseña">
-            <p className="bg-foam rounded-[12px] px-3 py-2 text-sm text-gray-600">
+            <p className="bg-foam text-ink-muted rounded-[12px] px-3 py-2 text-sm">
               Tu cuenta ya está creada con la contraseña que elegiste. Seguí con el paso siguiente.
             </p>
           </Field>
@@ -736,7 +736,7 @@ function Step8({
             {info.precio}
           </span>
         </div>
-        <p className="mt-4 text-center text-xs text-gray-400">
+        <p className="text-ink-muted/60 mt-4 text-center text-xs">
           La integración de pagos estará disponible próximamente.
         </p>
       </div>
@@ -827,7 +827,7 @@ function Step11Welcome() {
       >
         Ir al Dashboard <ChevronRight className="h-4 w-4" />
       </button>
-      <p className="mt-2 text-xs text-gray-400">
+      <p className="text-ink-muted/60 mt-2 text-xs">
         ¿Necesitás ayuda? Contactanos en{' '}
         <a
           href="mailto:soporte@nauticapp.club"

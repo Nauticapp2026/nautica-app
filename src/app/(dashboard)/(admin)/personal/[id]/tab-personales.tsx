@@ -186,7 +186,7 @@ export function TabPersonales({
         </div>
 
         <div className="mt-5">
-          <p className="mb-2 text-sm font-medium text-gray-700">Copia del documento de identidad</p>
+          <p className="text-nav-ink mb-2 text-sm font-medium">Copia del documento de identidad</p>
           <AdjuntoInline
             empleadoId={e.id}
             tipo="documento_identidad"
@@ -226,12 +226,12 @@ function UsuarioDelSistema({
           <div className="flex items-start gap-3">
             <Link2 className="text-primary mt-0.5 h-5 w-5 shrink-0" />
             <div>
-              <p className="text-sm font-semibold text-gray-900">{det.usuario.nombre}</p>
-              <p className="text-xs text-gray-500">
+              <p className="text-ink text-sm font-semibold">{det.usuario.nombre}</p>
+              <p className="text-ink-muted/85 text-xs">
                 {det.usuario.email ?? 'Sin email'}
                 {det.usuario.rol && ` · ${LABEL_ROL[det.usuario.rol] ?? det.usuario.rol}`}
               </p>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="text-ink-muted/85 mt-1 text-xs">
                 El acceso y el rol se administran en Mi perfil → Equipo; vincular no los cambia.
               </p>
             </div>
@@ -255,7 +255,7 @@ function UsuarioDelSistema({
           </button>
         </div>
       ) : vinculables.length === 0 ? (
-        <p className="text-sm text-gray-500">
+        <p className="text-ink-muted/85 text-sm">
           No hay usuarios del equipo sin legajo para vincular. Esta persona no necesita tener
           usuario.
         </p>
@@ -282,7 +282,7 @@ function UsuarioDelSistema({
               checked={copiar}
               onChange={(x) => setCopiar(x.target.checked)}
             />
-            <span className="text-sm text-gray-700">
+            <span className="text-nav-ink text-sm">
               Completar el email y el teléfono vacíos con los del usuario
             </span>
           </label>

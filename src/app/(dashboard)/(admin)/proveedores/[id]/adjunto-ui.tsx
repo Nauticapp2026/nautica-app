@@ -37,9 +37,9 @@ export function AdjuntoFijo({
   return (
     <div className="border-line-strong bg-foam/60 flex flex-wrap items-center gap-2 rounded-[14px] border border-dashed px-3 py-2">
       <FileText className="text-sea h-4 w-4 shrink-0" />
-      <span className="min-w-0 flex-1 truncate text-sm text-gray-700">
+      <span className="text-nav-ink min-w-0 flex-1 truncate text-sm">
         {adjunto?.nombre ?? rotulo}
-        {!adjunto && <span className="ml-1 text-xs text-gray-400">(sin archivo)</span>}
+        {!adjunto && <span className="text-ink-muted/60 ml-1 text-xs">(sin archivo)</span>}
       </span>
       {adjunto?.url && (
         <a
@@ -83,7 +83,7 @@ export function AdjuntoFijo({
               );
             }
           }}
-          className="hover:bg-danger-bg hover:text-danger rounded-full p-2 text-gray-400 transition disabled:opacity-50"
+          className="hover:bg-danger-bg hover:text-danger text-ink-muted/60 rounded-full p-2 transition disabled:opacity-50"
         >
           <Trash2 className="h-4 w-4" />
         </button>

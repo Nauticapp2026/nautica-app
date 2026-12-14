@@ -40,7 +40,7 @@ function Domicilio({
   return (
     <div>
       <div className="mb-2 flex items-center justify-between gap-2">
-        <p className="text-sm font-semibold text-gray-800">{titulo}</p>
+        <p className="text-ink text-sm font-semibold">{titulo}</p>
         {accion}
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-[2fr_1fr_1fr]">
@@ -125,7 +125,7 @@ export function TabUbicacion({ det }: { det: ProveedorDetalle }) {
     <div className="space-y-6">
       <Tarjeta titulo="Ubicación y localización" acciones={botonGuardar}>
         {incompleto && (
-          <p className="mb-4 text-sm text-gray-500">
+          <p className="text-ink-muted/85 mb-4 text-sm">
             Todos los campos son obligatorios: completá los marcados con{' '}
             <span className="text-danger">*</span> para poder guardar.
           </p>

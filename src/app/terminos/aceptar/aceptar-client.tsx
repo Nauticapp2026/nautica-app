@@ -70,7 +70,7 @@ export function AceptarTerminosClient({
         </div>
 
         <div className="border-line-soft border-t px-6 py-4">
-          <label className="mb-4 flex items-start gap-3 text-sm text-gray-700">
+          <label className="text-nav-ink mb-4 flex items-start gap-3 text-sm">
             <Checkbox
               checked={acepta}
               onCheckedChange={(v) => setAcepta(v === true)}

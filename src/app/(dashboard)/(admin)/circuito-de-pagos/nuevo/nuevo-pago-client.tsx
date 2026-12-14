@@ -255,7 +255,7 @@ export function NuevoPagoClient({
             )}
           </div>
           {proveedor && (
-            <p className="text-sm text-gray-500">
+            <p className="text-ink-muted/85 text-sm">
               {proveedor.nombre}
               {proveedor.cuit ? ` · CUIT ${proveedor.cuit}` : ''}
             </p>
@@ -269,11 +269,13 @@ export function NuevoPagoClient({
           descripcion="Cuenta corriente del proveedor. Solo se pueden pagar los comprobantes en estado A; las notas de crédito y los anticipos se compensan contra las facturas y notas de débito."
         >
           {!proveedorId ? (
-            <p className="text-sm text-gray-500">Elegí un proveedor para ver sus comprobantes.</p>
+            <p className="text-ink-muted/85 text-sm">
+              Elegí un proveedor para ver sus comprobantes.
+            </p>
           ) : cargando ? (
-            <p className="text-sm text-gray-500">Cargando la cuenta corriente…</p>
+            <p className="text-ink-muted/85 text-sm">Cargando la cuenta corriente…</p>
           ) : cuenta.length === 0 ? (
-            <p className="text-sm text-gray-500">
+            <p className="text-ink-muted/85 text-sm">
               Este proveedor no tiene comprobantes con saldo en {dolares ? 'dólares' : 'pesos'}.
             </p>
           ) : (
@@ -281,7 +283,7 @@ export function NuevoPagoClient({
               <div className="scroll-x-hint hidden overflow-x-auto md:block">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-line-soft border-b text-left text-xs text-gray-500">
+                    <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs">
                       <th className="px-2 py-2" />
                       <th className="px-2 py-2 font-semibold">Comprobante</th>
                       <th className="px-2 py-2 font-semibold">Vence</th>
@@ -299,7 +301,7 @@ export function NuevoPagoClient({
                       return (
                         <tr
                           key={f.id}
-                          className={`border-line-faint border-b ${bloqueado ? 'bg-foam text-gray-400' : ''}`}
+                          className={`border-line-faint border-b ${bloqueado ? 'bg-foam text-ink-muted/60' : ''}`}
                         >
                           <td className="px-2 py-2">
                             <input
@@ -315,7 +317,7 @@ export function NuevoPagoClient({
                               {f.origen === 'anticipo' ? 'Anticipo' : f.tipoLabel}{' '}
                               {f.origen === 'anticipo' ? '' : f.numeroCompleto}
                             </p>
-                            <p className="text-xs text-gray-500">{f.codigo}</p>
+                            <p className="text-ink-muted/85 text-xs">{f.codigo}</p>
                           </td>
                           <td className="px-2 py-2 whitespace-nowrap">
                             {f.fechaVencimiento ? fechaLegible(f.fechaVencimiento) : '—'}
@@ -360,7 +362,7 @@ export function NuevoPagoClient({
                                 onChange={(e) => cambiarLinea(f.id, { descuento: e.target.value })}
                               />
                             ) : (
-                              <span className="text-gray-300">—</span>
+                              <span className="text-line-strong">—</span>
                             )}
                           </td>
                         </tr>
@@ -377,7 +379,9 @@ export function NuevoPagoClient({
                     <div
                       key={f.id}
                       className={`rounded-[14px] border p-3 ${
-                        bloqueado ? 'border-line-faint bg-foam text-gray-400' : 'border-line-soft'
+                        bloqueado
+                          ? 'border-line-faint bg-foam text-ink-muted/60'
+                          : 'border-line-soft'
                       }`}
                     >
                       <label className="flex items-start gap-3">
@@ -395,7 +399,7 @@ export function NuevoPagoClient({
                               ? 'Anticipo'
                               : `${f.tipoLabel} ${f.numeroCompleto}`}
                           </span>
-                          <span className="block text-xs text-gray-500">
+                          <span className="text-ink-muted/85 block text-xs">
                             {f.codigo} · Vence{' '}
                             {f.fechaVencimiento ? fechaLegible(f.fechaVencimiento) : '—'}
                           </span>
@@ -413,13 +417,13 @@ export function NuevoPagoClient({
                       )}
                       <dl className="mt-2 grid grid-cols-2 gap-2 text-xs">
                         <div>
-                          <dt className="text-gray-500">Monto original</dt>
+                          <dt className="text-ink-muted/85">Monto original</dt>
                           <dd className="font-medium">
                             {formatoMoneda(f.signo * f.totalOriginal, f.moneda)}
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-gray-500">Saldo pendiente</dt>
+                          <dt className="text-ink-muted/85">Saldo pendiente</dt>
                           <dd className="font-medium">
                             {formatoMoneda(f.signo * f.saldo, f.moneda)}
                           </dd>
@@ -427,7 +431,7 @@ export function NuevoPagoClient({
                       </dl>
                       {l?.sel && (
                         <div className="mt-3 grid grid-cols-2 gap-2">
-                          <label className="block text-xs font-medium text-gray-600">
+                          <label className="text-ink-muted block text-xs font-medium">
                             Monto a aplicar
                             <input
                               className={`${inputCls} mt-1`}
@@ -437,7 +441,7 @@ export function NuevoPagoClient({
                             />
                           </label>
                           {f.signo === 1 && (
-                            <label className="block text-xs font-medium text-gray-600">
+                            <label className="text-ink-muted block text-xs font-medium">
                               Descuento / ajuste
                               <input
                                 className={`${inputCls} mt-1`}
@@ -454,7 +458,7 @@ export function NuevoPagoClient({
                   );
                 })}
               </div>
-              <p className="mt-2 text-xs text-gray-500">
+              <p className="text-ink-muted/85 mt-2 text-xs">
                 Descuento / ajuste: un valor positivo es un descuento (se paga menos); uno negativo
                 es un recargo o diferencia de cambio (se paga más). Se puede pagar un comprobante en
                 forma parcial cambiando el monto a aplicar.
@@ -514,7 +518,7 @@ export function NuevoPagoClient({
                   <button
                     type="button"
                     aria-label="Quitar medio de pago"
-                    className="hover:bg-teal-wash h-10 justify-self-end rounded-full p-2 text-gray-400 disabled:opacity-40"
+                    className="hover:bg-teal-wash text-ink-muted/60 h-10 justify-self-end rounded-full p-2 disabled:opacity-40"
                     disabled={medios.length === 1}
                     onClick={() => setMedios((ms) => ms.filter((_, k) => k !== i))}
                   >
@@ -602,7 +606,7 @@ export function NuevoPagoClient({
                 <Fila r="Descuentos / ajustes" v={`- ${formatoImporte(calculo.descuentos)}`} />
               </>
             )}
-            <div className="border-line-soft flex justify-between gap-4 border-t pt-2 text-base font-bold text-gray-900">
+            <div className="border-line-soft text-ink flex justify-between gap-4 border-t pt-2 text-base font-bold">
               <dt>Total a pagar</dt>
               <dd>{formatoMoneda(calculo.aPagar, moneda)}</dd>
             </div>
@@ -657,8 +661,8 @@ export function NuevoPagoClient({
 function Fila({ r, v }: { r: string; v: string }) {
   return (
     <div className="flex justify-between gap-4">
-      <dt className="text-gray-500">{r}</dt>
-      <dd className="font-medium text-gray-900">{v}</dd>
+      <dt className="text-ink-muted/85">{r}</dt>
+      <dd className="text-ink font-medium">{v}</dd>
     </div>
   );
 }

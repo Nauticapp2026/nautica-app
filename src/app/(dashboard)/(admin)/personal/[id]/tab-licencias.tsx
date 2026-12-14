@@ -94,7 +94,7 @@ function Vacaciones({ det }: { det: LegajoDetalle }) {
       <div className="scroll-x-hint overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-line-soft border-b text-left text-xs text-gray-500">
+            <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs">
               <th className="py-2 pr-4 font-semibold">Año</th>
               <th className="py-2 pr-4 font-semibold">Corresponden</th>
               <th className="py-2 pr-4 font-semibold">Tomados</th>
@@ -104,11 +104,11 @@ function Vacaciones({ det }: { det: LegajoDetalle }) {
           <tbody>
             {resumen.map((r) => (
               <tr key={r.anio} className="border-line-faint border-b">
-                <td className="py-2 pr-4 font-medium text-gray-900">{r.anio}</td>
-                <td className="py-2 pr-4 text-gray-700">{r.totales ?? '—'}</td>
-                <td className="py-2 pr-4 text-gray-700">{r.tomados}</td>
+                <td className="text-ink py-2 pr-4 font-medium">{r.anio}</td>
+                <td className="text-nav-ink py-2 pr-4">{r.totales ?? '—'}</td>
+                <td className="text-nav-ink py-2 pr-4">{r.tomados}</td>
                 <td
-                  className={`py-2 font-semibold ${r.restan !== null && r.restan < 0 ? 'text-danger' : 'text-gray-900'}`}
+                  className={`py-2 font-semibold ${r.restan !== null && r.restan < 0 ? 'text-danger' : 'text-ink'}`}
                 >
                   {r.restan ?? '—'}
                 </td>
@@ -120,7 +120,7 @@ function Vacaciones({ det }: { det: LegajoDetalle }) {
 
       <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="border-line-soft rounded-[14px] border p-4">
-          <p className="mb-3 text-sm font-semibold text-gray-800">Días que le corresponden</p>
+          <p className="text-ink mb-3 text-sm font-semibold">Días que le corresponden</p>
           <div className="flex flex-wrap items-end gap-3">
             <Campo label="Año">
               <input
@@ -164,7 +164,7 @@ function Vacaciones({ det }: { det: LegajoDetalle }) {
         </div>
 
         <div className="border-line-soft rounded-[14px] border p-4">
-          <p className="mb-3 text-sm font-semibold text-gray-800">Registrar vacaciones tomadas</p>
+          <p className="text-ink mb-3 text-sm font-semibold">Registrar vacaciones tomadas</p>
           <div className="grid grid-cols-2 gap-3">
             <Campo label="Desde">
               <input
@@ -219,21 +219,21 @@ function Vacaciones({ det }: { det: LegajoDetalle }) {
       </div>
 
       {det.vacaciones.tomadas.length > 0 && (
-        <ul className="mt-5 divide-y divide-gray-100">
+        <ul className="divide-line-faint mt-5 divide-y">
           {det.vacaciones.tomadas.map((t) => (
             <li key={t.id} className="flex items-center gap-3 py-2.5">
               <div className="min-w-0 flex-1 text-sm">
-                <span className="font-medium text-gray-900">
+                <span className="text-ink font-medium">
                   {fechaLegible(t.desde)} al {fechaLegible(t.hasta)}
                 </span>
-                <span className="text-gray-500"> · {t.dias} días</span>
-                {t.nota && <span className="text-gray-500"> · {t.nota}</span>}
+                <span className="text-ink-muted/85"> · {t.dias} días</span>
+                {t.nota && <span className="text-ink-muted/85"> · {t.nota}</span>}
               </div>
               <button
                 type="button"
                 aria-label="Quitar"
                 disabled={pending}
-                className="hover:bg-danger-bg hover:text-danger rounded-full p-2 text-gray-400"
+                className="hover:bg-danger-bg hover:text-danger text-ink-muted/60 rounded-full p-2"
                 onClick={() => {
                   if (window.confirm('¿Quitar este período de vacaciones?')) {
                     ejecutar(
@@ -294,7 +294,7 @@ function Licencias({
         />
       )}
       {det.licencias.length === 0 ? (
-        <p className="text-sm text-gray-500">Todavía no hay licencias registradas.</p>
+        <p className="text-ink-muted/85 text-sm">Todavía no hay licencias registradas.</p>
       ) : (
         <ul className="space-y-3">
           {det.licencias.map((l) => (
@@ -502,20 +502,20 @@ function FilaLicencia({
       <div className="flex flex-wrap items-start gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-sm font-semibold text-gray-900">{lic.tipo}</p>
+            <p className="text-ink text-sm font-semibold">{lic.tipo}</p>
             {enCurso && (
               <span className="bg-warning-bg text-warning rounded-full px-2 py-0.5 text-xs font-medium">
                 En curso
               </span>
             )}
           </div>
-          <p className="mt-0.5 text-xs text-gray-500">
+          <p className="text-ink-muted/85 mt-0.5 text-xs">
             Desde {fechaLegible(lic.fechaAlta)}
             {lic.fechaIncorporacion &&
               ` · se reincorpora el ${fechaLegible(lic.fechaIncorporacion)}`}
             {lic.aprobadorTexto && ` · aprobó ${lic.aprobadorTexto}`}
           </p>
-          {lic.motivo && !editando && <p className="mt-1 text-sm text-gray-700">{lic.motivo}</p>}
+          {lic.motivo && !editando && <p className="text-nav-ink mt-1 text-sm">{lic.motivo}</p>}
         </div>
         <div className="flex shrink-0 items-center gap-2">
           {lic.certificadoUrl && (
@@ -553,7 +553,7 @@ function FilaLicencia({
             type="button"
             aria-label="Eliminar licencia"
             disabled={pending}
-            className="hover:bg-danger-bg hover:text-danger rounded-full p-2 text-gray-400"
+            className="hover:bg-danger-bg hover:text-danger text-ink-muted/60 rounded-full p-2"
             onClick={() => {
               if (window.confirm('¿Eliminar esta licencia y su certificado?')) {
                 ejecutar(() => eliminarLicenciaAction(empleadoId, lic.id), 'Licencia eliminada.');

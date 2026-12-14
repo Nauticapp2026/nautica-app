@@ -411,7 +411,7 @@ export function ComprobanteForm({
       >
         <div className="space-y-5">
           <div>
-            <p className="mb-2 text-sm font-medium text-gray-700">
+            <p className="text-nav-ink mb-2 text-sm font-medium">
               Importe neto gravado, alícuota e IVA liquidado
             </p>
             <div className="space-y-2">
@@ -451,7 +451,7 @@ export function ComprobanteForm({
                   <button
                     type="button"
                     aria-label="Quitar línea"
-                    className="hover:bg-teal-wash h-10 justify-self-end rounded-full p-2 text-gray-400 disabled:opacity-40"
+                    className="hover:bg-teal-wash text-ink-muted/60 h-10 justify-self-end rounded-full p-2 disabled:opacity-40"
                     disabled={deshabilitaImportes || lineasIva.length === 1}
                     onClick={() => setLineasIva((ls) => ls.filter((_, k) => k !== i))}
                   >
@@ -505,9 +505,7 @@ export function ComprobanteForm({
           </div>
 
           <div>
-            <p className="mb-2 text-sm font-medium text-gray-700">
-              Percepciones de Ingresos Brutos
-            </p>
+            <p className="text-nav-ink mb-2 text-sm font-medium">Percepciones de Ingresos Brutos</p>
             <div className="space-y-2">
               {percepciones.map((p, i) => (
                 <div key={i} className="grid items-end gap-2 sm:grid-cols-[1fr_1fr_auto]">
@@ -545,7 +543,7 @@ export function ComprobanteForm({
                   <button
                     type="button"
                     aria-label="Quitar percepción"
-                    className="hover:bg-teal-wash h-10 justify-self-end rounded-full p-2 text-gray-400"
+                    className="hover:bg-teal-wash text-ink-muted/60 h-10 justify-self-end rounded-full p-2"
                     onClick={() => setPercepciones((ps) => ps.filter((_, k) => k !== i))}
                   >
                     <Trash2 className="h-4 w-4" />
@@ -592,7 +590,7 @@ export function ComprobanteForm({
               />
               <Linea rotulo="Monotributo" valor={formatoImporte(totales.monotributo)} />
             </dl>
-            <p className="border-line-soft mt-3 flex items-baseline justify-between border-t pt-3 text-base font-bold text-gray-900">
+            <p className="border-line-soft text-ink mt-3 flex items-baseline justify-between border-t pt-3 text-base font-bold">
               <span>Importe total</span>
               <span>{formatoMoneda(totales.total, moneda)}</span>
             </p>
@@ -613,7 +611,7 @@ export function ComprobanteForm({
             <input
               type="file"
               accept="application/pdf,image/jpeg,image/png,image/webp"
-              className="file:bg-foam block w-full text-sm text-gray-600 file:mr-3 file:rounded-full file:border-0 file:px-3 file:py-2 file:text-sm file:font-medium"
+              className="file:bg-foam text-ink-muted block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:px-3 file:py-2 file:text-sm file:font-medium"
               onChange={(e) => setArchivo(e.target.files?.[0] ?? null)}
             />
           </Campo>
@@ -648,8 +646,8 @@ export function ComprobanteForm({
 function Linea({ rotulo, valor }: { rotulo: string; valor: string }) {
   return (
     <div className="flex justify-between gap-4">
-      <dt className="text-gray-500">{rotulo}</dt>
-      <dd className="font-medium text-gray-900">{valor}</dd>
+      <dt className="text-ink-muted/85">{rotulo}</dt>
+      <dd className="text-ink font-medium">{valor}</dd>
     </div>
   );
 }

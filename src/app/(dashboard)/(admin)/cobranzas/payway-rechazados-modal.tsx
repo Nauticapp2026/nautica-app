@@ -151,14 +151,14 @@ export function PaywayRechazadosModal({
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
             <h2 className="text-deep text-lg font-bold">Cobros rechazados</h2>
-            <p className="mt-0.5 text-sm text-gray-500">
+            <p className="text-ink-muted/85 mt-0.5 text-sm">
               {porSocio.size} socio{porSocio.size === 1 ? '' : 's'} con el débito trabado, agrupados
               por motivo.
             </p>
           </div>
           <button
             onClick={onClose}
-            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
@@ -195,25 +195,25 @@ export function PaywayRechazadosModal({
                         {g.socios.length}
                       </span>
                       {!g.causa.reintentarSirve && (
-                        <span className="ml-2 rounded-full bg-gray-200 px-2 py-0.5 text-xs font-medium text-gray-700">
+                        <span className="bg-teal-tint text-primary ml-2 rounded-full px-2 py-0.5 text-xs font-medium">
                           reintentar no sirve
                         </span>
                       )}
                     </p>
-                    <p className="mt-1 text-xs text-gray-600">{g.causa.queHacer}</p>
+                    <p className="text-ink-muted mt-1 text-xs">{g.causa.queHacer}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => toggleGrupo(g.socios)}
                     disabled={enviando}
-                    className="border-line-soft hover:bg-teal-wash ml-auto shrink-0 rounded-[12px] border bg-white px-2 py-1 text-xs font-medium text-gray-600 disabled:opacity-50"
+                    className="border-line-soft hover:bg-teal-wash text-ink-muted ml-auto shrink-0 rounded-[12px] border bg-white px-2 py-1 text-xs font-medium disabled:opacity-50"
                   >
                     Todos
                   </button>
                 </div>
               </header>
 
-              <ul className="divide-y divide-gray-100">
+              <ul className="divide-line-faint divide-y">
                 {g.socios.map((s) => {
                   const res = resultados[s.socioId];
                   return (
@@ -228,19 +228,19 @@ export function PaywayRechazadosModal({
                       <span className="min-w-0 flex-1 truncate" style={{ color: 'var(--ink)' }}>
                         {s.socioNombre}
                         {s.otros > 0 && (
-                          <span className="ml-1.5 text-xs text-gray-400">
+                          <span className="text-ink-muted/60 ml-1.5 text-xs">
                             +{s.otros} intento{s.otros === 1 ? '' : 's'} anterior
                             {s.otros === 1 ? '' : 'es'}
                           </span>
                         )}
                       </span>
-                      <span className="shrink-0 text-gray-600">{fmtMoney(s.cobro.monto)}</span>
-                      <span className="w-24 shrink-0 text-xs text-gray-400">
+                      <span className="text-ink-muted shrink-0">{fmtMoney(s.cobro.monto)}</span>
+                      <span className="text-ink-muted/60 w-24 shrink-0 text-xs">
                         {formatArgentinaDate(s.cobro.createdAt)}
                       </span>
                       <span className="w-36 shrink-0 text-right text-xs">
                         {res?.estado === 'reintentando' ? (
-                          <span className="inline-flex items-center gap-1 text-gray-500">
+                          <span className="text-ink-muted/85 inline-flex items-center gap-1">
                             <Loader2 className="h-3 w-3 animate-spin" />
                             Cobrando…
                           </span>
@@ -264,7 +264,7 @@ export function PaywayRechazadosModal({
         </div>
 
         {(aprobados > 0 || fallaron > 0) && (
-          <div className="border-line-soft bg-foam mx-6 mb-3 rounded-[14px] border px-3 py-2 text-sm text-gray-700">
+          <div className="border-line-soft bg-foam text-nav-ink mx-6 mb-3 rounded-[14px] border px-3 py-2 text-sm">
             {aprobados > 0 && (
               <span className="text-success font-semibold">{aprobados} cobrado(s). </span>
             )}
@@ -277,7 +277,7 @@ export function PaywayRechazadosModal({
         )}
 
         <div className="border-line-soft flex items-center justify-between gap-3 border-t p-6">
-          <p className="text-xs text-gray-500">
+          <p className="text-ink-muted/85 text-xs">
             {seleccionados} socio{seleccionados === 1 ? '' : 's'} seleccionado
             {seleccionados === 1 ? '' : 's'}
           </p>

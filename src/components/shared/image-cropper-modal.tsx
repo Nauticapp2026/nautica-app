@@ -73,7 +73,7 @@ export function ImageCropperModal({ file, aspect, recommendedSize, onCancel, onC
           <button
             onClick={onCancel}
             disabled={busy}
-            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600 disabled:opacity-50"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1 disabled:opacity-50"
           >
             <X className="h-5 w-5" />
           </button>

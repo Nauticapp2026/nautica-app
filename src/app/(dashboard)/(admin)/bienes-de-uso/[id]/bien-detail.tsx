@@ -56,7 +56,7 @@ export function BienDetail({
     <div className="p-4 md:p-8">
       <Link
         href="/bienes-de-uso"
-        className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-gray-800"
+        className="text-ink-muted/85 hover:text-ink mb-4 inline-flex items-center gap-1.5 text-sm font-medium"
       >
         <ArrowLeft className="h-4 w-4" />
         Volver a Bienes de uso
@@ -81,7 +81,7 @@ export function BienDetail({
       </div>
 
       {b.fechaBaja && (
-        <div className="border-line-soft bg-foam mb-6 rounded-[14px] border p-3 text-sm text-gray-700">
+        <div className="border-line-soft bg-foam text-nav-ink mb-6 rounded-[14px] border p-3 text-sm">
           <span className="font-semibold">Dado de baja el {fechaLegible(b.fechaBaja)}</span>
           {b.motivoBaja && ` · ${b.motivoBaja}`}
           {b.motivoBajaDetalle && ` — ${b.motivoBajaDetalle}`}

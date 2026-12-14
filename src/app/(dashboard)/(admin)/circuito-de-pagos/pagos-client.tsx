@@ -114,7 +114,7 @@ export function PagosClient({ filas }: { filas: FilaPago[] }) {
       {filas.length === 0 ? (
         <div className="rounded-card shadow-marea bg-white">
           <EmptyState
-            icon={<HandCoins className="h-6 w-6 text-gray-400" />}
+            icon={<HandCoins className="text-ink-muted/60 h-6 w-6" />}
             text="Todavía no hay pagos registrados."
             description="Con “Nuevo pago” pagás comprobantes autorizados (estado A) de un proveedor, con uno o varios medios de pago, o le entregás un anticipo."
           />
@@ -124,7 +124,7 @@ export function PagosClient({ filas }: { filas: FilaPago[] }) {
           <div className="border-line-faint space-y-3 border-b p-4">
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative w-full">
-                <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                <Search className="text-ink-muted/60 pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
                 <input
                   className={`${inputCls} pl-9`}
                   placeholder="Buscar por Nº de proveedor, CUIT o razón social"
@@ -192,10 +192,10 @@ export function PagosClient({ filas }: { filas: FilaPago[] }) {
               />
             </div>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-              <span className="text-gray-500">
+              <span className="text-ink-muted/85">
                 {visibles.length} pago{visibles.length === 1 ? '' : 's'}
               </span>
-              <span className="text-gray-700">
+              <span className="text-nav-ink">
                 Total pagado (sin anulados): <strong>{formatoMoneda(totalPes, 'PES')}</strong>
                 {visibles.some((x) => x.moneda === 'DOL') && (
                   <>
@@ -218,14 +218,14 @@ export function PagosClient({ filas }: { filas: FilaPago[] }) {
           </div>
 
           {visibles.length === 0 ? (
-            <p className="p-8 text-center text-sm text-gray-500">
+            <p className="text-ink-muted/85 p-8 text-center text-sm">
               No hay pagos que coincidan con los filtros.
             </p>
           ) : (
             <div className="scroll-x-hint overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-line-soft border-b text-left text-xs text-gray-500">
+                  <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs">
                     <th className={th}>Fecha de pago</th>
                     <th className={th}>Nº prov.</th>
                     <th className={th}>CUIT</th>
@@ -246,7 +246,7 @@ export function PagosClient({ filas }: { filas: FilaPago[] }) {
                       <tr
                         key={x.id}
                         className={`border-line-faint hover:bg-teal-wash border-b transition ${
-                          anulado ? 'text-gray-400' : ''
+                          anulado ? 'text-ink-muted/60' : ''
                         }`}
                       >
                         <td className={td}>{fechaLegible(x.fechaPago)}</td>
@@ -289,7 +289,7 @@ export function PagosClient({ filas }: { filas: FilaPago[] }) {
                         </td>
                         <td className={td}>
                           {anulado ? (
-                            <span className="text-gray-300">—</span>
+                            <span className="text-line-strong">—</span>
                           ) : anulando === x.id ? (
                             <span className="flex items-center gap-2">
                               <button
@@ -346,7 +346,7 @@ function FechaRango({
 }) {
   return (
     <div>
-      <p className="text-xs font-medium text-gray-600">{titulo}</p>
+      <p className="text-ink-muted text-xs font-medium">{titulo}</p>
       <div className="mt-1 flex gap-2">
         <input
           type="date"

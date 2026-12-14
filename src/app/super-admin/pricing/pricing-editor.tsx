@@ -222,11 +222,11 @@ function FeaturesGridEditor({ rows }: { rows: PricingFeatureRow[] }) {
       <table className="w-full text-sm">
         <thead className="bg-foam">
           <tr>
-            <th className="px-4 py-2 text-left text-xs font-semibold text-gray-600">Feature</th>
+            <th className="text-ink-muted px-4 py-2 text-left text-xs font-semibold">Feature</th>
             {PLAN_COLS.map((p) => (
               <th
                 key={p.slug}
-                className="w-[180px] px-3 py-2 text-left text-xs font-semibold text-gray-600"
+                className="text-ink-muted w-[180px] px-3 py-2 text-left text-xs font-semibold"
               >
                 {p.label}
               </th>
@@ -253,7 +253,7 @@ function FeaturesGridGroup({ group, items }: { group: string; items: PricingFeat
       </tr>
       {items.map((row, idx) => (
         <tr key={row.id} className={idx > 0 ? 'border-line-faint border-t' : undefined}>
-          <td className="px-4 py-2 text-gray-800">{row.label}</td>
+          <td className="text-ink px-4 py-2">{row.label}</td>
           {PLAN_COLS.map((p) => (
             <td key={p.slug} className="px-3 py-2 align-top">
               <FeatureCell featureId={row.id} planSlug={p.slug} initialValue={row.values[p.slug]} />
@@ -330,7 +330,7 @@ function FeatureCell({
           onClick={() => quickSet('')}
           disabled={pending}
           aria-label="No incluido"
-          className="border-line-strong hover:bg-teal-wash rounded-full border bg-white px-2 text-sm text-gray-500 disabled:opacity-50"
+          className="border-line-strong hover:bg-teal-wash text-ink-muted/85 rounded-full border bg-white px-2 text-sm disabled:opacity-50"
         >
           —
         </button>

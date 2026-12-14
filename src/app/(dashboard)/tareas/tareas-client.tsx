@@ -315,9 +315,9 @@ function TareaCard({
       className={`${canEditAll ? 'cursor-pointer' : ''} shadow-marea rounded-[16px] bg-white p-3 transition-opacity ${canEditAll ? 'hover:shadow-marea-lift' : ''} ${busy ? 'opacity-60' : ''}`}
     >
       <div className="mb-1 flex items-start justify-between gap-2">
-        <p className="truncate text-xs font-medium text-gray-600">{tarea.socioNombre ?? '—'}</p>
+        <p className="text-ink-muted truncate text-xs font-medium">{tarea.socioNombre ?? '—'}</p>
         {tarea.estado !== 'lavado' && (
-          <span className="shrink-0 text-xs text-gray-500">{fmtHora(tarea.fechaHora)}</span>
+          <span className="text-ink-muted/85 shrink-0 text-xs">{fmtHora(tarea.fechaHora)}</span>
         )}
       </div>
 
@@ -337,7 +337,7 @@ function TareaCard({
         </span>
       )}
 
-      {tarea.ubicacion && <p className="mt-0.5 text-xs text-gray-500">{tarea.ubicacion}</p>}
+      {tarea.ubicacion && <p className="text-ink-muted/85 mt-0.5 text-xs">{tarea.ubicacion}</p>}
 
       {tarea.estado === 'lavado' && tarea.solicitudDiaUso && (
         <div className="text-primary mt-1 flex items-center gap-1 text-xs font-medium">
@@ -347,8 +347,8 @@ function TareaCard({
       )}
 
       {(tarea.descripcion || tarea.nota) && (
-        <div className="mt-2 flex items-start gap-1.5 text-xs text-gray-600">
-          <ClipboardList className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gray-400" />
+        <div className="text-ink-muted mt-2 flex items-start gap-1.5 text-xs">
+          <ClipboardList className="text-ink-muted/60 mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span className="line-clamp-2">{tarea.descripcion || tarea.nota}</span>
         </div>
       )}
@@ -418,7 +418,7 @@ function TareaCard({
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="text-deep text-base font-bold">Cancelar solicitud de lavado</h3>
-            <p className="mt-1 text-sm text-gray-600">
+            <p className="text-ink-muted mt-1 text-sm">
               El socio va a recibir una notificación con este motivo.
             </p>
             <textarea
@@ -543,7 +543,7 @@ function TareaModal({
               {editing ? 'Modificá los datos de la tarea.' : 'Cargá una tarea para la guardería.'}
             </p>
           </div>
-          <button onClick={onClose} className="hover:bg-foam rounded-full p-1 text-gray-400">
+          <button onClick={onClose} className="hover:bg-foam text-ink-muted/60 rounded-full p-1">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -582,7 +582,7 @@ function TareaModal({
                 Embarcación
               </label>
               <select
-                className={`${inputCls} disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500`}
+                className={`${inputCls} disabled:bg-foam disabled:text-ink-muted/85 disabled:cursor-not-allowed`}
                 value={form.embarcacionId}
                 onChange={set('embarcacionId')}
                 disabled={esLavado}
@@ -595,7 +595,7 @@ function TareaModal({
                 ))}
               </select>
               {esLavado && (
-                <p className="mt-1.5 text-xs text-gray-400">
+                <p className="text-ink-muted/60 mt-1.5 text-xs">
                   Definida por la solicitud de lavado del socio.
                 </p>
               )}
@@ -608,7 +608,7 @@ function TareaModal({
                 Estado
               </label>
               <select
-                className={`${inputCls} disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500`}
+                className={`${inputCls} disabled:bg-foam disabled:text-ink-muted/85 disabled:cursor-not-allowed`}
                 value={form.estado}
                 onChange={set('estado')}
                 // Si la tarea ya está en estado terminal (guardada/lavado) no
@@ -629,13 +629,13 @@ function TareaModal({
               </label>
               <input
                 type="datetime-local"
-                className={`${inputCls} disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500`}
+                className={`${inputCls} disabled:bg-foam disabled:text-ink-muted/85 disabled:cursor-not-allowed`}
                 value={form.fechaHora}
                 onChange={set('fechaHora')}
                 disabled={esLavado}
               />
               {esLavado && (
-                <p className="mt-1.5 text-xs text-gray-400">
+                <p className="text-ink-muted/60 mt-1.5 text-xs">
                   Definido por la solicitud de lavado del socio.
                 </p>
               )}
@@ -1093,7 +1093,7 @@ export function TareasClient({
 
                       <div className="flex-1 space-y-2.5 p-3">
                         {lista.length === 0 ? (
-                          <div className="flex flex-col items-center justify-center gap-2 py-10 text-gray-400">
+                          <div className="text-ink-muted/60 flex flex-col items-center justify-center gap-2 py-10">
                             <ClipboardList className="h-6 w-6 opacity-40" />
                             <p className="text-xs">Sin tareas</p>
                           </div>
@@ -1211,12 +1211,12 @@ export function TareasClient({
                         <td className="px-4 py-3 font-medium" style={{ color: 'var(--ink)' }}>
                           {it.embarcacionNombre ?? 'Sin embarcación'}
                         </td>
-                        <td className="px-4 py-3 text-gray-500">{it.socioNombre ?? '—'}</td>
-                        <td className="px-4 py-3 text-gray-500">{it.tipo}</td>
-                        <td className="px-4 py-3 text-gray-500">
+                        <td className="text-ink-muted/85 px-4 py-3">{it.socioNombre ?? '—'}</td>
+                        <td className="text-ink-muted/85 px-4 py-3">{it.tipo}</td>
+                        <td className="text-ink-muted/85 px-4 py-3">
                           {it.horarioIso ? formatArgentinaDate(it.horarioIso) : '—'}
                         </td>
-                        <td className="px-4 py-3 text-gray-500">{it.operarioNombre ?? '—'}</td>
+                        <td className="text-ink-muted/85 px-4 py-3">{it.operarioNombre ?? '—'}</td>
                         <td className="px-4 py-3 text-center">
                           <span
                             className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${

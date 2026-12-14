@@ -160,7 +160,7 @@ export function PlatformPublicidadesClient({
           type="button"
           onClick={() => setQuery('')}
           title="Limpiar búsqueda"
-          className="border-line-soft hover:bg-teal-wash flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border text-gray-500"
+          className="border-line-soft hover:bg-teal-wash text-ink-muted/85 flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border"
         >
           <FilterX className="h-4 w-4" />
         </button>
@@ -213,7 +213,7 @@ function StatCard({ icon, label, value }: { icon: React.ReactNode; label: string
         <p className="text-xl font-bold" style={{ color: 'var(--ink)' }}>
           {value}
         </p>
-        <p className="text-xs text-gray-500">{label}</p>
+        <p className="text-ink-muted/85 text-xs">{label}</p>
       </div>
     </div>
   );
@@ -239,7 +239,7 @@ function PublicidadCard({ p, onEdit }: { p: PlatformPublicidad; onEdit: () => vo
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0 flex-1">
               <h3 className="text-deep text-base font-bold">{p.titulo}</h3>
-              {p.texto && <p className="mt-1 text-sm text-gray-600">{p.texto}</p>}
+              {p.texto && <p className="text-ink-muted mt-1 text-sm">{p.texto}</p>}
               {p.linkUrl && (
                 <a
                   href={p.linkUrl}
@@ -287,7 +287,7 @@ function PublicidadCard({ p, onEdit }: { p: PlatformPublicidad; onEdit: () => vo
                 )}
               </div>
             </div>
-            <div className="flex shrink-0 items-center gap-1 text-xs text-gray-500">
+            <div className="text-ink-muted/85 flex shrink-0 items-center gap-1 text-xs">
               <Calendar className="h-3.5 w-3.5" />
               {formatArgentinaDate(p.createdAt)}
             </div>
@@ -402,7 +402,7 @@ function PublicidadModal({
           </h2>
           <button
             onClick={onClose}
-            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
@@ -412,7 +412,7 @@ function PublicidadModal({
 
         <div className="space-y-4 overflow-y-auto p-6">
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">Título</label>
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">Título</label>
             <input
               className={inputCls}
               placeholder="Título interno de la publicidad"
@@ -422,7 +422,7 @@ function PublicidadModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">
               Texto (opcional)
             </label>
             <textarea
@@ -434,7 +434,7 @@ function PublicidadModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">Tamaño</label>
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">Tamaño</label>
             <select
               className={inputCls}
               value={tamano}
@@ -444,14 +444,14 @@ function PublicidadModal({
               <option value="350x300">Cuadrada — 350×300</option>
               <option value="353x119">Horizontal — 353×119</option>
             </select>
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="text-ink-muted/85 mt-1 text-xs">
               La app mobile filtra por tamaño para llenar cada slot. La imagen debería tener
               exactamente esas dimensiones.
             </p>
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">Secciones</label>
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">Secciones</label>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {SECCION_OPCIONES.map((s) => {
                 const checked = secciones.includes(s.value);
@@ -475,7 +475,7 @@ function PublicidadModal({
                 );
               })}
             </div>
-            <p className="mt-2 text-xs text-gray-500">
+            <p className="text-ink-muted/85 mt-2 text-xs">
               Pantallas de la app mobile donde se muestra. Si no marcás ninguna, aparece en todas
               las pantallas del tamaño elegido.
             </p>
@@ -483,7 +483,7 @@ function PublicidadModal({
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-sm font-semibold text-gray-700">
+              <label className="text-nav-ink mb-1 block text-sm font-semibold">
                 Fecha de inicio
               </label>
               <input
@@ -494,7 +494,7 @@ function PublicidadModal({
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-semibold text-gray-700">Fecha de fin</label>
+              <label className="text-nav-ink mb-1 block text-sm font-semibold">Fecha de fin</label>
               <input
                 className={inputCls}
                 type="date"
@@ -503,14 +503,12 @@ function PublicidadModal({
               />
             </div>
           </div>
-          <p className="-mt-2 text-xs text-gray-500">
+          <p className="text-ink-muted/85 -mt-2 text-xs">
             Si dejás ambas vacías, la publicidad se muestra sin restricción de fechas.
           </p>
 
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">
-              Link (opcional)
-            </label>
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">Link (opcional)</label>
             <input
               className={inputCls}
               type="url"
@@ -521,7 +519,7 @@ function PublicidadModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">Imágenes</label>
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">Imágenes</label>
             <ImagesUploader
               urls={imagenUrls}
               onChange={setImagenUrls}
@@ -541,7 +539,7 @@ function PublicidadModal({
           {isEdit ? (
             confirmDelete ? (
               <div className="flex items-center gap-2">
-                <span className="text-xs text-gray-600">¿Confirmar borrado?</span>
+                <span className="text-ink-muted text-xs">¿Confirmar borrado?</span>
                 <button
                   type="button"
                   onClick={onDelete}
@@ -554,7 +552,7 @@ function PublicidadModal({
                   type="button"
                   onClick={() => setConfirmDelete(false)}
                   disabled={busy}
-                  className="border-line-strong hover:bg-teal-wash rounded-full border bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 disabled:opacity-60"
+                  className="border-line-strong hover:bg-teal-wash text-nav-ink rounded-full border bg-white px-3 py-1.5 text-xs font-semibold disabled:opacity-60"
                 >
                   Cancelar
                 </button>

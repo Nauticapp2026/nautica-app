@@ -20,7 +20,7 @@ export function PasswordInput({ className, ...props }: PasswordInputProps) {
         onClick={() => setVisible((v) => !v)}
         tabIndex={-1}
         aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-        className="absolute top-1/2 right-3 -translate-y-1/2 text-gray-400 transition-colors hover:text-gray-600"
+        className="text-ink-muted/60 hover:text-ink-muted absolute top-1/2 right-3 -translate-y-1/2 transition-colors"
       >
         {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
       </button>
@@ -52,7 +52,7 @@ export function PasswordChecks({
       {checks.map(({ label, ok }) => (
         <li
           key={label}
-          className={`flex items-center gap-1.5 text-xs ${ok ? 'text-success' : 'text-gray-400'}`}
+          className={`flex items-center gap-1.5 text-xs ${ok ? 'text-success' : 'text-ink-muted/60'}`}
         >
           <Check className="h-3.5 w-3.5" />
           {label}

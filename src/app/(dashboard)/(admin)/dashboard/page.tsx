@@ -478,7 +478,7 @@ export default async function DashboardPage() {
                       <p className="truncate text-sm font-medium" style={{ color: 'var(--ink)' }}>
                         {nombre}
                       </p>
-                      <p className="truncate text-xs text-gray-400">{o.email}</p>
+                      <p className="text-ink-muted/60 truncate text-xs">{o.email}</p>
                     </div>
                     <span className="bg-teal-tint text-primary shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium">
                       {ROL_LABELS[o.rol] ?? o.rol}
@@ -497,7 +497,7 @@ export default async function DashboardPage() {
           <FileText className="h-4 w-4" style={{ color: 'var(--primary)' }} />
           <h2 className="text-deep text-[15px] font-bold">Documentación con vencimiento próximo</h2>
         </div>
-        <p className="mb-4 text-xs text-gray-500">
+        <p className="text-ink-muted/85 mb-4 text-xs">
           Seguros de socios que vencen en los próximos {DIAS_AVISO_VENCIMIENTO} días o que ya
           vencieron. La fecha se carga en la ficha de cada socio, en Documentación.
         </p>
@@ -521,7 +521,7 @@ export default async function DashboardPage() {
                     <p className="truncate text-sm font-medium" style={{ color: 'var(--ink)' }}>
                       {nombre}
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-ink-muted/85 text-xs">
                       Seguro · vence el {fechaLegible(s.vencimiento)}
                     </p>
                   </div>
@@ -561,11 +561,11 @@ export default async function DashboardPage() {
                       <p className="truncate text-sm font-semibold" style={{ color: 'var(--ink)' }}>
                         {c.titulo}
                       </p>
-                      <p className="mt-0.5 text-xs text-gray-400">{formatShortDate(c.fecha)}</p>
+                      <p className="text-ink-muted/60 mt-0.5 text-xs">{formatShortDate(c.fecha)}</p>
                     </div>
                     <span
                       className={`mt-0.5 shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                        TIPO_CLS[tipoKey] ?? 'bg-gray-100 text-gray-600'
+                        TIPO_CLS[tipoKey] ?? 'bg-foam text-ink-muted'
                       }`}
                     >
                       {TIPO_LABEL[tipoKey] ?? tipoKey}

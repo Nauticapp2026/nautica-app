@@ -109,7 +109,7 @@ export function ImagesUploader({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={uploading}
-            className="border-line-strong hover:border-primary hover:text-primary flex h-20 w-20 flex-col items-center justify-center gap-1 rounded-[14px] border border-dashed bg-white text-gray-400 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+            className="border-line-strong hover:border-primary hover:text-primary text-ink-muted/60 flex h-20 w-20 flex-col items-center justify-center gap-1 rounded-[14px] border border-dashed bg-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
           >
             {uploading ? (
               <Loader2 className="h-5 w-5 animate-spin" />
@@ -130,7 +130,7 @@ export function ImagesUploader({
         className="hidden"
         onChange={(e) => void handleFiles(e.target.files)}
       />
-      <p className="mt-2 text-xs text-gray-500">
+      <p className="text-ink-muted/85 mt-2 text-xs">
         {recommendedSize && (
           <>
             Tamaño recomendado: <span className="font-semibold">{recommendedSize}</span>.{' '}

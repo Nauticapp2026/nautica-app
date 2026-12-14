@@ -21,12 +21,12 @@ export function TabHistorial({ det }: { det: LegajoDetalle }) {
       descripcion="Registro de las modificaciones del legajo. Los últimos 200 movimientos."
     >
       {det.historial.length === 0 ? (
-        <p className="text-sm text-gray-500">Todavía no hay cambios registrados.</p>
+        <p className="text-ink-muted/85 text-sm">Todavía no hay cambios registrados.</p>
       ) : (
         <div className="scroll-x-hint overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-line-soft border-b text-left text-xs text-gray-500">
+              <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs">
                 <th className="py-2 pr-4 font-semibold">Cuándo</th>
                 <th className="py-2 pr-4 font-semibold">Quién</th>
                 <th className="py-2 pr-4 font-semibold">Campo</th>
@@ -37,15 +37,15 @@ export function TabHistorial({ det }: { det: LegajoDetalle }) {
             <tbody>
               {det.historial.map((h) => (
                 <tr key={h.id} className="border-line-faint border-b align-top">
-                  <td className="py-2 pr-4 whitespace-nowrap text-gray-700">
+                  <td className="text-nav-ink py-2 pr-4 whitespace-nowrap">
                     {fmt.format(new Date(h.cuando))}
                   </td>
-                  <td className="py-2 pr-4 text-gray-700">{h.por ?? '—'}</td>
-                  <td className="py-2 pr-4 font-medium text-gray-900">{h.campo}</td>
-                  <td className="max-w-[14rem] py-2 pr-4 break-words text-gray-500">
+                  <td className="text-nav-ink py-2 pr-4">{h.por ?? '—'}</td>
+                  <td className="text-ink py-2 pr-4 font-medium">{h.campo}</td>
+                  <td className="text-ink-muted/85 max-w-[14rem] py-2 pr-4 break-words">
                     {h.anterior ?? '—'}
                   </td>
-                  <td className="max-w-[14rem] py-2 break-words text-gray-900">{h.nuevo ?? '—'}</td>
+                  <td className="text-ink max-w-[14rem] py-2 break-words">{h.nuevo ?? '—'}</td>
                 </tr>
               ))}
             </tbody>

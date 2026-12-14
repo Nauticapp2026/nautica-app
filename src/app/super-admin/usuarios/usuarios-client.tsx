@@ -94,7 +94,7 @@ export function UsuariosClient({ usuarios, actorId, versionVigente }: Props) {
 
       <Card className="overflow-hidden p-0">
         <div className="scroll-x-hint overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200 text-sm">
+          <table className="divide-line-faint min-w-full divide-y text-sm">
             <thead className="text-muted-foreground text-left text-xs font-semibold">
               <tr>
                 <th className="px-4 py-3">Usuario</th>
@@ -104,7 +104,7 @@ export function UsuariosClient({ usuarios, actorId, versionVigente }: Props) {
                 <th className="px-4 py-3 text-right">Acciones</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-line-faint divide-y">
               {filtered.length === 0 ? (
                 <tr>
                   <td colSpan={5} className="text-muted-foreground px-4 py-6 text-center text-sm">

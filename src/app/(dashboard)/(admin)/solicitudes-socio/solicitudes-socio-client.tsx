@@ -133,9 +133,9 @@ export function SolicitudesSocioClient({
         <EmptyState
           icon={
             tab === 'pendientes' ? (
-              <UserCheck className="h-7 w-7 text-gray-400" />
+              <UserCheck className="text-ink-muted/60 h-7 w-7" />
             ) : (
-              <UserX className="h-7 w-7 text-gray-400" />
+              <UserX className="text-ink-muted/60 h-7 w-7" />
             )
           }
           text={
@@ -219,20 +219,20 @@ function SolicitudCard({
             <EstadoBadge estado={solicitud.estado} />
           </div>
 
-          <div className="mt-2 space-y-1 text-sm text-gray-600">
+          <div className="text-ink-muted mt-2 space-y-1 text-sm">
             <p className="flex items-center gap-2">
-              <Mail className="h-3.5 w-3.5 shrink-0 text-gray-400" />
+              <Mail className="text-ink-muted/60 h-3.5 w-3.5 shrink-0" />
               <span className="truncate">{solicitud.email}</span>
             </p>
             {solicitud.telefono ? (
               <p className="flex items-center gap-2">
-                <Phone className="h-3.5 w-3.5 shrink-0 text-gray-400" />
+                <Phone className="text-ink-muted/60 h-3.5 w-3.5 shrink-0" />
                 <span className="truncate">{solicitud.telefono}</span>
               </p>
             ) : null}
             {solicitud.embarcacion ? (
               <p className="flex items-center gap-2">
-                <Anchor className="h-3.5 w-3.5 shrink-0 text-gray-400" />
+                <Anchor className="text-ink-muted/60 h-3.5 w-3.5 shrink-0" />
                 <span className="truncate">
                   {[
                     solicitud.embarcacion.modelo,
@@ -247,7 +247,7 @@ function SolicitudCard({
             ) : null}
           </div>
 
-          <p className="mt-2 text-xs text-gray-400">
+          <p className="text-ink-muted/60 mt-2 text-xs">
             Pedido {formatearRelativa(solicitud.createdAt)}
             {solicitud.estado !== 'pendiente' && solicitud.resolvedAt
               ? ` · resuelto ${formatearRelativa(solicitud.resolvedAt)}`
@@ -348,7 +348,7 @@ function RechazoModal({
         onClick={(e) => e.stopPropagation()}
       >
         <h3 className="text-deep text-lg font-bold">Rechazar solicitud</h3>
-        <p className="mt-1 text-sm text-gray-600">
+        <p className="text-ink-muted mt-1 text-sm">
           Vas a rechazar el pedido de {nombreCompleto(solicitud)}. Si querés, agregá un motivo que
           el usuario va a ver en la app.
         </p>

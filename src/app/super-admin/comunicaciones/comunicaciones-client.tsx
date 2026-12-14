@@ -135,7 +135,7 @@ export function PlatformComunicacionesClient({
           type="button"
           onClick={() => setQuery('')}
           title="Limpiar búsqueda"
-          className="border-line-soft hover:bg-teal-wash flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border text-gray-500"
+          className="border-line-soft hover:bg-teal-wash text-ink-muted/85 flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border"
         >
           <FilterX className="h-4 w-4" />
         </button>
@@ -189,7 +189,7 @@ function StatCard({ icon, label, value }: { icon: React.ReactNode; label: string
         <p className="text-xl font-bold" style={{ color: 'var(--ink)' }}>
           {value}
         </p>
-        <p className="text-xs text-gray-500">{label}</p>
+        <p className="text-ink-muted/85 text-xs">{label}</p>
       </div>
     </div>
   );
@@ -204,7 +204,7 @@ function ComunicacionCard({ c, onEdit }: { c: PlatformComunicacion; onEdit: () =
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           <h3 className="text-deep text-base font-bold">{c.titulo}</h3>
-          {c.texto && <p className="mt-1 text-sm text-gray-600">{c.texto}</p>}
+          {c.texto && <p className="text-ink-muted mt-1 text-sm">{c.texto}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
             {categoria && (
               <span
@@ -225,7 +225,7 @@ function ComunicacionCard({ c, onEdit }: { c: PlatformComunicacion; onEdit: () =
             )}
           </div>
         </div>
-        <div className="flex shrink-0 items-center gap-1 text-xs text-gray-500">
+        <div className="text-ink-muted/85 flex shrink-0 items-center gap-1 text-xs">
           <Calendar className="h-3.5 w-3.5" />
           {formatArgentinaDate(c.fecha)}
         </div>
@@ -313,7 +313,7 @@ function ComunicacionModal({
           </h2>
           <button
             onClick={onClose}
-            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
@@ -323,7 +323,7 @@ function ComunicacionModal({
 
         <div className="space-y-4 p-6">
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">Título</label>
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">Título</label>
             <input
               className={inputCls}
               placeholder="Título de la comunicación"
@@ -333,7 +333,7 @@ function ComunicacionModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">Contenido</label>
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">Contenido</label>
             <textarea
               className={`${inputCls} h-28 py-3`}
               placeholder="Escribe el contenido de la comunicación…"
@@ -344,7 +344,7 @@ function ComunicacionModal({
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <div>
-              <label className="mb-1 block text-sm font-semibold text-gray-700">
+              <label className="text-nav-ink mb-1 block text-sm font-semibold">
                 Tipo de comunicación
               </label>
               <select
@@ -358,7 +358,7 @@ function ComunicacionModal({
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-sm font-semibold text-gray-700">Categoría</label>
+              <label className="text-nav-ink mb-1 block text-sm font-semibold">Categoría</label>
               <select
                 className={inputCls}
                 value={categoria}
@@ -375,7 +375,7 @@ function ComunicacionModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">Imágenes</label>
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">Imágenes</label>
             <ImagesUploader
               urls={imagenUrls}
               onChange={setImagenUrls}
@@ -408,7 +408,7 @@ function ComunicacionModal({
             )}
             {isEdit && confirmDelete && (
               <div className="flex items-center gap-2">
-                <span className="text-sm text-gray-600">¿Eliminar comunicación?</span>
+                <span className="text-ink-muted text-sm">¿Eliminar comunicación?</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -431,7 +431,7 @@ function ComunicacionModal({
                   type="button"
                   onClick={() => setConfirmDelete(false)}
                   disabled={pending}
-                  className="border-line-strong hover:bg-teal-wash rounded-full border px-3 py-2 text-sm font-semibold text-gray-600 disabled:opacity-60"
+                  className="border-line-strong hover:bg-teal-wash text-ink-muted rounded-full border px-3 py-2 text-sm font-semibold disabled:opacity-60"
                 >
                   Cancelar
                 </button>

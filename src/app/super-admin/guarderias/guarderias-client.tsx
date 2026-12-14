@@ -89,7 +89,7 @@ export function GuarderiasClient({ guarderias }: { guarderias: GuarderiaRow[] })
 
       <Card className="overflow-hidden p-0">
         <div className="scroll-x-hint overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200 text-sm">
+          <table className="divide-line-faint min-w-full divide-y text-sm">
             <thead className="text-muted-foreground text-left text-xs font-semibold">
               <tr>
                 <th className="w-8 px-2 py-3"></th>
@@ -106,7 +106,7 @@ export function GuarderiasClient({ guarderias }: { guarderias: GuarderiaRow[] })
                 <th className="px-4 py-3 text-right">Acciones</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-line-faint divide-y">
               {filtered.length === 0 ? (
                 <tr>
                   <td colSpan={12} className="text-muted-foreground px-4 py-6 text-center text-sm">
@@ -319,7 +319,7 @@ function HistorialPanel({ historial }: { historial: PlanHistorialEntry[] }) {
       <p className="text-primary text-xs font-semibold">Historial de plan</p>
       <div className="rounded-card shadow-marea overflow-hidden bg-white">
         <table className="w-full text-xs">
-          <thead className="text-left text-[10px] font-semibold text-gray-600">
+          <thead className="text-ink-muted text-left text-[10px] font-semibold">
             <tr>
               <th className="px-3 py-2">Desde</th>
               <th className="px-3 py-2">Plan</th>
@@ -331,7 +331,7 @@ function HistorialPanel({ historial }: { historial: PlanHistorialEntry[] }) {
           <tbody>
             {historial.map((h, idx) => (
               <tr key={`${h.efectivoDesde}-${idx}`} className="border-line-faint border-t">
-                <td className="px-3 py-2 text-gray-700">{formatDate(h.efectivoDesde)}</td>
+                <td className="text-nav-ink px-3 py-2">{formatDate(h.efectivoDesde)}</td>
                 <td className="px-3 py-2">
                   <PlanBadge plan={h.planSlug} />
                 </td>

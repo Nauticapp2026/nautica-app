@@ -104,19 +104,19 @@ export function PaywayCobrosList({
       {/* KPIs rápidos */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
         <div className="rounded-card shadow-marea bg-white p-4">
-          <p className="text-xs font-medium text-gray-500">Total cobrado</p>
+          <p className="text-ink-muted/85 text-xs font-medium">Total cobrado</p>
           <p className="mt-1 text-xl font-bold" style={{ color: 'var(--primary)' }}>
             {fmtMoney(totalAprobado)}
           </p>
         </div>
         <div className="rounded-card shadow-marea bg-white p-4">
-          <p className="text-xs font-medium text-gray-500">Aprobados</p>
+          <p className="text-ink-muted/85 text-xs font-medium">Aprobados</p>
           <p className="text-ink mt-1 text-xl font-bold">
             {cobros.filter((c) => c.estado === 'aprobado').length}
           </p>
         </div>
         <div className="rounded-card shadow-marea bg-white p-4">
-          <p className="text-xs font-medium text-gray-500">Con error / Rechazados</p>
+          <p className="text-ink-muted/85 text-xs font-medium">Con error / Rechazados</p>
           <p className="text-danger mt-1 text-xl font-bold">{countRechazados}</p>
         </div>
       </div>
@@ -189,7 +189,7 @@ export function PaywayCobrosList({
                     <td className="px-4 py-3 font-medium" style={{ color: 'var(--primary)' }}>
                       {c.socioNombre}
                     </td>
-                    <td className="px-4 py-3 text-gray-500">{fmtDate(c.createdAt)}</td>
+                    <td className="text-ink-muted/85 px-4 py-3">{fmtDate(c.createdAt)}</td>
                     <td
                       className="px-4 py-3 text-right font-medium"
                       style={{ color: 'var(--ink)' }}
@@ -203,7 +203,7 @@ export function PaywayCobrosList({
                         {COBRO_ESTADO_LABEL[c.estado] ?? c.estado}
                       </span>
                     </td>
-                    <td className="max-w-[200px] truncate px-4 py-3 text-xs text-gray-400">
+                    <td className="text-ink-muted/60 max-w-[200px] truncate px-4 py-3 text-xs">
                       {c.errorMensaje ?? '—'}
                     </td>
                     <td className="px-4 py-3">
@@ -213,7 +213,7 @@ export function PaywayCobrosList({
                             onClick={() => handleReintentar(c)}
                             disabled={isPending && retryingId === c.id}
                             title="Reintentar cobro"
-                            className="border-line-soft hover:bg-teal-wash flex items-center gap-1.5 rounded-[6px] border px-2.5 py-1 text-xs font-medium text-gray-600 transition disabled:opacity-50"
+                            className="border-line-soft hover:bg-teal-wash text-ink-muted flex items-center gap-1.5 rounded-[6px] border px-2.5 py-1 text-xs font-medium transition disabled:opacity-50"
                           >
                             <RefreshCw
                               className={`h-3.5 w-3.5 ${isPending && retryingId === c.id ? 'animate-spin' : ''}`}

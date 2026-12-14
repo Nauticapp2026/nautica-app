@@ -233,7 +233,7 @@ export function ModeracionClient({
             setClubFiltro('');
           }}
           title="Limpiar filtros"
-          className="border-line-soft hover:bg-teal-wash flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border text-gray-500"
+          className="border-line-soft hover:bg-teal-wash text-ink-muted/85 flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border"
         >
           <FilterX className="h-4 w-4" />
         </button>
@@ -369,7 +369,7 @@ function ComunicacionCard({
             </span>
           </div>
           <h3 className="text-deep text-base font-bold">{c.titulo}</h3>
-          {c.texto && <p className="mt-1 line-clamp-2 text-sm text-gray-600">{c.texto}</p>}
+          {c.texto && <p className="text-ink-muted mt-1 line-clamp-2 text-sm">{c.texto}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
             {categoria && (
               <span
@@ -397,7 +397,7 @@ function ComunicacionCard({
           </div>
           <Thumbnails urls={c.imagenUrls} />
         </div>
-        <div className="flex shrink-0 items-center gap-1 text-xs text-gray-500">
+        <div className="text-ink-muted/85 flex shrink-0 items-center gap-1 text-xs">
           <Calendar className="h-3.5 w-3.5" />
           {formatArgentinaDate(c.fecha)}
         </div>
@@ -409,7 +409,7 @@ function ComunicacionCard({
           <button
             type="button"
             onClick={onView}
-            className="border-line-soft hover:bg-teal-wash flex items-center gap-1.5 rounded-[12px] border px-3 py-1.5 text-xs font-semibold text-gray-600"
+            className="border-line-soft hover:bg-teal-wash text-ink-muted flex items-center gap-1.5 rounded-[12px] border px-3 py-1.5 text-xs font-semibold"
           >
             <Eye className="h-3.5 w-3.5" />
             Ver
@@ -491,15 +491,15 @@ function PublicacionCard({
             )}
           </div>
           {p.ubicacion && (
-            <p className="mt-2 flex items-center gap-1 text-sm text-gray-700">
-              <Anchor className="h-3.5 w-3.5 text-gray-400" />
+            <p className="text-nav-ink mt-2 flex items-center gap-1 text-sm">
+              <Anchor className="text-ink-muted/60 h-3.5 w-3.5" />
               {p.ubicacion}
             </p>
           )}
-          {medidas && <p className="mt-1 text-xs text-gray-500">{medidas}</p>}
+          {medidas && <p className="text-ink-muted/85 mt-1 text-xs">{medidas}</p>}
           <Thumbnails urls={p.imagenUrls} />
         </div>
-        <div className="flex shrink-0 items-center gap-1 text-xs text-gray-500">
+        <div className="text-ink-muted/85 flex shrink-0 items-center gap-1 text-xs">
           <Calendar className="h-3.5 w-3.5" />
           {formatArgentinaDate(p.createdAt)}
         </div>
@@ -514,7 +514,7 @@ function PublicacionCard({
           <button
             type="button"
             onClick={onView}
-            className="border-line-soft hover:bg-teal-wash flex items-center gap-1.5 rounded-[12px] border px-3 py-1.5 text-xs font-semibold text-gray-600"
+            className="border-line-soft hover:bg-teal-wash text-ink-muted flex items-center gap-1.5 rounded-[12px] border px-3 py-1.5 text-xs font-semibold"
           >
             <Eye className="h-3.5 w-3.5" />
             Ver
@@ -555,11 +555,11 @@ function ModalShell({
             <h2 className="text-lg font-bold" style={{ color: 'var(--ink)' }}>
               {title}
             </h2>
-            {subtitle && <p className="mt-0.5 text-sm text-gray-500">{subtitle}</p>}
+            {subtitle && <p className="text-ink-muted/85 mt-0.5 text-sm">{subtitle}</p>}
           </div>
           <button
             onClick={onClose}
-            className="hover:bg-foam rounded-full p-1 text-gray-400 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
@@ -578,7 +578,7 @@ function ImageGrid({ urls }: { urls: string[] }) {
   if (urls.length === 0) return null;
   return (
     <div>
-      <p className="mb-2 text-sm font-semibold text-gray-700">Imágenes</p>
+      <p className="text-nav-ink mb-2 text-sm font-semibold">Imágenes</p>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {urls.map((url) => (
           <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="block">
@@ -593,7 +593,7 @@ function ImageGrid({ urls }: { urls: string[] }) {
           </a>
         ))}
       </div>
-      <p className="mt-1 text-xs text-gray-400">
+      <p className="text-ink-muted/60 mt-1 text-xs">
         Click en una imagen para verla en tamaño completo
       </p>
     </div>
@@ -667,8 +667,8 @@ function ComunicacionDetailModal({
       {/* Texto */}
       {c.texto && (
         <div>
-          <p className="mb-1 text-sm font-semibold text-gray-700">Contenido</p>
-          <p className="text-sm whitespace-pre-wrap text-gray-700">{c.texto}</p>
+          <p className="text-nav-ink mb-1 text-sm font-semibold">Contenido</p>
+          <p className="text-nav-ink text-sm whitespace-pre-wrap">{c.texto}</p>
         </div>
       )}
 
@@ -676,7 +676,7 @@ function ComunicacionDetailModal({
       <ImageGrid urls={c.imagenUrls} />
 
       {/* Meta */}
-      <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-gray-500">
+      <div className="text-ink-muted/85 flex flex-wrap gap-x-6 gap-y-1 text-xs">
         <span>Por: {c.autorNombre ?? '—'}</span>
         <span>Fecha: {formatArgentinaDate(c.fecha)}</span>
       </div>
@@ -757,7 +757,7 @@ function PublicacionDetailModal({
       {/* Servicios */}
       {p.servicios.length > 0 && (
         <div>
-          <p className="mb-2 text-sm font-semibold text-gray-700">Servicios</p>
+          <p className="text-nav-ink mb-2 text-sm font-semibold">Servicios</p>
           <div className="flex flex-wrap gap-1.5">
             {p.servicios.map((s) => (
               <span
@@ -775,7 +775,7 @@ function PublicacionDetailModal({
       <ImageGrid urls={p.imagenUrls} />
 
       {/* Meta */}
-      <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-gray-500">
+      <div className="text-ink-muted/85 flex flex-wrap gap-x-6 gap-y-1 text-xs">
         <span>Por: {p.autorNombre ?? '—'}</span>
         <span>Fecha: {formatArgentinaDate(p.createdAt)}</span>
       </div>
@@ -786,7 +786,7 @@ function PublicacionDetailModal({
 function DetailField({ label, value }: { label: string; value: string }) {
   return (
     <div className="bg-foam rounded-[12px] p-3">
-      <p className="text-xs text-gray-500">{label}</p>
+      <p className="text-ink-muted/85 text-xs">{label}</p>
       <p className="text-ink mt-0.5 text-sm font-semibold">{value}</p>
     </div>
   );
@@ -823,7 +823,7 @@ function DeleteInline({
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-xs text-gray-600">¿Eliminar?</span>
+      <span className="text-ink-muted text-xs">¿Eliminar?</span>
       <button
         type="button"
         onClick={onConfirm}
@@ -836,7 +836,7 @@ function DeleteInline({
         type="button"
         onClick={onCancel}
         disabled={pending}
-        className="border-line-soft hover:bg-teal-wash rounded-[12px] border px-3 py-1.5 text-xs font-semibold text-gray-600 disabled:opacity-60"
+        className="border-line-soft hover:bg-teal-wash text-ink-muted rounded-[12px] border px-3 py-1.5 text-xs font-semibold disabled:opacity-60"
       >
         No
       </button>

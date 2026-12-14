@@ -83,7 +83,7 @@ export function GuestInvitadoQrView({
             >
               <Wrench size={10} /> Técnico
             </span>
-            {motivoTecnico && <span className="text-sm text-gray-700">{motivoTecnico}</span>}
+            {motivoTecnico && <span className="text-nav-ink text-sm">{motivoTecnico}</span>}
           </div>
         </div>
       )}

@@ -264,22 +264,22 @@ function CuentasBancarias({
       )}
 
       {det.cuentas.length === 0 ? (
-        <p className="text-sm text-gray-500">Todavía no hay cuentas bancarias cargadas.</p>
+        <p className="text-ink-muted/85 text-sm">Todavía no hay cuentas bancarias cargadas.</p>
       ) : (
-        <ul className="divide-y divide-gray-100">
+        <ul className="divide-line-faint divide-y">
           {det.cuentas.map((c) => (
             <li key={c.id} className="flex flex-wrap items-center gap-3 py-3">
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-gray-900">
+                <p className="text-ink text-sm font-semibold">
                   {c.banco ?? 'Cuenta'}
                   {c.tipoCuenta && (
-                    <span className="font-normal text-gray-500">
+                    <span className="text-ink-muted/85 font-normal">
                       {' '}
                       · {labelDe(TIPOS_CUENTA, c.tipoCuenta)}
                     </span>
                   )}
                 </p>
-                <p className="text-xs break-all text-gray-500">
+                <p className="text-ink-muted/85 text-xs break-all">
                   {[
                     c.cbu && `CBU ${c.cbu}`,
                     c.alias && `Alias ${c.alias}`,
@@ -293,7 +293,7 @@ function CuentasBancarias({
               <button
                 type="button"
                 aria-label="Editar"
-                className="hover:bg-teal-wash rounded-[12px] p-2 text-gray-400 hover:text-gray-700"
+                className="hover:bg-teal-wash text-ink-muted/60 hover:text-nav-ink rounded-[12px] p-2"
                 onClick={() => abrir(c)}
               >
                 <Pencil className="h-4 w-4" />
@@ -302,7 +302,7 @@ function CuentasBancarias({
                 type="button"
                 aria-label="Eliminar"
                 disabled={pending}
-                className="hover:bg-danger-bg hover:text-danger rounded-full p-2 text-gray-400"
+                className="hover:bg-danger-bg hover:text-danger text-ink-muted/60 rounded-full p-2"
                 onClick={() => {
                   if (window.confirm('¿Quitar esta cuenta bancaria?')) {
                     ejecutar(

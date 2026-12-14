@@ -172,7 +172,7 @@ function ListaLegajos({ filas }: { filas: FilaLegajo[] }) {
     return (
       <div className="rounded-card shadow-marea bg-white">
         <EmptyState
-          icon={<Contact className="h-6 w-6 text-gray-400" />}
+          icon={<Contact className="text-ink-muted/60 h-6 w-6" />}
           text="Todavía no hay legajos cargados."
           description="Con “Nuevo legajo” das de alta a la primera persona; el resto de los datos se completa por solapas."
         />
@@ -184,7 +184,7 @@ function ListaLegajos({ filas }: { filas: FilaLegajo[] }) {
     <div className="rounded-card shadow-marea bg-white">
       <div className="border-line-faint flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
+          <Search className="text-ink-muted/60 pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
           <input
             className={`${inputCls} pl-9`}
             placeholder="Buscar por nombre, documento, puesto o Nº de legajo"
@@ -212,14 +212,14 @@ function ListaLegajos({ filas }: { filas: FilaLegajo[] }) {
       </div>
 
       {visibles.length === 0 ? (
-        <p className="p-8 text-center text-sm text-gray-500">
+        <p className="text-ink-muted/85 p-8 text-center text-sm">
           No hay legajos que coincidan con la búsqueda.
         </p>
       ) : (
         <div className="scroll-x-hint overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-line-soft border-b text-left text-xs text-gray-500">
+              <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs">
                 <th className="px-4 py-3 font-semibold">Nº</th>
                 <th className="px-4 py-3 font-semibold">Apellido y nombre</th>
                 <th className="px-4 py-3 font-semibold">Documento</th>
@@ -237,7 +237,7 @@ function ListaLegajos({ filas }: { filas: FilaLegajo[] }) {
                     key={f.id}
                     className="border-line-faint hover:bg-teal-wash border-b transition"
                   >
-                    <td className="px-4 py-3 text-gray-500">{f.numero}</td>
+                    <td className="text-ink-muted/85 px-4 py-3">{f.numero}</td>
                     <td className="px-4 py-3">
                       <Link
                         href={`/personal/${f.id}`}
@@ -246,14 +246,14 @@ function ListaLegajos({ filas }: { filas: FilaLegajo[] }) {
                         {f.apellido}, {f.nombre}
                       </Link>
                       {f.tieneUsuario && (
-                        <span className="ml-2 text-xs text-gray-400">· con usuario</span>
+                        <span className="text-ink-muted/60 ml-2 text-xs">· con usuario</span>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-gray-700">
+                    <td className="text-nav-ink px-4 py-3">
                       {labelDe(TIPOS_DOCUMENTO_PERSONA, f.tipoDocumento)} {f.nroDocumento}
                     </td>
-                    <td className="px-4 py-3 text-gray-700">{f.puesto ?? '—'}</td>
-                    <td className="px-4 py-3 text-gray-700">{fechaLegible(f.fechaIngreso)}</td>
+                    <td className="text-nav-ink px-4 py-3">{f.puesto ?? '—'}</td>
+                    <td className="text-nav-ink px-4 py-3">{fechaLegible(f.fechaIngreso)}</td>
                     <td className="px-4 py-3">
                       <span
                         className={`rounded-full px-2 py-0.5 text-xs font-medium ${est?.clase ?? 'bg-foam text-mark-slate'}`}
@@ -263,7 +263,7 @@ function ListaLegajos({ filas }: { filas: FilaLegajo[] }) {
                     </td>
                     <td className="px-4 py-3">
                       {f.estado === 'baja' ? (
-                        <span className="text-xs text-gray-400">—</span>
+                        <span className="text-ink-muted/60 text-xs">—</span>
                       ) : f.faltan === 0 ? (
                         <span className="text-primary inline-flex items-center gap-1 text-xs font-medium">
                           <CheckCircle2 className="h-3.5 w-3.5" />
@@ -355,14 +355,14 @@ function NuevoLegajo({
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
             <h2 className="text-deep text-lg font-bold">Nuevo legajo</h2>
-            <p className="mt-0.5 text-sm text-gray-500">
+            <p className="text-ink-muted/85 mt-0.5 text-sm">
               Solo lo mínimo para dar de alta. El resto se completa después, por solapas.
             </p>
           </div>
           <button
             type="button"
             aria-label="Cerrar"
-            className="hover:bg-teal-wash rounded-[12px] p-2 text-gray-400"
+            className="hover:bg-teal-wash text-ink-muted/60 rounded-[12px] p-2"
             onClick={onCerrar}
           >
             <X className="h-5 w-5" />
@@ -396,7 +396,7 @@ function NuevoLegajo({
                   checked={f.copiarDatosUsuario}
                   onChange={(e) => set('copiarDatosUsuario', e.target.checked)}
                 />
-                <span className="text-sm text-gray-700">Copiar su email y teléfono al legajo</span>
+                <span className="text-nav-ink text-sm">Copiar su email y teléfono al legajo</span>
               </label>
             )}
           </div>
@@ -484,7 +484,7 @@ const NOMBRE_DIA_CORTO = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 
 const CLASE_CELDA: Record<string, string> = {
   real: 'bg-teal-tint text-primary',
-  plan: 'bg-foam text-gray-600',
+  plan: 'bg-foam text-ink-muted',
   vacaciones: 'bg-sky-50 text-sky-700',
   licencia: 'bg-warning-bg text-warning',
   novedad: 'bg-warning-bg text-warning',
@@ -525,8 +525,8 @@ function PlanillaSemanal({
     <div className="rounded-card shadow-marea bg-white">
       <div className="border-line-faint flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-semibold text-gray-900">{titulo}</p>
-          <p className="text-xs text-gray-500">
+          <p className="text-ink text-sm font-semibold">{titulo}</p>
+          <p className="text-ink-muted/85 text-xs">
             Horas cargadas; donde no hay, el horario previsto de cada legajo. Incluye vacaciones y
             licencias.
           </p>
@@ -560,14 +560,14 @@ function PlanillaSemanal({
       </div>
 
       {semana.filas.length === 0 ? (
-        <p className="p-8 text-center text-sm text-gray-500">
+        <p className="text-ink-muted/85 p-8 text-center text-sm">
           No hay personal vigente en esta semana.
         </p>
       ) : (
         <div className="scroll-x-hint overflow-x-auto">
           <table className="w-full min-w-[860px] text-sm">
             <thead>
-              <tr className="border-line-soft border-b text-left text-xs text-gray-500">
+              <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs">
                 <th className="px-4 py-3 font-semibold">Empleado</th>
                 {semana.dias.map((d, i) => (
                   <th
@@ -590,7 +590,7 @@ function PlanillaSemanal({
                     >
                       {f.nombre}
                     </Link>
-                    {f.puesto && <p className="text-xs text-gray-500">{f.puesto}</p>}
+                    {f.puesto && <p className="text-ink-muted/85 text-xs">{f.puesto}</p>}
                   </td>
                   {f.celdas.map((c, i) => (
                     <td key={i} className="px-1 py-1.5">
@@ -603,7 +603,7 @@ function PlanillaSemanal({
                       )}
                     </td>
                   ))}
-                  <td className="px-4 py-2 text-right font-semibold text-gray-900">
+                  <td className="text-ink px-4 py-2 text-right font-semibold">
                     {formatearHoras(f.totalHoras)}
                   </td>
                 </tr>
@@ -612,7 +612,7 @@ function PlanillaSemanal({
           </table>
         </div>
       )}
-      <div className="border-line-faint flex flex-wrap gap-3 border-t px-4 py-3 text-xs text-gray-500">
+      <div className="border-line-faint text-ink-muted/85 flex flex-wrap gap-3 border-t px-4 py-3 text-xs">
         <Leyenda clase={CLASE_CELDA.real} texto="Horas cargadas" />
         <Leyenda clase={CLASE_CELDA.plan} texto="Horario previsto" />
         <Leyenda clase={CLASE_CELDA.vacaciones} texto="Vacaciones" />
@@ -699,8 +699,8 @@ function NovedadesMes({ datos }: { datos: NonNullable<Props['novedades']> }) {
     <div className="rounded-card shadow-marea bg-white">
       <div className="border-line-faint flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-semibold text-gray-900">{titulo}</p>
-          <p className="text-xs text-gray-500">Resumen de Horario Laboral de Empleados</p>
+          <p className="text-ink text-sm font-semibold">{titulo}</p>
+          <p className="text-ink-muted/85 text-xs">Resumen de Horario Laboral de Empleados</p>
         </div>
         <div className="flex items-center gap-1">
           <button
@@ -735,14 +735,14 @@ function NovedadesMes({ datos }: { datos: NonNullable<Props['novedades']> }) {
       </div>
 
       {datos.filas.length === 0 ? (
-        <p className="p-8 text-center text-sm text-gray-500">
+        <p className="text-ink-muted/85 p-8 text-center text-sm">
           No hay personal vigente en este mes.
         </p>
       ) : (
         <div className="scroll-x-hint overflow-x-auto">
           <table className="w-full min-w-[1000px] text-sm">
             <thead>
-              <tr className="border-line-soft border-b text-left text-xs text-gray-500">
+              <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs">
                 {columnas.map((c, i) => (
                   <th key={c} className={`px-3 py-3 font-semibold ${i > 1 ? 'text-right' : ''}`}>
                     {c}
@@ -756,7 +756,7 @@ function NovedadesMes({ datos }: { datos: NonNullable<Props['novedades']> }) {
                   {fila(f).map((v, i) => (
                     <td
                       key={i}
-                      className={`px-3 py-2.5 ${i > 1 ? 'text-right text-gray-700' : i === 1 ? '' : 'text-gray-500'}`}
+                      className={`px-3 py-2.5 ${i > 1 ? 'text-nav-ink text-right' : i === 1 ? '' : 'text-ink-muted/85'}`}
                     >
                       {i === 1 ? (
                         <Link
