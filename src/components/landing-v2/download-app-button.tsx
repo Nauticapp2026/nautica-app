@@ -4,36 +4,51 @@ const PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=studio.cambalache.nauticaappmobile';
 const APP_STORE_URL = 'https://apps.apple.com/app/id6772193507';
 
-// Un solo botón "Descargar app": al click abre el App Store si el dispositivo
-// es Apple (iPhone/iPad/Mac) y Google Play en cualquier otro. El href queda
-// en Play como fallback (long-press / copiar link).
+// Botón "Descargar app" con tres links: "Descargar app" abre el App Store si el
+// dispositivo es Apple (iPhone/iPad/Mac) y Google Play en cualquier otro (el href
+// queda en Play como fallback), y "iOS" / "Android" van directo a cada tienda,
+// sin importar desde qué dispositivo se mire la página. No se pueden anidar
+// <a>, por eso el contenedor es un <div> con la clase del botón.
 export function DownloadAppButton({ className }: { className?: string }) {
   return (
-    <a
-      href={PLAY_STORE_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={className}
-      onClick={(e) => {
-        if (/iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent)) {
-          e.preventDefault();
-          window.open(APP_STORE_URL, '_blank', 'noopener,noreferrer');
-        }
-      }}
-    >
-      Descargar app
-      <span className="flex items-center gap-3 border-l border-current/25 pl-3 text-xs font-semibold opacity-80">
-        <span className="flex items-center gap-1">
+    <div className={className}>
+      <a
+        href={PLAY_STORE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={(e) => {
+          if (/iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent)) {
+            e.preventDefault();
+            window.open(APP_STORE_URL, '_blank', 'noopener,noreferrer');
+          }
+        }}
+      >
+        Descargar app
+      </a>
+      <span className="flex items-center gap-3 border-l border-current/25 pl-3 text-xs font-semibold">
+        <a
+          href={APP_STORE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Descargar en el App Store (iOS)"
+          className="flex items-center gap-1 opacity-80 transition-opacity hover:opacity-100"
+        >
           <IconoApple />
           iOS
-        </span>
+        </a>
         <span className="h-4 border-l border-current/25" />
-        <span className="flex items-center gap-1">
+        <a
+          href={PLAY_STORE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Descargar en Google Play (Android)"
+          className="flex items-center gap-1 opacity-80 transition-opacity hover:opacity-100"
+        >
           <IconoAndroid />
           Android
-        </span>
+        </a>
       </span>
-    </a>
+    </div>
   );
 }
 
