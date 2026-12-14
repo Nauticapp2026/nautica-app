@@ -348,8 +348,8 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
 
         {/* Error banner — visible siempre arriba */}
         {error && (
-          <div className="mx-6 mt-4 rounded-[14px] border border-red-200 bg-red-50 p-3">
-            <p className="text-sm font-medium text-red-700">{error}</p>
+          <div className="border-danger/25 bg-danger-bg mx-6 mt-4 rounded-[14px] border p-3">
+            <p className="text-danger text-sm font-medium">{error}</p>
           </div>
         )}
 
@@ -783,7 +783,7 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
                         type="button"
                         onClick={() => removeAdjunto(idx)}
                         title="Quitar"
-                        className="text-ink-muted/60 rounded-[6px] p-1 hover:bg-red-50 hover:text-red-600"
+                        className="text-ink-muted/60 hover:bg-danger-bg hover:text-danger rounded-[6px] p-1"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>

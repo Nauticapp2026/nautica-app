@@ -78,7 +78,7 @@ export function TabDocumentacion({
         descripcion="Lo que el proveedor debe presentar para ingresar o trabajar en el recinto. Enumerá todos los requisitos que necesites."
       >
         {det.requisitos.length > 0 && pendientes > 0 && (
-          <p className="bg-warning-bg text-warning mb-3 rounded-[14px] border border-amber-200 px-3 py-2 text-sm">
+          <p className="bg-warning-bg text-warning border-warning/25 mb-3 rounded-[14px] border px-3 py-2 text-sm">
             Faltan presentar {pendientes}{' '}
             {pendientes === 1 ? 'requisito obligatorio' : 'requisitos obligatorios'}.
           </p>
@@ -143,7 +143,7 @@ export function TabDocumentacion({
               {archivo && (
                 <button
                   type="button"
-                  className="text-ink-muted/85 text-xs font-semibold hover:text-red-600 hover:underline"
+                  className="text-ink-muted/85 hover:text-danger text-xs font-semibold hover:underline"
                   onClick={limpiarArchivo}
                 >
                   Quitar archivo

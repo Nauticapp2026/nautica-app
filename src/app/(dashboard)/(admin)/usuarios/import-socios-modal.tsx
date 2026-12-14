@@ -340,7 +340,7 @@ function DoneStep({
   return (
     <div className="space-y-5">
       <div className="flex flex-col items-center gap-2 py-4 text-center">
-        <CheckCircle2 className="h-12 w-12 text-emerald-500" />
+        <CheckCircle2 className="text-success h-12 w-12" />
         <h3 className="text-ink text-xl font-bold">Importación completada</h3>
         <p className="text-ink-muted text-sm">
           Los socios nuevos van a recibir un email de invitación para crear su contraseña.

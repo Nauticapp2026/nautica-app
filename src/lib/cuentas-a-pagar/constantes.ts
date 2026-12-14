@@ -162,13 +162,13 @@ export const ESTADOS_CP: { value: EstadoCp; label: string; detalle: string; clas
     value: 'P',
     label: 'P · Pagado',
     detalle: 'Cancelado por completo',
-    clase: 'bg-green-50 text-green-700',
+    clase: 'bg-success-bg text-success',
   },
   {
     value: 'X',
     label: 'X · Anulado',
     detalle: 'Anulado',
-    clase: 'bg-red-50 text-red-700',
+    clase: 'bg-danger-bg text-danger',
   },
 ];
 

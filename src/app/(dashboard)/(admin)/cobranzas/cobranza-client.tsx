@@ -802,7 +802,7 @@ function NuevaCobranzaModal({
                           onChange={(e) => handleSaldoAFavorChange(e.target.value)}
                           className={`text-ink h-10 w-28 rounded-[12px] border bg-white px-3 text-right text-sm focus:ring-1 focus:outline-none ${
                             creditoExcedeDisponible
-                              ? 'border-red-300 focus:border-red-400 focus:ring-red-400'
+                              ? 'border-danger/40 focus:border-danger focus:ring-danger'
                               : 'focus:border-primary focus:ring-primary border-line-strong'
                           }`}
                         />
@@ -858,7 +858,7 @@ function NuevaCobranzaModal({
                               onChange={(e) => handleMontoCompChange(c.id, e.target.value)}
                               className={`text-ink h-10 w-24 rounded-[12px] border bg-white px-3 text-right text-sm focus:ring-1 focus:outline-none ${
                                 excede
-                                  ? 'border-red-300 focus:border-red-400 focus:ring-red-400'
+                                  ? 'border-danger/40 focus:border-danger focus:ring-danger'
                                   : 'focus:border-primary focus:ring-primary border-line-strong'
                               }`}
                             />
@@ -1017,7 +1017,7 @@ function NuevaCobranzaModal({
 
                   <div
                     className={`flex items-center justify-between rounded-[14px] px-4 py-3 ${
-                      cuadra ? 'bg-foam' : 'bg-amber-50'
+                      cuadra ? 'bg-foam' : 'bg-warning-bg'
                     }`}
                   >
                     <span className="text-ink-muted text-sm font-medium">Cargado</span>

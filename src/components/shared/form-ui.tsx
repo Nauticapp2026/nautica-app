@@ -39,7 +39,7 @@ export function Campo({
     <div className={className}>
       <label className="text-nav-ink mb-1 block text-sm font-medium">
         {label}
-        {requerido && <span className="text-red-500"> *</span>}
+        {requerido && <span className="text-danger"> *</span>}
       </label>
       {children}
       {ayuda && <p className="text-ink-muted/85 mt-1 text-xs">{ayuda}</p>}

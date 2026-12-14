@@ -98,7 +98,7 @@ export function ImagesUploader({
               onClick={() => remove(i)}
               title="Quitar imagen"
               aria-label="Quitar imagen"
-              className="bg-danger absolute top-1 right-1 hidden h-5 w-5 items-center justify-center rounded-full text-white shadow group-hover:flex hover:bg-red-600"
+              className="bg-danger hover:bg-danger/90 absolute top-1 right-1 hidden h-5 w-5 items-center justify-center rounded-full text-white shadow group-hover:flex"
             >
               <X className="h-3 w-3" strokeWidth={3} />
             </button>

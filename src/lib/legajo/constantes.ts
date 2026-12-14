@@ -30,8 +30,8 @@ export const GENEROS: Opcion[] = [
 
 export const ESTADOS_EMPLEADO: (Opcion & { clase: string })[] = [
   { value: 'activo', label: 'Activo', clase: 'bg-teal-tint text-primary' },
-  { value: 'licencia', label: 'Licencia', clase: 'bg-amber-50 text-amber-700' },
-  { value: 'suspendido', label: 'Suspendido', clase: 'bg-orange-50 text-orange-700' },
+  { value: 'licencia', label: 'Licencia', clase: 'bg-warning-bg text-warning' },
+  { value: 'suspendido', label: 'Suspendido', clase: 'bg-danger-bg text-danger' },
   { value: 'baja', label: 'Baja', clase: 'bg-foam text-ink-muted' },
 ];
 

@@ -3812,7 +3812,7 @@ function LoteNotaCreditoModal({
                 </div>
               </div>
               {failCount > 0 && (
-                <div className="space-y-1 rounded-[14px] border border-red-100 p-3">
+                <div className="border-danger/20 space-y-1 rounded-[14px] border p-3">
                   <p className="text-danger mb-1 text-xs font-semibold">Fallidas:</p>
                   {resultados
                     .filter((r) => !r.ok)

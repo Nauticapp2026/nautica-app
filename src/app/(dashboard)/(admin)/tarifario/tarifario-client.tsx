@@ -505,7 +505,7 @@ function TablaTarifas({
                         onClick={() => onReactivar(t)}
                         disabled={accionDisabled}
                         title="Reactivar tarifa"
-                        className="text-success rounded-[12px] p-1.5 hover:bg-green-50 disabled:opacity-40"
+                        className="text-success hover:bg-success-bg rounded-[12px] p-1.5 disabled:opacity-40"
                       >
                         <Play className="h-4 w-4" />
                       </button>
