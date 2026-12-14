@@ -22,7 +22,7 @@ export function Header() {
   return (
     <header className="v2-header fixed inset-x-0 top-0 z-50" data-solid={solid}>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-4 md:px-8">
-        <Link href="/v2" className="flex items-center">
+        <Link href="/" className="flex items-center">
           <Image
             src="/landing/logoHeader.png"
             alt="NauticApp"
