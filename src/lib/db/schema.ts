@@ -1714,6 +1714,8 @@ export const marketplaceServicios = pgTable(
     email: text('email'),
     precioHora: numeric('precio_hora', { precision: 10, scale: 2 }),
     descripcion: text('descripcion'),
+    /** Localidad/zona opcional del servicio (mig mobile 0042). */
+    zona: text('zona'),
     aprobado: boolean('aprobado').notNull().default(false),
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
@@ -1827,6 +1829,30 @@ export const gastroOrdenItems = pgTable(
     cantidad: integer('cantidad').notNull(),
   },
   (t) => [index('gastro_orden_items_orden_idx').on(t.ordenId)],
+);
+
+// Reseñas de restaurantes (mig mobile 0042), gemela de marketplaceResenias:
+// una por usuario y restaurante, calificación 1-5 con medios.
+export const gastroResenias = pgTable(
+  'gastro_resenias',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    restauranteId: uuid('restaurante_id')
+      .notNull()
+      .references(() => gastroRestaurantes.id, { onDelete: 'cascade' }),
+    autorId: uuid('autor_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'cascade' }),
+    calificacion: numeric('calificacion', { precision: 2, scale: 1 }).notNull(),
+    comentario: text('comentario'),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex('gastro_resenias_restaurante_id_autor_id_key').on(t.restauranteId, t.autorId),
+    index('gastro_resenias_restaurante_id_idx').on(t.restauranteId),
+    index('gastro_resenias_autor_id_idx').on(t.autorId),
+  ],
 );
 
 export const publicaciones = pgTable(
