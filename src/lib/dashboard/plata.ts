@@ -20,6 +20,15 @@ import { listarTesoreria } from '@/lib/tesoreria/movimientos';
 
 const TZ_AR = 'America/Argentina/Buenos_Aires';
 
+/**
+ * La zona va SIEMPRE como literal dentro del SQL, nunca interpolada como
+ * parámetro: Drizzle emitiría un placeholder distinto en el SELECT y en el
+ * GROUP BY ($1 y $6), y para Postgres dos placeholders no son la misma
+ * expresión — rechaza la consulta con "column ... must appear in the GROUP BY
+ * clause". Es una constante nuestra, no entra nada del usuario.
+ */
+const EN_HORA_AR = sql.raw(`at time zone '${TZ_AR}'`);
+
 /** Meses que muestra la tendencia de cobranza, el actual incluido. */
 export const MESES_TENDENCIA = 6;
 
@@ -71,8 +80,11 @@ async function cobranzaPorMes(guarderiaId: string): Promise<PuntoCobranza[]> {
     .from(memberships)
     .where(and(eq(memberships.guarderiaId, guarderiaId), eq(memberships.rol, 'socio')));
 
-  const mesDe = sql`date_trunc('month', ${movimientosCuentaCorriente.fecha} at time zone ${TZ_AR})`;
-  const primerMes = sql`date_trunc('month', (now() at time zone ${TZ_AR})) - make_interval(months => ${MESES_TENDENCIA - 1})`;
+  const mesDe = sql`date_trunc('month', ${movimientosCuentaCorriente.fecha} ${EN_HORA_AR})`;
+  // El límite vuelve a timestamptz con un segundo `at time zone`: si se dejara
+  // como timestamp local, Postgres lo compararía contra la columna (timestamptz)
+  // interpretándolo en UTC y la ventana se correría tres horas.
+  const primerMes = sql`(date_trunc('month', (now() ${EN_HORA_AR})) - ${sql.raw(`interval '${MESES_TENDENCIA - 1} months'`)}) ${EN_HORA_AR}`;
 
   const filas = await db
     .select({
