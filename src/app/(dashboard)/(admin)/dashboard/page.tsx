@@ -17,19 +17,24 @@ import {
 import { and, asc, count, desc, eq, gte, inArray, lte, sql, sum } from 'drizzle-orm';
 
 import { contarSociosConFacturasVencidas } from '@/lib/vencimientos-socio';
+import {
+  contarOcupacion,
+  contarPendientes,
+  DIAS_AVISO_PENDIENTES,
+  type Ocupacion,
+} from '@/lib/dashboard/pendientes';
 import { listarSegurosPorVencer } from '@/lib/documentacion-vencimientos';
 import { DIAS_AVISO_VENCIMIENTO, fechaLegible, textoVencimiento } from '@/lib/documentacion-fechas';
 import { todayArg } from '@/lib/dates';
 import { AlertasOperativasList, type AlertaOperativa } from './alertas-operativas';
+import { PendientesCard, type ItemPendiente } from './pendientes-card';
 import { EmptyState } from '@/components/shared/empty-state';
 import {
-  AlertTriangle,
   Anchor,
   Bell,
-  CalendarClock,
   FileText,
+  LayoutGrid,
   MessageSquare,
-  Plus,
   Ship,
   TrendingUp,
   Users,
@@ -58,6 +63,19 @@ function formatCurrency(value: string | null): string {
     currency: 'ARS',
     maximumFractionDigits: 0,
   }).format(n);
+}
+
+// "12 ocupados · 8 libres", con los reservados solo si los hay. Mismo texto
+// que el resumen de la pantalla /espacios.
+function resumenOcupacion(o: Ocupacion): string {
+  if (o.total === 0) return 'Sin espacios cargados';
+  return [
+    `${o.ocupados} ${o.ocupados === 1 ? 'ocupado' : 'ocupados'}`,
+    o.reservados > 0 ? `${o.reservados} ${o.reservados === 1 ? 'reservado' : 'reservados'}` : null,
+    `${o.disponibles} ${o.disponibles === 1 ? 'libre' : 'libres'}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 }
 
 function formatShortDate(date: Date | null): string {
@@ -95,7 +113,7 @@ function MetricCard({
       <p className="text-deep text-[26px] font-extrabold">{value}</p>
       <p className="text-ink-muted mt-0.5 text-[13px]">{label}</p>
       {sublabel && (
-        <p className="bg-danger-bg text-danger mt-2 inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold">
+        <p className="bg-teal-tint text-primary mt-2 inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold">
           {sublabel}
         </p>
       )}
@@ -166,6 +184,8 @@ export default async function DashboardPage() {
     [{ totalEmbarcaciones }],
     [{ totalSocios }],
     [{ totalIngresos }],
+    ocupacion,
+    pendientes,
     operariosList,
     comunicacionesList,
     alertasOperativasRows,
@@ -212,6 +232,10 @@ export default async function DashboardPage() {
           lte(facturacion.emision, endOfMonth),
         ),
       ),
+
+    contarOcupacion(gId),
+
+    contarPendientes(gId),
 
     db
       .select({
@@ -365,6 +389,96 @@ export default async function DashboardPage() {
   const segurosPorVencer = await listarSegurosPorVencer(gId);
   const hoyArg = todayArg();
 
+  // Bloque "Requiere atención": una línea por cosa que está esperando al admin,
+  // solo si tiene algo. El orden es por urgencia — primero la plata vencida,
+  // después lo que vence, al final lo que espera una respuesta sin plazo.
+  // Las alertas de portería y los seguros por vencer NO entran acá: ya tienen
+  // su propia tarjeta con el detalle y las acciones, más abajo.
+  const itemsPendientes: ItemPendiente[] = [];
+
+  if (morososIds.length > 0) {
+    itemsPendientes.push({
+      id: 'morosos',
+      label: 'Socios con deuda de 2+ meses',
+      cantidad: morososIds.length,
+      detalle: `${formatCurrency(deudaTotal)} a cobrar`,
+      tono: 'danger',
+      href: '/usuarios?filtro=morosos',
+    });
+  }
+
+  const cp = pendientes.cuentasAPagar;
+  if (cp.vencidos + cp.proximos > 0) {
+    itemsPendientes.push({
+      id: 'cuentas-a-pagar',
+      label: 'Comprobantes a pagar',
+      cantidad: cp.vencidos + cp.proximos,
+      detalle: [
+        `${formatCurrency(String(cp.monto))} de saldo`,
+        cp.vencidos > 0 ? `${cp.vencidos} ya vencido${cp.vencidos !== 1 ? 's' : ''}` : null,
+      ]
+        .filter(Boolean)
+        .join(' · '),
+      tono: cp.vencidos > 0 ? 'danger' : 'warning',
+      href: '/cuentas-a-pagar',
+    });
+  }
+
+  if (sociosFacturasVencidas > 0) {
+    itemsPendientes.push({
+      id: 'facturas-vencidas',
+      label: 'Socios con facturas vencidas',
+      cantidad: sociosFacturasVencidas,
+      tono: 'warning',
+      href: '/usuarios?filtro=facturas-vencidas',
+    });
+  }
+
+  const mant = pendientes.mantenimientos;
+  if (mant.vencidos + mant.proximos > 0) {
+    itemsPendientes.push({
+      id: 'mantenimientos',
+      label: 'Mantenimientos de bienes de uso',
+      cantidad: mant.vencidos + mant.proximos,
+      detalle:
+        mant.vencidos > 0
+          ? `${mant.vencidos} atrasado${mant.vencidos !== 1 ? 's' : ''}`
+          : `vencen en los próximos ${DIAS_AVISO_PENDIENTES} días`,
+      tono: mant.vencidos > 0 ? 'danger' : 'warning',
+      href: '/bienes-de-uso',
+    });
+  }
+
+  if (pendientes.solicitudesSocio > 0) {
+    itemsPendientes.push({
+      id: 'solicitudes-socio',
+      label: 'Solicitudes de socio sin responder',
+      cantidad: pendientes.solicitudesSocio,
+      tono: 'info',
+      href: '/solicitudes-socio',
+    });
+  }
+
+  if (pendientes.lavados > 0) {
+    itemsPendientes.push({
+      id: 'lavados',
+      label: 'Pedidos de lavado sin tomar',
+      cantidad: pendientes.lavados,
+      tono: 'info',
+      href: '/tareas',
+    });
+  }
+
+  if (sociosDocsIncompletos > 0) {
+    itemsPendientes.push({
+      id: 'docs-incompletas',
+      label: 'Socios con documentación incompleta',
+      cantidad: sociosDocsIncompletos,
+      tono: 'info',
+      href: '/usuarios?filtro=docs-incompletas',
+    });
+  }
+
   const alertasOperativas: AlertaOperativa[] = alertasOperativasRows.map((r) => ({
     id: r.id,
     tipo: r.tipo as 'retorno_proximo' | 'sin_respuesta',
@@ -390,14 +504,21 @@ export default async function DashboardPage() {
         <p className="page-subtitle mt-1">{formatDate()}</p>
       </div>
 
-      {/* Metric cards */}
-      {/* Seis tarjetas: 3 por fila en desktop. Con 5 columnas la sexta quedaba
-          sola en una segunda fila. */}
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-        {/* Ícono por tema: operación en teal, plata en salvia, problemas en rojo y naranja. */}
+      {/* Estado del club: cuatro indicadores, 4 por fila en desktop. Lo que
+          requiere una acción NO vive acá — va al bloque de pendientes. */}
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        {/* Ícono por tema: operación en teal, gente en mar, plata en salvia. */}
+        <MetricCard
+          icon={<LayoutGrid className="h-5 w-5" />}
+          iconCls="bg-primary text-white"
+          value={ocupacion.total === 0 ? '—' : `${ocupacion.porcentaje}%`}
+          label="Ocupación de espacios"
+          sublabel={resumenOcupacion(ocupacion)}
+          href="/espacios"
+        />
         <MetricCard
           icon={<Ship className="h-5 w-5" />}
-          iconCls="bg-primary text-white"
+          iconCls="bg-teal-tint text-primary"
           value={String(totalEmbarcaciones)}
           label="Embarcaciones en guardería"
         />
@@ -413,29 +534,10 @@ export default async function DashboardPage() {
           value={formatCurrency(totalIngresos)}
           label="Ingresos del mes"
         />
-        <MetricCard
-          icon={<AlertTriangle className="h-5 w-5" />}
-          iconCls="bg-danger-bg text-danger"
-          value={String(morososIds.length)}
-          label="Socios con deuda 2+ meses"
-          sublabel={`${formatCurrency(deudaTotal)} a cobrar`}
-          href="/usuarios?filtro=morosos"
-        />
-        <MetricCard
-          icon={<CalendarClock className="h-5 w-5" />}
-          iconCls="bg-warning-bg text-warning"
-          value={String(sociosFacturasVencidas)}
-          label="Socios con facturas vencidas"
-          href="/usuarios?filtro=facturas-vencidas"
-        />
-        <MetricCard
-          icon={<FileText className="h-5 w-5" />}
-          iconCls="bg-teal-tint text-primary"
-          value={String(sociosDocsIncompletos)}
-          label="Socios con documentación incompleta"
-          href="/usuarios?filtro=docs-incompletas"
-        />
       </div>
+
+      {/* Requiere atención — índice de pendientes de todas las secciones */}
+      <PendientesCard items={itemsPendientes} />
 
       {/* Alertas + Operarios */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

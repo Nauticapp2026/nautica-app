@@ -263,8 +263,21 @@
 
 <h3>Qué muestra</h3>
 
-<ul><li><strong>Embarcaciones en guardería</strong> — cantidad de embarcaciones de los socios activos del club. Las embarcaciones de un socio eliminado dejan de contarse, igual que él deja de figurar en Socios.</li><li><strong>Socios activos</strong> — total de socios con estado activo.</li><li><strong>Ingresos del mes</strong> — monto <strong>cobrado</strong> (facturas ya cobradas) en el mes en curso.</li><li><strong>Socios con deuda 2+ meses</strong> — socios con movimientos pendientes de cobro desde hace más de dos meses.</li><li><strong>Socios con documentación incompleta</strong> — socios a los que les falta subir documentación.</li></ul>
-<p>Más abajo, el Dashboard también muestra un panel de <strong>Operarios / Marineros</strong> (lista al personal de ambos roles, con un badge que indica cuál es cada uno), la sección <strong>Documentación con vencimiento próximo</strong> y un panel de <strong>Comunicaciones recientes</strong>.</p>
+<p>Arriba de todo, cuatro indicadores del estado del club:</p>
+
+<ul><li><strong>Ocupación de espacios</strong> — qué porcentaje de los lugares de guarda está ocupado, con el detalle debajo ("12 ocupados · 8 libres"; los reservados se nombran solo si hay). Cuenta por el <strong>estado</strong> de cada espacio, el mismo que ves en la pantalla Espacios. Si todavía no cargaste espacios, muestra un guion.</li><li><strong>Embarcaciones en guardería</strong> — cantidad de embarcaciones de los socios activos del club. Las embarcaciones de un socio eliminado dejan de contarse, igual que él deja de figurar en Socios.</li><li><strong>Socios activos</strong> — total de socios con estado activo.</li><li><strong>Ingresos del mes</strong> — monto <strong>cobrado</strong> (facturas ya cobradas) en el mes en curso.</li></ul>
+<p>Más abajo, el Dashboard también muestra el bloque <strong>Requiere atención</strong>, un panel de <strong>Operarios / Marineros</strong> (lista al personal de ambos roles, con un badge que indica cuál es cada uno), la sección <strong>Documentación con vencimiento próximo</strong> y un panel de <strong>Comunicaciones recientes</strong>.</p>
+
+<h3>Requiere atención</h3>
+
+<p>Es el índice de pendientes del club: junta en un solo lugar todo lo que está esperando una acción tuya y que, si no, tendrías que ir a buscar sección por sección. Cada línea muestra cuántos hay y te lleva a la pantalla correspondiente. El número del encabezado es el total.</p>
+
+<p>Una línea aparece <strong>solo si tiene algo</strong>. Si no hay nada pendiente, el bloque te lo dice: *"Todo al día. No hay pendientes en el club."*</p>
+
+<p>El color del contador indica la urgencia: <strong>rojo</strong> lo que ya se pasó de fecha, <strong>naranja</strong> lo que está por vencer, <strong>verde azulado</strong> lo que espera una respuesta sin plazo vencido.</p>
+
+<ul><li><strong>Socios con deuda de 2+ meses</strong> — socios con movimientos pendientes de cobro desde hace más de dos meses, con el total a cobrar al lado.</li><li><strong>Comprobantes a pagar</strong> — comprobantes de Cuentas a pagar, sin pagar, que vencen dentro de los próximos 7 días o ya vencieron. Muestra el saldo que falta pagar (descontando los pagos parciales ya aplicados) y cuántos están vencidos. Las notas de crédito y los movimientos negativos no se cuentan: restan deuda, no son algo a pagar.</li><li><strong>Socios con facturas vencidas</strong> — socios con al menos un comprobante cuyo vencimiento ya pasó.</li><li><strong>Mantenimientos de bienes de uso</strong> — planes de mantenimiento preventivo agendados para los próximos 7 días o atrasados.</li><li><strong>Solicitudes de socio sin responder</strong> — personas que pidieron entrar al club y esperan tu aprobación.</li><li><strong>Pedidos de lavado sin tomar</strong> — lavados que pidió un socio desde la app y que ningún operario tomó todavía.</li><li><strong>Socios con documentación incompleta</strong> — socios a los que les falta subir documentación.</li></ul>
+<p>Las alertas de portería y los seguros por vencer <strong>no</strong> aparecen acá: tienen su propia sección más abajo, con el detalle y los botones para resolverlos.</p>
 
 <h3>Documentación con vencimiento próximo</h3>
 
@@ -754,7 +767,7 @@
 
 <p>Las tarjetas superiores muestran:</p>
 
-<ul><li><strong>Pendientes de cobro</strong> — <strong>cantidad</strong> de comprobantes de deuda (facturas, notas de débito y comprobantes internos) aceptados y todavía sin cobrar. No cuenta las rechazadas por ARCA ni las notas de crédito: por eso coincide con lo que Cobranzas ofrece cobrar.</li><li><strong>Cobradas este mes</strong> — <strong>cantidad</strong> de comprobantes de deuda que quedaron cobrados en el mes vigente (por fecha de cobro, no de emisión).</li><li><strong>Vencidas</strong> — cantidad de comprobantes de deuda sin cobrar cuyo vencimiento ya pasó. Es el mismo criterio del puntito rojo de Socios y de la tarjeta del Dashboard.</li><li><strong>Total facturado</strong> — <strong>monto</strong> facturado a ARCA: facturas y notas de débito menos notas de crédito, solo comprobantes aceptados. No entran los comprobantes internos ni los recibos de cobranza. Tiene un desplegable de período: <strong>Mes vigente</strong> (por defecto), <strong>Histórico</strong> o <strong>Personalizado</strong>, que abre dos fechas desde/hasta. El período se toma por fecha de emisión.</li></ul>
+<ul><li><strong>Pendientes de cobro</strong> — <strong>cantidad</strong> de comprobantes de deuda (facturas, notas de débito y comprobantes internos) aceptados y todavía sin cobrar. No cuenta las rechazadas por ARCA ni las notas de crédito: por eso coincide con lo que Cobranzas ofrece cobrar.</li><li><strong>Cobradas este mes</strong> — <strong>cantidad</strong> de comprobantes de deuda que quedaron cobrados en el mes vigente (por fecha de cobro, no de emisión).</li><li><strong>Vencidas</strong> — cantidad de comprobantes de deuda sin cobrar cuyo vencimiento ya pasó. Es el mismo criterio del puntito rojo de Socios y de la línea <strong>Socios con facturas vencidas</strong> del bloque Requiere atención del Dashboard.</li><li><strong>Total facturado</strong> — <strong>monto</strong> facturado a ARCA: facturas y notas de débito menos notas de crédito, solo comprobantes aceptados. No entran los comprobantes internos ni los recibos de cobranza. Tiene un desplegable de período: <strong>Mes vigente</strong> (por defecto), <strong>Histórico</strong> o <strong>Personalizado</strong>, que abre dos fechas desde/hasta. El período se toma por fecha de emisión.</li></ul>
 <p>Cada tarjeta lleva debajo una línea corta que aclara qué cuenta.</p>
 
 <h3>Emitir una factura individual</h3>
@@ -1517,7 +1530,7 @@
 <ol><li>Las <strong>notas de crédito se cargan en positivo</strong>: el sistema las muestra y las resta como negativas.</li><li><strong>Adjunto</strong> (opcional, también se puede agregar después) y observaciones. <strong>Cargar comprobante.</strong></li></ol>
 <p><strong>Qué tipo de comprobante se puede cargar según el proveedor.</strong> El sistema solo ofrece (y solo acepta) los tipos que corresponden a la condición frente al IVA que el proveedor tiene en el Maestro de Proveedores, para que no se carguen comprobantes incorrectos:<table></p>
 
-<thead><table><tbody><tr><th>Condición del proveedor</th><th>Comprobantes que se pueden cargar</th></tr></tbody></table></thead><tbody><table><tbody><tr><td>---</td><td>---</td></tr>
+<thead><table><tbody><tr><th>Condición del proveedor</th><th>Comprobantes que se pueden cargar</th></tr></tbody></table></thead><tbody><table><tbody><tr><td>-------------------------</td><td>-------------------------------------------------------------------------------------------------</td></tr>
 <tr><td><strong>Responsable Inscripto</strong></td><td>Facturas, notas de crédito y de débito <strong>A, B, M o E</strong></td></tr>
 <tr><td><strong>Monotributo</strong></td><td>Facturas, notas de crédito y de débito <strong>C o E</strong></td></tr>
 <tr><td><strong>Exento</strong></td><td>Facturas, notas de crédito y de débito <strong>C o E</strong></td></tr>

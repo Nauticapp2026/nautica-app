@@ -7,7 +7,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const docsDir = path.join(__dirname, '..', 'docs');
 const outDir = path.join(__dirname, '..', 'docs');
 
-const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+// Chrome headless, segun el sistema. Se puede forzar con CHROME_PATH.
+const CHROME_POR_SO = {
+  darwin: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  win32: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  linux: '/usr/bin/google-chrome',
+};
+const CHROME = process.env.CHROME_PATH || CHROME_POR_SO[process.platform] || CHROME_POR_SO.linux;
 
 function mdToHtml(md) {
   let html = md;

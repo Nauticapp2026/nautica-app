@@ -73,13 +73,32 @@ El Dashboard es la pantalla de inicio. Muestra el estado operativo del club en t
 
 ### Qué muestra
 
+Arriba de todo, cuatro indicadores del estado del club:
+
+- **Ocupación de espacios** — qué porcentaje de los lugares de guarda está ocupado, con el detalle debajo ("12 ocupados · 8 libres"; los reservados se nombran solo si hay). Cuenta por el **estado** de cada espacio, el mismo que ves en la pantalla Espacios. Si todavía no cargaste espacios, muestra un guion.
 - **Embarcaciones en guardería** — cantidad de embarcaciones de los socios activos del club. Las embarcaciones de un socio eliminado dejan de contarse, igual que él deja de figurar en Socios.
 - **Socios activos** — total de socios con estado activo.
 - **Ingresos del mes** — monto **cobrado** (facturas ya cobradas) en el mes en curso.
-- **Socios con deuda 2+ meses** — socios con movimientos pendientes de cobro desde hace más de dos meses.
+
+Más abajo, el Dashboard también muestra el bloque **Requiere atención**, un panel de **Operarios / Marineros** (lista al personal de ambos roles, con un badge que indica cuál es cada uno), la sección **Documentación con vencimiento próximo** y un panel de **Comunicaciones recientes**.
+
+### Requiere atención
+
+Es el índice de pendientes del club: junta en un solo lugar todo lo que está esperando una acción tuya y que, si no, tendrías que ir a buscar sección por sección. Cada línea muestra cuántos hay y te lleva a la pantalla correspondiente. El número del encabezado es el total.
+
+Una línea aparece **solo si tiene algo**. Si no hay nada pendiente, el bloque te lo dice: _"Todo al día. No hay pendientes en el club."_
+
+El color del contador indica la urgencia: **rojo** lo que ya se pasó de fecha, **naranja** lo que está por vencer, **verde azulado** lo que espera una respuesta sin plazo vencido.
+
+- **Socios con deuda de 2+ meses** — socios con movimientos pendientes de cobro desde hace más de dos meses, con el total a cobrar al lado.
+- **Comprobantes a pagar** — comprobantes de Cuentas a pagar, sin pagar, que vencen dentro de los próximos 7 días o ya vencieron. Muestra el saldo que falta pagar (descontando los pagos parciales ya aplicados) y cuántos están vencidos. Las notas de crédito y los movimientos negativos no se cuentan: restan deuda, no son algo a pagar.
+- **Socios con facturas vencidas** — socios con al menos un comprobante cuyo vencimiento ya pasó.
+- **Mantenimientos de bienes de uso** — planes de mantenimiento preventivo agendados para los próximos 7 días o atrasados.
+- **Solicitudes de socio sin responder** — personas que pidieron entrar al club y esperan tu aprobación.
+- **Pedidos de lavado sin tomar** — lavados que pidió un socio desde la app y que ningún operario tomó todavía.
 - **Socios con documentación incompleta** — socios a los que les falta subir documentación.
 
-Más abajo, el Dashboard también muestra un panel de **Operarios / Marineros** (lista al personal de ambos roles, con un badge que indica cuál es cada uno), la sección **Documentación con vencimiento próximo** y un panel de **Comunicaciones recientes**.
+Las alertas de portería y los seguros por vencer **no** aparecen acá: tienen su propia sección más abajo, con el detalle y los botones para resolverlos.
 
 ### Documentación con vencimiento próximo
 
@@ -748,7 +767,7 @@ Las tarjetas superiores muestran:
 
 - **Pendientes de cobro** — **cantidad** de comprobantes de deuda (facturas, notas de débito y comprobantes internos) aceptados y todavía sin cobrar. No cuenta las rechazadas por ARCA ni las notas de crédito: por eso coincide con lo que Cobranzas ofrece cobrar.
 - **Cobradas este mes** — **cantidad** de comprobantes de deuda que quedaron cobrados en el mes vigente (por fecha de cobro, no de emisión).
-- **Vencidas** — cantidad de comprobantes de deuda sin cobrar cuyo vencimiento ya pasó. Es el mismo criterio del puntito rojo de Socios y de la tarjeta del Dashboard.
+- **Vencidas** — cantidad de comprobantes de deuda sin cobrar cuyo vencimiento ya pasó. Es el mismo criterio del puntito rojo de Socios y de la línea **Socios con facturas vencidas** del bloque Requiere atención del Dashboard.
 - **Total facturado** — **monto** facturado a ARCA: facturas y notas de débito menos notas de crédito, solo comprobantes aceptados. No entran los comprobantes internos ni los recibos de cobranza. Tiene un desplegable de período: **Mes vigente** (por defecto), **Histórico** o **Personalizado**, que abre dos fechas desde/hasta. El período se toma por fecha de emisión.
 
 Cada tarjeta lleva debajo una línea corta que aclara qué cuenta.
