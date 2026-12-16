@@ -53,6 +53,7 @@ export default async function TiendaPage({
       imagenUrls: gastroRestaurantes.imagenUrls,
       cartaUrls: gastroRestaurantes.cartaUrls,
       activo: gastroRestaurantes.activo,
+      pedidosPausados: gastroRestaurantes.pedidosPausados,
     })
     .from(gastroRestaurantes)
     .where(eq(gastroRestaurantes.guarderiaId, guarderiaId))
@@ -84,6 +85,7 @@ export default async function TiendaPage({
           nombreCliente: gastroOrdenes.nombreCliente,
           telefonoCliente: gastroOrdenes.telefonoCliente,
           notas: gastroOrdenes.notas,
+          retiro: gastroOrdenes.retiro,
           total: gastroOrdenes.total,
           estado: gastroOrdenes.estado,
           createdAt: gastroOrdenes.createdAt,
@@ -120,6 +122,7 @@ export default async function TiendaPage({
       nombreCliente: o.nombreCliente,
       telefonoCliente: o.telefonoCliente,
       notas: o.notas,
+      retiro: o.retiro,
       total: o.total,
       estado: o.estado,
       createdAt: o.createdAt.toISOString(),

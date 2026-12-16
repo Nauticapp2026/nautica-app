@@ -1753,6 +1753,8 @@ export const gastroRestaurantes = pgTable(
     cartaUrls: text('carta_urls').array().notNull().default([]),
     activo: boolean('activo').notNull().default(true),
     aprobado: boolean('aprobado').notNull().default(false),
+    /** "Cocina cerrada": la carta se ve pero no se puede pedir (mig mobile 0041). */
+    pedidosPausados: boolean('pedidos_pausados').notNull().default(false),
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [
@@ -1796,6 +1798,8 @@ export const gastroOrdenes = pgTable(
     nombreCliente: text('nombre_cliente').notNull(),
     telefonoCliente: text('telefono_cliente').notNull(),
     notas: text('notas'),
+    /** Hora de retiro deseada, texto libre opcional (mig mobile 0041). */
+    retiro: text('retiro'),
     total: numeric('total', { precision: 14, scale: 2 }).notNull(),
     /** nueva | atendida | cancelada (check en la base). */
     estado: text('estado').notNull().default('nueva'),

@@ -7,6 +7,7 @@ import { db } from '@/lib/db';
 import { gastroOrdenes, gastroProductos, gastroRestaurantes } from '@/lib/db/schema';
 import { getActiveMarina } from '@/lib/auth/session';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { sendPushOrdenEstado } from '@/lib/push-notifications';
 
 // Tienda del club: el restaurante del club en gastro_restaurantes (dueño
 // guarderia_id, mig mobile 0039). Los socios la ven desde Mi club en la app;
@@ -116,6 +117,24 @@ export async function setTiendaActivaAction(activa: boolean): Promise<{ error?: 
   await db
     .update(gastroRestaurantes)
     .set({ activo: activa })
+    .where(eq(gastroRestaurantes.id, tienda.id));
+
+  revalidatePath('/tienda');
+  return {};
+}
+
+// "Cocina cerrada" (mig mobile 0041): la carta se sigue viendo en la app pero
+// nadie puede pedir hasta reanudar.
+export async function setTiendaPausadaAction(pausada: boolean): Promise<{ error?: string }> {
+  const { guarderiaId, error } = await requireClubAdmin();
+  if (error || !guarderiaId) return { error };
+
+  const tienda = await tiendaDelClub(guarderiaId);
+  if (!tienda) return { error: 'El club todavía no tiene tienda.' };
+
+  await db
+    .update(gastroRestaurantes)
+    .set({ pedidosPausados: pausada })
     .where(eq(gastroRestaurantes.id, tienda.id));
 
   revalidatePath('/tienda');
@@ -242,6 +261,10 @@ export async function setOrdenEstadoAction(
     .returning({ id: gastroOrdenes.id });
 
   if (!actualizada) return { error: 'Pedido no encontrado.' };
+
+  // Push al cliente (best-effort; la campanita la escribió el trigger de la
+  // mig mobile 0041). sendPushOrdenEstado ya atrapa sus propios errores.
+  await sendPushOrdenEstado(id);
 
   revalidatePath('/tienda');
   return {};

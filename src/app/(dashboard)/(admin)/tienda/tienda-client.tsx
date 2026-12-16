@@ -21,6 +21,7 @@ import {
   deleteProductoAction,
   setOrdenEstadoAction,
   setTiendaActivaAction,
+  setTiendaPausadaAction,
   updateProductoAction,
   upsertTiendaAction,
   uploadTiendaImagenAction,
@@ -44,6 +45,7 @@ export type TiendaData = {
   imagenUrls: string[];
   cartaUrls: string[];
   activo: boolean;
+  pedidosPausados: boolean;
 } | null;
 
 export type TiendaProducto = {
@@ -62,6 +64,7 @@ export type TiendaOrden = {
   nombreCliente: string;
   telefonoCliente: string;
   notas: string | null;
+  retiro: string | null;
   total: string;
   estado: string;
   createdAt: string;
@@ -230,11 +233,33 @@ function DatosTab({ tienda, onSaved }: { tienda: TiendaData; onSaved: () => void
     });
   };
 
+  const handleTogglePausa = () => {
+    if (!tienda) return;
+    startTransition(async () => {
+      const res = await setTiendaPausadaAction(!tienda.pedidosPausados);
+      if (res.error) toast.error(res.error);
+      else {
+        toast.success(
+          tienda.pedidosPausados
+            ? 'Pedidos reanudados.'
+            : 'Pedidos pausados: la carta se sigue viendo, pero nadie puede pedir.',
+        );
+        onSaved();
+      }
+    });
+  };
+
   return (
     <div className="rounded-card shadow-marea space-y-5 bg-white p-6">
       {tienda && !tienda.activo && (
         <div className="bg-warning-bg text-warning rounded-[12px] px-4 py-3 text-xs font-semibold">
           La tienda está desactivada: los socios no la ven en Mi club.
+        </div>
+      )}
+
+      {tienda && tienda.activo && tienda.pedidosPausados && (
+        <div className="bg-warning-bg text-warning rounded-[12px] px-4 py-3 text-xs font-semibold">
+          Los pedidos están pausados: los socios ven la carta pero no pueden pedir.
         </div>
       )}
 
@@ -344,18 +369,32 @@ function DatosTab({ tienda, onSaved }: { tienda: TiendaData; onSaved: () => void
 
       <div className="border-line-faint flex flex-wrap items-center justify-between gap-3 border-t pt-4">
         {tienda ? (
-          <button
-            type="button"
-            onClick={handleToggleActiva}
-            disabled={pending}
-            className={
-              tienda.activo
-                ? 'border-danger/30 text-danger hover:bg-danger-bg flex items-center gap-1.5 rounded-full border bg-white px-4 py-2 text-xs font-semibold disabled:opacity-60'
-                : btnSecondaryCls
-            }
-          >
-            {tienda.activo ? 'Desactivar tienda' : 'Activar tienda'}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleToggleActiva}
+              disabled={pending}
+              className={
+                tienda.activo
+                  ? 'border-danger/30 text-danger hover:bg-danger-bg flex items-center gap-1.5 rounded-full border bg-white px-4 py-2 text-xs font-semibold disabled:opacity-60'
+                  : btnSecondaryCls
+              }
+            >
+              {tienda.activo ? 'Desactivar tienda' : 'Activar tienda'}
+            </button>
+            <button
+              type="button"
+              onClick={handleTogglePausa}
+              disabled={pending}
+              className={
+                tienda.pedidosPausados
+                  ? btnSecondaryCls
+                  : 'border-warning/30 text-warning hover:bg-warning-bg flex items-center gap-1.5 rounded-full border bg-white px-4 py-2 text-xs font-semibold disabled:opacity-60'
+              }
+            >
+              {tienda.pedidosPausados ? 'Reanudar pedidos' : 'Pausar pedidos'}
+            </button>
+          </div>
         ) : (
           <span />
         )}
@@ -883,6 +922,12 @@ function OrdenCard({ o, onChanged }: { o: TiendaOrden; onChanged: () => void }) 
           </li>
         ))}
       </ul>
+
+      {o.retiro && (
+        <p className="text-deep mt-3 text-sm font-semibold">
+          Retiro: <span className="text-ink-muted font-normal">{o.retiro}</span>
+        </p>
+      )}
 
       {o.notas && (
         <p className="bg-foam text-ink-muted mt-3 rounded-[12px] px-4 py-2.5 text-sm">{o.notas}</p>
