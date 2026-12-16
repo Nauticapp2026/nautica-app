@@ -8,7 +8,6 @@ import {
   documentos,
   embarcaciones,
   espacios,
-  facturacion,
   memberships,
   movimientosCuentaCorriente,
   porteria,
@@ -29,16 +28,19 @@ import { DIAS_AVISO_VENCIMIENTO, fechaLegible, textoVencimiento } from '@/lib/do
 import { todayArg } from '@/lib/dates';
 import { AlertasOperativasList, type AlertaOperativa } from './alertas-operativas';
 import { PendientesCard, type ItemPendiente } from './pendientes-card';
+import { TendenciaCobranza } from './tendencia-cobranza';
+import { resumenPlata } from '@/lib/dashboard/plata';
 import { EmptyState } from '@/components/shared/empty-state';
 import {
   Anchor,
   Bell,
   FileText,
+  Landmark,
   LayoutGrid,
   MessageSquare,
   Ship,
-  TrendingUp,
   Users,
+  Wallet,
 } from 'lucide-react';
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
@@ -176,8 +178,6 @@ export default async function DashboardPage() {
   const saludo = ctx.profile.nombre?.trim() || ctx.profile.email;
 
   const now = new Date();
-  const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-  const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
   // Umbral de morosidad: socios con al menos un cargo no pagado anterior a
   // esta fecha entran como "deuda 2+ meses".
   const dosMesesAtras = new Date(now.getFullYear(), now.getMonth() - 2, now.getDate());
@@ -185,9 +185,9 @@ export default async function DashboardPage() {
   const [
     [{ totalEmbarcaciones }],
     [{ totalSocios }],
-    [{ totalIngresos }],
     ocupacion,
     pendientes,
+    plata,
     operariosList,
     comunicacionesList,
     alertasOperativasRows,
@@ -223,21 +223,11 @@ export default async function DashboardPage() {
         ),
       ),
 
-    db
-      .select({ totalIngresos: sum(facturacion.importe) })
-      .from(facturacion)
-      .where(
-        and(
-          eq(facturacion.guarderiaId, gId),
-          eq(facturacion.estado, 'pagada'),
-          gte(facturacion.emision, startOfMonth),
-          lte(facturacion.emision, endOfMonth),
-        ),
-      ),
-
     contarOcupacion(gId),
 
     contarPendientes(gId),
+
+    resumenPlata(gId),
 
     db
       .select({
@@ -481,33 +471,42 @@ export default async function DashboardPage() {
         <MetricCard
           icon={<LayoutGrid className="h-5 w-5" />}
           iconCls="bg-primary text-white"
-          value={ocupacion.total === 0 ? '—' : `${ocupacion.porcentaje}%`}
-          label="Ocupación de espacios"
+          value={ocupacion.total === 0 ? '—' : `${ocupacion.ocupados} / ${ocupacion.total}`}
+          label="Espacios ocupados"
           sublabel={resumenOcupacion(ocupacion)}
           href="/espacios"
-        />
-        <MetricCard
-          icon={<Ship className="h-5 w-5" />}
-          iconCls="bg-teal-tint text-primary"
-          value={String(totalEmbarcaciones)}
-          label="Embarcaciones en guardería"
         />
         <MetricCard
           icon={<Users className="h-5 w-5" />}
           iconCls="bg-sea text-deep"
           value={String(totalSocios)}
           label="Socios activos"
+          sublabel={`${totalEmbarcaciones} ${totalEmbarcaciones === 1 ? 'embarcación' : 'embarcaciones'}`}
+          href="/usuarios"
         />
         <MetricCard
-          icon={<TrendingUp className="h-5 w-5" />}
+          icon={<Wallet className="h-5 w-5" />}
           iconCls="bg-sage text-deep"
-          value={formatCurrency(totalIngresos)}
-          label="Ingresos del mes"
+          value={formatCurrency(String(plata.cobradoMes))}
+          label="Cobrado en el mes"
+          sublabel={`${formatCurrency(String(plata.totalACobrar))} por cobrar`}
+          href="/cobranzas"
+        />
+        <MetricCard
+          icon={<Landmark className="h-5 w-5" />}
+          iconCls="bg-teal-tint text-primary"
+          value={formatCurrency(String(plata.saldoTesoreria))}
+          label="Saldo de tesorería"
+          sublabel={`${formatCurrency(String(plata.totalAPagar))} por pagar`}
+          href="/tesoreria"
         />
       </div>
 
       {/* Requiere atención — índice de pendientes de todas las secciones */}
       <PendientesCard items={itemsPendientes} />
+
+      {/* Cómo viene la cobranza, mes a mes */}
+      <TendenciaCobranza puntos={plata.tendencia} />
 
       {/* Alertas + Operarios */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

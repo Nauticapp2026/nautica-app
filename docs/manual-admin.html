@@ -263,10 +263,10 @@
 
 <h3>Qué muestra</h3>
 
-<p>Arriba de todo, cuatro indicadores del estado del club:</p>
+<p>Arriba de todo, cuatro indicadores del estado del club. Cada uno lleva al detalle:</p>
 
-<ul><li><strong>Ocupación de espacios</strong> — qué porcentaje de los lugares de guarda está ocupado, con el detalle debajo ("12 ocupados · 8 libres"; los reservados se nombran solo si hay). Cuenta por el <strong>estado</strong> de cada espacio, el mismo que ves en la pantalla Espacios. Si todavía no cargaste espacios, muestra un guion.</li><li><strong>Embarcaciones en guardería</strong> — cantidad de embarcaciones de los socios activos del club. Las embarcaciones de un socio eliminado dejan de contarse, igual que él deja de figurar en Socios.</li><li><strong>Socios activos</strong> — total de socios con estado activo.</li><li><strong>Ingresos del mes</strong> — monto <strong>cobrado</strong> (facturas ya cobradas) en el mes en curso.</li></ul>
-<p>Más abajo, el Dashboard también muestra el bloque <strong>Requiere atención</strong>, un panel de <strong>Operarios / Marineros</strong> (lista al personal de ambos roles, con un badge que indica cuál es cada uno), la sección <strong>Documentación con vencimiento próximo</strong> y un panel de <strong>Comunicaciones recientes</strong>.</p>
+<ul><li><strong>Espacios ocupados</strong> — cuántos lugares de guarda están ocupados sobre el total ("8 / 327"), con el desglose debajo ("8 ocupados · 2 reservados · 317 libres"). Cuenta por el <strong>estado</strong> de cada espacio, el mismo que ves en la pantalla Espacios. Si todavía no cargaste espacios, muestra un guion.</li><li><strong>Socios activos</strong> — total de socios con estado activo, y debajo cuántas embarcaciones tienen entre todos. Las embarcaciones de un socio eliminado dejan de contarse, igual que él deja de figurar en Socios.</li><li><strong>Cobrado en el mes</strong> — la plata que <strong>entró</strong> este mes por cuenta corriente, por su fecha de pago. Debajo, cuánto falta cobrar en total: la suma de lo que deben todos los socios activos (solo los que están en rojo; el crédito a favor de uno no tapa la deuda de otro).</li><li><strong>Saldo de tesorería</strong> — el saldo consolidado de todas las cajas (efectivo, banco, cheques, etc.), el mismo número que la pantalla Tesorería. Debajo, cuánto falta pagar: el saldo de todos los comprobantes de Cuentas a pagar todavía abiertos, estén vencidos o no.</li></ul>
+<p>Más abajo, el Dashboard también muestra el bloque <strong>Requiere atención</strong>, la <strong>Cobranza de los últimos meses</strong>, un panel de <strong>Operarios / Marineros</strong> (lista al personal de ambos roles, con un badge que indica cuál es cada uno), la sección <strong>Documentación con vencimiento próximo</strong> y un panel de <strong>Comunicaciones recientes</strong>.</p>
 
 <h3>Requiere atención</h3>
 
@@ -278,6 +278,12 @@
 
 <ul><li><strong>Socios con deuda de 2+ meses</strong> — socios con movimientos pendientes de cobro desde hace más de dos meses, con el total a cobrar al lado.</li><li><strong>Comprobantes a pagar</strong> — comprobantes de Cuentas a pagar, sin pagar, que vencen dentro de los próximos 7 días o ya vencieron. Muestra el saldo que falta pagar (descontando los pagos parciales ya aplicados) y cuántos están vencidos. Las notas de crédito y los movimientos negativos no se cuentan: restan deuda, no son algo a pagar.</li><li><strong>Socios con facturas vencidas</strong> — socios con al menos un comprobante cuyo vencimiento ya pasó.</li><li><strong>Mantenimientos de bienes de uso</strong> — planes de mantenimiento preventivo agendados para los próximos 7 días o atrasados.</li><li><strong>Solicitudes de socio sin responder</strong> — personas que pidieron entrar al club y esperan tu aprobación.</li><li><strong>Pedidos de lavado sin tomar</strong> — lavados que pidió un socio desde la app y que ningún operario tomó todavía.</li><li><strong>Socios con documentación incompleta</strong> — socios a los que les falta subir documentación.</li></ul>
 <p>Las alertas de portería y los seguros por vencer <strong>no</strong> aparecen acá: tienen su propia sección más abajo, con el detalle y los botones para resolverlos.</p>
+
+<h3>Cobranza de los últimos meses</h3>
+
+<p>Una barra por mes con lo que entró por cuenta corriente, para ver de un vistazo si el club está cobrando mejor o peor que antes — algo que un número suelto no te dice. Pasando el mouse por cada barra ves el mes y el monto.</p>
+
+<p>La última barra es el <strong>mes en curso</strong>, que todavía está incompleto: va en otro color para que no la leas como una caída. Un mes sin cobranza se dibuja como una barra mínima, no desaparece.</p>
 
 <h3>Documentación con vencimiento próximo</h3>
 

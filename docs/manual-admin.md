@@ -73,14 +73,14 @@ El Dashboard es la pantalla de inicio. Muestra el estado operativo del club en t
 
 ### Qué muestra
 
-Arriba de todo, cuatro indicadores del estado del club:
+Arriba de todo, cuatro indicadores del estado del club. Cada uno lleva al detalle:
 
-- **Ocupación de espacios** — qué porcentaje de los lugares de guarda está ocupado, con el detalle debajo ("12 ocupados · 8 libres"; los reservados se nombran solo si hay). Cuenta por el **estado** de cada espacio, el mismo que ves en la pantalla Espacios. Si todavía no cargaste espacios, muestra un guion.
-- **Embarcaciones en guardería** — cantidad de embarcaciones de los socios activos del club. Las embarcaciones de un socio eliminado dejan de contarse, igual que él deja de figurar en Socios.
-- **Socios activos** — total de socios con estado activo.
-- **Ingresos del mes** — monto **cobrado** (facturas ya cobradas) en el mes en curso.
+- **Espacios ocupados** — cuántos lugares de guarda están ocupados sobre el total ("8 / 327"), con el desglose debajo ("8 ocupados · 2 reservados · 317 libres"). Cuenta por el **estado** de cada espacio, el mismo que ves en la pantalla Espacios. Si todavía no cargaste espacios, muestra un guion.
+- **Socios activos** — total de socios con estado activo, y debajo cuántas embarcaciones tienen entre todos. Las embarcaciones de un socio eliminado dejan de contarse, igual que él deja de figurar en Socios.
+- **Cobrado en el mes** — la plata que **entró** este mes por cuenta corriente, por su fecha de pago. Debajo, cuánto falta cobrar en total: la suma de lo que deben todos los socios activos (solo los que están en rojo; el crédito a favor de uno no tapa la deuda de otro).
+- **Saldo de tesorería** — el saldo consolidado de todas las cajas (efectivo, banco, cheques, etc.), el mismo número que la pantalla Tesorería. Debajo, cuánto falta pagar: el saldo de todos los comprobantes de Cuentas a pagar todavía abiertos, estén vencidos o no.
 
-Más abajo, el Dashboard también muestra el bloque **Requiere atención**, un panel de **Operarios / Marineros** (lista al personal de ambos roles, con un badge que indica cuál es cada uno), la sección **Documentación con vencimiento próximo** y un panel de **Comunicaciones recientes**.
+Más abajo, el Dashboard también muestra el bloque **Requiere atención**, la **Cobranza de los últimos meses**, un panel de **Operarios / Marineros** (lista al personal de ambos roles, con un badge que indica cuál es cada uno), la sección **Documentación con vencimiento próximo** y un panel de **Comunicaciones recientes**.
 
 ### Requiere atención
 
@@ -99,6 +99,12 @@ El color del contador indica la urgencia: **rojo** lo que ya se pasó de fecha, 
 - **Socios con documentación incompleta** — socios a los que les falta subir documentación.
 
 Las alertas de portería y los seguros por vencer **no** aparecen acá: tienen su propia sección más abajo, con el detalle y los botones para resolverlos.
+
+### Cobranza de los últimos meses
+
+Una barra por mes con lo que entró por cuenta corriente, para ver de un vistazo si el club está cobrando mejor o peor que antes — algo que un número suelto no te dice. Pasando el mouse por cada barra ves el mes y el monto.
+
+La última barra es el **mes en curso**, que todavía está incompleto: va en otro color para que no la leas como una caída. Un mes sin cobranza se dibuja como una barra mínima, no desaparece.
 
 ### Documentación con vencimiento próximo
 
