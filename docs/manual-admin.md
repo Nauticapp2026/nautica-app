@@ -597,7 +597,9 @@ También podés asignar un socio a un espacio **sin elegir todavía una embarcac
 
 ### Liberar un espacio
 
-Sacá al cliente desde la ficha del espacio. Esto detiene la facturación mensual desde el próximo ciclo (no toca los cargos ya generados) y desvincula cualquier embarcación que estuviera ahí. Si el espacio queda con **Estado: Ocupado** sin nadie asignado, el sistema lo baja solo a **Disponible**; si preferís reservarlo para alguien, podés dejarlo en **Reservado** a propósito.
+Sacá al cliente desde la ficha del espacio. Esto detiene la facturación mensual desde el próximo ciclo (no toca los cargos ya generados) y desvincula cualquier embarcación que estuviera ahí.
+
+> **El estado y el ocupante siempre van juntos.** Si el espacio queda con **Estado: Ocupado** sin nadie asignado, el sistema lo baja solo a **Disponible** — si no, quedaría trabado: no se puede reasignar (la ficha del socio solo ofrece los disponibles) y tampoco se factura. Al revés también: si tiene un socio asignado y lo dejás en **Disponible**, el sistema lo sube a **Ocupado**, para que ese lugar no se le ofrezca a otro socio estando ocupado. **Reservado** se respeta en los dos casos: usalo cuando quieras guardarle el lugar a alguien.
 
 Al **borrar una embarcación** que tenía un espacio asignado, el espacio se libera automáticamente en el mismo paso.
 

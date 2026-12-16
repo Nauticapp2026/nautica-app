@@ -370,12 +370,18 @@ export async function updateEspacioAction(input: UpdateEspacioInput): Promise<{ 
     nuevaFechaAsignacion = current.fechaAsignacion;
   }
 
-  // "Ocupado" sin ocupante no tiene sentido (y deja el espacio invisible
-  // para reasignar, aunque ya dejó de facturarse). Si se saca el cliente y
-  // queda en ese estado, bajarlo a "disponible". "Reservado" sí se respeta:
-  // puede usarse para guardarle el lugar a alguien antes de asignarlo.
-  const nuevoEstado =
-    input.ocupanteId === null && input.estado === 'ocupado' ? 'disponible' : input.estado;
+  // Estado y ocupante tienen que contar la misma historia, en las dos
+  // direcciones:
+  //   · "Ocupado" sin ocupante no tiene sentido (y deja el espacio invisible
+  //     para reasignar, aunque ya dejó de facturarse): baja a "disponible".
+  //   · Con ocupante no puede quedar "disponible": la ficha del socio ofrece
+  //     justamente los disponibles, así que el lugar se le podría asignar a
+  //     otro estando ocupado. Sube a "ocupado".
+  // "Reservado" se respeta en los dos casos: sirve para guardarle el lugar a
+  // alguien, con o sin ocupante todavía cargado.
+  let nuevoEstado = input.estado;
+  if (input.ocupanteId === null && input.estado === 'ocupado') nuevoEstado = 'disponible';
+  else if (input.ocupanteId !== null && input.estado === 'disponible') nuevoEstado = 'ocupado';
 
   await db
     .update(espacios)
