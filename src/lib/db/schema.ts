@@ -1697,13 +1697,40 @@ export const solicitudesLavado = pgTable(
   ],
 );
 
+// Servicios del directorio, cargados por usuarios desde la app móvil
+// (mobile-owned, migs mobile 0010/0014/0015; `aprobado` en la 0038). Nombre
+// marketplace_servicios porque `servicios` ya existía acá con otro dominio.
+export const marketplaceServicios = pgTable(
+  'marketplace_servicios',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    comercianteId: uuid('comerciante_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'cascade' }),
+    nombreServicio: text('nombre_servicio').notNull(),
+    categoria: text('categoria').notNull(),
+    proveedorEmpresa: text('proveedor_empresa').notNull(),
+    telefono: text('telefono').notNull(),
+    email: text('email'),
+    precioHora: numeric('precio_hora', { precision: 10, scale: 2 }),
+    descripcion: text('descripcion'),
+    aprobado: boolean('aprobado').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index('marketplace_servicios_comerciante_id_idx').on(t.comercianteId),
+    index('marketplace_servicios_categoria_idx').on(t.categoria),
+  ],
+);
+
 // =============================================================================
 // GASTRO — restaurantes de usuarios de la app móvil (mobile-owned, mig mobile
 // 0037_restaurantes.sql). Prefijo gastro_ porque `restaurantes` ya es el
 // módulo Restaurante por club del admin. El schema lo administra la app
-// móvil; esto es solo el reflejo para los tipos. `aprobado` hoy es siempre
-// true: cuando el super admin apruebe restaurantes desde este admin, el
-// default pasa a false y se suma la UI de aprobación.
+// móvil; esto es solo el reflejo para los tipos. Desde la mig mobile 0038
+// los negocios nuevos nacen con aprobado=false y el super admin los aprueba
+// desde /super-admin/negocios.
 // =============================================================================
 
 export const gastroRestaurantes = pgTable(
@@ -1724,7 +1751,7 @@ export const gastroRestaurantes = pgTable(
     imagenUrls: text('imagen_urls').array().notNull().default([]),
     cartaUrls: text('carta_urls').array().notNull().default([]),
     activo: boolean('activo').notNull().default(true),
-    aprobado: boolean('aprobado').notNull().default(true),
+    aprobado: boolean('aprobado').notNull().default(false),
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
   },
   (t) => [uniqueIndex('restaurantes_owner_unique').on(t.ownerId)],

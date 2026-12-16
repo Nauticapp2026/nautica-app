@@ -36,6 +36,7 @@ import {
   Receipt,
   HandCoins,
   ChevronDown,
+  Store,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -129,6 +130,7 @@ const NAV_BY_VARIANT: Record<SidebarVariant, NavEntry[]> = {
     { href: '/super-admin/publicidades', label: 'Publicidades', icon: Megaphone },
     { href: '/super-admin/notificaciones', label: 'Notificaciones', icon: Bell },
     { href: '/super-admin/moderacion', label: 'Moderación', icon: Shield },
+    { href: '/super-admin/negocios', label: 'Negocios', icon: Store },
     { href: '/super-admin/pricing', label: 'Pricing', icon: Tag },
     { href: '/super-admin/terminos', label: 'Términos', icon: Scale },
   ],
