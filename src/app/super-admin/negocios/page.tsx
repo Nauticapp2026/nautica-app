@@ -1,4 +1,4 @@
-import { desc, eq } from 'drizzle-orm';
+import { desc, eq, isNotNull } from 'drizzle-orm';
 
 import { requireSuperAdmin } from '@/lib/auth/session';
 import { db } from '@/lib/db';
@@ -40,6 +40,9 @@ export default async function SuperAdminNegociosPage({
       })
       .from(gastroRestaurantes)
       .leftJoin(profiles, eq(profiles.id, gastroRestaurantes.ownerId))
+      // Las tiendas de clubes (owner_id null, mig mobile 0039) no se moderan
+      // acá: nacen aprobadas y se gestionan desde el panel del club.
+      .where(isNotNull(gastroRestaurantes.ownerId))
       .orderBy(desc(gastroRestaurantes.createdAt))
       .limit(500),
 

@@ -119,6 +119,7 @@ const NAV_BY_VARIANT: Record<SidebarVariant, NavEntry[]> = {
         { href: '/comunicaciones', label: 'Comunicaciones', icon: MessageSquare },
       ],
     },
+    { href: '/tienda', label: 'Tienda', icon: Store },
     { href: '/configuracion', label: 'Mi perfil', icon: Settings },
   ],
   'super-admin': [

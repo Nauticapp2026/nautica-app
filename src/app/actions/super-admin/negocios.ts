@@ -34,11 +34,15 @@ export async function aprobarRestauranteAction(id: string): Promise<{ error?: st
       .update(gastroRestaurantes)
       .set({ aprobado: true })
       .where(eq(gastroRestaurantes.id, id));
-    await db.insert(notificaciones).values({
-      userId: r.ownerId,
-      tipo: 'negocio_aprobado',
-      payload: { clase: 'restaurante', nombre: r.nombre },
-    });
+    // owner_id es null para la tienda de un club (mig mobile 0039), que nace
+    // aprobada y nunca pasa por acá; el guard es solo por tipos.
+    if (r.ownerId) {
+      await db.insert(notificaciones).values({
+        userId: r.ownerId,
+        tipo: 'negocio_aprobado',
+        payload: { clase: 'restaurante', nombre: r.nombre },
+      });
+    }
   }
 
   revalidatePath('/super-admin/negocios');

@@ -69,6 +69,9 @@ export type ModeracionTab = (typeof MODERACION_TAB_IDS)[number];
 export const NEGOCIOS_TAB_IDS = ['restaurantes', 'servicios'] as const;
 export type NegociosTab = (typeof NEGOCIOS_TAB_IDS)[number];
 
+export const TIENDA_TAB_IDS = ['datos', 'productos', 'pedidos'] as const;
+export type TiendaTab = (typeof TIENDA_TAB_IDS)[number];
+
 /**
  * Valida el `?tab=` de la URL contra las pestañas conocidas. Un valor viejo o
  * inventado cae al default en vez de dejar la pantalla en blanco.

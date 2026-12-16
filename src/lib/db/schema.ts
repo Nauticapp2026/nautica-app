@@ -1737,9 +1737,10 @@ export const gastroRestaurantes = pgTable(
   'gastro_restaurantes',
   {
     id: uuid('id').primaryKey().defaultRandom(),
-    ownerId: uuid('owner_id')
-      .notNull()
-      .references(() => profiles.id, { onDelete: 'cascade' }),
+    // Dueño usuario (negocio de la app) o dueño club (tienda, mig mobile
+    // 0039): exactamente uno de los dos, check en la base.
+    ownerId: uuid('owner_id').references(() => profiles.id, { onDelete: 'cascade' }),
+    guarderiaId: uuid('guarderia_id').references(() => guarderias.id, { onDelete: 'cascade' }),
     nombre: text('nombre').notNull(),
     descripcion: text('descripcion'),
     /** restaurant | parrilla | parador (check en la base). */
@@ -1754,7 +1755,12 @@ export const gastroRestaurantes = pgTable(
     aprobado: boolean('aprobado').notNull().default(false),
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
   },
-  (t) => [uniqueIndex('restaurantes_owner_unique').on(t.ownerId)],
+  (t) => [
+    uniqueIndex('restaurantes_owner_unique').on(t.ownerId),
+    uniqueIndex('gastro_restaurantes_guarderia_unique')
+      .on(t.guarderiaId)
+      .where(sql`guarderia_id is not null`),
+  ],
 );
 
 export const gastroProductos = pgTable(
