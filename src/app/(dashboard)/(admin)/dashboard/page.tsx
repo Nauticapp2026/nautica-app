@@ -20,6 +20,7 @@ import { contarSociosConFacturasVencidas } from '@/lib/vencimientos-socio';
 import {
   contarOcupacion,
   contarPendientes,
+  contarSociosDocsIncompletos,
   DIAS_AVISO_PENDIENTES,
   type Ocupacion,
 } from '@/lib/dashboard/pendientes';
@@ -171,7 +172,8 @@ export default async function DashboardPage() {
   }
 
   const gId = ctx.activeMembership.guarderiaId;
-  const rolLabel = ROL_LABELS[ctx.activeMembership.rol] ?? ctx.activeMembership.rol;
+  // Saludo por nombre de pila; si el perfil no lo tiene cargado, el email.
+  const saludo = ctx.profile.nombre?.trim() || ctx.profile.email;
 
   const now = new Date();
   const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -190,7 +192,7 @@ export default async function DashboardPage() {
     comunicacionesList,
     alertasOperativasRows,
     morososRows,
-    docsRows,
+    sociosDocsIncompletos,
   ] = await Promise.all([
     // Solo embarcaciones cuyo dueño sigue siendo socio activo del club. Eliminar
     // un socio es baja blanda (la membresía pasa a 'removed' y sus barcos quedan
@@ -314,24 +316,7 @@ export default async function DashboardPage() {
         ),
       ),
 
-    // Para calcular socios con documentación incompleta. Traemos cada
-    // (socioId, tipo de documento) y agrupamos en JS — un socio se considera
-    // completo si tiene al menos un documento de cada uno de los 3 tipos.
-    db
-      .select({
-        profileId: profiles.id,
-        tipo: documentos.tipo,
-      })
-      .from(memberships)
-      .innerJoin(profiles, eq(profiles.id, memberships.userId))
-      .leftJoin(documentos, eq(documentos.profileId, profiles.id))
-      .where(
-        and(
-          eq(memberships.guarderiaId, gId),
-          eq(memberships.rol, 'socio'),
-          eq(memberships.status, 'active'),
-        ),
-      ),
+    contarSociosDocsIncompletos(gId),
   ]);
 
   // Socios morosos + monto total a cobrar. `morososRows` son CANDIDATOS: tienen
@@ -362,21 +347,6 @@ export default async function DashboardPage() {
     }
   }
   const deudaTotal = String(deudaAcum);
-
-  // Socios con documentación incompleta: un socio se considera completo si
-  // tiene al menos un documento de cada uno de los 3 tipos.
-  const TIPOS_REQUERIDOS = new Set(['carnet_nautico', 'matricula', 'seguro']);
-  const tiposPorSocio = new Map<string, Set<string>>();
-  for (const r of docsRows) {
-    if (!tiposPorSocio.has(r.profileId)) tiposPorSocio.set(r.profileId, new Set());
-    if (r.tipo && TIPOS_REQUERIDOS.has(r.tipo)) {
-      tiposPorSocio.get(r.profileId)!.add(r.tipo);
-    }
-  }
-  let sociosDocsIncompletos = 0;
-  for (const tipos of tiposPorSocio.values()) {
-    if (tipos.size < TIPOS_REQUERIDOS.size) sociosDocsIncompletos++;
-  }
 
   // Socios con al menos una factura YA vencida (pedido del cliente 2026-09-15).
   // Es otra cosa que "moroso": moroso mira el saldo neto y pide 2+ meses de
@@ -500,7 +470,7 @@ export default async function DashboardPage() {
     <div className="space-y-6 p-4 md:p-8">
       {/* Header */}
       <div>
-        <h1 className="page-title">Bienvenido, {rolLabel}</h1>
+        <h1 className="page-title">Hola, {saludo}</h1>
         <p className="page-subtitle mt-1">{formatDate()}</p>
       </div>
 

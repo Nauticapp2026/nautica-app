@@ -7,7 +7,7 @@
  * aviso, porque en el bloque se muestran como una sola línea con dos tonos.
  */
 
-import { and, count, eq, inArray, isNotNull, isNull, lte } from 'drizzle-orm';
+import { and, count, eq, inArray, isNotNull, isNull, lte, sql } from 'drizzle-orm';
 
 import { aplicadoPorComprobante } from '@/lib/cuentas-a-pagar/consultas';
 import { redondear, signoDe } from '@/lib/cuentas-a-pagar/constantes';
@@ -17,7 +17,10 @@ import {
   bienUsoPlanes,
   bienesUso,
   cpComprobantes,
+  documentos,
   espacios,
+  memberships,
+  profiles,
   solicitudesLavado,
   solicitudesMembership,
 } from '@/lib/db/schema';
@@ -193,4 +196,42 @@ async function contarMantenimientos(
     else res.proximos++;
   }
   return res;
+}
+
+// ─── Documentación de socios ────────────────────────────────────────────────
+
+/**
+ * Un socio está completo cuando tiene al menos un documento de cada tipo. El
+ * enum `tipo_documento_adjunto` tiene exactamente estos tres —carnet náutico,
+ * matrícula y seguro—, así que alcanza con contar los distintos que subió.
+ */
+const TIPOS_DOCUMENTO_REQUERIDOS = 3;
+
+/**
+ * Socios activos a los que les falta algún tipo de documento. Agrupa en la base
+ * (antes traía una fila por cada par socio × documento del club y los contaba en
+ * memoria, miles de filas para mostrar un número).
+ *
+ * Lee `documentos.tipo` y nada más: la fecha de vencimiento del certificado
+ * náutico es privada del socio y el club no la ve (CLAUDE.md regla 8).
+ */
+export async function contarSociosDocsIncompletos(guarderiaId: string): Promise<number> {
+  const incompletos = db
+    .select({ socioId: profiles.id })
+    .from(memberships)
+    .innerJoin(profiles, eq(profiles.id, memberships.userId))
+    .leftJoin(documentos, eq(documentos.profileId, profiles.id))
+    .where(
+      and(
+        eq(memberships.guarderiaId, guarderiaId),
+        eq(memberships.rol, 'socio'),
+        eq(memberships.status, 'active'),
+      ),
+    )
+    .groupBy(profiles.id)
+    .having(sql`count(distinct ${documentos.tipo}) < ${TIPOS_DOCUMENTO_REQUERIDOS}`)
+    .as('incompletos');
+
+  const [fila] = await db.select({ total: count() }).from(incompletos);
+  return fila?.total ?? 0;
 }
