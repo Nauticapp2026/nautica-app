@@ -1697,6 +1697,101 @@ export const solicitudesLavado = pgTable(
   ],
 );
 
+// =============================================================================
+// GASTRO — restaurantes de usuarios de la app móvil (mobile-owned, mig mobile
+// 0037_restaurantes.sql). Prefijo gastro_ porque `restaurantes` ya es el
+// módulo Restaurante por club del admin. El schema lo administra la app
+// móvil; esto es solo el reflejo para los tipos. `aprobado` hoy es siempre
+// true: cuando el super admin apruebe restaurantes desde este admin, el
+// default pasa a false y se suma la UI de aprobación.
+// =============================================================================
+
+export const gastroRestaurantes = pgTable(
+  'gastro_restaurantes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    ownerId: uuid('owner_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'cascade' }),
+    nombre: text('nombre').notNull(),
+    descripcion: text('descripcion'),
+    /** restaurant | parrilla | parador (check en la base). */
+    categoria: text('categoria').notNull().default('restaurant'),
+    whatsapp: text('whatsapp'),
+    telefono: text('telefono'),
+    direccion: text('direccion'),
+    horarios: text('horarios'),
+    imagenUrls: text('imagen_urls').array().notNull().default([]),
+    cartaUrls: text('carta_urls').array().notNull().default([]),
+    activo: boolean('activo').notNull().default(true),
+    aprobado: boolean('aprobado').notNull().default(true),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [uniqueIndex('restaurantes_owner_unique').on(t.ownerId)],
+);
+
+export const gastroProductos = pgTable(
+  'gastro_productos',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    restauranteId: uuid('restaurante_id')
+      .notNull()
+      .references(() => gastroRestaurantes.id, { onDelete: 'cascade' }),
+    nombre: text('nombre').notNull(),
+    descripcion: text('descripcion'),
+    /** promos | entradas | principales | bebidas (check en la base). */
+    categoria: text('categoria').notNull(),
+    precio: numeric('precio', { precision: 14, scale: 2 }).notNull(),
+    imagenUrl: text('imagen_url'),
+    ofertaDelDia: boolean('oferta_del_dia').notNull().default(false),
+    activo: boolean('activo').notNull().default(true),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index('gastro_productos_rest_idx').on(t.restauranteId)],
+);
+
+export const gastroOrdenes = pgTable(
+  'gastro_ordenes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    restauranteId: uuid('restaurante_id')
+      .notNull()
+      .references(() => gastroRestaurantes.id, { onDelete: 'cascade' }),
+    clienteId: uuid('cliente_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'cascade' }),
+    nombreCliente: text('nombre_cliente').notNull(),
+    telefonoCliente: text('telefono_cliente').notNull(),
+    notas: text('notas'),
+    total: numeric('total', { precision: 14, scale: 2 }).notNull(),
+    /** nueva | atendida | cancelada (check en la base). */
+    estado: text('estado').notNull().default('nueva'),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index('gastro_ordenes_rest_idx').on(t.restauranteId, t.createdAt),
+    index('gastro_ordenes_cliente_idx').on(t.clienteId, t.createdAt),
+  ],
+);
+
+export const gastroOrdenItems = pgTable(
+  'gastro_orden_items',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    ordenId: uuid('orden_id')
+      .notNull()
+      .references(() => gastroOrdenes.id, { onDelete: 'cascade' }),
+    productoId: uuid('producto_id').references(() => gastroProductos.id, {
+      onDelete: 'set null',
+    }),
+    // Snapshot al momento del pedido: no cambia si el dueño edita el producto.
+    nombre: text('nombre').notNull(),
+    precio: numeric('precio', { precision: 14, scale: 2 }).notNull(),
+    cantidad: integer('cantidad').notNull(),
+  },
+  (t) => [index('gastro_orden_items_orden_idx').on(t.ordenId)],
+);
+
 export const publicaciones = pgTable(
   'publicaciones',
   {
