@@ -63,7 +63,7 @@ export type CobranzasTab = (typeof COBRANZAS_TAB_IDS)[number];
 export const SOLICITUDES_TAB_IDS = ['pendientes', 'resueltas'] as const;
 export type SolicitudesTab = (typeof SOLICITUDES_TAB_IDS)[number];
 
-export const MODERACION_TAB_IDS = ['comunicaciones', 'publicaciones'] as const;
+export const MODERACION_TAB_IDS = ['comunicaciones', 'publicaciones', 'reportes'] as const;
 export type ModeracionTab = (typeof MODERACION_TAB_IDS)[number];
 
 export const NEGOCIOS_TAB_IDS = ['restaurantes', 'servicios'] as const;

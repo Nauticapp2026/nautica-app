@@ -4,6 +4,7 @@ import { requireSuperAdmin } from '@/lib/auth/session';
 import { db } from '@/lib/db';
 import { comunicaciones, guarderias, profiles, publicaciones } from '@/lib/db/schema';
 import { ModeracionClient, type ComunicacionClub, type PublicacionClub } from './moderacion-client';
+import { listarPublicacionesReportadas } from '@/lib/marketplace/reportes';
 import { MODERACION_TAB_IDS, tabDesdeUrl } from '@/lib/tab-url';
 
 export const dynamic = 'force-dynamic';
@@ -17,7 +18,7 @@ export default async function SuperAdminModeracionPage({
   const { tab } = await searchParams;
   await requireSuperAdmin();
 
-  const [comunicacionesRows, publicacionesRows] = await Promise.all([
+  const [comunicacionesRows, publicacionesRows, reportadas] = await Promise.all([
     db
       .select({
         id: comunicaciones.id,
@@ -63,6 +64,9 @@ export default async function SuperAdminModeracionPage({
       .leftJoin(profiles, eq(profiles.id, publicaciones.autorId))
       .orderBy(desc(publicaciones.createdAt))
       .limit(500),
+
+    // Publicaciones del marketplace que alguien denunció desde la app.
+    listarPublicacionesReportadas(),
   ]);
 
   const comData: ComunicacionClub[] = comunicacionesRows.map((r) => ({
@@ -102,14 +106,15 @@ export default async function SuperAdminModeracionPage({
       <div>
         <h1 className="page-title">Moderación</h1>
         <p className="page-subtitle mt-1">
-          Comunicaciones y publicaciones creadas por los clubes. Eliminá contenido que no cumpla con
-          las normas.
+          Contenido creado por clubes y por usuarios. Eliminá lo que no cumpla con las normas y
+          revisá las publicaciones del marketplace que alguien denunció.
         </p>
       </div>
       <ModeracionClient
         initialTab={tabDesdeUrl(tab, MODERACION_TAB_IDS, 'comunicaciones')}
         comunicaciones={comData}
         publicaciones={pubData}
+        reportadas={reportadas}
       />
     </div>
   );

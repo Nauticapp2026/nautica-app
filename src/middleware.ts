@@ -82,6 +82,11 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith('/eliminar-cuenta') ||
     pathname.startsWith('/privacidad') ||
     pathname.startsWith('/terminos') ||
+    // /publicacion/*: la página pública de un aviso del marketplace, que es lo
+    // que se abre al tocar Compartir en la app. El link se manda por WhatsApp
+    // a gente de afuera; con el gate activo les pediría un usuario y una
+    // contraseña que no tienen.
+    pathname.startsWith('/publicacion/') ||
     // Para los buscadores (app/robots.ts y app/sitemap.ts). Si el gate se
     // vuelve a activar, estos dos tienen que seguir respondiendo.
     pathname === '/robots.txt' ||

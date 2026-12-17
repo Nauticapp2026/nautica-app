@@ -237,18 +237,19 @@ Las publicidades aparecen en tarjetas con: imagen en miniatura, título, texto, 
 
 ## 7. Moderación
 
-Revisá y eliminá contenido inapropiado creado por los clubes: comunicaciones y publicaciones de NautiShop.
+Revisá el contenido que no escribiste vos: lo que publican los clubes y lo que publican los usuarios en el marketplace.
 
 ### Cómo funciona
 
-La pantalla tiene dos pestañas: **Comunicaciones** y **Publicaciones**. Cada una muestra el contenido de todos los clubes de la plataforma, con filtros para buscar y moderar de forma eficiente.
+La pantalla tiene tres pestañas:
+
+- **Comunicaciones** y **Publicaciones** — contenido de los clubes (NautiShop). Lo revisás por tu cuenta y eliminás lo que no corresponda.
+- **Denunciadas** — publicaciones del marketplace que un usuario reportó desde la app. Acá no salís a buscar: la lista es el trabajo pendiente, y el número al lado del nombre de la pestaña dice cuántas esperan.
 
 ### Filtrar contenido
 
-En ambas pestañas podés:
-
-- **Buscar por texto** — filtra por título o contenido (comunicaciones) o por dirección/ubicación (publicaciones).
-- **Filtrar por club** — el selector desplegable muestra solo los clubes que tienen contenido en esa pestaña.
+- **Buscar por texto** — filtra por título o contenido (comunicaciones), por dirección (publicaciones) o por título, dueño y ubicación (denunciadas).
+- **Filtrar por club** — el selector desplegable muestra solo los clubes que tienen contenido en esa pestaña. No aparece en Denunciadas: el marketplace no pertenece a ningún club.
 - **Limpiar filtros** — el botón con ícono de filtro los resetea.
 
 ### Revisar una comunicación
@@ -270,6 +271,36 @@ Hacé clic en **Ver** para abrir el modal con eslora, manga, precio, expensas, s
 3. Confirmá. El contenido se borra de inmediato y deja de ser visible en la app mobile.
 
 > Esta acción es **irreversible**. Solo eliminá contenido que incumpla las normas de la plataforma.
+
+### Revisar una publicación denunciada
+
+La pestaña **Denunciadas** muestra una tarjeta por publicación, no una por denuncia: si tres personas reportan el mismo aviso, es un solo caso con tres denuncias adentro. Lo que tenés que decidir es si el aviso se baja, no si cada persona tenía razón.
+
+Cada tarjeta muestra la foto, el título, el precio, la ubicación y quién publicó, más un chip con el estado:
+
+| Chip             | Qué significa                                                        |
+| ---------------- | -------------------------------------------------------------------- |
+| **Visible**      | La publicación sigue a la vista de todos en la app.                  |
+| **Pausada**      | Ya la bajaste (o la pausó el dueño). No aparece en la app.           |
+| **Vencida**      | Pasaron los 90 días; dejó de verse sola, sin que nadie hiciera nada. |
+| **Ya no existe** | El dueño la borró. Queda la denuncia sola, sin nada que moderar.     |
+
+Debajo está cada denuncia con su motivo (Datos falsos, Publicación duplicada, Posible estafa u Otro), el comentario que escribió quien denunció, su nombre y la fecha.
+
+**Ver publicación** abre el aviso como lo ve cualquiera que reciba el link compartido desde la app. Es la forma de juzgar el caso con el aviso entero delante.
+
+### Decidir sobre una denuncia
+
+Hay dos salidas, y conviene tener clara la diferencia:
+
+- **Pausar publicación** — saca el aviso de la app de inmediato. El link compartido también deja de funcionar. **Las denuncias quedan en la lista**: pausar no las descarta, para que quede registro de por qué la bajaste.
+- **Descartar sin pausar** — la denuncia no corresponde. Borra todas las denuncias de esa publicación y la deja donde está, visible.
+
+El flujo habitual de un caso real es **pausar primero y descartar después**, cuando ya no necesitás el registro.
+
+> Pausar **no borra** la publicación ni la cuenta de quien la hizo: es contenido de un usuario y se puede volver a activar. Borrar una publicación es una decisión aparte, que hoy no se hace desde el panel.
+
+> Una publicación pausada o vencida **no se puede ver** por el link público: muestra "página no encontrada". Es a propósito — si la bajaste, el link que alguien ya compartió por WhatsApp tiene que dejar de abrir.
 
 ---
 

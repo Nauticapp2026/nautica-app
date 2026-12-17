@@ -7,9 +7,11 @@ import {
   Calendar,
   Eye,
   FilterX,
+  Flag,
   Image as ImageIcon,
   MessageSquare,
   Newspaper,
+  PauseCircle,
   Trash2,
   Users,
   X,
@@ -19,7 +21,11 @@ import { toast } from 'sonner';
 import {
   deleteComunicacionClubAction,
   deletePublicacionClubAction,
+  descartarReportesAction,
+  pausarPublicacionReportadaAction,
 } from '@/app/actions/super-admin/moderacion';
+import { MOTIVO_REPORTE_LABELS } from '@/lib/marketplace/publicacion';
+import type { PublicacionReportada } from '@/lib/marketplace/reportes';
 import { formatArgentinaDate } from '@/lib/dates';
 import { EmptyState } from '@/components/shared/empty-state';
 import { escribirTabEnUrl, type ModeracionTab } from '@/lib/tab-url';
@@ -100,10 +106,12 @@ type DetailModal =
 export function ModeracionClient({
   comunicaciones,
   publicaciones,
+  reportadas,
   initialTab = 'comunicaciones',
 }: {
   comunicaciones: ComunicacionClub[];
   publicaciones: PublicacionClub[];
+  reportadas: PublicacionReportada[];
   // Pestaña inicial desde el ?tab= (refrescar mantiene la vista).
   initialTab?: Tab;
 }) {
@@ -147,6 +155,17 @@ export function ModeracionClient({
     });
   }, [publicaciones, query, clubFiltro]);
 
+  // El marketplace no es de ningún club: el filtro por club no aplica acá.
+  const filteredRep = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return reportadas;
+    return reportadas.filter((r) =>
+      [r.titulo, r.duenoNombre, r.ubicacion, r.etiquetaTipo]
+        .filter(Boolean)
+        .some((campo) => campo!.toLowerCase().includes(q)),
+    );
+  }, [reportadas, query]);
+
   const onTabChange = (t: Tab) => {
     setTab(t);
     escribirTabEnUrl(t, 'comunicaciones');
@@ -179,6 +198,12 @@ export function ModeracionClient({
               icon: Newspaper,
               count: publicaciones.length,
             },
+            {
+              id: 'reportes',
+              label: 'Denunciadas',
+              icon: Flag,
+              count: reportadas.length,
+            },
           ] as const
         ).map(({ id, label, icon: Icon, count }) => (
           <button
@@ -209,23 +234,30 @@ export function ModeracionClient({
         <input
           className={inputCls}
           placeholder={
-            tab === 'comunicaciones' ? 'Buscar por título o contenido…' : 'Buscar por ubicación…'
+            tab === 'comunicaciones'
+              ? 'Buscar por título o contenido…'
+              : tab === 'publicaciones'
+                ? 'Buscar por ubicación…'
+                : 'Buscar por título, dueño o ubicación…'
           }
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <select
-          className={`${inputCls} sm:max-w-xs`}
-          value={clubFiltro}
-          onChange={(e) => setClubFiltro(e.target.value)}
-        >
-          <option value="">Todos los clubes</option>
-          {clubes.map(([id, name]) => (
-            <option key={id} value={id}>
-              {name}
-            </option>
-          ))}
-        </select>
+        {/* El marketplace no pertenece a un club: el filtro no tendría qué listar. */}
+        {tab !== 'reportes' && (
+          <select
+            className={`${inputCls} sm:max-w-xs`}
+            value={clubFiltro}
+            onChange={(e) => setClubFiltro(e.target.value)}
+          >
+            <option value="">Todos los clubes</option>
+            {clubes.map(([id, name]) => (
+              <option key={id} value={id}>
+                {name}
+              </option>
+            ))}
+          </select>
+        )}
         <button
           type="button"
           onClick={() => {
@@ -282,6 +314,26 @@ export function ModeracionClient({
                 onDeleted={onDeleted}
                 onView={() => setDetail({ kind: 'publicacion', item: p })}
               />
+            ))}
+          </div>
+        ))}
+
+      {tab === 'reportes' &&
+        (filteredRep.length === 0 ? (
+          <div className="rounded-card shadow-marea bg-white">
+            <EmptyState
+              icon={<Flag className="h-7 w-7 opacity-40" />}
+              text={
+                reportadas.length === 0
+                  ? 'Nadie denunció ninguna publicación del marketplace.'
+                  : 'Sin resultados.'
+              }
+            />
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {filteredRep.map((r) => (
+              <ReportadaCard key={`${r.tipo}:${r.refId}`} r={r} onDone={onDeleted} />
             ))}
           </div>
         ))}
@@ -841,5 +893,177 @@ function DeleteInline({
         No
       </button>
     </div>
+  );
+}
+
+// ─── Marketplace: publicación denunciada ─────────────────────────────────────
+//
+// Una tarjeta por publicación, con todas sus denuncias adentro: lo que hay que
+// decidir es si la publicación se baja, no si cada denuncia tiene razón.
+
+function ReportadaCard({ r, onDone }: { r: PublicacionReportada; onDone: () => void }) {
+  const [pending, startTransition] = useTransition();
+  const [confirmDescartar, setConfirmDescartar] = useState(false);
+
+  // Sin título no hay publicación: la denuncia quedó huérfana porque el dueño
+  // la borró desde la app.
+  const existe = r.titulo !== null;
+  const pausada = r.estado === 'pausada';
+
+  const pausar = () =>
+    startTransition(async () => {
+      const res = await pausarPublicacionReportadaAction({ tipo: r.tipo, id: r.refId });
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
+      toast.success('Publicación pausada: ya no aparece en la app.');
+      onDone();
+    });
+
+  const descartar = () =>
+    startTransition(async () => {
+      const res = await descartarReportesAction({ tipo: r.tipo, refId: r.refId });
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
+      toast.success(
+        res.borrados === 1 ? 'Denuncia descartada.' : `${res.borrados} denuncias descartadas.`,
+      );
+      setConfirmDescartar(false);
+      onDone();
+    });
+
+  return (
+    <article className="rounded-card shadow-marea bg-white p-4">
+      <div className="flex gap-3">
+        <div className="bg-foam flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[12px]">
+          {r.imagenUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={r.imagenUrl} alt="" className="h-full w-full object-cover" />
+          ) : (
+            <ImageIcon className="text-ink-muted h-5 w-5 opacity-40" />
+          )}
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-ink truncate text-sm font-bold">
+              {r.titulo ?? 'Publicación eliminada'}
+            </h3>
+
+            <span className="bg-danger-bg text-danger rounded-full px-2 py-0.5 text-xs font-semibold">
+              {r.denuncias.length === 1 ? '1 denuncia' : `${r.denuncias.length} denuncias`}
+            </span>
+
+            {!existe ? (
+              <span className="bg-foam text-ink-muted rounded-full px-2 py-0.5 text-xs font-semibold">
+                Ya no existe
+              </span>
+            ) : pausada ? (
+              <span className="bg-warning-bg text-warning rounded-full px-2 py-0.5 text-xs font-semibold">
+                Pausada
+              </span>
+            ) : r.vencida ? (
+              <span className="bg-foam text-ink-muted rounded-full px-2 py-0.5 text-xs font-semibold">
+                Vencida
+              </span>
+            ) : (
+              <span className="bg-success-bg text-success rounded-full px-2 py-0.5 text-xs font-semibold">
+                Visible
+              </span>
+            )}
+          </div>
+
+          <p className="text-ink-muted mt-1 text-xs">
+            {[
+              r.etiquetaTipo,
+              r.precio,
+              r.ubicacion,
+              r.duenoNombre ? `Publicada por ${r.duenoNombre}` : null,
+            ]
+              .filter(Boolean)
+              .join(' · ') || 'Sin datos de la publicación.'}
+          </p>
+        </div>
+      </div>
+
+      {/* Las denuncias: lo que hay que leer para decidir. */}
+      <ul className="divide-line-faint mt-3 divide-y">
+        {r.denuncias.map((d) => (
+          <li key={d.id} className="py-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="bg-teal-tint text-primary rounded-full px-2 py-0.5 text-xs font-semibold">
+                {MOTIVO_REPORTE_LABELS[d.motivo] ?? d.motivo}
+              </span>
+              <span className="text-ink-muted text-xs">
+                {d.reportanteNombre ?? 'Usuario'} · {formatArgentinaDate(d.createdAt)}
+              </span>
+            </div>
+            {d.comentario && <p className="text-ink mt-1 text-sm">{d.comentario}</p>}
+          </li>
+        ))}
+      </ul>
+
+      <div className="border-line-faint mt-3 flex flex-wrap items-center gap-2 border-t pt-3">
+        {existe && (
+          <a
+            href={`/publicacion/${r.tipo}/${r.refId}`}
+            target="_blank"
+            rel="noreferrer"
+            className="border-line-strong text-nav-ink hover:bg-teal-wash flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold"
+          >
+            <Eye className="h-3.5 w-3.5" />
+            Ver publicación
+          </a>
+        )}
+
+        {existe && !pausada && (
+          <button
+            type="button"
+            onClick={pausar}
+            disabled={pending}
+            className="border-line-strong text-nav-ink hover:bg-teal-wash flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold disabled:opacity-60"
+          >
+            <PauseCircle className="h-3.5 w-3.5" />
+            Pausar publicación
+          </button>
+        )}
+
+        {confirmDescartar ? (
+          <div className="flex items-center gap-2">
+            <span className="text-ink-muted text-xs">
+              {r.denuncias.length === 1 ? '¿Descartar la denuncia?' : '¿Descartar todas?'}
+            </span>
+            <button
+              type="button"
+              onClick={descartar}
+              disabled={pending}
+              className="bg-deep hover:bg-deep/90 rounded-[12px] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
+            >
+              {pending ? 'Descartando…' : 'Sí'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmDescartar(false)}
+              disabled={pending}
+              className="border-line-soft hover:bg-teal-wash text-ink-muted rounded-[12px] border px-3 py-1.5 text-xs font-semibold disabled:opacity-60"
+            >
+              No
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setConfirmDescartar(true)}
+            disabled={pending}
+            className="text-ink-muted hover:bg-teal-wash rounded-full px-3 py-1.5 text-xs font-semibold disabled:opacity-60"
+          >
+            Descartar sin pausar
+          </button>
+        )}
+      </div>
+    </article>
   );
 }
