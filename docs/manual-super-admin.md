@@ -293,7 +293,7 @@ Debajo está cada denuncia con su motivo (Datos falsos, Publicación duplicada, 
 
 Hay dos salidas, y conviene tener clara la diferencia:
 
-- **Pausar publicación** — saca el aviso de la app de inmediato. El link compartido también deja de funcionar. **Las denuncias quedan en la lista**: pausar no las descarta, para que quede registro de por qué la bajaste.
+- **Pausar publicación** — saca el aviso de la app de inmediato. El link compartido también deja de funcionar. **Las denuncias quedan en la lista**: pausar no las descarta, para que quede registro de por qué la bajaste. **El dueño recibe un aviso** en la campanita de la app ("Pausamos tu publicación"), que lo lleva a Mis publicaciones: del lado de él su aviso se ve pausado igual que si lo hubiera pausado él, así que sin ese aviso no tendría forma de enterarse.
 - **Descartar sin pausar** — la denuncia no corresponde. Borra todas las denuncias de esa publicación y la deja donde está, visible.
 
 El flujo habitual de un caso real es **pausar primero y descartar después**, cuando ya no necesitás el registro.
