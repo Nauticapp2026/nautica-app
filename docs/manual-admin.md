@@ -47,15 +47,14 @@ El menú lateral izquierdo es la navegación principal. Está ordenado en **carp
   - **Solicitudes** — pedidos de nuevos socios desde la app mobile
   - **Tareas** — tablero operativo para el equipo (Operarios y Marineros)
   - **Espacios** — amarras, camas y ubicaciones
-- **Finanzas**
+  - **Tarifario** — precios y servicios
+  - **Personal** — legajo, horarios y novedades del personal del club
+- **Administración**
   - **Ventas** — emisión y seguimiento de facturas y comprobantes internos
   - **Cobranzas** — registrar cobros y ver el historial de débito automático
   - **Tesorería** — cierre de caja y registro de movimientos
-  - **Tarifario** — precios y servicios
-- **Administración**
-  - **Personal** — legajo, horarios y novedades del personal del club
-  - **Proveedores** — Maestro de Proveedores, con sus datos fiscales, bancarios y documentación
   - **Bienes de uso** — Equipos y Bienes Registrales: mantenimiento, reparaciones y datos contables
+  - **Proveedores** — Maestro de Proveedores, con sus datos fiscales, bancarios y documentación
   - **Cuentas a pagar** — comprobantes de proveedores, autorización y saldos
   - **Circuito de pagos** — órdenes de pago a proveedores y pagos efectuados
 - **Comunicación**
@@ -75,7 +74,7 @@ El Dashboard es la pantalla de inicio. Muestra el estado operativo del club en t
 
 Arriba de todo, cuatro indicadores del estado del club. Cada uno lleva al detalle:
 
-- **Espacios ocupados** — cuántos lugares de guarda están ocupados sobre el total ("8 / 327"), con el desglose debajo ("8 ocupados · 2 reservados · 317 libres"). Cuenta por el **estado** de cada espacio, el mismo que ves en la pantalla Espacios. Si todavía no cargaste espacios, muestra un guion.
+- **Espacios ocupados** — cuántos lugares de guarda están ocupados sobre el total ("8 / 327"), con el desglose debajo ("8 ocupados · 2 reservados · 317 libres"). Cuenta por el **estado** de cada espacio, el mismo que ves en la pantalla Espacios. Los **bloqueados** quedan fuera del total y se nombran aparte en el desglose (ver "Bloquear un espacio", capítulo 7). Si todavía no cargaste espacios, muestra un guion.
 - **Socios activos** — total de socios con estado activo, y debajo cuántas embarcaciones tienen entre todos. Las embarcaciones de un socio eliminado dejan de contarse, igual que él deja de figurar en Socios.
 - **Cobrado en el mes** — la plata que **entró** este mes por cuenta corriente, por su fecha de pago. Debajo, cuánto falta cobrar en total: la suma de lo que deben todos los socios activos (solo los que están en rojo; el crédito a favor de uno no tapa la deuda de otro).
 - **Saldo de tesorería** — el saldo consolidado de todas las cajas (efectivo, banco, cheques, etc.), el mismo número que la pantalla Tesorería. Debajo, cuánto falta pagar: el saldo de todos los comprobantes de Cuentas a pagar todavía abiertos, estén vencidos o no.
@@ -581,9 +580,9 @@ Los espacios se muestran con colores:
 
 Hay tres lugares donde ves la ocupación:
 
-- Las **tarjetas de arriba** muestran el total del club: espacios totales, ocupados, reservados y disponibles.
+- Las **tarjetas de arriba** muestran el total del club: espacios totales, ocupados, reservados, disponibles y bloqueados.
 - Cada tarjeta de la sección **Áreas** muestra los números de esa área.
-- La **barra verde de cada área** (la que abrís y cerrás para ver sus espacios) muestra a la derecha cuántos hay **ocupados** y cuántos **libres**, por ejemplo "12 ocupados · 8 libres". Si hay espacios reservados, se suman al final ("· 2 reservados"). Los números se actualizan solos cuando asignás, liberás o movés un espacio.
+- La **barra verde de cada área** (la que abrís y cerrás para ver sus espacios) muestra a la derecha cuántos hay **ocupados** y cuántos **libres**, por ejemplo "12 ocupados · 8 libres". Si hay espacios reservados o bloqueados, se suman al final ("· 2 reservados · 1 bloqueados"). Los números se actualizan solos cuando asignás, liberás o movés un espacio.
 
 ### Asignar operarios a un área
 
@@ -627,6 +626,23 @@ Al **borrar una embarcación** que tenía un espacio asignado, el espacio se lib
 
 > **Un espacio asignado a un socio se factura todos los meses, tenga o no una embarcación real ahí.** No lo dejes "reservado sin uso" por mucho tiempo si no vas a completarlo pronto — mientras tenga un socio asignado, sigue generando el cargo mensual.
 
+### Bloquear un espacio
+
+Un espacio **bloqueado** es uno que el club no puede alquilar por una razón propia: está roto, está en obra, lo usa el dueño. No es lo mismo que **Ocupado** (eso implica un socio y una factura) ni que **Disponible** (no se lo podés dar a nadie).
+
+1. Hacé clic en el espacio y elegí **Estado: Bloqueado**.
+2. Escribí el **motivo** en el campo que aparece. Es texto libre y es obligatorio: un espacio bloqueado sin motivo no le dice nada al que lo mire la semana que viene.
+3. Guardá.
+
+Al elegir Bloqueado, el formulario se reduce: desaparecen Cliente, Embarcación, Tarifa y las medidas, porque a un espacio fuera de servicio no se le cobra. Vuelven apenas lo sacás de ese estado, con sus valores intactos. El motivo, en cambio, se borra al desbloquear: si volvés a bloquearlo hay que escribirlo de nuevo.
+
+Mientras está bloqueado:
+
+- **No se puede asignar ni recibir una mudanza.** Si intentás darle el espacio a un socio, el sistema lo rechaza y te dice que lo desbloquees primero.
+- **No cuenta en el total de la tarjeta del Dashboard.** Si el club tiene 327 espacios y bloqueás 5, la tarjeta pasa a decir "8 / 322" y abajo aclara "5 bloqueados". El total es lo que el club puede alquilar hoy: si contaran, el porcentaje de ocupación castigaría al club por tener un espacio roto. En la pantalla de Espacios, en cambio, "Total de espacios" sigue contándolos todos, porque ahí el número es el inventario.
+
+> **Bloquear no libera al socio.** Si el espacio tenía un cliente asignado y lo bloqueás, el socio **sigue asignado y se le sigue facturando**. Es a propósito: bloquear es una nota operativa, no una baja. El formulario te avisa cuando pasa. Si lo que querés es dejar de cobrarle, liberá el espacio desde la ficha del socio antes de bloquearlo.
+
 ### Reordenar espacios
 
 Podés arrastrar los espacios dentro de un peine o piso para cambiar el orden de visualización. El nuevo orden se guarda automáticamente.
@@ -644,7 +660,7 @@ Arriba a la derecha, junto a **Importar áreas**, hay un selector de área y el 
 1. En el selector elegí **Todas las áreas** o **una sola** (por ejemplo, "Marina Norte").
 2. Hacé clic en **Exportar** y elegí el formato: **Excel**, **PDF** o **CSV**.
 
-El archivo trae una fila por espacio, con estas columnas: **Área, Tipo** (Marina o Nave), **Ubicación** (el peine, o el lado y el piso), **Espacio, Estado** (Disponible, Ocupado o Reservado), **Cliente, Embarcación, Tarifa, Eslora, Manga y Puntual**. Las medidas salen con su unidad (m o ft), la de la tarifa del espacio. Si exportás un área sola, el nombre del archivo lleva el nombre del área.
+El archivo trae una fila por espacio, con estas columnas: **Área, Tipo** (Marina o Nave), **Ubicación** (el peine, o el lado y el piso), **Espacio, Estado** (Disponible, Ocupado, Reservado o Bloqueado), **Cliente, Embarcación, Tarifa, Eslora, Manga y Puntual**. Las medidas salen con su unidad (m o ft), la de la tarifa del espacio. Si exportás un área sola, el nombre del archivo lleva el nombre del área.
 
 ### Carga masiva de áreas
 

@@ -31,10 +31,13 @@ export const DIAS_AVISO_PENDIENTES = 7;
 // ─── Ocupación de espacios ──────────────────────────────────────────────────
 
 export type Ocupacion = {
+  /** Espacios ALQUILABLES: no incluye los bloqueados. */
   total: number;
   ocupados: number;
   reservados: number;
   disponibles: number;
+  /** Fuera de servicio por decisión del club (rotos, en obra, los usa el dueño). */
+  bloqueados: number;
   /** 0–100, redondeado. 0 si el club todavía no cargó espacios. */
   porcentaje: number;
 };
@@ -55,18 +58,25 @@ export async function contarOcupacion(guarderiaId: string): Promise<Ocupacion> {
   let ocupados = 0;
   let reservados = 0;
   let disponibles = 0;
+  let bloqueados = 0;
   for (const f of filas) {
     if (f.estado === 'ocupado') ocupados += f.cantidad;
     else if (f.estado === 'reservado') reservados += f.cantidad;
+    else if (f.estado === 'bloqueado') bloqueados += f.cantidad;
     else disponibles += f.cantidad;
   }
 
+  // Los bloqueados quedan FUERA del total: el total es lo que el club puede
+  // alquilar hoy. Si contaran, el porcentaje de ocupación castigaría al club
+  // por tener un espacio roto. Ojo con el `else` de arriba, que es el cajón de
+  // sastre: antes de la mig 0182 un estado nuevo caía en "disponible".
   const total = ocupados + reservados + disponibles;
   return {
     total,
     ocupados,
     reservados,
     disponibles,
+    bloqueados,
     porcentaje: total === 0 ? 0 : Math.round((ocupados / total) * 100),
   };
 }

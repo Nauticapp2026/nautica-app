@@ -60,7 +60,7 @@ import { ExportarMenu } from '@/components/shared/exportar-menu';
 import { exportarTabla, type FormatoExportacion } from '@/lib/exportar-tabla';
 import { ImportAreasModal } from './import-areas-modal';
 
-export type EstadoEspacio = 'ocupado' | 'reservado' | 'disponible';
+export type EstadoEspacio = 'ocupado' | 'reservado' | 'disponible' | 'bloqueado';
 
 export type EspacioCell = {
   id: string;
@@ -73,6 +73,8 @@ export type EspacioCell = {
   puntual: number | null;
   embarcacionId: string | null;
   embarcacionNombre: string | null;
+  /** Por qué está fuera de servicio. Solo con estado = 'bloqueado'. */
+  motivoBloqueo: string | null;
 };
 
 export type AreaView = {
@@ -113,6 +115,8 @@ const ESTADO_CLS: Record<EstadoEspacio, string> = {
   ocupado: 'bg-danger-bg text-danger border-danger/25',
   reservado: 'bg-warning-bg text-warning border-warning/25',
   disponible: 'bg-teal-tint text-primary border-transparent',
+  // Gris apagado: no es un estado de alerta, es un espacio que no juega.
+  bloqueado: 'bg-foam text-ink-muted border-line-strong',
 };
 
 // Saca el espacio de su container actual y lo inserta en el target en
@@ -206,8 +210,9 @@ function countEspacios(a: AreaView): {
   ocupado: number;
   reservado: number;
   disponible: number;
+  bloqueado: number;
 } {
-  const acc = { total: 0, ocupado: 0, reservado: 0, disponible: 0 };
+  const acc = { total: 0, ocupado: 0, reservado: 0, disponible: 0, bloqueado: 0 };
   const collect = (arr: EspacioCell[]) => {
     for (const e of arr) {
       acc.total++;
@@ -222,13 +227,19 @@ function countEspacios(a: AreaView): {
 // Resumen de ocupación para el encabezado de cada área (pedido del cliente
 // 2026-10-19): "12 ocupados · 8 libres". Los reservados solo se nombran si hay, para
 // que la suma cierre con el total sin ensuciar el caso común.
-function resumenOcupacion(c: { ocupado: number; reservado: number; disponible: number }): string {
+function resumenOcupacion(c: {
+  ocupado: number;
+  reservado: number;
+  disponible: number;
+  bloqueado: number;
+}): string {
   const partes = [
     `${c.ocupado} ${c.ocupado === 1 ? 'ocupado' : 'ocupados'}`,
     `${c.disponible} ${c.disponible === 1 ? 'libre' : 'libres'}`,
   ];
   if (c.reservado > 0)
     partes.push(`${c.reservado} ${c.reservado === 1 ? 'reservado' : 'reservados'}`);
+  if (c.bloqueado > 0) partes.push(`${c.bloqueado} bloqueados`);
   return partes.join(' · ');
 }
 
@@ -703,6 +714,7 @@ export function EspaciosClient({
       ocupado: 'Ocupado',
       reservado: 'Reservado',
       disponible: 'Disponible',
+      bloqueado: 'Bloqueado',
     };
     const medida = (v: number | null, unidad: 'metros' | 'pies' | null | undefined) => {
       if (v == null) return '';
@@ -758,13 +770,14 @@ export function EspaciosClient({
   }
 
   const totales = useMemo(() => {
-    const t = { total: 0, ocupado: 0, reservado: 0, disponible: 0 };
+    const t = { total: 0, ocupado: 0, reservado: 0, disponible: 0, bloqueado: 0 };
     for (const a of areas) {
       const c = countEspacios(a);
       t.total += c.total;
       t.ocupado += c.ocupado;
       t.reservado += c.reservado;
       t.disponible += c.disponible;
+      t.bloqueado += c.bloqueado;
     }
     return t;
   }, [areas]);
@@ -775,13 +788,14 @@ export function EspaciosClient({
   );
 
   const totalesFiltrados = useMemo(() => {
-    const t = { total: 0, ocupado: 0, reservado: 0, disponible: 0 };
+    const t = { total: 0, ocupado: 0, reservado: 0, disponible: 0, bloqueado: 0 };
     for (const a of areasFiltradas) {
       const c = countEspacios(a);
       t.total += c.total;
       t.ocupado += c.ocupado;
       t.reservado += c.reservado;
       t.disponible += c.disponible;
+      t.bloqueado += c.bloqueado;
     }
     return t;
   }, [areasFiltradas]);
@@ -837,6 +851,7 @@ export function EspaciosClient({
         <StatCard label="Ocupados" value={totales.ocupado} accent="var(--danger)" />
         <StatCard label="Reservados" value={totales.reservado} accent="var(--warning)" />
         <StatCard label="Disponibles" value={totales.disponible} accent="var(--success)" />
+        <StatCard label="Bloqueados" value={totales.bloqueado} accent="var(--ink-muted)" />
       </div>
 
       {/* Buscador de espacios para asignar a un cliente */}
@@ -958,14 +973,18 @@ export function EspaciosClient({
                                 ? 'bg-success-bg text-success'
                                 : r.cell.estado === 'reservado'
                                   ? 'bg-warning-bg text-warning'
-                                  : 'bg-danger-bg text-danger'
+                                  : r.cell.estado === 'bloqueado'
+                                    ? 'bg-foam text-ink-muted'
+                                    : 'bg-danger-bg text-danger'
                             }`}
                           >
                             {r.cell.estado === 'disponible'
                               ? 'Disponible'
                               : r.cell.estado === 'reservado'
                                 ? 'Reservado'
-                                : 'Ocupado'}
+                                : r.cell.estado === 'bloqueado'
+                                  ? 'Bloqueado'
+                                  : 'Ocupado'}
                           </span>
                         </td>
                         <td className="px-4 py-3 text-right">
@@ -1047,6 +1066,7 @@ export function EspaciosClient({
         <LeyendaItem color="bg-danger" label={`Ocupado (${totalesFiltrados.ocupado})`} />
         <LeyendaItem color="bg-amber-400" label={`Reservado (${totalesFiltrados.reservado})`} />
         <LeyendaItem color="bg-sea" label={`Disponible (${totalesFiltrados.disponible})`} />
+        <LeyendaItem color="bg-ink-muted" label={`Bloqueado (${totalesFiltrados.bloqueado})`} />
       </div>
 
       {areasFiltradas.length === 0 ? (
@@ -1297,7 +1317,13 @@ function AreaCard({
   onDelete,
 }: {
   area: AreaView;
-  counts: { total: number; ocupado: number; reservado: number; disponible: number };
+  counts: {
+    total: number;
+    ocupado: number;
+    reservado: number;
+    disponible: number;
+    bloqueado: number;
+  };
   operarios: SocioOpt[];
   marineros: SocioOpt[];
   onDelete: () => void;
@@ -1370,6 +1396,9 @@ function AreaCard({
         <CountChip color="bg-danger" label={`Ocupado (${counts.ocupado})`} />
         <CountChip color="bg-amber-400" label={`Reservado (${counts.reservado})`} />
         <CountChip color="bg-sea" label={`Disponible (${counts.disponible})`} />
+        {counts.bloqueado > 0 && (
+          <CountChip color="bg-ink-muted" label={`Bloqueado (${counts.bloqueado})`} />
+        )}
       </div>
 
       {/* Operarios del área */}
@@ -2504,6 +2533,7 @@ const ESTADO_LABEL: Record<EstadoEspacio, string> = {
   disponible: 'Disponible',
   ocupado: 'Ocupado',
   reservado: 'Reservado',
+  bloqueado: 'Bloqueado',
 };
 
 function EditarEspacioModal({
@@ -2537,6 +2567,10 @@ function EditarEspacioModal({
   const [embarcacionId, setEmbarcacionId] = useState<string>(cell.embarcacionId ?? '');
   const [nomenclatura, setNomenclatura] = useState<string>(cell.nomenclatura);
   const [estado, setEstado] = useState<EstadoEspacio>(cell.estado);
+  const [motivoBloqueo, setMotivoBloqueo] = useState<string>(cell.motivoBloqueo ?? '');
+  // Un espacio bloqueado no se le alquila a nadie: el formulario se reduce a la
+  // nomenclatura, el estado y el motivo (pedido de diseño, 2026-12-17).
+  const bloqueado = estado === 'bloqueado';
   const [servicioId, setServicioId] = useState<string>(cell.servicioId ?? '');
   const [eslora, setEslora] = useState<string>(cell.eslora != null ? String(cell.eslora) : '');
   const [manga, setManga] = useState<string>(cell.manga != null ? String(cell.manga) : '');
@@ -2560,6 +2594,10 @@ function EditarEspacioModal({
       setError('La nomenclatura es obligatoria.');
       return;
     }
+    if (estado === 'bloqueado' && !motivoBloqueo.trim()) {
+      setError('Escribí por qué se bloquea el espacio.');
+      return;
+    }
     const toNum = (s: string): number | null => {
       if (s.trim() === '') return null;
       const n = Number(s);
@@ -2573,6 +2611,7 @@ function EditarEspacioModal({
         embarcacionId: embarcacionId || null,
         nomenclatura: nomenclatura.trim(),
         estado,
+        motivoBloqueo: estado === 'bloqueado' ? motivoBloqueo.trim() : null,
         servicioId: servicioId || null,
         eslora: toNum(eslora),
         manga: toNum(manga),
@@ -2607,53 +2646,61 @@ function EditarEspacioModal({
         <div className="border-line-soft border-t" />
 
         <div className="flex-1 space-y-4 overflow-y-auto p-6">
-          <div>
-            <label className="text-nav-ink mb-1 block text-sm font-semibold">Cliente (socio)</label>
-            <select
-              className={inputCls}
-              value={ocupanteId}
-              onChange={(e) => {
-                const newId = e.target.value;
-                setOcupanteId(newId);
-                // Si la embarcación actual no pertenece al nuevo socio, resetear.
-                const sigueValida = embarcaciones.some(
-                  (b) => b.id === embarcacionId && b.profileId === newId,
-                );
-                if (!sigueValida) setEmbarcacionId('');
-              }}
-            >
-              <option value="">Seleccione una opción…</option>
-              {socios.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.nombre}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {(() => {
-            const embsDelSocio = ocupanteId
-              ? embarcaciones.filter((b) => b.profileId === ocupanteId)
-              : [];
-            if (embsDelSocio.length === 0) return null;
-            return (
+          {!bloqueado && (
+            <>
               <div>
-                <label className="text-nav-ink mb-1 block text-sm font-semibold">Embarcación</label>
+                <label className="text-nav-ink mb-1 block text-sm font-semibold">
+                  Cliente (socio)
+                </label>
                 <select
                   className={inputCls}
-                  value={embarcacionId}
-                  onChange={(e) => setEmbarcacionId(e.target.value)}
+                  value={ocupanteId}
+                  onChange={(e) => {
+                    const newId = e.target.value;
+                    setOcupanteId(newId);
+                    // Si la embarcación actual no pertenece al nuevo socio, resetear.
+                    const sigueValida = embarcaciones.some(
+                      (b) => b.id === embarcacionId && b.profileId === newId,
+                    );
+                    if (!sigueValida) setEmbarcacionId('');
+                  }}
                 >
-                  <option value="">Sin embarcación asignada</option>
-                  {embsDelSocio.map((b) => (
-                    <option key={b.id} value={b.id}>
-                      {b.nombre}
+                  <option value="">Seleccione una opción…</option>
+                  {socios.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.nombre}
                     </option>
                   ))}
                 </select>
               </div>
-            );
-          })()}
+
+              {(() => {
+                const embsDelSocio = ocupanteId
+                  ? embarcaciones.filter((b) => b.profileId === ocupanteId)
+                  : [];
+                if (embsDelSocio.length === 0) return null;
+                return (
+                  <div>
+                    <label className="text-nav-ink mb-1 block text-sm font-semibold">
+                      Embarcación
+                    </label>
+                    <select
+                      className={inputCls}
+                      value={embarcacionId}
+                      onChange={(e) => setEmbarcacionId(e.target.value)}
+                    >
+                      <option value="">Sin embarcación asignada</option>
+                      {embsDelSocio.map((b) => (
+                        <option key={b.id} value={b.id}>
+                          {b.nombre}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                );
+              })()}
+            </>
+          )}
 
           <div>
             <label className="text-nav-ink mb-1 block text-sm font-semibold">
@@ -2670,7 +2717,7 @@ function EditarEspacioModal({
           <div>
             <label className="text-nav-ink mb-1 block text-sm font-semibold">Estado</label>
             <div className="flex flex-wrap gap-2">
-              {(['disponible', 'ocupado', 'reservado'] as const).map((st) => (
+              {(['disponible', 'ocupado', 'reservado', 'bloqueado'] as const).map((st) => (
                 <button
                   key={st}
                   type="button"
@@ -2687,62 +2734,85 @@ function EditarEspacioModal({
             </div>
           </div>
 
-          <div>
-            <label className="text-nav-ink mb-1 block text-sm font-semibold">Tarifa</label>
-            <select
-              className={inputCls}
-              value={servicioId}
-              onChange={(e) => onTarifaChange(e.target.value)}
-            >
-              <option value="">Tarifa</option>
-              {serviciosEspacios.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.nombre} —{' '}
-                  {s.precio.toLocaleString('es-AR', {
-                    style: 'currency',
-                    currency: 'ARS',
-                    maximumFractionDigits: 0,
-                  })}
-                </option>
-              ))}
-            </select>
-          </div>
+          {bloqueado && (
+            <div>
+              <label className="text-nav-ink mb-1 block text-sm font-semibold">Motivo</label>
+              <input
+                className={inputCls}
+                value={motivoBloqueo}
+                onChange={(e) => setMotivoBloqueo(e.target.value)}
+                placeholder="Está rota, la usa el dueño, en obra…"
+                autoFocus
+              />
+              {cell.ocupanteId && (
+                <p className="bg-warning-bg text-warning mt-2 rounded-[12px] px-3 py-2 text-xs">
+                  Este espacio tiene un socio asignado. Al bloquearlo sigue asignado y se le sigue
+                  facturando: si no querés eso, liberalo antes desde la ficha del socio.
+                </p>
+              )}
+            </div>
+          )}
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div>
-              <label className="text-nav-ink mb-1 block text-xs font-semibold">Eslora</label>
-              <input
-                className={inputCls}
-                type="number"
-                min={0}
-                step="0.01"
-                value={eslora}
-                onChange={(e) => setEslora(e.target.value)}
-              />
-            </div>
-            <div>
-              <label className="text-nav-ink mb-1 block text-xs font-semibold">Manga</label>
-              <input
-                className={inputCls}
-                type="number"
-                min={0}
-                step="0.01"
-                value={manga}
-                onChange={(e) => setManga(e.target.value)}
-              />
-            </div>
-            <div>
-              <label className="text-nav-ink mb-1 block text-xs font-semibold">Puntual</label>
-              <input
-                className={inputCls}
-                type="number"
-                min={0}
-                step="0.01"
-                value={puntual}
-                onChange={(e) => setPuntual(e.target.value)}
-              />
-            </div>
-          </div>
+          {!bloqueado && (
+            <>
+              <div>
+                <label className="text-nav-ink mb-1 block text-sm font-semibold">Tarifa</label>
+                <select
+                  className={inputCls}
+                  value={servicioId}
+                  onChange={(e) => onTarifaChange(e.target.value)}
+                >
+                  <option value="">Tarifa</option>
+                  {serviciosEspacios.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.nombre} —{' '}
+                      {s.precio.toLocaleString('es-AR', {
+                        style: 'currency',
+                        currency: 'ARS',
+                        maximumFractionDigits: 0,
+                      })}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div>
+                  <label className="text-nav-ink mb-1 block text-xs font-semibold">Eslora</label>
+                  <input
+                    className={inputCls}
+                    type="number"
+                    min={0}
+                    step="0.01"
+                    value={eslora}
+                    onChange={(e) => setEslora(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="text-nav-ink mb-1 block text-xs font-semibold">Manga</label>
+                  <input
+                    className={inputCls}
+                    type="number"
+                    min={0}
+                    step="0.01"
+                    value={manga}
+                    onChange={(e) => setManga(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="text-nav-ink mb-1 block text-xs font-semibold">Puntual</label>
+                  <input
+                    className={inputCls}
+                    type="number"
+                    min={0}
+                    step="0.01"
+                    value={puntual}
+                    onChange={(e) => setPuntual(e.target.value)}
+                  />
+                </div>
+              </div>
+            </>
+          )}
 
           {cell.ocupanteId && (
             <div className="text-center">

@@ -61,7 +61,14 @@ export const invitationStatusEnum = pgEnum('invitation_status', [
   'expired',
 ]);
 
-export const estadoEspacioEnum = pgEnum('estado_espacio', ['disponible', 'ocupado', 'reservado']);
+export const estadoEspacioEnum = pgEnum('estado_espacio', [
+  'disponible',
+  'ocupado',
+  'reservado',
+  // El club no lo puede alquilar por una razon suya: roto, en obra, lo usa el
+  // dueno. El porque va en `motivoBloqueo` (mig 0182).
+  'bloqueado',
+]);
 
 export const estadoSocioEnum = pgEnum('estado_socio', ['activo', 'moroso']);
 
@@ -863,6 +870,8 @@ export const espacios = pgTable(
     lugar: text('lugar'),
     tipo: text('tipo'),
     estado: estadoEspacioEnum('estado').default('disponible'),
+    /** Solo con estado = 'bloqueado'. Texto libre: la razon cambia por club. */
+    motivoBloqueo: text('motivo_bloqueo'),
     eslora: numeric('eslora', { precision: 8, scale: 2 }),
     manga: numeric('manga', { precision: 8, scale: 2 }),
     global: numeric('global', { precision: 12, scale: 2 }),

@@ -31,7 +31,6 @@ import {
   Truck,
   Wrench,
   Ship,
-  Banknote,
   Briefcase,
   Receipt,
   HandCoins,
@@ -85,29 +84,25 @@ const NAV_BY_VARIANT: Record<SidebarVariant, NavEntry[]> = {
         { href: '/solicitudes-socio', label: 'Solicitudes', icon: UserPlus },
         { href: '/tareas', label: 'Tareas', icon: ClipboardList },
         { href: '/espacios', label: 'Espacios', icon: Anchor },
-      ],
-    },
-    {
-      id: 'finanzas',
-      label: 'Finanzas',
-      icon: Banknote,
-      items: [
-        { href: '/ventas', label: 'Ventas', icon: ShoppingCart },
-        { href: '/cobranzas', label: 'Cobranzas', icon: Wallet },
-        { href: '/tesoreria', label: 'Tesorería', icon: Landmark },
         { href: '/tarifario', label: 'Tarifario', icon: Tag },
+        { href: '/personal', label: 'Personal', icon: Contact },
       ],
     },
+    // Finanzas se fusionó acá (pedido de diseño, 2026-12-17): el corte entre
+    // "finanzas" y "administración" no existía para el club, que hace todo el
+    // circuito —vender, cobrar, pagar— desde el mismo lugar.
     {
       id: 'administracion',
       label: 'Administración',
       icon: Briefcase,
       items: [
-        { href: '/personal', label: 'Personal', icon: Contact },
+        { href: '/ventas', label: 'Ventas', icon: ShoppingCart },
+        { href: '/cobranzas', label: 'Cobranzas', icon: Wallet },
+        { href: '/tesoreria', label: 'Tesorería', icon: Landmark },
+        { href: '/bienes-de-uso', label: 'Bienes de uso', icon: Wrench },
         { href: '/proveedores', label: 'Proveedores', icon: Truck },
         { href: '/cuentas-a-pagar', label: 'Cuentas a pagar', icon: Receipt },
         { href: '/circuito-de-pagos', label: 'Circuito de pagos', icon: HandCoins },
-        { href: '/bienes-de-uso', label: 'Bienes de uso', icon: Wrench },
       ],
     },
     {

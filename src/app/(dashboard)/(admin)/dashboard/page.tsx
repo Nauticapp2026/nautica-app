@@ -62,11 +62,15 @@ function formatCurrency(value: string | null): string {
 // "12 ocupados · 8 libres", con los reservados solo si los hay. Mismo texto
 // que el resumen de la pantalla /espacios.
 function resumenOcupacion(o: Ocupacion): string {
-  if (o.total === 0) return 'Sin espacios cargados';
+  if (o.total === 0 && o.bloqueados === 0) return 'Sin espacios cargados';
+  if (o.total === 0) return `${o.bloqueados} bloqueados, ninguno alquilable`;
   return [
     `${o.ocupados} ${o.ocupados === 1 ? 'ocupado' : 'ocupados'}`,
     o.reservados > 0 ? `${o.reservados} ${o.reservados === 1 ? 'reservado' : 'reservados'}` : null,
     `${o.disponibles} ${o.disponibles === 1 ? 'libre' : 'libres'}`,
+    // Los bloqueados no entran en el total, así que se nombran aparte: si no,
+    // la cuenta "8 / 322" no cierra con los espacios que el club ve en pantalla.
+    o.bloqueados > 0 ? `${o.bloqueados} bloqueados` : null,
   ]
     .filter(Boolean)
     .join(' · ');

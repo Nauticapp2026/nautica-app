@@ -247,7 +247,7 @@ export async function createAreaAction(
   return { id: area.id };
 }
 
-const ESTADOS_ESPACIO = ['disponible', 'ocupado', 'reservado'] as const;
+const ESTADOS_ESPACIO = ['disponible', 'ocupado', 'reservado', 'bloqueado'] as const;
 type EstadoEspacio = (typeof ESTADOS_ESPACIO)[number];
 
 export type UpdateEspacioInput = {
@@ -256,6 +256,8 @@ export type UpdateEspacioInput = {
   embarcacionId: string | null;
   nomenclatura: string;
   estado: EstadoEspacio;
+  /** Por qué está bloqueado. Se guarda solo con estado = 'bloqueado'. */
+  motivoBloqueo: string | null;
   servicioId: string | null;
   eslora: number | null;
   manga: number | null;
@@ -269,6 +271,13 @@ export async function updateEspacioAction(input: UpdateEspacioInput): Promise<{ 
 
   if (!input.nomenclatura.trim()) return { error: 'La nomenclatura es obligatoria.' };
   if (!ESTADOS_ESPACIO.includes(input.estado)) return { error: 'Estado inválido.' };
+
+  // El motivo es la razón de ser del estado: un espacio bloqueado sin motivo no
+  // le dice nada al que lo mira la semana que viene.
+  const motivoBloqueo = input.estado === 'bloqueado' ? (input.motivoBloqueo ?? '').trim() : null;
+  if (input.estado === 'bloqueado' && !motivoBloqueo) {
+    return { error: 'Escribí por qué se bloquea el espacio.' };
+  }
 
   const guarderiaId = ctx.activeMembership.guarderiaId;
 
@@ -390,6 +399,9 @@ export async function updateEspacioAction(input: UpdateEspacioInput): Promise<{ 
       servicioId: input.servicioId,
       nomenclatura: input.nomenclatura.trim(),
       estado: nuevoEstado,
+      // Se limpia al salir de "bloqueado": un motivo viejo colgado de un
+      // espacio disponible confunde más de lo que aporta.
+      motivoBloqueo,
       eslora: input.eslora != null ? input.eslora.toFixed(2) : null,
       manga: input.manga != null ? input.manga.toFixed(2) : null,
       puntual: input.puntual != null ? input.puntual.toFixed(2) : null,
@@ -514,6 +526,9 @@ export async function assignEspacioToSocioAction(input: {
   if (!espacio) return { error: 'Espacio no encontrado.' };
   if (espacio.ocupanteId || espacio.estado === 'ocupado') {
     return { error: 'El espacio ya está ocupado.' };
+  }
+  if (espacio.estado === 'bloqueado') {
+    return { error: 'El espacio está bloqueado. Desbloquealo antes de asignarlo.' };
   }
 
   await db
@@ -670,6 +685,9 @@ export async function moveOcupanteAction(input: {
   if (!destino) return { error: 'Espacio destino no encontrado.' };
   if (destino.ocupanteId || destino.estado === 'ocupado') {
     return { error: 'El espacio destino debe estar disponible.' };
+  }
+  if (destino.estado === 'bloqueado') {
+    return { error: 'El espacio destino está bloqueado. Desbloquealo antes de mudar.' };
   }
 
   // El barco no puede ser más grande que el espacio destino. Las

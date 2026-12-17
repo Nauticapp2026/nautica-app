@@ -54,7 +54,11 @@
   --danger: #b42318;
   --danger-bg: #fef3f2;
   --warning: #93370d;
-  --warning-bg: #fff4e6;
+  /* Amarillo, no rosado: con #fff4e6 un chip de aviso era casi idéntico a uno
+     de error (--danger-bg es #fef3f2) y en los chips chicos de Espacios no se
+     distinguían. Si cambia este valor, cambiarlo también en lib/marea.ts del
+     repo mobile. */
+  --warning-bg: #fef0c7;
   --alert-badge: #e87040; /* contadores de pendientes */
 }
 
