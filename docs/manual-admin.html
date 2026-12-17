@@ -266,7 +266,7 @@
 <p>Arriba de todo, cuatro indicadores del estado del club. Cada uno lleva al detalle:</p>
 
 <ul><li><strong>Espacios ocupados</strong> — cuántos lugares de guarda están ocupados sobre el total ("8 / 327"), con el desglose debajo ("8 ocupados · 2 reservados · 317 libres"). Cuenta por el <strong>estado</strong> de cada espacio, el mismo que ves en la pantalla Espacios. Si todavía no cargaste espacios, muestra un guion.</li><li><strong>Socios activos</strong> — total de socios con estado activo, y debajo cuántas embarcaciones tienen entre todos. Las embarcaciones de un socio eliminado dejan de contarse, igual que él deja de figurar en Socios.</li><li><strong>Cobrado en el mes</strong> — la plata que <strong>entró</strong> este mes por cuenta corriente, por su fecha de pago. Debajo, cuánto falta cobrar en total: la suma de lo que deben todos los socios activos (solo los que están en rojo; el crédito a favor de uno no tapa la deuda de otro).</li><li><strong>Saldo de tesorería</strong> — el saldo consolidado de todas las cajas (efectivo, banco, cheques, etc.), el mismo número que la pantalla Tesorería. Debajo, cuánto falta pagar: el saldo de todos los comprobantes de Cuentas a pagar todavía abiertos, estén vencidos o no.</li></ul>
-<p>Debajo de los indicadores, y en este orden: <strong>Alertas</strong> (lo único urgente, por eso va primero), <strong>Requiere atención</strong>, <strong>Socios en el agua</strong>, la <strong>Cobranza de los últimos meses</strong> y <strong>Comunicaciones recientes</strong>.</p>
+<p>Debajo de los indicadores, <strong>Alertas</strong> y <strong>Socios en el agua</strong> van lado a lado: a la izquierda lo que necesita una acción ya, a la derecha el movimiento normal del día. Van primero porque son lo único urgente de la pantalla. En el celular se apilan, con Alertas arriba. Después siguen <strong>Requiere atención</strong>, la <strong>Cobranza de los últimos meses</strong> y <strong>Comunicaciones recientes</strong>.</p>
 
 <h3>Alertas operativas</h3>
 
@@ -285,6 +285,17 @@
 <p><strong>Alertas de retorno próximo:</strong></p>
 
 <ol><li>Tienen una única acción: <strong>Marcar resuelta</strong>, para cerrar la alerta sin registrar arribo. Los botones WhatsApp y Cerrar salida solo aparecen en las alertas <strong>críticas</strong>.</li></ol>
+<h3>Socios en el agua</h3>
+
+<p>Quién está en el agua <strong>ahora</strong>, en dos grupos:</p>
+
+<ul><li><strong>Navegando</strong> — el socio pasó por portería y todavía no registró el arribo. Al lado, la hora a la que dijo que volvía. No tiene límite de días: si salió ayer y no volvió, sigue acá (y además lo vas a ver en Alertas).</li><li><strong>Por navegar</strong> — salidas cargadas para <strong>hoy</strong> que todavía no pasaron por portería, con la hora de salida prevista.</li></ul>
+<p>Cada línea muestra el socio y su embarcación. Si no hay nadie en ninguno de los dos grupos, el bloque te lo dice en vez de desaparecer.</p>
+
+<blockquote><strong>Por qué "por navegar" es solo de hoy.</strong> Una salida cargada que nunca se usa no se cancela sola. Sin el recorte por día, el bloque arrastraría salidas viejas para siempre y dejarías de mirarlo.</blockquote>
+
+<p>Este bloque reemplaza al panel de <strong>Operarios / Marineros</strong>, que listaba al personal pero no decía nada del día a día del club. El personal lo seguís viendo y gestionando en <strong>Mi perfil → Equipo</strong> (ver el capítulo 14) y en <strong>Tareas</strong>.</p>
+
 <h3>Requiere atención</h3>
 
 <p>Es el índice de pendientes del club: junta en un solo lugar todo lo que está esperando una acción tuya y que, si no, tendrías que ir a buscar sección por sección. Cada línea muestra cuántos hay y te lleva a la pantalla correspondiente. El número del encabezado es el total.</p>
@@ -303,17 +314,6 @@
 <p>Al tocar la línea vas a <strong>Socios</strong> con el filtro <strong>"Socios con el seguro por vencer"</strong> ya aplicado: ahí están los socios activos cuyo seguro vence en los próximos 7 días o ya venció. Desde la ficha de cada uno, en la pestaña <strong>Documentación</strong>, ves la fecha exacta y la cambiás.</p>
 
 <ul><li><strong>La fecha la cargás vos, a mano.</strong> En la ficha del socio, pestaña <strong>Documentación</strong>, al lado de cada seguro tenés <strong>Cargar fecha</strong> (ver más abajo). Un seguro sin fecha no genera el aviso.</li><li>Si el socio tiene más de un seguro cargado, cuenta el <strong>predeterminado</strong> y, si no hay, el <strong>más reciente</strong>. Así, cuando sube un seguro nuevo, el viejo ya vencido deja de generar el aviso.</li><li>Cuando cargás la nueva fecha de vencimiento (o el socio renueva), el socio sale de la lista.</li><li><strong>El socio también recibe un aviso</strong>: 7 días antes de que venza le llega una notificación en la app (campanita y push) avisándole que su seguro vence y que lo renueve. Se le avisa una sola vez por cada fecha de vencimiento; si renueva y carga una fecha nueva, se le vuelve a avisar cuando corresponda. Si cargás una fecha que ya está dentro de los 7 días, el aviso le llega en la próxima revisión diaria, que corre todos los días a las 8 de la mañana.</li><li>El aviso cuenta <strong>solo seguros</strong>. El certificado náutico tiene su propio vencimiento, que <strong>carga y ve únicamente el socio</strong> (ver más abajo): el club no lo ve.</li></ul>
-<h3>Socios en el agua</h3>
-
-<p>Quién está en el agua <strong>ahora</strong>, en dos grupos:</p>
-
-<ul><li><strong>Navegando</strong> — el socio pasó por portería y todavía no registró el arribo. Al lado, la hora a la que dijo que volvía. No tiene límite de días: si salió ayer y no volvió, sigue acá (y además lo vas a ver en Alertas).</li><li><strong>Por navegar</strong> — salidas cargadas para <strong>hoy</strong> que todavía no pasaron por portería, con la hora de salida prevista.</li></ul>
-<p>Cada línea muestra el socio y su embarcación. Si no hay nadie en ninguno de los dos grupos, el bloque te lo dice en vez de desaparecer.</p>
-
-<blockquote><strong>Por qué "por navegar" es solo de hoy.</strong> Una salida cargada que nunca se usa no se cancela sola. Sin el recorte por día, el bloque arrastraría salidas viejas para siempre y dejarías de mirarlo.</blockquote>
-
-<p>Este bloque reemplaza al panel de <strong>Operarios / Marineros</strong>, que listaba al personal pero no decía nada del día a día del club. El personal lo seguís viendo y gestionando en <strong>Mi perfil → Equipo</strong> (ver el capítulo 14) y en <strong>Tareas</strong>.</p>
-
 <h3>Cobranza de los últimos meses</h3>
 
 <p>Una barra por mes con lo que entró por cuenta corriente, para ver de un vistazo si el club está cobrando mejor o peor que antes — algo que un número suelto no te dice. Pasando el mouse por cada barra ves el mes y el monto.</p>

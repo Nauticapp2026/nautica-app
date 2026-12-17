@@ -477,23 +477,28 @@ export default async function DashboardPage() {
         />
       </div>
 
-      {/* Alertas operativas — lo único del dashboard con urgencia real: una
-          embarcación que se pasó de hora o un socio que no contesta. Va primero
-          y a todo el ancho (pedido de diseño, 2026-12-17). */}
-      <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
-        <div className="mb-4 flex items-center gap-2">
-          <Bell className="h-4 w-4" style={{ color: 'var(--primary)' }} />
-          <h2 className="text-deep text-[15px] font-bold">Alertas</h2>
+      {/* Lo que pasa en el agua, en una sola fila: a la izquierda lo que
+          necesita una acción YA (alertas), a la derecha el movimiento normal
+          del día. Van primero porque son lo único urgente de la pantalla, y
+          juntos porque se leen de corrido (pedido de diseño, 2026-12-17).
+          En mobile se apilan, alertas arriba. */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {/* Alertas operativas — retornos vencidos y socios que no contestan */}
+        <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
+          <div className="mb-4 flex items-center gap-2">
+            <Bell className="h-4 w-4" style={{ color: 'var(--primary)' }} />
+            <h2 className="text-deep text-[15px] font-bold">Alertas</h2>
+          </div>
+          <AlertasOperativasList alertas={alertasOperativas} />
         </div>
-        <AlertasOperativasList alertas={alertasOperativas} />
+
+        {/* Quién está navegando y quién sale hoy. Ocupa el lugar que tenía el
+            listado de Operarios / Marineros. */}
+        <SociosEnElAgua enElAgua={enElAgua} />
       </div>
 
       {/* Requiere atención — índice de pendientes de todas las secciones */}
       <PendientesCard items={itemsPendientes} />
-
-      {/* Movimiento del día: quién está navegando y quién sale hoy. Ocupa el
-          lugar que tenía el listado de Operarios / Marineros. */}
-      <SociosEnElAgua enElAgua={enElAgua} />
 
       {/* Cómo viene la cobranza, mes a mes */}
       <TendenciaCobranza puntos={plata.tendencia} />
