@@ -33,7 +33,11 @@ import { ASTILLEROS } from './astilleros';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
-export type FiltroSocios = 'morosos' | 'docs-incompletas' | 'facturas-vencidas';
+export type FiltroSocios =
+  | 'morosos'
+  | 'docs-incompletas'
+  | 'facturas-vencidas'
+  | 'seguros-por-vencer';
 
 type InvitadoItem = {
   id: string;
@@ -69,6 +73,8 @@ type Socio = {
   embarcacion: string | null;
   ubicacion: string | null;
   docsCompletos: boolean;
+  /** Días hasta el vencimiento del seguro (negativo = vencido). null = no aplica. */
+  seguroVenceEnDias?: number | null;
   datosIncompletos: boolean;
   fechaIngreso: string | null;
   invitados: InvitadoItem[];
@@ -79,6 +85,7 @@ const FILTRO_LABEL: Record<FiltroSocios, string> = {
   morosos: 'Socios con deuda 2+ meses',
   'docs-incompletas': 'Socios con documentación incompleta',
   'facturas-vencidas': 'Socios con facturas vencidas',
+  'seguros-por-vencer': 'Socios con el seguro por vencer',
 };
 
 function buildWhatsappUrl(telefono: string | null): string | null {
@@ -982,6 +989,10 @@ export function UsuariosClient({
       // Solo las YA vencidas (puntito rojo), no las que vencen hoy: es el
       // mismo conjunto que cuenta la tarjeta del Dashboard.
       base = base.filter((s) => s.avisoVencimiento === 'vencida');
+    } else if (filtro === 'seguros-por-vencer') {
+      // Mismo conjunto que la línea del Dashboard: seguros que vencen dentro de
+      // la ventana de aviso o que ya vencieron.
+      base = base.filter((s) => s.seguroVenceEnDias != null);
     }
 
     // Tres filtros que se combinan entre sí: Nombre, Nº socio y Embarcación.

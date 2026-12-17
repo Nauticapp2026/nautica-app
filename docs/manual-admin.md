@@ -80,41 +80,7 @@ Arriba de todo, cuatro indicadores del estado del club. Cada uno lleva al detall
 - **Cobrado en el mes** — la plata que **entró** este mes por cuenta corriente, por su fecha de pago. Debajo, cuánto falta cobrar en total: la suma de lo que deben todos los socios activos (solo los que están en rojo; el crédito a favor de uno no tapa la deuda de otro).
 - **Saldo de tesorería** — el saldo consolidado de todas las cajas (efectivo, banco, cheques, etc.), el mismo número que la pantalla Tesorería. Debajo, cuánto falta pagar: el saldo de todos los comprobantes de Cuentas a pagar todavía abiertos, estén vencidos o no.
 
-Más abajo, el Dashboard también muestra el bloque **Requiere atención**, la **Cobranza de los últimos meses**, un panel de **Operarios / Marineros** (lista al personal de ambos roles, con un badge que indica cuál es cada uno), la sección **Documentación con vencimiento próximo** y un panel de **Comunicaciones recientes**.
-
-### Requiere atención
-
-Es el índice de pendientes del club: junta en un solo lugar todo lo que está esperando una acción tuya y que, si no, tendrías que ir a buscar sección por sección. Cada línea muestra cuántos hay y te lleva a la pantalla correspondiente. El número del encabezado es el total.
-
-Una línea aparece **solo si tiene algo**. Si no hay nada pendiente, el bloque te lo dice: _"Todo al día. No hay pendientes en el club."_
-
-El color del contador indica la urgencia: **rojo** lo que ya se pasó de fecha, **naranja** lo que está por vencer, **verde azulado** lo que espera una respuesta sin plazo vencido.
-
-- **Socios con deuda de 2+ meses** — socios con movimientos pendientes de cobro desde hace más de dos meses, con el total a cobrar al lado.
-- **Comprobantes a pagar** — comprobantes de Cuentas a pagar, sin pagar, que vencen dentro de los próximos 7 días o ya vencieron. Muestra el saldo que falta pagar (descontando los pagos parciales ya aplicados) y cuántos están vencidos. Las notas de crédito y los movimientos negativos no se cuentan: restan deuda, no son algo a pagar.
-- **Socios con facturas vencidas** — socios con al menos un comprobante cuyo vencimiento ya pasó.
-- **Mantenimientos de bienes de uso** — planes de mantenimiento preventivo agendados para los próximos 7 días o atrasados.
-- **Solicitudes de socio sin responder** — personas que pidieron entrar al club y esperan tu aprobación.
-- **Pedidos de lavado sin tomar** — lavados que pidió un socio desde la app y que ningún operario tomó todavía.
-- **Socios con documentación incompleta** — socios a los que les falta subir documentación.
-
-Las alertas de portería y los seguros por vencer **no** aparecen acá: tienen su propia sección más abajo, con el detalle y los botones para resolverlos.
-
-### Cobranza de los últimos meses
-
-Una barra por mes con lo que entró por cuenta corriente, para ver de un vistazo si el club está cobrando mejor o peor que antes — algo que un número suelto no te dice. Pasando el mouse por cada barra ves el mes y el monto.
-
-La última barra es el **mes en curso**, que todavía está incompleto: va en otro color para que no la leas como una caída. Un mes sin cobranza se dibuja como una barra mínima, no desaparece.
-
-### Documentación con vencimiento próximo
-
-Esta sección te avisa qué **seguros** de tus socios están por vencer. Lista a los socios activos cuyo seguro **vence en los próximos 7 días** o **ya venció**, con el nombre, la fecha de vencimiento y una etiqueta: ámbar ("Vence en 5 días", "Vence hoy") o roja ("Venció hace 3 días"). Al tocar una fila vas directo a la **Documentación** de ese socio.
-
-- **La fecha la cargás vos, a mano.** En la ficha del socio, pestaña **Documentación**, al lado de cada seguro tenés **Cargar fecha** (ver más abajo). Un seguro sin fecha no aparece en esta lista.
-- Si el socio tiene más de un seguro cargado, cuenta el **predeterminado** y, si no hay, el **más reciente**. Así, cuando sube un seguro nuevo, el viejo ya vencido deja de generar el aviso.
-- Cuando cargás la nueva fecha de vencimiento (o el socio renueva), el socio sale de la lista.
-- **El socio también recibe un aviso**: 7 días antes de que venza le llega una notificación en la app (campanita y push) avisándole que su seguro vence y que lo renueve. Se le avisa una sola vez por cada fecha de vencimiento; si renueva y carga una fecha nueva, se le vuelve a avisar cuando corresponda. Si cargás una fecha que ya está dentro de los 7 días, el aviso le llega en la próxima revisión diaria, que corre todos los días a las 8 de la mañana.
-- Esta sección muestra **solo seguros**. El certificado náutico tiene su propio vencimiento, que **carga y ve únicamente el socio** (ver más abajo): el club no lo ve.
+Debajo de los indicadores, y en este orden: **Alertas** (lo único urgente, por eso va primero), **Requiere atención**, **Socios en el agua**, la **Cobranza de los últimos meses** y **Comunicaciones recientes**.
 
 ### Alertas operativas
 
@@ -137,6 +103,56 @@ Las acciones disponibles dependen del tipo de alerta.
 **Alertas de retorno próximo:**
 
 1. Tienen una única acción: **Marcar resuelta**, para cerrar la alerta sin registrar arribo. Los botones WhatsApp y Cerrar salida solo aparecen en las alertas **críticas**.
+
+### Requiere atención
+
+Es el índice de pendientes del club: junta en un solo lugar todo lo que está esperando una acción tuya y que, si no, tendrías que ir a buscar sección por sección. Cada línea muestra cuántos hay y te lleva a la pantalla correspondiente. El número del encabezado es el total.
+
+Una línea aparece **solo si tiene algo**. Si no hay nada pendiente, el bloque te lo dice: _"Todo al día. No hay pendientes en el club."_
+
+El color del contador indica la urgencia: **rojo** lo que ya se pasó de fecha, **naranja** lo que está por vencer, **verde azulado** lo que espera una respuesta sin plazo vencido.
+
+- **Socios con deuda de 2+ meses** — socios con movimientos pendientes de cobro desde hace más de dos meses, con el total a cobrar al lado.
+- **Comprobantes a pagar** — comprobantes de Cuentas a pagar, sin pagar, que vencen dentro de los próximos 7 días o ya vencieron. Muestra el saldo que falta pagar (descontando los pagos parciales ya aplicados) y cuántos están vencidos. Las notas de crédito y los movimientos negativos no se cuentan: restan deuda, no son algo a pagar.
+- **Socios con facturas vencidas** — socios con al menos un comprobante cuyo vencimiento ya pasó.
+- **Mantenimientos de bienes de uso** — planes de mantenimiento preventivo agendados para los próximos 7 días o atrasados.
+- **Seguros de socios por vencer** — seguros que vencen dentro de los próximos 7 días o que ya vencieron. Te lleva a **Socios** con el filtro **"Socios con el seguro por vencer"** aplicado, donde ves el nombre de cada uno. Más abajo, el detalle de cómo funciona.
+- **Solicitudes de socio sin responder** — personas que pidieron entrar al club y esperan tu aprobación.
+- **Pedidos de lavado sin tomar** — lavados que pidió un socio desde la app y que ningún operario tomó todavía.
+- **Socios con documentación incompleta** — socios a los que les falta subir documentación.
+
+Las alertas de portería **no** aparecen acá: tienen su propia sección, arriba, con el detalle y los botones para resolverlas.
+
+### Seguros por vencer
+
+El aviso de seguros por vencer es una línea del bloque **Requiere atención**: te dice cuántos son y cuántos ya vencieron. Antes era un bloque aparte con la lista completa; ahora el detalle vive en **Socios**, a un clic.
+
+Al tocar la línea vas a **Socios** con el filtro **"Socios con el seguro por vencer"** ya aplicado: ahí están los socios activos cuyo seguro vence en los próximos 7 días o ya venció. Desde la ficha de cada uno, en la pestaña **Documentación**, ves la fecha exacta y la cambiás.
+
+- **La fecha la cargás vos, a mano.** En la ficha del socio, pestaña **Documentación**, al lado de cada seguro tenés **Cargar fecha** (ver más abajo). Un seguro sin fecha no genera el aviso.
+- Si el socio tiene más de un seguro cargado, cuenta el **predeterminado** y, si no hay, el **más reciente**. Así, cuando sube un seguro nuevo, el viejo ya vencido deja de generar el aviso.
+- Cuando cargás la nueva fecha de vencimiento (o el socio renueva), el socio sale de la lista.
+- **El socio también recibe un aviso**: 7 días antes de que venza le llega una notificación en la app (campanita y push) avisándole que su seguro vence y que lo renueve. Se le avisa una sola vez por cada fecha de vencimiento; si renueva y carga una fecha nueva, se le vuelve a avisar cuando corresponda. Si cargás una fecha que ya está dentro de los 7 días, el aviso le llega en la próxima revisión diaria, que corre todos los días a las 8 de la mañana.
+- El aviso cuenta **solo seguros**. El certificado náutico tiene su propio vencimiento, que **carga y ve únicamente el socio** (ver más abajo): el club no lo ve.
+
+### Socios en el agua
+
+Quién está en el agua **ahora**, en dos grupos:
+
+- **Navegando** — el socio pasó por portería y todavía no registró el arribo. Al lado, la hora a la que dijo que volvía. No tiene límite de días: si salió ayer y no volvió, sigue acá (y además lo vas a ver en Alertas).
+- **Por navegar** — salidas cargadas para **hoy** que todavía no pasaron por portería, con la hora de salida prevista.
+
+Cada línea muestra el socio y su embarcación. Si no hay nadie en ninguno de los dos grupos, el bloque te lo dice en vez de desaparecer.
+
+> **Por qué "por navegar" es solo de hoy.** Una salida cargada que nunca se usa no se cancela sola. Sin el recorte por día, el bloque arrastraría salidas viejas para siempre y dejarías de mirarlo.
+
+Este bloque reemplaza al panel de **Operarios / Marineros**, que listaba al personal pero no decía nada del día a día del club. El personal lo seguís viendo y gestionando en **Mi perfil → Equipo** (ver el capítulo 14) y en **Tareas**.
+
+### Cobranza de los últimos meses
+
+Una barra por mes con lo que entró por cuenta corriente, para ver de un vistazo si el club está cobrando mejor o peor que antes — algo que un número suelto no te dice. Pasando el mouse por cada barra ves el mes y el monto.
+
+La última barra es el **mes en curso**, que todavía está incompleto: va en otro color para que no la leas como una caída. Un mes sin cobranza se dibuja como una barra mínima, no desaparece.
 
 ---
 
@@ -372,7 +388,7 @@ Historial de salidas y entradas de la embarcación. Las salidas que el socio fin
 - Los documentos subidos aparecen listados con tipo, fecha y enlace para verlos.
 - Podés eliminar documentos desde esta misma pestaña.
 
-**Vencimiento del seguro.** En cada seguro de la lista ves "Vence el 24/10/2026" con una etiqueta que te dice cuántos días faltan (en ámbar cuando faltan 7 o menos, en rojo si ya venció), o "Sin fecha de vencimiento". Con **Cargar fecha** o **Cambiar** abrís el campo de fecha y confirmás con **Guardar**; **Quitar fecha** la borra. **La fecha del seguro la carga solamente el club**: el socio puede subir o reemplazar su seguro desde la app, pero no puede cargar ni cambiar la fecha. Esa fecha alimenta la sección **Documentación con vencimiento próximo** del Dashboard (ver el capítulo 2) y el aviso que recibe el socio.
+**Vencimiento del seguro.** En cada seguro de la lista ves "Vence el 24/10/2026" con una etiqueta que te dice cuántos días faltan (en ámbar cuando faltan 7 o menos, en rojo si ya venció), o "Sin fecha de vencimiento". Con **Cargar fecha** o **Cambiar** abrís el campo de fecha y confirmás con **Guardar**; **Quitar fecha** la borra. **La fecha del seguro la carga solamente el club**: el socio puede subir o reemplazar su seguro desde la app, pero no puede cargar ni cambiar la fecha. Esa fecha alimenta la línea **Seguros de socios por vencer** del bloque Requiere atención del Dashboard (ver el capítulo 2) y el aviso que recibe el socio.
 
 **Certificado náutico.** Su fecha de vencimiento es **privada del socio**: la carga él desde la app (en Mis documentos) y recibe su propio aviso 7 días antes. En el panel del club **no se muestra ni se puede cargar**, y no aparece en el Dashboard.
 

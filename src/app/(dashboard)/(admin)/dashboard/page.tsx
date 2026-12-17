@@ -24,24 +24,15 @@ import {
   type Ocupacion,
 } from '@/lib/dashboard/pendientes';
 import { listarSegurosPorVencer } from '@/lib/documentacion-vencimientos';
-import { DIAS_AVISO_VENCIMIENTO, fechaLegible, textoVencimiento } from '@/lib/documentacion-fechas';
-import { todayArg } from '@/lib/dates';
+import { DIAS_AVISO_VENCIMIENTO } from '@/lib/documentacion-fechas';
+import { listarEnElAgua } from '@/lib/dashboard/salidas';
 import { AlertasOperativasList, type AlertaOperativa } from './alertas-operativas';
 import { PendientesCard, type ItemPendiente } from './pendientes-card';
+import { SociosEnElAgua } from './socios-en-el-agua';
 import { TendenciaCobranza } from './tendencia-cobranza';
 import { resumenPlata } from '@/lib/dashboard/plata';
 import { EmptyState } from '@/components/shared/empty-state';
-import {
-  Anchor,
-  Bell,
-  FileText,
-  Landmark,
-  LayoutGrid,
-  MessageSquare,
-  Ship,
-  Users,
-  Wallet,
-} from 'lucide-react';
+import { Bell, Landmark, LayoutGrid, MessageSquare, Users, Wallet } from 'lucide-react';
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -147,21 +138,6 @@ const TIPO_CLS: Record<string, string> = {
   publica: 'bg-sage/40 text-deep',
 };
 
-const ROL_LABELS: Record<string, string> = {
-  administrador_general: 'Admin',
-  administrativo: 'Administrativo',
-  operario: 'Operario',
-  marinero: 'Marinero',
-  contable: 'Contable',
-  mantenimiento: 'Mantenimiento',
-  comunicaciones: 'Comunicaciones',
-  restaurantes: 'Restaurantes',
-  socio: 'Socio',
-  invitado: 'Invitado',
-  proveedor: 'Proveedor',
-  seguridad: 'Portería / Seguridad',
-};
-
 // ─── Page ────────────────────────────────────────────────────────────────────
 
 export default async function DashboardPage() {
@@ -188,7 +164,7 @@ export default async function DashboardPage() {
     ocupacion,
     pendientes,
     plata,
-    operariosList,
+    enElAgua,
     comunicacionesList,
     alertasOperativasRows,
     morososRows,
@@ -229,23 +205,7 @@ export default async function DashboardPage() {
 
     resumenPlata(gId),
 
-    db
-      .select({
-        id: memberships.id,
-        nombre: profiles.nombre,
-        apellido: profiles.apellido,
-        email: profiles.email,
-        rol: memberships.rol,
-      })
-      .from(memberships)
-      .innerJoin(profiles, eq(profiles.id, memberships.userId))
-      .where(
-        and(
-          eq(memberships.guarderiaId, gId),
-          inArray(memberships.rol, ['operario', 'marinero']),
-          eq(memberships.status, 'active'),
-        ),
-      ),
+    listarEnElAgua(gId),
 
     db
       .select({
@@ -347,13 +307,13 @@ export default async function DashboardPage() {
   // Seguros que vencen en los próximos 7 días o ya vencieron (pedido del cliente
   // 2026-10-19). Solo SEGUROS: el certificado náutico es del socio y no se le muestra al club.
   const segurosPorVencer = await listarSegurosPorVencer(gId);
-  const hoyArg = todayArg();
 
   // Bloque "Requiere atención": una línea por cosa que está esperando al admin,
   // solo si tiene algo. El orden es por urgencia — primero la plata vencida,
   // después lo que vence, al final lo que espera una respuesta sin plazo.
-  // Las alertas de portería y los seguros por vencer NO entran acá: ya tienen
-  // su propia tarjeta con el detalle y las acciones, más abajo.
+  // Las alertas de portería NO entran acá: tienen su propia tarjeta con el
+  // detalle y las acciones. Los seguros por vencer sí (pedido de diseño
+  // 2026-12-17): el detalle vive en Usuarios, con el filtro del link.
   const itemsPendientes: ItemPendiente[] = [];
 
   if (morososIds.length > 0) {
@@ -406,6 +366,21 @@ export default async function DashboardPage() {
           : `vencen en los próximos ${DIAS_AVISO_PENDIENTES} días`,
       tono: mant.vencidos > 0 ? 'danger' : 'warning',
       href: '/bienes-de-uso',
+    });
+  }
+
+  if (segurosPorVencer.length > 0) {
+    const vencidos = segurosPorVencer.filter((s) => s.dias < 0).length;
+    itemsPendientes.push({
+      id: 'seguros-por-vencer',
+      label: 'Seguros de socios por vencer',
+      cantidad: segurosPorVencer.length,
+      detalle:
+        vencidos > 0
+          ? `${vencidos} ya vencido${vencidos !== 1 ? 's' : ''}`
+          : `vencen en los próximos ${DIAS_AVISO_VENCIMIENTO} días`,
+      tono: vencidos > 0 ? 'danger' : 'warning',
+      href: '/usuarios?filtro=seguros-por-vencer',
     });
   }
 
@@ -502,113 +477,26 @@ export default async function DashboardPage() {
         />
       </div>
 
+      {/* Alertas operativas — lo único del dashboard con urgencia real: una
+          embarcación que se pasó de hora o un socio que no contesta. Va primero
+          y a todo el ancho (pedido de diseño, 2026-12-17). */}
+      <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
+        <div className="mb-4 flex items-center gap-2">
+          <Bell className="h-4 w-4" style={{ color: 'var(--primary)' }} />
+          <h2 className="text-deep text-[15px] font-bold">Alertas</h2>
+        </div>
+        <AlertasOperativasList alertas={alertasOperativas} />
+      </div>
+
       {/* Requiere atención — índice de pendientes de todas las secciones */}
       <PendientesCard items={itemsPendientes} />
 
+      {/* Movimiento del día: quién está navegando y quién sale hoy. Ocupa el
+          lugar que tenía el listado de Operarios / Marineros. */}
+      <SociosEnElAgua enElAgua={enElAgua} />
+
       {/* Cómo viene la cobranza, mes a mes */}
       <TendenciaCobranza puntos={plata.tendencia} />
-
-      {/* Alertas + Operarios */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {/* Alertas operativas — monitoreo de retorno de embarcaciones */}
-        <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
-          <div className="mb-4 flex items-center gap-2">
-            <Bell className="h-4 w-4" style={{ color: 'var(--primary)' }} />
-            <h2 className="text-deep text-[15px] font-bold">Alertas</h2>
-          </div>
-          <AlertasOperativasList alertas={alertasOperativas} />
-        </div>
-
-        {/* Operarios / Marineros */}
-        <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
-          <div className="mb-4 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Anchor className="h-4 w-4" style={{ color: 'var(--primary)' }} />
-              <h2 className="text-deep text-[15px] font-bold">Operarios / Marineros</h2>
-            </div>
-          </div>
-          {operariosList.length === 0 ? (
-            <EmptyState
-              icon={<Ship className="h-7 w-7 opacity-40" />}
-              text="No hay operarios ni marineros cargados."
-            />
-          ) : (
-            <div className="space-y-2">
-              {operariosList.map((o) => {
-                const nombre = [o.nombre, o.apellido].filter(Boolean).join(' ') || o.email;
-                const inicial = (o.nombre?.[0] ?? o.email?.[0] ?? '?').toUpperCase();
-                return (
-                  <div
-                    key={o.id}
-                    className="bg-foam flex items-center gap-3 rounded-[14px] px-4 py-3"
-                  >
-                    <div className="bg-sea text-deep flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold">
-                      {inicial}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium" style={{ color: 'var(--ink)' }}>
-                        {nombre}
-                      </p>
-                      <p className="text-ink-muted/60 truncate text-xs">{o.email}</p>
-                    </div>
-                    <span className="bg-teal-tint text-primary shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium">
-                      {ROL_LABELS[o.rol] ?? o.rol}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Documentación con vencimiento próximo — solo seguros, fecha cargada por el club */}
-      <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
-        <div className="mb-1 flex items-center gap-2">
-          <FileText className="h-4 w-4" style={{ color: 'var(--primary)' }} />
-          <h2 className="text-deep text-[15px] font-bold">Documentación con vencimiento próximo</h2>
-        </div>
-        <p className="text-ink-muted/85 mb-4 text-xs">
-          Seguros de socios que vencen en los próximos {DIAS_AVISO_VENCIMIENTO} días o que ya
-          vencieron. La fecha se carga en la ficha de cada socio, en Documentación.
-        </p>
-        {segurosPorVencer.length === 0 ? (
-          <EmptyState
-            icon={<FileText className="h-7 w-7 opacity-40" />}
-            text={`No hay seguros por vencer en los próximos ${DIAS_AVISO_VENCIMIENTO} días.`}
-          />
-        ) : (
-          <div className="space-y-2">
-            {segurosPorVencer.map((s) => {
-              const nombre = [s.nombre, s.apellido].filter(Boolean).join(' ') || s.email || 'Socio';
-              const vencido = s.dias < 0;
-              return (
-                <Link
-                  key={s.documentoId}
-                  href={`/usuarios/${s.socioId}?tab=documentacion`}
-                  className="bg-foam hover:bg-teal-tint flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[14px] px-4 py-3 transition"
-                >
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium" style={{ color: 'var(--ink)' }}>
-                      {nombre}
-                    </p>
-                    <p className="text-ink-muted/85 text-xs">
-                      Seguro · vence el {fechaLegible(s.vencimiento)}
-                    </p>
-                  </div>
-                  <span
-                    className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                      vencido ? 'bg-danger-bg text-danger' : 'bg-warning-bg text-warning'
-                    }`}
-                  >
-                    {textoVencimiento(s.vencimiento, hoyArg)}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        )}
-      </div>
 
       {/* Comunicaciones recientes */}
       <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
