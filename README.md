@@ -207,7 +207,6 @@ DIRECT_URL=            # direct puerto 5432 (migraciones)
 # App
 NEXT_PUBLIC_APP_URL=   # con www en prod (ej. https://www.nauticapp.club)
 NEXT_PUBLIC_SOPORTE_TEL=
-EXPO_PUBLIC_API_URL=   # backend que consume la app mobile (sin path)
 
 # Crons (Vercel los manda en el header Authorization)
 CRON_SECRET=
@@ -225,7 +224,6 @@ RESEND_API_KEY=
 TUSFACTURAS_USERTOKEN=
 TUSFACTURAS_APIKEY=
 TUSFACTURAS_APITOKEN=
-TUSFACTURAS_PUNTO_VENTA=
 TUSFACTURAS_RUBRO_GRUPO=Servicios
 TUSFACTURAS_WEBHOOK_SECRET=
 
@@ -243,6 +241,10 @@ ARCGIS_ALTURAS_LAYER_URL=
 # Expo Push Notifications (opcional — aumenta rate limits)
 EXPO_ACCESS_TOKEN=
 ```
+
+> **Dos variables que están en Vercel y este repo no lee:** `EXPO_PUBLIC_API_URL`
+> (es de la app mobile) y `TUSFACTURAS_PUNTO_VENTA` (quedó de arrastre; el punto
+> de venta sale de `guarderia_centros_emisores`). No hacen falta en `.env.local`.
 
 > **Nota sobre `NEXT_PUBLIC_APP_URL`**: debe incluir `www` en producción. TusFacturas rechaza el alta del POS si la URL hace redirect (307) — y el dominio sin www redirige al con www.
 

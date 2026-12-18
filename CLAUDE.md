@@ -60,8 +60,8 @@ Si necesitás compartir constantes / types / enums entre el cliente y un server 
 
 - Para gating en server: usar `requireSuperAdmin()` de `src/lib/auth/session.ts`. No exige `getActiveMarina` (un super admin no necesita estar en ninguna guardería).
 - Server actions del panel viven en `src/app/actions/super-admin/`, todas empiezan con `await requireSuperAdmin()` y validan con Zod.
-- Tablas globales (no scopeadas) — `pricing_plans`, `platform_settings`, `platform_publicidades`, `tc_versiones`. Si agregás otra, sus policies son: SELECT público (si la lee la landing) o solo super admin, INSERT/UPDATE/DELETE solo `is_super_admin()`.
-- Routing: el panel está en `/super-admin/` (fuera del `(dashboard)`). Reusa el `Sidebar` con `variant="super-admin"`. Si querés agregar una sección, agregá item al nav en `src/components/shared/sidebar.tsx` (dentro del módulo, no como prop — los icons de lucide no cruzan el boundary server→client). Secciones actuales (en el orden del nav): Inicio, Guarderías, Usuarios, Salidas, Comunicaciones, Publicidades, Notificaciones, Moderación, Pricing, Términos. **Salidas** es la única sección que cruza datos de todos los clubes a propósito (listado para Prefectura, con Excel server-side vía exceljs).
+- Tablas globales (no scopeadas) — `pricing_plans`, `platform_settings`, `platform_publicidades`, `terminos_versiones`. Si agregás otra, sus policies son: SELECT público (si la lee la landing) o solo super admin, INSERT/UPDATE/DELETE solo `is_super_admin()`.
+- Routing: el panel está en `/super-admin/` (fuera del `(dashboard)`). Reusa el `Sidebar` con `variant="super-admin"`. Si querés agregar una sección, agregá item al nav en `src/components/shared/sidebar.tsx` (dentro del módulo, no como prop — los icons de lucide no cruzan el boundary server→client). Secciones actuales (en el orden del nav): Inicio, Guarderías, Usuarios, Salidas, Comunicaciones, Publicidades, Notificaciones, Moderación, Negocios, Pricing, Términos. **Salidas** es la única sección que cruza datos de todos los clubes a propósito (listado para Prefectura, con Excel server-side vía exceljs).
 
 ### 7. Design system — respetar tokens shadcn
 
