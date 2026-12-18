@@ -17,7 +17,7 @@ export default function HomeV2() {
     <>
       <Header />
       <main>
-        <Hero />
+        <Hero dosEntradas />
         <Recorrido />
         <ComoFunciona />
         <GestionFeatures />
