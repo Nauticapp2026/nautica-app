@@ -55,8 +55,8 @@ const beneficios: { icon: LucideIcon; titulo: string; texto: string }[] = [
 ];
 
 function BotonesTienda({ grande = false }: { grande?: boolean }) {
-  const base = `flex items-center justify-center gap-2.5 rounded-full font-semibold transition-colors ${
-    grande ? 'px-8 py-4 text-base' : 'px-6 py-3 text-sm'
+  const base = `flex items-center justify-center gap-2.5 rounded-full font-semibold whitespace-nowrap transition-colors ${
+    grande ? 'px-6 py-3.5 text-base' : 'px-6 py-3 text-sm'
   }`;
   return (
     <div className="flex flex-col gap-3 sm:flex-row">
@@ -89,7 +89,7 @@ export default function SocioV2() {
     <>
       <Header base="/v2" />
       <main>
-        <section className="relative isolate overflow-hidden bg-[#0b2f35] pt-32 pb-16 text-white md:pt-40 md:pb-24">
+        <section className="relative isolate overflow-hidden bg-[#0b2f35] pt-28 pb-12 text-white md:pt-32 md:pb-14">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 md:grid-cols-2 md:px-8">
             <div>
               <p className="text-sm font-bold tracking-wide text-[#ABC2B3] uppercase">
@@ -108,7 +108,7 @@ export default function SocioV2() {
             </div>
 
             <Reveal direction="zoom">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] shadow-[0_40px_60px_-30px_rgb(0_0_0/0.6)]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] shadow-[0_40px_60px_-30px_rgb(0_0_0/0.6)] md:aspect-[6/5]">
                 <Image
                   src="/landing/app-mano.jpg"
                   alt="Socio usando la app NauticApp en el celular"
