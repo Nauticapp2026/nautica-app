@@ -13,87 +13,86 @@ export default function LoginPage() {
   const [state, formAction, pending] = useActionState<ActionResult | null, FormData>(login, null);
 
   return (
-    <div className="rounded-modal w-full max-w-sm bg-white p-8 shadow-2xl">
-      <div className="mb-6 flex justify-center">
-        <Image src="/logo-nauticapp.png" alt="NauticApp" width={174} height={60} priority />
+    <div className="rounded-modal w-full max-w-md overflow-hidden bg-white shadow-2xl">
+      <div className="p-8 pb-6 md:p-10 md:pb-8">
+        <div className="mb-6 flex justify-center">
+          <Image src="/logo-nauticapp.png" alt="NauticApp" width={200} height={69} priority />
+        </div>
+
+        <p className="mb-5 text-center text-sm font-semibold" style={{ color: 'var(--primary)' }}>
+          Ingreso para clubes náuticos
+        </p>
+
+        <form action={formAction} className="space-y-4">
+          <div className="space-y-1.5">
+            <label className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
+              Email
+            </label>
+            <input
+              name="email"
+              type="email"
+              placeholder="tu@email.com"
+              required
+              className={inputCls}
+            />
+            {state?.fieldErrors?.email && (
+              <p className="text-danger text-sm">{state.fieldErrors.email[0]}</p>
+            )}
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
+              Contraseña
+            </label>
+            <PasswordInput name="password" placeholder="••••••••" required className={inputCls} />
+            {state?.fieldErrors?.password && (
+              <p className="text-danger text-sm">{state.fieldErrors.password[0]}</p>
+            )}
+          </div>
+
+          {state?.error && <p className="text-danger text-sm">{state.error}</p>}
+
+          <button
+            type="submit"
+            disabled={pending}
+            className="mt-2 w-full rounded-full py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
+            style={{ background: 'var(--primary)' }}
+          >
+            {pending ? 'Ingresando...' : 'Ingresar'}
+          </button>
+
+          <div className="space-y-1 pt-1 text-center">
+            <p className="text-sm">
+              <span className="text-ink-muted/85">¿No tienes cuenta? </span>
+              <Link
+                href="/onboarding"
+                className="font-medium underline transition hover:opacity-80"
+                style={{ color: 'var(--ink-muted)' }}
+              >
+                Regístrese
+              </Link>
+            </p>
+            <p className="text-sm">
+              <Link
+                href="/forgot-password"
+                className="underline transition hover:opacity-80"
+                style={{ color: 'var(--ink-muted)' }}
+              >
+                ¿Olvidaste tu contraseña?
+              </Link>
+            </p>
+          </div>
+        </form>
       </div>
 
-      <p className="mb-5 text-center text-sm font-semibold" style={{ color: 'var(--primary)' }}>
-        Ingreso para clubes náuticos
-      </p>
-
-      <form action={formAction} className="space-y-4">
-        <div className="space-y-1.5">
-          <label className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
-            Email
-          </label>
-          <input
-            name="email"
-            type="email"
-            placeholder="tu@email.com"
-            required
-            className={inputCls}
-          />
-          {state?.fieldErrors?.email && (
-            <p className="text-danger text-sm">{state.fieldErrors.email[0]}</p>
-          )}
-        </div>
-
-        <div className="space-y-1.5">
-          <label className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
-            Contraseña
-          </label>
-          <PasswordInput name="password" placeholder="••••••••" required className={inputCls} />
-          {state?.fieldErrors?.password && (
-            <p className="text-danger text-sm">{state.fieldErrors.password[0]}</p>
-          )}
-        </div>
-
-        {state?.error && <p className="text-danger text-sm">{state.error}</p>}
-
-        <button
-          type="submit"
-          disabled={pending}
-          className="mt-2 w-full rounded-full py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
-          style={{ background: 'var(--primary)' }}
-        >
-          {pending ? 'Ingresando...' : 'Ingresar'}
-        </button>
-
-        <div className="space-y-1 pt-1 text-center">
-          <p className="text-sm">
-            <span className="text-ink-muted/85">¿No tienes cuenta? </span>
-            <Link
-              href="/onboarding"
-              className="font-medium underline transition hover:opacity-80"
-              style={{ color: 'var(--ink-muted)' }}
-            >
-              Regístrese
-            </Link>
-          </p>
-          <p className="text-sm">
-            <Link
-              href="/forgot-password"
-              className="underline transition hover:opacity-80"
-              style={{ color: 'var(--ink-muted)' }}
-            >
-              ¿Olvidaste tu contraseña?
-            </Link>
-          </p>
-        </div>
-      </form>
-
-      <div className="border-line-faint mt-6 border-t pt-5 text-center">
-        <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
-          ¿Sos socio o usuario? Bajate la app
-        </p>
+      <div className="bg-primary px-8 py-6 text-center md:px-10 md:py-7">
+        <p className="text-sm font-semibold text-white">¿Sos socio o usuario? Bajate la app</p>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <a
             href="https://apps.apple.com/app/id6772193507"
             target="_blank"
             rel="noopener noreferrer"
-            className="border-line-soft hover:bg-teal-wash flex items-center justify-center gap-2 rounded-full border py-2.5 text-sm font-semibold transition"
-            style={{ color: 'var(--primary)' }}
+            className="text-primary flex items-center justify-center gap-2 rounded-full bg-white py-3 text-sm font-semibold transition hover:bg-white/85"
           >
             <svg viewBox="0 0 24 24" className="size-[1.1rem]" fill="currentColor">
               <path d="M16.4 12.6c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8s-1.7-.8-2.8-.8c-1.4 0-2.8.9-3.5 2.1-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1 2.6-2 .8-1.2 1.2-2.3 1.2-2.4 0 0-2.3-.9-2.3-3.2ZM14.3 5.7c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2Z" />
@@ -104,8 +103,7 @@ export default function LoginPage() {
             href="https://play.google.com/store/apps/details?id=studio.cambalache.nauticaappmobile"
             target="_blank"
             rel="noopener noreferrer"
-            className="border-line-soft hover:bg-teal-wash flex items-center justify-center gap-2 rounded-full border py-2.5 text-sm font-semibold transition"
-            style={{ color: 'var(--primary)' }}
+            className="text-primary flex items-center justify-center gap-2 rounded-full bg-white py-3 text-sm font-semibold transition hover:bg-white/85"
           >
             <svg viewBox="0 0 24 24" className="size-[1.1rem]" fill="currentColor">
               <path d="M6.4 9a5.6 5.6 0 0 1 11.2 0H6.4Z" />
