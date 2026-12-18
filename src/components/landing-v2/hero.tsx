@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, Building2, ChevronDown, Smartphone } from 'lucide-react';
 
-import { DownloadAppButton } from './download-app-button';
+import { IconoAndroid, IconoApple } from './download-app-button';
 import { SplitWords } from './motion';
 
 export function Hero() {
@@ -52,14 +52,63 @@ export function Hero() {
         </p>
 
         <div
-          className="v2-rise mt-10 flex flex-col gap-3 sm:flex-row"
+          className="v2-rise mt-10 grid max-w-3xl gap-3 md:grid-cols-2"
           style={{ '--v2-delay': '1.35s' } as React.CSSProperties}
         >
-          <Link href="/onboarding" className="v2-btn bg-[#ABC2B3] text-[#0b2f35] hover:bg-white">
-            Registrá tu club
-            <ArrowRight className="size-4" aria-hidden />
-          </Link>
-          <DownloadAppButton className="v2-btn border border-white/40 text-white hover:bg-white/10" />
+          <div className="flex flex-col rounded-3xl bg-[#ABC2B3] p-5 text-[#0b2f35] shadow-xl">
+            <span className="flex w-fit items-center gap-2 text-xs font-bold tracking-wide uppercase">
+              <Building2 className="size-4" aria-hidden />
+              Soy un club náutico
+            </span>
+            <p className="mt-2 text-sm leading-snug font-medium text-[#0b2f35]/80">
+              Administrá amarras, socios y cobros desde la web.
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <Link
+                href="/onboarding"
+                className="v2-btn bg-[#0b2f35] text-white hover:bg-[#175861]"
+              >
+                Registrá tu club
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
+              <Link
+                href="/login"
+                className="text-sm font-semibold underline underline-offset-4 hover:opacity-70"
+              >
+                Ya tengo cuenta
+              </Link>
+            </div>
+          </div>
+
+          <div className="flex flex-col rounded-3xl border border-white/30 bg-white/10 p-5 shadow-xl backdrop-blur-md">
+            <span className="flex w-fit items-center gap-2 text-xs font-bold tracking-wide uppercase">
+              <Smartphone className="size-4" aria-hidden />
+              Soy socio o usuario
+            </span>
+            <p className="mt-2 text-sm leading-snug font-medium text-white/85">
+              Tu club en el celular: bajate la app, no hace falta nada más.
+            </p>
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <a
+                href="https://apps.apple.com/app/id6772193507"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-full bg-white py-3 text-sm font-semibold text-[#0b2f35] transition-colors hover:bg-[#ABC2B3]"
+              >
+                <IconoApple />
+                iOS
+              </a>
+              <a
+                href="https://play.google.com/store/apps/details?id=studio.cambalache.nauticaappmobile"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-full bg-white py-3 text-sm font-semibold text-[#0b2f35] transition-colors hover:bg-[#ABC2B3]"
+              >
+                <IconoAndroid />
+                Android
+              </a>
+            </div>
+          </div>
         </div>
       </div>
 
