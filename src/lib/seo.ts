@@ -50,6 +50,7 @@ export const RUTAS_PRIVADAS = [
   '/qr/',
   // borrador de diseño de la landing
   '/v2',
+  '/v2_imagenes',
 ] as const;
 
 /** `export const metadata = NOINDEX` en el layout de cada árbol privado. */
