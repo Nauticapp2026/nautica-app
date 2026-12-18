@@ -18,8 +18,8 @@ export default function HomeV2() {
       <Header />
       <main>
         <Hero dosEntradas />
-        <Recorrido />
         <ComoFunciona />
+        <Recorrido />
         <GestionFeatures />
         <Navega />
         {/* <Ecosistema /> — oculto momentáneamente */}
