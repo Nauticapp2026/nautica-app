@@ -19,7 +19,10 @@ export default function HomeV2() {
       <main>
         <Hero dosEntradas />
         <ComoFunciona />
-        <Recorrido />
+        {/* Resta el aire de abajo de ComoFunciona: en la home ese aire separa de otra sección. */}
+        <div className="-mt-12 md:-mt-28">
+          <Recorrido />
+        </div>
         <GestionFeatures />
         <Navega />
         {/* <Ecosistema /> — oculto momentáneamente */}
