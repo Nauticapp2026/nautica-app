@@ -69,12 +69,12 @@ export function TerminosClient({ versiones }: { versiones: VersionRow[] }) {
     return (
       <Card className="space-y-4 p-6">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-base font-semibold text-[#175861]">Nueva versión {proximaVersion}</h2>
+          <h2 className="text-primary text-base font-semibold">Nueva versión {proximaVersion}</h2>
           <button
             type="button"
             onClick={() => setMode('view')}
             disabled={pending}
-            className="text-sm text-gray-500 underline hover:text-gray-700 disabled:opacity-50"
+            className="text-ink-muted/85 hover:text-nav-ink text-sm underline disabled:opacity-50"
           >
             Cancelar
           </button>
@@ -87,7 +87,7 @@ export function TerminosClient({ versiones }: { versiones: VersionRow[] }) {
 
         <div className="grid gap-4 lg:grid-cols-2">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-gray-700">Contenido</label>
+            <label className="text-nav-ink mb-1 block text-xs font-semibold">Contenido</label>
             <Textarea
               value={borrador}
               onChange={(e) => setBorrador(e.target.value)}
@@ -97,8 +97,8 @@ export function TerminosClient({ versiones }: { versiones: VersionRow[] }) {
             />
           </div>
           <div>
-            <p className="mb-1 block text-xs font-semibold text-gray-700">Vista previa</p>
-            <div className="max-h-[600px] overflow-y-auto rounded-md border border-gray-200 bg-white p-4">
+            <p className="text-nav-ink mb-1 block text-xs font-semibold">Vista previa</p>
+            <div className="border-line-soft max-h-[600px] overflow-y-auto rounded-[14px] border bg-white p-4">
               {borrador.trim() ? (
                 <MarkdownView source={borrador} />
               ) : (
@@ -140,10 +140,10 @@ export function TerminosClient({ versiones }: { versiones: VersionRow[] }) {
                   className="flex w-full items-center justify-between text-left"
                 >
                   <div>
-                    <p className="font-semibold text-[#175861]">
+                    <p className="text-primary font-semibold">
                       Versión {v.version}{' '}
                       {isVigente && (
-                        <span className="ml-2 inline-flex rounded-full bg-[#D9EBE9] px-2 py-0.5 text-xs font-semibold text-[#175861]">
+                        <span className="bg-teal-tint text-primary ml-2 inline-flex rounded-full px-2 py-0.5 text-xs font-semibold">
                           Vigente
                         </span>
                       )}
@@ -157,7 +157,7 @@ export function TerminosClient({ versiones }: { versiones: VersionRow[] }) {
                   </span>
                 </button>
                 {isOpen && (
-                  <div className="mt-4 max-h-[500px] overflow-y-auto rounded-md border border-gray-200 bg-white p-4">
+                  <div className="border-line-soft mt-4 max-h-[500px] overflow-y-auto rounded-[14px] border bg-white p-4">
                     <MarkdownView source={v.contenido} />
                   </div>
                 )}

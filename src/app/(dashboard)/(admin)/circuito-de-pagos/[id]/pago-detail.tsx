@@ -39,7 +39,7 @@ export function PagoDetail({ pago, club }: { pago: DetallePago; club: ClubOrdenP
             {pago.codigo}
             <span
               className={`rounded-full px-2.5 py-0.5 text-sm font-medium ${
-                anulado ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'
+                anulado ? 'bg-danger-bg text-danger' : 'bg-success-bg text-success'
               }`}
             >
               {anulado ? 'Anulado' : 'Pagado'}
@@ -59,10 +59,10 @@ export function PagoDetail({ pago, club }: { pago: DetallePago; club: ClubOrdenP
           {!anulado &&
             (confirmando ? (
               <span className="flex items-center gap-2">
-                <span className="text-sm text-gray-600">¿Anular el pago?</span>
+                <span className="text-ink-muted text-sm">¿Anular el pago?</span>
                 <button
                   type="button"
-                  className="rounded-[10px] border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
+                  className="rounded-full border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
                   disabled={pending}
                   onClick={() =>
                     ejecutar(
@@ -85,7 +85,7 @@ export function PagoDetail({ pago, club }: { pago: DetallePago; club: ClubOrdenP
             ) : (
               <button
                 type="button"
-                className="rounded-[10px] border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-700"
+                className="rounded-full border border-red-200 bg-white px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 hover:text-red-700"
                 onClick={() => setConfirmando(true)}
               >
                 Anular pago
@@ -95,7 +95,7 @@ export function PagoDetail({ pago, club }: { pago: DetallePago; club: ClubOrdenP
       </div>
 
       {anulado && (
-        <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">
+        <p className="bg-danger-bg text-danger rounded-[14px] px-4 py-3 text-sm">
           Pago anulado{pago.anuladoAt ? ` el ${formatArgentinaDate(pago.anuladoAt)}` : ''}
           {pago.anuladoPor ? ` por ${pago.anuladoPor}` : ''}. Los comprobantes que cancelaba
           volvieron a estado H para empezar de nuevo el circuito.
@@ -108,7 +108,7 @@ export function PagoDetail({ pago, club }: { pago: DetallePago; club: ClubOrdenP
             titulo={pago.tipo === 'anticipo' ? 'Anticipo a proveedor' : 'Comprobantes cancelados'}
           >
             {pago.aplicaciones.length === 0 ? (
-              <p className="text-sm text-gray-500">
+              <p className="text-ink-muted/85 text-sm">
                 Pago sin comprobantes previos: queda como saldo a favor del proveedor en Cuentas a
                 pagar.
               </p>
@@ -116,7 +116,7 @@ export function PagoDetail({ pago, club }: { pago: DetallePago; club: ClubOrdenP
               <div className="scroll-x-hint overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-gray-200 text-left text-xs tracking-wide text-gray-500 uppercase">
+                    <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs">
                       <th className="py-2 font-semibold">Comprobante</th>
                       <th className="py-2 pl-4 text-right font-semibold">Saldo previo</th>
                       <th className="py-2 pl-4 text-right font-semibold">Aplicado</th>
@@ -125,16 +125,16 @@ export function PagoDetail({ pago, club }: { pago: DetallePago; club: ClubOrdenP
                   </thead>
                   <tbody>
                     {pago.aplicaciones.map((a) => (
-                      <tr key={a.comprobanteId} className="border-b border-gray-100">
+                      <tr key={a.comprobanteId} className="border-line-faint border-b">
                         <td className="py-2">
                           <Link
                             href={`/cuentas-a-pagar/${a.comprobanteId}`}
-                            className="font-medium text-[#175861] hover:underline"
+                            className="text-primary font-medium hover:underline"
                           >
                             {a.origen === 'anticipo' ? 'Anticipo' : a.tipoLabel}{' '}
                             {a.origen === 'anticipo' ? '' : a.numeroCompleto}
                           </Link>
-                          <p className="text-xs text-gray-500">{a.codigo}</p>
+                          <p className="text-ink-muted/85 text-xs">{a.codigo}</p>
                         </td>
                         <td className="py-2 pl-4 text-right">
                           {formatoImporte(a.signo * a.saldoPrevio)}
@@ -155,16 +155,16 @@ export function PagoDetail({ pago, club }: { pago: DetallePago; club: ClubOrdenP
 
           <Tarjeta titulo="Medios de pago">
             {pago.medios.length === 0 ? (
-              <p className="text-sm text-gray-500">
+              <p className="text-ink-muted/85 text-sm">
                 Sin medios de pago: los comprobantes se compensaron entre sí por completo.
               </p>
             ) : (
-              <ul className="divide-y divide-gray-100 text-sm">
+              <ul className="divide-line-faint divide-y text-sm">
                 {pago.medios.map((m, i) => (
                   <li key={i} className="flex items-start justify-between gap-4 py-2">
                     <div>
-                      <p className="font-medium text-gray-900">{m.label}</p>
-                      {m.detalle && <p className="text-xs text-gray-500">{m.detalle}</p>}
+                      <p className="text-ink font-medium">{m.label}</p>
+                      {m.detalle && <p className="text-ink-muted/85 text-xs">{m.detalle}</p>}
                     </div>
                     <p className="font-medium whitespace-nowrap">
                       {formatoMoneda(m.monto, pago.moneda)}
@@ -179,12 +179,12 @@ export function PagoDetail({ pago, club }: { pago: DetallePago; club: ClubOrdenP
         <div className="min-w-0 space-y-6">
           <Tarjeta titulo="Total pagado">
             <p
-              className={`text-2xl font-bold ${anulado ? 'text-gray-400 line-through' : 'text-gray-900'}`}
+              className={`text-2xl font-bold ${anulado ? 'text-ink-muted/60 line-through' : 'text-ink'}`}
             >
               {formatoMoneda(pago.montoPagado, pago.moneda)}
             </p>
             {pago.moneda === 'DOL' && pago.tipoCambio && (
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="text-ink-muted/85 mt-1 text-xs">
                 Tipo de cambio {formatoImporte(pago.tipoCambio)}
               </p>
             )}
@@ -207,8 +207,8 @@ export function PagoDetail({ pago, club }: { pago: DetallePago; club: ClubOrdenP
 function Dato({ r, v }: { r: string; v: string }) {
   return (
     <div>
-      <dt className="text-xs text-gray-500">{r}</dt>
-      <dd className="font-medium text-gray-900">{v}</dd>
+      <dt className="text-ink-muted/85 text-xs">{r}</dt>
+      <dd className="text-ink font-medium">{v}</dd>
     </div>
   );
 }

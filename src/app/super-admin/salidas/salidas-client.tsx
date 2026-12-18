@@ -36,17 +36,17 @@ const PAGE_SIZE = 25;
 // super-admin/usuarios: mantiene los tokens del design system sin traer los
 // wrappers de radix.
 const selectCls =
-  'border-input focus-visible:border-ring focus-visible:ring-ring/50 dark:bg-input/30 h-9 w-full rounded-md border bg-transparent px-2 py-1 text-sm shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px]';
+  'border-input focus-visible:border-ring focus-visible:ring-ring/50 dark:bg-input/30 h-10 w-full rounded-[12px] border bg-transparent px-2 py-1 text-sm shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px]';
 
 /**
  * Estado de la salida tal como lo necesita Prefectura: importa si la
  * embarcación está AFUERA ahora mismo, no el estado interno del QR.
  */
 function estadoSalida(s: SalidaRow): { label: string; cls: string } {
-  if (s.estado === 'revocado') return { label: 'Cancelada', cls: 'bg-gray-100 text-gray-500' };
-  if (s.arribadaEn) return { label: 'Arribó', cls: 'bg-[#ECFDF3] text-[#027A48]' };
-  if (s.ingresoEn) return { label: 'Navegando', cls: 'bg-blue-50 text-blue-700' };
-  return { label: 'Programada', cls: 'bg-amber-50 text-amber-700' };
+  if (s.estado === 'revocado') return { label: 'Cancelada', cls: 'bg-foam text-ink-muted' };
+  if (s.arribadaEn) return { label: 'Arribó', cls: 'bg-success-bg text-success' };
+  if (s.ingresoEn) return { label: 'Navegando', cls: 'bg-teal-tint text-primary' };
+  return { label: 'Programada', cls: 'bg-warning-bg text-warning' };
 }
 
 const ESTADO_OPTS = [
@@ -236,8 +236,8 @@ export function SalidasClient({
 
       <Card className="overflow-hidden p-0">
         <div className="scroll-x-hint overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200 text-sm">
-            <thead className="text-muted-foreground bg-gray-50 text-left text-xs font-semibold tracking-wider uppercase">
+          <table className="divide-line-faint min-w-full divide-y text-sm">
+            <thead className="text-muted-foreground text-left text-xs font-semibold">
               <tr>
                 <th className="px-4 py-3">Club</th>
                 <th className="px-4 py-3">Socio</th>
@@ -251,7 +251,7 @@ export function SalidasClient({
                 <th className="px-4 py-3 text-right">Estado</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-line-faint divide-y">
               {visibles.length === 0 ? (
                 <tr>
                   <td colSpan={10} className="text-muted-foreground px-4 py-6 text-center text-sm">
@@ -265,26 +265,26 @@ export function SalidasClient({
                   const est = estadoSalida(s);
                   return (
                     <tr key={s.id}>
-                      <td className="px-4 py-3 text-gray-600">{s.club}</td>
+                      <td className="text-ink-muted px-4 py-3">{s.club}</td>
                       <td className="px-4 py-3">
-                        <span className="font-semibold text-[#101828]">{s.socio}</span>
+                        <span className="text-ink font-semibold">{s.socio}</span>
                         {s.numeroSocio != null && (
                           <span className="text-muted-foreground ml-1.5 text-xs">
                             #{s.numeroSocio}
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-gray-600">{s.embarcacion ?? '—'}</td>
+                      <td className="text-ink-muted px-4 py-3">{s.embarcacion ?? '—'}</td>
                       <td className="text-muted-foreground px-4 py-3">{s.matricula ?? '—'}</td>
                       {/* Naive: se muestran los dígitos tal cual se cargaron. */}
-                      <td className="px-4 py-3 whitespace-nowrap text-gray-600">
+                      <td className="text-ink-muted px-4 py-3 whitespace-nowrap">
                         {s.desde ? formatNaiveDateTime(s.desde) : '—'}
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap text-gray-600">
+                      <td className="text-ink-muted px-4 py-3 whitespace-nowrap">
                         {s.hasta ? formatNaiveDateTime(s.hasta) : '—'}
                       </td>
                       {/* timestamptz real: se convierte a hora Argentina. */}
-                      <td className="px-4 py-3 whitespace-nowrap text-gray-600">
+                      <td className="text-ink-muted px-4 py-3 whitespace-nowrap">
                         {s.arribadaEn ? formatArgentinaDateTime(s.arribadaEn) : '—'}
                       </td>
                       <td className="text-muted-foreground px-4 py-3">

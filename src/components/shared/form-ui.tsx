@@ -11,16 +11,16 @@ import { LABEL_CATALOGO, unirOpciones, type Opcion, type TipoCatalogo } from '@/
 
 /** Mismas clases que el Input de shadcn (el ring neutro es decisión de diseño: no se pisa). */
 export const inputCls =
-  'border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 h-10 w-full rounded-md border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50';
+  'border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 h-10 w-full rounded-[12px] border bg-transparent px-3 text-sm shadow-xs outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50';
 
 export const textareaCls =
-  'border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 min-h-[88px] w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:ring-[3px]';
+  'border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 min-h-[88px] w-full rounded-[12px] border bg-transparent px-3 py-2 text-sm shadow-xs outline-none focus-visible:ring-[3px]';
 
 export const botonPrimario =
-  'rounded-[10px] bg-[#175861] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249] disabled:cursor-not-allowed disabled:opacity-60';
+  'rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60';
 
 export const botonSecundario =
-  'rounded-[10px] border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60';
+  'rounded-full border border-line-strong bg-white px-4 py-2.5 text-sm font-medium text-nav-ink transition hover:bg-teal-wash disabled:cursor-not-allowed disabled:opacity-60';
 
 export function Campo({
   label,
@@ -37,12 +37,12 @@ export function Campo({
 }) {
   return (
     <div className={className}>
-      <label className="mb-1 block text-sm font-medium text-gray-700">
+      <label className="text-nav-ink mb-1 block text-sm font-medium">
         {label}
-        {requerido && <span className="text-red-500"> *</span>}
+        {requerido && <span className="text-danger"> *</span>}
       </label>
       {children}
-      {ayuda && <p className="mt-1 text-xs text-gray-500">{ayuda}</p>}
+      {ayuda && <p className="text-ink-muted/85 mt-1 text-xs">{ayuda}</p>}
     </div>
   );
 }
@@ -59,13 +59,11 @@ export function Tarjeta({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
+    <section className="rounded-card shadow-marea bg-white p-4 md:p-6">
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="text-base font-bold" style={{ color: '#101828' }}>
-            {titulo}
-          </h2>
-          {descripcion && <p className="mt-0.5 text-sm text-gray-500">{descripcion}</p>}
+          <h2 className="text-deep text-base font-bold">{titulo}</h2>
+          {descripcion && <p className="text-ink-muted/85 mt-0.5 text-sm">{descripcion}</p>}
         </div>
         {acciones && <div className="shrink-0">{acciones}</div>}
       </div>
@@ -244,7 +242,7 @@ export function CatalogoMulti({
           {value.map((v) => (
             <span
               key={v}
-              className="inline-flex items-center gap-1 rounded-full bg-[#D9EBE9] px-2.5 py-1 text-xs font-medium text-[#175861]"
+              className="bg-teal-tint text-primary inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium"
             >
               {v}
               <button
@@ -313,7 +311,7 @@ export function PersonasMulti({
           {value.map((id) => (
             <span
               key={id}
-              className="inline-flex items-center gap-1 rounded-full bg-[#D9EBE9] px-2.5 py-1 text-xs font-medium text-[#175861]"
+              className="bg-teal-tint text-primary inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium"
             >
               {nombre(id)}
               <button
@@ -329,7 +327,7 @@ export function PersonasMulti({
         </div>
       )}
       {personas.length === 0 ? (
-        <p className="text-xs text-gray-500">{vacio}</p>
+        <p className="text-ink-muted/85 text-xs">{vacio}</p>
       ) : (
         <select
           className={inputCls}

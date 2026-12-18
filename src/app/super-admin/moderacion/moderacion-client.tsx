@@ -7,9 +7,11 @@ import {
   Calendar,
   Eye,
   FilterX,
+  Flag,
   Image as ImageIcon,
   MessageSquare,
   Newspaper,
+  PauseCircle,
   Trash2,
   Users,
   X,
@@ -19,7 +21,11 @@ import { toast } from 'sonner';
 import {
   deleteComunicacionClubAction,
   deletePublicacionClubAction,
+  descartarReportesAction,
+  pausarPublicacionReportadaAction,
 } from '@/app/actions/super-admin/moderacion';
+import { MOTIVO_REPORTE_LABELS } from '@/lib/marketplace/publicacion';
+import type { PublicacionReportada } from '@/lib/marketplace/reportes';
 import { formatArgentinaDate } from '@/lib/dates';
 import { EmptyState } from '@/components/shared/empty-state';
 import { escribirTabEnUrl, type ModeracionTab } from '@/lib/tab-url';
@@ -57,21 +63,21 @@ export type PublicacionClub = {
 };
 
 const CATEGORIA_LABELS: Record<string, { label: string; cls: string }> = {
-  informacion: { label: 'Información', cls: 'bg-[#ECFDF3] text-[#027A48]' },
-  anuncio: { label: 'Anuncio', cls: 'bg-blue-50 text-blue-700' },
-  evento: { label: 'Evento', cls: 'bg-purple-50 text-purple-700' },
-  mantenimiento: { label: 'Mantenimiento', cls: 'bg-orange-50 text-orange-700' },
-  alerta: { label: 'Alerta', cls: 'bg-red-50 text-red-700' },
+  informacion: { label: 'Información', cls: 'bg-success-bg text-success' },
+  anuncio: { label: 'Anuncio', cls: 'bg-teal-tint text-primary' },
+  evento: { label: 'Evento', cls: 'bg-teal-wash text-deep' },
+  mantenimiento: { label: 'Mantenimiento', cls: 'bg-warning-bg text-warning' },
+  alerta: { label: 'Alerta', cls: 'bg-danger-bg text-danger' },
 };
 
 const TIPO_COM_LABELS: Record<string, { label: string; cls: string }> = {
-  socios: { label: 'Socios', cls: 'bg-purple-50 text-purple-700' },
-  publica: { label: 'Pública', cls: 'bg-sky-50 text-sky-700' },
+  socios: { label: 'Socios', cls: 'bg-teal-wash text-deep' },
+  publica: { label: 'Pública', cls: 'bg-teal-tint text-primary' },
 };
 
 const TIPO_PUB_LABELS: Record<string, { label: string; cls: string }> = {
-  amarra: { label: 'Amarra', cls: 'bg-blue-50 text-blue-700' },
-  cama: { label: 'Cama', cls: 'bg-amber-50 text-amber-700' },
+  amarra: { label: 'Amarra', cls: 'bg-teal-tint text-primary' },
+  cama: { label: 'Cama', cls: 'bg-warning-bg text-warning' },
 };
 
 const SERVICIO_LABELS: Record<string, string> = {
@@ -89,7 +95,7 @@ const SERVICIO_LABELS: Record<string, string> = {
 };
 
 const inputCls =
-  'h-11 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm text-[#101828] focus:border-[#175861] focus:outline-none focus:ring-1 focus:ring-[#175861]';
+  'h-10 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 type Tab = ModeracionTab;
 type DetailModal =
@@ -100,10 +106,12 @@ type DetailModal =
 export function ModeracionClient({
   comunicaciones,
   publicaciones,
+  reportadas,
   initialTab = 'comunicaciones',
 }: {
   comunicaciones: ComunicacionClub[];
   publicaciones: PublicacionClub[];
+  reportadas: PublicacionReportada[];
   // Pestaña inicial desde el ?tab= (refrescar mantiene la vista).
   initialTab?: Tab;
 }) {
@@ -147,6 +155,17 @@ export function ModeracionClient({
     });
   }, [publicaciones, query, clubFiltro]);
 
+  // El marketplace no es de ningún club: el filtro por club no aplica acá.
+  const filteredRep = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return reportadas;
+    return reportadas.filter((r) =>
+      [r.titulo, r.duenoNombre, r.ubicacion, r.etiquetaTipo]
+        .filter(Boolean)
+        .some((campo) => campo!.toLowerCase().includes(q)),
+    );
+  }, [reportadas, query]);
+
   const onTabChange = (t: Tab) => {
     setTab(t);
     escribirTabEnUrl(t, 'comunicaciones');
@@ -164,7 +183,7 @@ export function ModeracionClient({
   return (
     <div className="space-y-5">
       {/* Tabs */}
-      <div className="flex w-fit gap-1 rounded-[10px] border border-gray-200 bg-gray-50 p-1">
+      <div className="border-line-soft bg-foam flex w-fit gap-1 rounded-[14px] border p-1">
         {(
           [
             {
@@ -179,21 +198,29 @@ export function ModeracionClient({
               icon: Newspaper,
               count: publicaciones.length,
             },
+            {
+              id: 'reportes',
+              label: 'Denunciadas',
+              icon: Flag,
+              count: reportadas.length,
+            },
           ] as const
         ).map(({ id, label, icon: Icon, count }) => (
           <button
             key={id}
             type="button"
             onClick={() => onTabChange(id)}
-            className={`flex items-center gap-2 rounded-[8px] px-4 py-2 text-sm font-medium transition-colors ${
-              tab === id ? 'bg-white text-[#101828] shadow-sm' : 'text-gray-500 hover:text-gray-700'
+            className={`flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-colors ${
+              tab === id
+                ? 'border-deep bg-deep text-white'
+                : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
             }`}
           >
             <Icon className="h-4 w-4" />
             {label}
             <span
               className={`rounded-full px-1.5 py-0.5 text-xs font-semibold ${
-                tab === id ? 'bg-[#E8F0F1] text-[#175861]' : 'bg-gray-200 text-gray-500'
+                tab === id ? 'bg-white/20 text-white' : 'bg-teal-tint text-primary'
               }`}
             >
               {count}
@@ -207,23 +234,30 @@ export function ModeracionClient({
         <input
           className={inputCls}
           placeholder={
-            tab === 'comunicaciones' ? 'Buscar por título o contenido…' : 'Buscar por ubicación…'
+            tab === 'comunicaciones'
+              ? 'Buscar por título o contenido…'
+              : tab === 'publicaciones'
+                ? 'Buscar por ubicación…'
+                : 'Buscar por título, dueño o ubicación…'
           }
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <select
-          className={`${inputCls} sm:max-w-xs`}
-          value={clubFiltro}
-          onChange={(e) => setClubFiltro(e.target.value)}
-        >
-          <option value="">Todos los clubes</option>
-          {clubes.map(([id, name]) => (
-            <option key={id} value={id}>
-              {name}
-            </option>
-          ))}
-        </select>
+        {/* El marketplace no pertenece a un club: el filtro no tendría qué listar. */}
+        {tab !== 'reportes' && (
+          <select
+            className={`${inputCls} sm:max-w-xs`}
+            value={clubFiltro}
+            onChange={(e) => setClubFiltro(e.target.value)}
+          >
+            <option value="">Todos los clubes</option>
+            {clubes.map(([id, name]) => (
+              <option key={id} value={id}>
+                {name}
+              </option>
+            ))}
+          </select>
+        )}
         <button
           type="button"
           onClick={() => {
@@ -231,7 +265,7 @@ export function ModeracionClient({
             setClubFiltro('');
           }}
           title="Limpiar filtros"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-gray-200 text-gray-500 hover:bg-gray-50"
+          className="border-line-soft hover:bg-teal-wash text-ink-muted/85 flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border"
         >
           <FilterX className="h-4 w-4" />
         </button>
@@ -240,7 +274,7 @@ export function ModeracionClient({
       {/* Lista */}
       {tab === 'comunicaciones' &&
         (filteredCom.length === 0 ? (
-          <div className="rounded-2xl border border-gray-200 bg-white">
+          <div className="rounded-card shadow-marea bg-white">
             <EmptyState
               icon={<MessageSquare className="h-7 w-7 opacity-40" />}
               text={
@@ -263,7 +297,7 @@ export function ModeracionClient({
 
       {tab === 'publicaciones' &&
         (filteredPub.length === 0 ? (
-          <div className="rounded-2xl border border-gray-200 bg-white">
+          <div className="rounded-card shadow-marea bg-white">
             <EmptyState
               icon={<Newspaper className="h-7 w-7 opacity-40" />}
               text={
@@ -280,6 +314,26 @@ export function ModeracionClient({
                 onDeleted={onDeleted}
                 onView={() => setDetail({ kind: 'publicacion', item: p })}
               />
+            ))}
+          </div>
+        ))}
+
+      {tab === 'reportes' &&
+        (filteredRep.length === 0 ? (
+          <div className="rounded-card shadow-marea bg-white">
+            <EmptyState
+              icon={<Flag className="h-7 w-7 opacity-40" />}
+              text={
+                reportadas.length === 0
+                  ? 'Nadie denunció ninguna publicación del marketplace.'
+                  : 'Sin resultados.'
+              }
+            />
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {filteredRep.map((r) => (
+              <ReportadaCard key={`${r.tipo}:${r.refId}`} r={r} onDone={onDeleted} />
             ))}
           </div>
         ))}
@@ -314,12 +368,12 @@ function Thumbnails({ urls }: { urls: string[] }) {
       {visible.map((url, i) => (
         <div
           key={url}
-          className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[8px] bg-gray-100"
+          className="bg-foam relative h-14 w-14 shrink-0 overflow-hidden rounded-[12px]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={url} alt="" className="h-full w-full object-cover" />
           {i === visible.length - 1 && extra > 0 && (
-            <div className="absolute inset-0 flex items-center justify-center bg-black/50 text-xs font-bold text-white">
+            <div className="bg-deep/45 absolute inset-0 flex items-center justify-center text-xs font-bold text-white">
               +{extra}
             </div>
           )}
@@ -358,38 +412,36 @@ function ComunicacionCard({
   };
 
   return (
-    <article className="rounded-2xl border border-gray-200 bg-white p-5">
+    <article className="rounded-card shadow-marea bg-white p-5">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           <div className="mb-2">
-            <span className="inline-block rounded-md bg-[#E8F0F1] px-2 py-0.5 text-xs font-semibold text-[#175861]">
+            <span className="bg-teal-tint text-primary inline-block rounded-full px-2 py-0.5 text-xs font-semibold">
               {c.guarderiaName}
             </span>
           </div>
-          <h3 className="text-base font-bold" style={{ color: '#101828' }}>
-            {c.titulo}
-          </h3>
-          {c.texto && <p className="mt-1 line-clamp-2 text-sm text-gray-600">{c.texto}</p>}
+          <h3 className="text-deep text-base font-bold">{c.titulo}</h3>
+          {c.texto && <p className="text-ink-muted mt-1 line-clamp-2 text-sm">{c.texto}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
             {categoria && (
               <span
-                className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${categoria.cls}`}
+                className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${categoria.cls}`}
               >
                 {categoria.label}
               </span>
             )}
             <span
-              className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${tipo.cls}`}
+              className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${tipo.cls}`}
             >
               {tipo.label}
             </span>
             {!c.publicar && (
-              <span className="inline-block rounded-md bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-500">
+              <span className="bg-foam text-ink-muted inline-block rounded-full px-2 py-0.5 text-xs font-semibold">
                 Borrador
               </span>
             )}
             {c.imagenUrls.length > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-500">
+              <span className="bg-foam text-ink-muted inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold">
                 <ImageIcon className="h-3 w-3" />
                 {c.imagenUrls.length}
               </span>
@@ -397,21 +449,19 @@ function ComunicacionCard({
           </div>
           <Thumbnails urls={c.imagenUrls} />
         </div>
-        <div className="flex shrink-0 items-center gap-1 text-xs text-gray-500">
+        <div className="text-ink-muted/85 flex shrink-0 items-center gap-1 text-xs">
           <Calendar className="h-3.5 w-3.5" />
           {formatArgentinaDate(c.fecha)}
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-3">
-        <p className="text-xs" style={{ color: '#669E9D' }}>
-          Por: {c.autorNombre ?? '—'}
-        </p>
+      <div className="border-line-faint mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-3">
+        <p className="text-ink-muted text-xs">Por: {c.autorNombre ?? '—'}</p>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onView}
-            className="flex items-center gap-1.5 rounded-[8px] border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-600 hover:bg-gray-50"
+            className="border-line-soft hover:bg-teal-wash text-ink-muted flex items-center gap-1.5 rounded-[12px] border px-3 py-1.5 text-xs font-semibold"
           >
             <Eye className="h-3.5 w-3.5" />
             Ver
@@ -441,7 +491,7 @@ function PublicacionCard({
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [pending, startTransition] = useTransition();
 
-  const tipo = TIPO_PUB_LABELS[p.tipo] ?? { label: p.tipo, cls: 'bg-gray-100 text-gray-600' };
+  const tipo = TIPO_PUB_LABELS[p.tipo] ?? { label: p.tipo, cls: 'bg-foam text-ink-muted' };
 
   const handleDelete = () => {
     startTransition(async () => {
@@ -464,53 +514,51 @@ function PublicacionCard({
       : null;
 
   return (
-    <article className="rounded-2xl border border-gray-200 bg-white p-5">
+    <article className="rounded-card shadow-marea bg-white p-5">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           <div className="mb-2">
-            <span className="inline-block rounded-md bg-[#E8F0F1] px-2 py-0.5 text-xs font-semibold text-[#175861]">
+            <span className="bg-teal-tint text-primary inline-block rounded-full px-2 py-0.5 text-xs font-semibold">
               {p.guarderiaName}
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${tipo.cls}`}
+              className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${tipo.cls}`}
             >
               {tipo.label}
             </span>
             <span
-              className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${
-                p.estado === 'publicada'
-                  ? 'bg-[#ECFDF3] text-[#027A48]'
-                  : 'bg-gray-100 text-gray-500'
+              className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${
+                p.estado === 'publicada' ? 'bg-success-bg text-success' : 'bg-foam text-ink-muted'
               }`}
             >
               {p.estado === 'publicada' ? 'Publicada' : 'Borrador'}
             </span>
             {p.imagenUrls.length > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-500">
+              <span className="bg-foam text-ink-muted inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold">
                 <ImageIcon className="h-3 w-3" />
                 {p.imagenUrls.length}
               </span>
             )}
           </div>
           {p.ubicacion && (
-            <p className="mt-2 flex items-center gap-1 text-sm text-gray-700">
-              <Anchor className="h-3.5 w-3.5 text-gray-400" />
+            <p className="text-nav-ink mt-2 flex items-center gap-1 text-sm">
+              <Anchor className="text-ink-muted/60 h-3.5 w-3.5" />
               {p.ubicacion}
             </p>
           )}
-          {medidas && <p className="mt-1 text-xs text-gray-500">{medidas}</p>}
+          {medidas && <p className="text-ink-muted/85 mt-1 text-xs">{medidas}</p>}
           <Thumbnails urls={p.imagenUrls} />
         </div>
-        <div className="flex shrink-0 items-center gap-1 text-xs text-gray-500">
+        <div className="text-ink-muted/85 flex shrink-0 items-center gap-1 text-xs">
           <Calendar className="h-3.5 w-3.5" />
           {formatArgentinaDate(p.createdAt)}
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-3">
-        <p className="text-xs" style={{ color: '#669E9D' }}>
+      <div className="border-line-faint mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-3">
+        <p className="text-ink-muted text-xs">
           <Users className="mr-0.5 inline h-3 w-3" />
           {p.autorNombre ?? '—'}
         </p>
@@ -518,7 +566,7 @@ function PublicacionCard({
           <button
             type="button"
             onClick={onView}
-            className="flex items-center gap-1.5 rounded-[8px] border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-600 hover:bg-gray-50"
+            className="border-line-soft hover:bg-teal-wash text-ink-muted flex items-center gap-1.5 rounded-[12px] border px-3 py-1.5 text-xs font-semibold"
           >
             <Eye className="h-3.5 w-3.5" />
             Ver
@@ -552,25 +600,25 @@ function ModalShell({
   footer: React.ReactNode;
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-4 py-8">
-      <div className="w-full max-w-2xl rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4 py-8">
+      <div className="rounded-modal w-full max-w-2xl bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
+            <h2 className="text-lg font-bold" style={{ color: 'var(--ink)' }}>
               {title}
             </h2>
-            {subtitle && <p className="mt-0.5 text-sm text-gray-500">{subtitle}</p>}
+            {subtitle && <p className="text-ink-muted/85 mt-0.5 text-sm">{subtitle}</p>}
           </div>
           <button
             onClick={onClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
         <div className="space-y-5 p-6">{children}</div>
-        <div className="flex items-center justify-between border-t border-gray-200 p-6">
+        <div className="border-line-soft flex items-center justify-between border-t p-6">
           {footer}
         </div>
       </div>
@@ -582,11 +630,11 @@ function ImageGrid({ urls }: { urls: string[] }) {
   if (urls.length === 0) return null;
   return (
     <div>
-      <p className="mb-2 text-sm font-semibold text-gray-700">Imágenes</p>
+      <p className="text-nav-ink mb-2 text-sm font-semibold">Imágenes</p>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {urls.map((url) => (
           <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="block">
-            <div className="aspect-video overflow-hidden rounded-[8px] bg-gray-100">
+            <div className="bg-foam aspect-video overflow-hidden rounded-[12px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={url}
@@ -597,7 +645,7 @@ function ImageGrid({ urls }: { urls: string[] }) {
           </a>
         ))}
       </div>
-      <p className="mt-1 text-xs text-gray-400">
+      <p className="text-ink-muted/60 mt-1 text-xs">
         Click en una imagen para verla en tamaño completo
       </p>
     </div>
@@ -651,17 +699,17 @@ function ComunicacionDetailModal({
       <div className="flex flex-wrap gap-2">
         {categoria && (
           <span
-            className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${categoria.cls}`}
+            className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${categoria.cls}`}
           >
             {categoria.label}
           </span>
         )}
-        <span className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${tipo.cls}`}>
+        <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${tipo.cls}`}>
           {tipo.label}
         </span>
         <span
-          className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${
-            c.publicar ? 'bg-[#ECFDF3] text-[#027A48]' : 'bg-gray-100 text-gray-500'
+          className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${
+            c.publicar ? 'bg-success-bg text-success' : 'bg-foam text-ink-muted'
           }`}
         >
           {c.publicar ? 'Publicada' : 'Borrador'}
@@ -671,8 +719,8 @@ function ComunicacionDetailModal({
       {/* Texto */}
       {c.texto && (
         <div>
-          <p className="mb-1 text-sm font-semibold text-gray-700">Contenido</p>
-          <p className="text-sm whitespace-pre-wrap text-gray-700">{c.texto}</p>
+          <p className="text-nav-ink mb-1 text-sm font-semibold">Contenido</p>
+          <p className="text-nav-ink text-sm whitespace-pre-wrap">{c.texto}</p>
         </div>
       )}
 
@@ -680,7 +728,7 @@ function ComunicacionDetailModal({
       <ImageGrid urls={c.imagenUrls} />
 
       {/* Meta */}
-      <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-gray-500">
+      <div className="text-ink-muted/85 flex flex-wrap gap-x-6 gap-y-1 text-xs">
         <span>Por: {c.autorNombre ?? '—'}</span>
         <span>Fecha: {formatArgentinaDate(c.fecha)}</span>
       </div>
@@ -700,7 +748,7 @@ function PublicacionDetailModal({
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [pending, startTransition] = useTransition();
 
-  const tipo = TIPO_PUB_LABELS[p.tipo] ?? { label: p.tipo, cls: 'bg-gray-100 text-gray-600' };
+  const tipo = TIPO_PUB_LABELS[p.tipo] ?? { label: p.tipo, cls: 'bg-foam text-ink-muted' };
 
   const handleDelete = () => {
     startTransition(async () => {
@@ -734,12 +782,12 @@ function PublicacionDetailModal({
     >
       {/* Badges */}
       <div className="flex flex-wrap gap-2">
-        <span className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${tipo.cls}`}>
+        <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${tipo.cls}`}>
           {tipo.label}
         </span>
         <span
-          className={`inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${
-            p.estado === 'publicada' ? 'bg-[#ECFDF3] text-[#027A48]' : 'bg-gray-100 text-gray-500'
+          className={`inline-block rounded-full px-2 py-0.5 text-xs font-semibold ${
+            p.estado === 'publicada' ? 'bg-success-bg text-success' : 'bg-foam text-ink-muted'
           }`}
         >
           {p.estado === 'publicada' ? 'Publicada' : 'Borrador'}
@@ -761,12 +809,12 @@ function PublicacionDetailModal({
       {/* Servicios */}
       {p.servicios.length > 0 && (
         <div>
-          <p className="mb-2 text-sm font-semibold text-gray-700">Servicios</p>
+          <p className="text-nav-ink mb-2 text-sm font-semibold">Servicios</p>
           <div className="flex flex-wrap gap-1.5">
             {p.servicios.map((s) => (
               <span
                 key={s}
-                className="rounded-md bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600"
+                className="bg-foam text-ink-muted rounded-full px-2 py-0.5 text-xs font-medium"
               >
                 {SERVICIO_LABELS[s] ?? s}
               </span>
@@ -779,7 +827,7 @@ function PublicacionDetailModal({
       <ImageGrid urls={p.imagenUrls} />
 
       {/* Meta */}
-      <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-gray-500">
+      <div className="text-ink-muted/85 flex flex-wrap gap-x-6 gap-y-1 text-xs">
         <span>Por: {p.autorNombre ?? '—'}</span>
         <span>Fecha: {formatArgentinaDate(p.createdAt)}</span>
       </div>
@@ -789,9 +837,9 @@ function PublicacionDetailModal({
 
 function DetailField({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-[8px] bg-gray-50 p-3">
-      <p className="text-xs text-gray-500">{label}</p>
-      <p className="mt-0.5 text-sm font-semibold text-[#101828]">{value}</p>
+    <div className="bg-foam rounded-[12px] p-3">
+      <p className="text-ink-muted/85 text-xs">{label}</p>
+      <p className="text-ink mt-0.5 text-sm font-semibold">{value}</p>
     </div>
   );
 }
@@ -817,7 +865,7 @@ function DeleteInline({
         type="button"
         onClick={onRequest}
         disabled={pending}
-        className="flex items-center gap-1.5 rounded-[8px] border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
+        className="flex items-center gap-1.5 rounded-full border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
       >
         <Trash2 className="h-3.5 w-3.5" />
         Eliminar
@@ -827,12 +875,12 @@ function DeleteInline({
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-xs text-gray-600">¿Eliminar?</span>
+      <span className="text-ink-muted text-xs">¿Eliminar?</span>
       <button
         type="button"
         onClick={onConfirm}
         disabled={pending}
-        className="rounded-[8px] bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+        className="bg-danger hover:bg-danger/90 rounded-[12px] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
       >
         {pending ? 'Eliminando…' : 'Sí'}
       </button>
@@ -840,10 +888,182 @@ function DeleteInline({
         type="button"
         onClick={onCancel}
         disabled={pending}
-        className="rounded-[8px] border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-600 hover:bg-gray-50 disabled:opacity-60"
+        className="border-line-soft hover:bg-teal-wash text-ink-muted rounded-[12px] border px-3 py-1.5 text-xs font-semibold disabled:opacity-60"
       >
         No
       </button>
     </div>
+  );
+}
+
+// ─── Marketplace: publicación denunciada ─────────────────────────────────────
+//
+// Una tarjeta por publicación, con todas sus denuncias adentro: lo que hay que
+// decidir es si la publicación se baja, no si cada denuncia tiene razón.
+
+function ReportadaCard({ r, onDone }: { r: PublicacionReportada; onDone: () => void }) {
+  const [pending, startTransition] = useTransition();
+  const [confirmDescartar, setConfirmDescartar] = useState(false);
+
+  // Sin título no hay publicación: la denuncia quedó huérfana porque el dueño
+  // la borró desde la app.
+  const existe = r.titulo !== null;
+  const pausada = r.estado === 'pausada';
+
+  const pausar = () =>
+    startTransition(async () => {
+      const res = await pausarPublicacionReportadaAction({ tipo: r.tipo, id: r.refId });
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
+      toast.success('Publicación pausada: ya no aparece en la app.');
+      onDone();
+    });
+
+  const descartar = () =>
+    startTransition(async () => {
+      const res = await descartarReportesAction({ tipo: r.tipo, refId: r.refId });
+      if (res.error) {
+        toast.error(res.error);
+        return;
+      }
+      toast.success(
+        res.borrados === 1 ? 'Denuncia descartada.' : `${res.borrados} denuncias descartadas.`,
+      );
+      setConfirmDescartar(false);
+      onDone();
+    });
+
+  return (
+    <article className="rounded-card shadow-marea bg-white p-4">
+      <div className="flex gap-3">
+        <div className="bg-foam flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[12px]">
+          {r.imagenUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={r.imagenUrl} alt="" className="h-full w-full object-cover" />
+          ) : (
+            <ImageIcon className="text-ink-muted h-5 w-5 opacity-40" />
+          )}
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-ink truncate text-sm font-bold">
+              {r.titulo ?? 'Publicación eliminada'}
+            </h3>
+
+            <span className="bg-danger-bg text-danger rounded-full px-2 py-0.5 text-xs font-semibold">
+              {r.denuncias.length === 1 ? '1 denuncia' : `${r.denuncias.length} denuncias`}
+            </span>
+
+            {!existe ? (
+              <span className="bg-foam text-ink-muted rounded-full px-2 py-0.5 text-xs font-semibold">
+                Ya no existe
+              </span>
+            ) : pausada ? (
+              <span className="bg-warning-bg text-warning rounded-full px-2 py-0.5 text-xs font-semibold">
+                Pausada
+              </span>
+            ) : r.vencida ? (
+              <span className="bg-foam text-ink-muted rounded-full px-2 py-0.5 text-xs font-semibold">
+                Vencida
+              </span>
+            ) : (
+              <span className="bg-success-bg text-success rounded-full px-2 py-0.5 text-xs font-semibold">
+                Visible
+              </span>
+            )}
+          </div>
+
+          <p className="text-ink-muted mt-1 text-xs">
+            {[
+              r.etiquetaTipo,
+              r.precio,
+              r.ubicacion,
+              r.duenoNombre ? `Publicada por ${r.duenoNombre}` : null,
+            ]
+              .filter(Boolean)
+              .join(' · ') || 'Sin datos de la publicación.'}
+          </p>
+        </div>
+      </div>
+
+      {/* Las denuncias: lo que hay que leer para decidir. */}
+      <ul className="divide-line-faint mt-3 divide-y">
+        {r.denuncias.map((d) => (
+          <li key={d.id} className="py-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="bg-teal-tint text-primary rounded-full px-2 py-0.5 text-xs font-semibold">
+                {MOTIVO_REPORTE_LABELS[d.motivo] ?? d.motivo}
+              </span>
+              <span className="text-ink-muted text-xs">
+                {d.reportanteNombre ?? 'Usuario'} · {formatArgentinaDate(d.createdAt)}
+              </span>
+            </div>
+            {d.comentario && <p className="text-ink mt-1 text-sm">{d.comentario}</p>}
+          </li>
+        ))}
+      </ul>
+
+      <div className="border-line-faint mt-3 flex flex-wrap items-center gap-2 border-t pt-3">
+        {existe && (
+          <a
+            href={`/publicacion/${r.tipo}/${r.refId}`}
+            target="_blank"
+            rel="noreferrer"
+            className="border-line-strong text-nav-ink hover:bg-teal-wash flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold"
+          >
+            <Eye className="h-3.5 w-3.5" />
+            Ver publicación
+          </a>
+        )}
+
+        {existe && !pausada && (
+          <button
+            type="button"
+            onClick={pausar}
+            disabled={pending}
+            className="border-line-strong text-nav-ink hover:bg-teal-wash flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold disabled:opacity-60"
+          >
+            <PauseCircle className="h-3.5 w-3.5" />
+            Pausar publicación
+          </button>
+        )}
+
+        {confirmDescartar ? (
+          <div className="flex items-center gap-2">
+            <span className="text-ink-muted text-xs">
+              {r.denuncias.length === 1 ? '¿Descartar la denuncia?' : '¿Descartar todas?'}
+            </span>
+            <button
+              type="button"
+              onClick={descartar}
+              disabled={pending}
+              className="bg-deep hover:bg-deep/90 rounded-[12px] px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
+            >
+              {pending ? 'Descartando…' : 'Sí'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmDescartar(false)}
+              disabled={pending}
+              className="border-line-soft hover:bg-teal-wash text-ink-muted rounded-[12px] border px-3 py-1.5 text-xs font-semibold disabled:opacity-60"
+            >
+              No
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setConfirmDescartar(true)}
+            disabled={pending}
+            className="text-ink-muted hover:bg-teal-wash rounded-full px-3 py-1.5 text-xs font-semibold disabled:opacity-60"
+          >
+            Descartar sin pausar
+          </button>
+        )}
+      </div>
+    </article>
   );
 }

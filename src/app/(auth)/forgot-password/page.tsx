@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 
 const inputCls =
-  'w-full rounded-[10px] border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#175861] focus:ring-1 focus:ring-[#175861]';
+  'w-full rounded-[12px] border border-line-strong px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-1 focus:ring-primary';
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('');
@@ -34,24 +34,24 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-2xl">
+    <div className="rounded-modal w-full max-w-sm bg-white p-8 shadow-2xl">
       <div className="mb-6 flex justify-center">
         <Image src="/logo-nauticapp.png" alt="NauticApp" width={174} height={60} priority />
       </div>
 
       {sent ? (
         <div className="space-y-4 text-center">
-          <h1 className="text-lg font-semibold" style={{ color: '#101828' }}>
+          <h1 className="text-lg font-semibold" style={{ color: 'var(--ink)' }}>
             Revisá tu mail
           </h1>
-          <p className="text-sm text-gray-500">
+          <p className="text-ink-muted/85 text-sm">
             Si existe una cuenta con ese email, te enviamos un link para elegir una nueva
             contraseña.
           </p>
           <Link
             href="/login"
             className="inline-block text-sm font-medium underline"
-            style={{ color: '#669E9D' }}
+            style={{ color: 'var(--ink-muted)' }}
           >
             Volver al login
           </Link>
@@ -59,16 +59,16 @@ export default function ForgotPasswordPage() {
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5 text-center">
-            <h1 className="text-lg font-semibold" style={{ color: '#101828' }}>
+            <h1 className="text-lg font-semibold" style={{ color: 'var(--ink)' }}>
               Restablecé tu contraseña
             </h1>
-            <p className="text-sm text-gray-500">
+            <p className="text-ink-muted/85 text-sm">
               Ingresá tu email y te mandamos un link para elegir una nueva.
             </p>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-sm font-semibold" style={{ color: '#101828' }}>
+            <label className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
               Email
             </label>
             <input
@@ -81,13 +81,13 @@ export default function ForgotPasswordPage() {
             />
           </div>
 
-          {error && <p className="text-sm text-red-500">{error}</p>}
+          {error && <p className="text-danger text-sm">{error}</p>}
 
           <button
             type="submit"
             disabled={isPending}
-            className="mt-2 w-full rounded-[10px] py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
-            style={{ background: '#175861' }}
+            className="mt-2 w-full rounded-full py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
+            style={{ background: 'var(--primary)' }}
           >
             {isPending ? 'Enviando...' : 'Enviar link'}
           </button>
@@ -96,7 +96,7 @@ export default function ForgotPasswordPage() {
             <Link
               href="/login"
               className="underline transition hover:opacity-80"
-              style={{ color: '#669E9D' }}
+              style={{ color: 'var(--ink-muted)' }}
             >
               Volver al login
             </Link>

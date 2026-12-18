@@ -269,9 +269,9 @@ const MEDIO_PAGO_OPTS = [
 ];
 
 const ESTADO_BADGE: Record<string, string> = {
-  pagada: 'bg-teal-50 text-[#175861]',
-  pendiente: 'bg-amber-50 text-amber-700',
-  vencida: 'bg-red-50 text-red-700',
+  pagada: 'bg-teal-tint text-primary',
+  pendiente: 'bg-warning-bg text-warning',
+  vencida: 'bg-danger-bg text-danger',
 };
 
 // El valor 'pagada' del enum en DB se muestra como "Cobrada" en toda la
@@ -284,7 +284,7 @@ const ESTADO_LABEL: Record<string, string> = {
 };
 
 const inputCls =
-  'h-11 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm text-[#101828] focus:border-[#175861] focus:outline-none focus:ring-1 focus:ring-[#175861]';
+  'h-10 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -351,26 +351,26 @@ function DesgloseImportes({
   brutoLabel: string;
 }) {
   return (
-    <div className="mb-4 rounded-[10px] bg-gray-50 px-4 py-3">
-      <div className="mb-1.5 space-y-1 border-b border-gray-200 pb-1.5">
-        <div className="flex items-center justify-between text-sm text-gray-600">
+    <div className="bg-foam mb-4 rounded-[14px] px-4 py-3">
+      <div className="border-line-soft mb-1.5 space-y-1 border-b pb-1.5">
+        <div className="text-ink-muted flex items-center justify-between text-sm">
           <p>Importe neto</p>
           <p>{fmtMoney(neto)}</p>
         </div>
-        <div className="flex items-center justify-between text-sm text-gray-600">
+        <div className="text-ink-muted flex items-center justify-between text-sm">
           <p>Importe exento</p>
           <p>{fmtMoney(exento)}</p>
         </div>
-        <div className="flex items-center justify-between text-sm text-gray-600">
+        <div className="text-ink-muted flex items-center justify-between text-sm">
           <p>Impuestos (IVA)</p>
           <p>{fmtMoney(iva)}</p>
         </div>
       </div>
       <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold" style={{ color: '#101828' }}>
+        <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
           {brutoLabel}
         </p>
-        <p className="text-lg font-bold" style={{ color: '#175861' }}>
+        <p className="text-lg font-bold" style={{ color: 'var(--primary)' }}>
           {fmtMoney(bruto)}
         </p>
       </div>
@@ -492,14 +492,12 @@ function KpiCard({
   children?: ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-5">
-      <p className="text-2xl font-bold" style={{ color: '#101828' }}>
+    <div className="rounded-card shadow-marea bg-white p-5">
+      <p className="text-2xl font-bold" style={{ color: 'var(--ink)' }}>
         {value}
       </p>
-      <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
-        {label}
-      </p>
-      {detalle && <p className="mt-1 text-xs text-gray-500">{detalle}</p>}
+      <p className="text-ink-muted mt-0.5 text-sm">{label}</p>
+      {detalle && <p className="text-ink-muted/85 mt-1 text-xs">{detalle}</p>}
       {children}
     </div>
   );
@@ -566,7 +564,7 @@ function TotalFacturadoCard({ inicial, canal }: { inicial: string; canal: CanalV
 
   // Mismas clases de tokens que el Input de shadcn (CLAUDE.md regla 7).
   const selectCls =
-    'h-8 w-full rounded-md border border-input bg-transparent px-2 text-xs text-[#101828] focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] focus-visible:outline-none disabled:opacity-50';
+    'h-8 w-full rounded-[12px] border border-input bg-transparent px-2 text-xs text-ink focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] focus-visible:outline-none disabled:opacity-50';
 
   return (
     <KpiCard value={pending ? '…' : fmtMoney(total)} label="Total facturado" detalle={detalle}>
@@ -646,7 +644,7 @@ function SocioCombobox({
 
   return (
     <div className="relative" ref={containerRef}>
-      <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
+      <Search className="text-ink-muted/60 absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
       <input
         className={`${inputCls} pl-9`}
         placeholder="Buscar por nombre, razón social, CUIT/DNI, Nº de socio, dirección o embarcación..."
@@ -661,21 +659,21 @@ function SocioCombobox({
         }}
       />
       {open && (
-        <div className="absolute z-20 mt-1 max-h-60 w-full overflow-y-auto rounded-[10px] border border-gray-200 bg-white shadow-lg">
+        <div className="border-line-soft absolute z-20 mt-1 max-h-60 w-full overflow-y-auto rounded-[14px] border bg-white shadow-lg">
           {filtrados.length === 0 ? (
-            <p className="px-3 py-2 text-sm text-gray-400">Sin resultados</p>
+            <p className="text-ink-muted/60 px-3 py-2 text-sm">Sin resultados</p>
           ) : (
             filtrados.map((s) => (
               <button
                 type="button"
                 key={s.id}
                 onClick={() => select(s.id)}
-                className="flex w-full items-baseline gap-2 px-3 py-2 text-left text-sm hover:bg-gray-50"
+                className="hover:bg-teal-wash flex w-full items-baseline gap-2 px-3 py-2 text-left text-sm"
               >
-                <span className="shrink-0 font-medium" style={{ color: '#101828' }}>
+                <span className="shrink-0 font-medium" style={{ color: 'var(--ink)' }}>
                   {s.nombre}
                 </span>
-                <span className="truncate text-xs text-gray-400">{detalleSocioRenglon(s)}</span>
+                <span className="text-ink-muted/60 truncate text-xs">{detalleSocioRenglon(s)}</span>
               </button>
             ))
           )}
@@ -1031,39 +1029,37 @@ function NuevaFacturaModal({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex max-h-[90vh] w-full max-w-xl flex-col rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex max-h-[90vh] w-full max-w-xl flex-col bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-              Nuevo comprobante
-            </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
+            <h2 className="text-deep text-lg font-bold">Nuevo comprobante</h2>
+            <p className="text-ink-muted mt-0.5 text-sm">
               Emití un comprobante tomando los movimientos pendientes del socio
             </p>
           </div>
           <button
             onClick={handleClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100"
+            className="hover:bg-foam text-ink-muted/60 rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         {notaResult ? (
           <div className="space-y-4 p-6">
-            <div className="flex items-center gap-3 rounded-[10px] bg-teal-50 p-4">
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-teal-600" />
+            <div className="bg-teal-tint flex items-center gap-3 rounded-[14px] p-4">
+              <CheckCircle2 className="text-primary h-5 w-5 shrink-0" />
               <div>
-                <p className="font-semibold text-teal-900">
+                <p className="text-deep font-semibold">
                   {modoNota?.esNc ? 'NC' : 'ND'} emitida correctamente
                 </p>
                 {notaResult.comprobanteNro && (
-                  <p className="text-sm text-teal-700">Nro: {notaResult.comprobanteNro}</p>
+                  <p className="text-primary text-sm">Nro: {notaResult.comprobanteNro}</p>
                 )}
                 {notaResult.folioLocal && (
-                  <p className="text-sm text-teal-700">{notaResult.folioLocal}</p>
+                  <p className="text-primary text-sm">{notaResult.folioLocal}</p>
                 )}
               </div>
             </div>
@@ -1072,7 +1068,7 @@ function NuevaFacturaModal({
                 href={notaResult.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-[10px] border border-gray-200 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                className="border-line-strong hover:bg-teal-wash text-nav-ink flex w-full items-center justify-center gap-2 rounded-full border py-2.5 text-sm font-medium"
               >
                 <Download className="h-4 w-4" />
                 Descargar PDF
@@ -1080,8 +1076,8 @@ function NuevaFacturaModal({
             )}
             <button
               onClick={handleClose}
-              className="w-full rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
-              style={{ background: '#175861' }}
+              className="w-full rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+              style={{ background: 'var(--primary)' }}
             >
               Cerrar
             </button>
@@ -1093,7 +1089,7 @@ function NuevaFacturaModal({
                 <div>
                   <label
                     className="mb-1.5 block text-xs font-semibold"
-                    style={{ color: '#101828' }}
+                    style={{ color: 'var(--ink)' }}
                   >
                     Socio*
                   </label>
@@ -1106,12 +1102,12 @@ function NuevaFacturaModal({
                 <div>
                   <label
                     className="mb-1.5 block text-xs font-semibold"
-                    style={{ color: '#101828' }}
+                    style={{ color: 'var(--ink)' }}
                   >
                     Número documento (DNI / CUIT / CUIL)
                   </label>
                   <input
-                    className={`${inputCls} cursor-not-allowed bg-gray-50 text-gray-500`}
+                    className={`${inputCls} bg-foam text-ink-muted/85 cursor-not-allowed`}
                     value={socioSeleccionado ? numeroDocumentoEfectivo(socioSeleccionado) : ''}
                     placeholder="Se completa al elegir socio"
                     readOnly
@@ -1124,7 +1120,7 @@ function NuevaFacturaModal({
                   <div>
                     <label
                       className="mb-1.5 block text-xs font-semibold"
-                      style={{ color: '#101828' }}
+                      style={{ color: 'var(--ink)' }}
                     >
                       Fecha de comprobante*
                     </label>
@@ -1138,10 +1134,10 @@ function NuevaFacturaModal({
                   <div>
                     <label
                       className="mb-1.5 block text-xs font-semibold"
-                      style={{ color: '#101828' }}
+                      style={{ color: 'var(--ink)' }}
                     >
                       Vencimiento*{' '}
-                      <span className="font-normal text-gray-400">(según tarifario)</span>
+                      <span className="text-ink-muted/60 font-normal">(según tarifario)</span>
                     </label>
                     <input
                       type="date"
@@ -1158,15 +1154,15 @@ function NuevaFacturaModal({
 
               {!modoNota && (
                 <div>
-                  <p className="mb-1.5 text-xs font-semibold" style={{ color: '#101828' }}>
+                  <p className="mb-1.5 text-xs font-semibold" style={{ color: 'var(--ink)' }}>
                     Período facturado{' '}
-                    <span className="font-normal text-gray-400">
+                    <span className="text-ink-muted/60 font-normal">
                       (a qué rango de fechas corresponde el servicio — se informa a ARCA)
                     </span>
                   </p>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-500">
+                      <label className="text-ink-muted/85 mb-1.5 block text-xs font-semibold">
                         Desde*
                       </label>
                       <input
@@ -1177,7 +1173,7 @@ function NuevaFacturaModal({
                       />
                     </div>
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-500">
+                      <label className="text-ink-muted/85 mb-1.5 block text-xs font-semibold">
                         Hasta*
                       </label>
                       <input
@@ -1198,7 +1194,7 @@ function NuevaFacturaModal({
                   <div>
                     <label
                       className="mb-1.5 block text-xs font-semibold"
-                      style={{ color: '#101828' }}
+                      style={{ color: 'var(--ink)' }}
                     >
                       Fecha de comprobante*
                     </label>
@@ -1212,7 +1208,7 @@ function NuevaFacturaModal({
                   <div>
                     <label
                       className="mb-1.5 block text-xs font-semibold"
-                      style={{ color: '#101828' }}
+                      style={{ color: 'var(--ink)' }}
                     >
                       Vencimiento*
                     </label>
@@ -1230,16 +1226,16 @@ function NuevaFacturaModal({
               comprobantes o a un período — acá va el período. */}
               {modoNota && !notaRelacionada && (
                 <div>
-                  <p className="mb-1.5 text-xs font-semibold" style={{ color: '#101828' }}>
+                  <p className="mb-1.5 text-xs font-semibold" style={{ color: 'var(--ink)' }}>
                     Período asociado{' '}
-                    <span className="font-normal text-gray-400">
+                    <span className="text-ink-muted/60 font-normal">
                       (rango de fechas al que corresponde la nota — se informa a ARCA en lugar de un
                       comprobante puntual)
                     </span>
                   </p>
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-500">
+                      <label className="text-ink-muted/85 mb-1.5 block text-xs font-semibold">
                         Desde*
                       </label>
                       <input
@@ -1250,7 +1246,7 @@ function NuevaFacturaModal({
                       />
                     </div>
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-gray-500">
+                      <label className="text-ink-muted/85 mb-1.5 block text-xs font-semibold">
                         Hasta*
                       </label>
                       <input
@@ -1272,7 +1268,7 @@ function NuevaFacturaModal({
                 <div>
                   <label
                     className="mb-1.5 block text-xs font-semibold"
-                    style={{ color: '#101828' }}
+                    style={{ color: 'var(--ink)' }}
                   >
                     Centro emisor
                   </label>
@@ -1293,7 +1289,7 @@ function NuevaFacturaModal({
                 <div>
                   <label
                     className="mb-1.5 block text-xs font-semibold"
-                    style={{ color: '#101828' }}
+                    style={{ color: 'var(--ink)' }}
                   >
                     Tipo de comprobante
                   </label>
@@ -1353,7 +1349,7 @@ function NuevaFacturaModal({
                   <div>
                     <label
                       className="mb-1.5 block text-xs font-semibold"
-                      style={{ color: '#101828' }}
+                      style={{ color: 'var(--ink)' }}
                     >
                       Condición de venta*
                     </label>
@@ -1374,13 +1370,13 @@ function NuevaFacturaModal({
 
               {/* Checklist de movimientos pendientes */}
               {form.socioId && !modoNota && (
-                <div className="rounded-[10px] border border-gray-100 bg-white">
-                  <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
+                <div className="border-line-faint rounded-[14px] border bg-white">
+                  <div className="border-line-faint flex items-center justify-between border-b px-4 py-3">
                     <div>
-                      <p className="text-sm font-semibold" style={{ color: '#101828' }}>
+                      <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
                         Servicios a facturar
                       </p>
-                      <p className="text-xs text-gray-400">
+                      <p className="text-ink-muted/60 text-xs">
                         {loadingMovs
                           ? 'Cargando...'
                           : `${selectedMovs.size} de ${movimientos.length} seleccionados — Total ${fmtMoney(totalSeleccionado)}`}
@@ -1391,18 +1387,18 @@ function NuevaFacturaModal({
                         type="button"
                         onClick={toggleAllMovs}
                         className="text-xs font-medium underline underline-offset-2"
-                        style={{ color: '#175861' }}
+                        style={{ color: 'var(--primary)' }}
                       >
                         {selectedMovs.size === movimientos.length ? 'Ninguno' : 'Todos'}
                       </button>
                     )}
                   </div>
                   {loadingMovs ? (
-                    <p className="px-4 py-6 text-center text-sm text-gray-400">
+                    <p className="text-ink-muted/60 px-4 py-6 text-center text-sm">
                       Cargando movimientos...
                     </p>
                   ) : movimientos.length === 0 ? (
-                    <p className="px-4 py-6 text-center text-sm text-gray-400">
+                    <p className="text-ink-muted/60 px-4 py-6 text-center text-sm">
                       Este socio no tiene servicios pendientes de facturar.
                     </p>
                   ) : (
@@ -1410,26 +1406,26 @@ function NuevaFacturaModal({
                       {movimientos.map((m) => (
                         <label
                           key={m.id}
-                          className="flex cursor-pointer items-center gap-3 border-b border-gray-50 px-4 py-2.5 text-sm last:border-0 hover:bg-gray-50"
+                          className="hover:bg-teal-wash border-line-faint flex cursor-pointer items-center gap-3 border-b px-4 py-2.5 text-sm last:border-0"
                         >
                           <input
                             type="checkbox"
-                            className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+                            className="accent-primary h-4 w-4 cursor-pointer rounded"
                             checked={selectedMovs.has(m.id)}
                             onChange={() => toggleMov(m.id)}
                           />
                           <div className="min-w-0 flex-1">
-                            <p className="truncate font-medium" style={{ color: '#101828' }}>
+                            <p className="truncate font-medium" style={{ color: 'var(--ink)' }}>
                               {m.concepto ?? 'Servicio'}
                               {m.esAdelanto && (
-                                <span className="ml-2 rounded-full bg-[#EFF8F7] px-2 py-0.5 text-[10px] font-semibold text-[#175861]">
+                                <span className="bg-teal-wash text-primary ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold">
                                   Adelanto
                                 </span>
                               )}
                             </p>
-                            <p className="text-xs text-gray-400">{etiquetaPendiente(m)}</p>
+                            <p className="text-ink-muted/60 text-xs">{etiquetaPendiente(m)}</p>
                           </div>
-                          <p className="text-sm font-medium" style={{ color: '#175861' }}>
+                          <p className="text-sm font-medium" style={{ color: 'var(--primary)' }}>
                             {fmtMoney(m.debe)}
                           </p>
                         </label>
@@ -1437,18 +1433,18 @@ function NuevaFacturaModal({
                     </div>
                   )}
                   {/* Adelantar la cuota Fija del mes que viene (opt-in). */}
-                  <label className="flex cursor-pointer items-center gap-3 border-t border-gray-100 px-4 py-3 text-sm hover:bg-gray-50">
+                  <label className="border-line-faint hover:bg-teal-wash flex cursor-pointer items-center gap-3 border-t px-4 py-3 text-sm">
                     <input
                       type="checkbox"
-                      className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+                      className="accent-primary h-4 w-4 cursor-pointer rounded"
                       checked={adelantarSig}
                       onChange={handleToggleAdelantar}
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="font-medium" style={{ color: '#101828' }}>
+                      <p className="font-medium" style={{ color: 'var(--ink)' }}>
                         Adelantar la cuota del mes que viene
                       </p>
-                      <p className="text-xs text-gray-400">
+                      <p className="text-ink-muted/60 text-xs">
                         Suma la cuota Fija del mes siguiente (mes completo). Marcá cuáles cobrar en
                         la lista.
                       </p>
@@ -1466,10 +1462,10 @@ function NuevaFacturaModal({
                         setNotaRelacionada(true);
                         if (modoNota.esNc) setNotaMotivo('anulacion_total');
                       }}
-                      className={`rounded-[10px] border px-3 py-2.5 text-sm font-medium transition ${
+                      className={`rounded-full border px-3 py-2.5 text-sm font-medium transition ${
                         notaRelacionada
-                          ? 'border-[#175861] bg-[#EFF8F7] text-[#175861]'
-                          : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+                          ? 'border-primary bg-teal-wash text-primary'
+                          : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
                       }`}
                     >
                       Sobre un comprobante emitido
@@ -1480,10 +1476,10 @@ function NuevaFacturaModal({
                         setNotaRelacionada(false);
                         if (notaMotivo === 'anulacion_total') setNotaMotivo('bonificacion');
                       }}
-                      className={`rounded-[10px] border px-3 py-2.5 text-sm font-medium transition ${
+                      className={`rounded-full border px-3 py-2.5 text-sm font-medium transition ${
                         !notaRelacionada
-                          ? 'border-[#175861] bg-[#EFF8F7] text-[#175861]'
-                          : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+                          ? 'border-primary bg-teal-wash text-primary'
+                          : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
                       }`}
                     >
                       Sin comprobante de origen
@@ -1491,21 +1487,21 @@ function NuevaFacturaModal({
                   </div>
 
                   {notaRelacionada && (
-                    <div className="rounded-[10px] border border-gray-100 bg-white">
-                      <div className="border-b border-gray-100 px-4 py-3">
-                        <p className="text-sm font-semibold" style={{ color: '#101828' }}>
+                    <div className="border-line-faint rounded-[14px] border bg-white">
+                      <div className="border-line-faint border-b px-4 py-3">
+                        <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
                           Comprobante al que aplica
                         </p>
-                        <p className="text-xs text-gray-400">
+                        <p className="text-ink-muted/60 text-xs">
                           Facturas fiscales emitidas del socio (con CAE)
                         </p>
                       </div>
                       {!form.socioId ? (
-                        <p className="px-4 py-6 text-center text-sm text-gray-400">
+                        <p className="text-ink-muted/60 px-4 py-6 text-center text-sm">
                           Elegí un socio para ver sus comprobantes.
                         </p>
                       ) : facturasDelSocio.length === 0 ? (
-                        <p className="px-4 py-6 text-center text-sm text-gray-400">
+                        <p className="text-ink-muted/60 px-4 py-6 text-center text-sm">
                           Este socio no tiene facturas fiscales emitidas.
                         </p>
                       ) : (
@@ -1513,24 +1509,27 @@ function NuevaFacturaModal({
                           {facturasDelSocio.map((f) => (
                             <label
                               key={f.id}
-                              className="flex cursor-pointer items-center gap-3 border-b border-gray-50 px-4 py-2.5 text-sm last:border-0 hover:bg-gray-50"
+                              className="hover:bg-teal-wash border-line-faint flex cursor-pointer items-center gap-3 border-b px-4 py-2.5 text-sm last:border-0"
                             >
                               <input
                                 type="radio"
                                 name="nota-factura-original"
-                                className="h-4 w-4 cursor-pointer accent-[#175861]"
+                                className="accent-primary h-4 w-4 cursor-pointer"
                                 checked={notaFacturaId === f.id}
                                 onChange={() => setNotaFacturaId(f.id)}
                               />
                               <div className="min-w-0 flex-1">
-                                <p className="truncate font-medium" style={{ color: '#101828' }}>
+                                <p className="truncate font-medium" style={{ color: 'var(--ink)' }}>
                                   {tipoComprobanteLabel(f)} {f.codigo}
                                 </p>
-                                <p className="text-xs text-gray-400">
+                                <p className="text-ink-muted/60 text-xs">
                                   {f.emision ? fmtDate(f.emision) : ''}
                                 </p>
                               </div>
-                              <p className="text-sm font-medium" style={{ color: '#175861' }}>
+                              <p
+                                className="text-sm font-medium"
+                                style={{ color: 'var(--primary)' }}
+                              >
                                 {fmtMoney(f.importe)}
                               </p>
                             </label>
@@ -1543,7 +1542,7 @@ function NuevaFacturaModal({
                   <div>
                     <label
                       className="mb-1.5 block text-xs font-semibold"
-                      style={{ color: '#101828' }}
+                      style={{ color: 'var(--ink)' }}
                     >
                       Motivo
                     </label>
@@ -1567,11 +1566,11 @@ function NuevaFacturaModal({
                     <div>
                       <label
                         className="mb-1.5 block text-xs font-semibold"
-                        style={{ color: '#101828' }}
+                        style={{ color: 'var(--ink)' }}
                       >
                         Importe {modoNota.esNc ? 'a acreditar' : 'a debitar'}
                         {notaRelacionada && notaFacturaSel && (
-                          <span className="ml-1 font-normal text-gray-400">
+                          <span className="text-ink-muted/60 ml-1 font-normal">
                             {/* Solo la NC tiene tope. La ND agrega deuda
                                 (intereses, recargos) y puede superar el importe
                                 de la factura original: se informa el original
@@ -1597,8 +1596,11 @@ function NuevaFacturaModal({
               )}
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
-                  Descripción <span className="font-normal text-gray-400">(opcional)</span>
+                <label
+                  className="mb-1.5 block text-xs font-semibold"
+                  style={{ color: 'var(--ink)' }}
+                >
+                  Descripción <span className="text-ink-muted/60 font-normal">(opcional)</span>
                 </label>
                 <input
                   className={inputCls}
@@ -1611,20 +1613,20 @@ function NuevaFacturaModal({
               </div>
 
               {error && (
-                <div className="flex items-start gap-2 rounded-[10px] bg-red-50 p-3 text-sm text-red-700">
+                <div className="bg-danger-bg text-danger flex items-start gap-2 rounded-[14px] p-3 text-sm">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{error}</span>
                 </div>
               )}
               {success && (
-                <div className="flex items-start gap-2 rounded-[10px] bg-green-50 p-3 text-sm text-green-700">
+                <div className="bg-success-bg text-success flex items-start gap-2 rounded-[14px] p-3 text-sm">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{success}</span>
                 </div>
               )}
             </div>
 
-            <div className="border-t border-gray-200 p-6">
+            <div className="border-line-soft border-t p-6">
               {/* Desglose completo neto/exento/IVA/bruto (pedido 2026-08-03).
               En Monotributo las tres líneas van igual, con el importe en Neto y
               Exento/IVA en $0 (aclaración del cliente 2026-08-10). */}
@@ -1659,15 +1661,15 @@ function NuevaFacturaModal({
               <div className="flex gap-3">
                 <button
                   onClick={handleClose}
-                  className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+                  className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium transition"
                 >
                   Cancelar
                 </button>
                 <button
                   onClick={handleSubmit}
                   disabled={isPending || !isValid}
-                  className="flex-1 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-                  style={{ background: '#175861' }}
+                  className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                  style={{ background: 'var(--primary)' }}
                 >
                   {isPending
                     ? 'Emitiendo...'
@@ -1823,14 +1825,12 @@ function ComprobanteInternoManualModal({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex max-h-[90vh] w-full max-w-xl flex-col rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex max-h-[90vh] w-full max-w-xl flex-col bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-              Comprobante interno manual
-            </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
+            <h2 className="text-deep text-lg font-bold">Comprobante interno manual</h2>
+            <p className="text-ink-muted mt-0.5 text-sm">
               {step === 'socio'
                 ? 'Elegí el socio para consolidar sus cargos Interno pendientes'
                 : `Socio: ${socioNombre}`}
@@ -1838,19 +1838,19 @@ function ComprobanteInternoManualModal({
           </div>
           <button
             onClick={handleClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100"
+            className="hover:bg-foam text-ink-muted/60 rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         <div className="flex-1 space-y-4 overflow-y-auto p-6">
           {/* Paso 1: elegir socio — mismo diseño que "Nueva cobranza". */}
           {step === 'socio' && (
             <>
               <div className="relative">
-                <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                <Search className="text-ink-muted/60 absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
                 <input
                   autoFocus
                   className={`${inputCls} pl-9`}
@@ -1859,20 +1859,18 @@ function ComprobanteInternoManualModal({
                   onChange={(e) => setQuery(e.target.value)}
                 />
               </div>
-              <div className="max-h-[50vh] divide-y divide-gray-100 overflow-y-auto rounded-[10px] border border-gray-200">
+              <div className="border-line-soft divide-line-faint max-h-[50vh] divide-y overflow-y-auto rounded-[14px] border">
                 {sociosFiltrados.length === 0 ? (
-                  <p className="p-4 text-center text-sm text-gray-400">Sin resultados.</p>
+                  <p className="text-ink-muted/60 p-4 text-center text-sm">Sin resultados.</p>
                 ) : (
                   sociosFiltrados.map((s) => (
                     <button
                       key={s.id}
                       onClick={() => handleSelectSocio(s.id)}
-                      className="flex w-full items-baseline gap-2 px-4 py-3 text-left transition hover:bg-gray-50"
+                      className="hover:bg-teal-wash flex w-full items-baseline gap-2 px-4 py-3 text-left transition"
                     >
-                      <span className="shrink-0 text-sm font-medium text-[#101828]">
-                        {s.nombre}
-                      </span>
-                      <span className="truncate text-xs text-gray-400">
+                      <span className="text-ink shrink-0 text-sm font-medium">{s.nombre}</span>
+                      <span className="text-ink-muted/60 truncate text-xs">
                         {detalleSocioRenglon(s)}
                       </span>
                     </button>
@@ -1884,7 +1882,7 @@ function ComprobanteInternoManualModal({
 
           {step === 'detalle' && (
             <div>
-              <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+              <label className="mb-1.5 block text-xs font-semibold" style={{ color: 'var(--ink)' }}>
                 Fecha*
               </label>
               <input
@@ -1897,13 +1895,13 @@ function ComprobanteInternoManualModal({
           )}
 
           {step === 'detalle' && socioId && (
-            <div className="rounded-[10px] border border-gray-100 bg-white">
-              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
+            <div className="border-line-faint rounded-[14px] border bg-white">
+              <div className="border-line-faint flex items-center justify-between border-b px-4 py-3">
                 <div>
-                  <p className="text-sm font-semibold" style={{ color: '#101828' }}>
+                  <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
                     Servicios internos a emitir
                   </p>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-ink-muted/60 text-xs">
                     {loadingMovs
                       ? 'Cargando...'
                       : `${selectedMovs.size} de ${movimientos.length} seleccionados — Total ${fmtMoney(totalSeleccionado)}`}
@@ -1914,18 +1912,18 @@ function ComprobanteInternoManualModal({
                     type="button"
                     onClick={toggleAllMovs}
                     className="text-xs font-medium underline underline-offset-2"
-                    style={{ color: '#175861' }}
+                    style={{ color: 'var(--primary)' }}
                   >
                     {selectedMovs.size === movimientos.length ? 'Ninguno' : 'Todos'}
                   </button>
                 )}
               </div>
               {loadingMovs ? (
-                <p className="px-4 py-6 text-center text-sm text-gray-400">
+                <p className="text-ink-muted/60 px-4 py-6 text-center text-sm">
                   Cargando movimientos...
                 </p>
               ) : movimientos.length === 0 ? (
-                <p className="px-4 py-6 text-center text-sm text-gray-400">
+                <p className="text-ink-muted/60 px-4 py-6 text-center text-sm">
                   Este socio no tiene servicios internos pendientes de emitir.
                 </p>
               ) : (
@@ -1933,26 +1931,26 @@ function ComprobanteInternoManualModal({
                   {movimientos.map((m) => (
                     <label
                       key={m.id}
-                      className="flex cursor-pointer items-center gap-3 border-b border-gray-50 px-4 py-2.5 text-sm last:border-0 hover:bg-gray-50"
+                      className="hover:bg-teal-wash border-line-faint flex cursor-pointer items-center gap-3 border-b px-4 py-2.5 text-sm last:border-0"
                     >
                       <input
                         type="checkbox"
-                        className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+                        className="accent-primary h-4 w-4 cursor-pointer rounded"
                         checked={selectedMovs.has(m.id)}
                         onChange={() => toggleMov(m.id)}
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-medium" style={{ color: '#101828' }}>
+                        <p className="truncate font-medium" style={{ color: 'var(--ink)' }}>
                           {m.concepto ?? 'Servicio'}
                           {m.esAdelanto && (
-                            <span className="ml-2 rounded-full bg-[#EFF8F7] px-2 py-0.5 text-[10px] font-semibold text-[#175861]">
+                            <span className="bg-teal-wash text-primary ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold">
                               Adelanto
                             </span>
                           )}
                         </p>
-                        <p className="text-xs text-gray-400">{etiquetaPendiente(m)}</p>
+                        <p className="text-ink-muted/60 text-xs">{etiquetaPendiente(m)}</p>
                       </div>
-                      <p className="text-sm font-medium" style={{ color: '#175861' }}>
+                      <p className="text-sm font-medium" style={{ color: 'var(--primary)' }}>
                         {fmtMoney(m.debe)}
                       </p>
                     </label>
@@ -1960,18 +1958,18 @@ function ComprobanteInternoManualModal({
                 </div>
               )}
               {/* Adelantar la cuota Fija del mes que viene (opt-in). */}
-              <label className="flex cursor-pointer items-center gap-3 border-t border-gray-100 px-4 py-3 text-sm hover:bg-gray-50">
+              <label className="border-line-faint hover:bg-teal-wash flex cursor-pointer items-center gap-3 border-t px-4 py-3 text-sm">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+                  className="accent-primary h-4 w-4 cursor-pointer rounded"
                   checked={adelantarSig}
                   onChange={handleToggleAdelantar}
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="font-medium" style={{ color: '#101828' }}>
+                  <p className="font-medium" style={{ color: 'var(--ink)' }}>
                     Adelantar la cuota del mes que viene
                   </p>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-ink-muted/60 text-xs">
                     Suma la cuota Fija del mes siguiente (mes completo). Marcá cuáles cobrar en la
                     lista.
                   </p>
@@ -1981,26 +1979,26 @@ function ComprobanteInternoManualModal({
           )}
 
           {error && (
-            <div className="flex items-start gap-2 rounded-[10px] bg-red-50 p-3 text-sm text-red-700">
+            <div className="bg-danger-bg text-danger flex items-start gap-2 rounded-[14px] p-3 text-sm">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
           {success && (
-            <div className="flex items-start gap-2 rounded-[10px] bg-green-50 p-3 text-sm text-green-700">
+            <div className="bg-success-bg text-success flex items-start gap-2 rounded-[14px] p-3 text-sm">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{success}</span>
             </div>
           )}
         </div>
 
-        <div className="border-t border-gray-200 p-6">
+        <div className="border-line-soft border-t p-6">
           {step === 'detalle' && socioId && selectedMovs.size > 0 && (
-            <div className="mb-4 flex items-center justify-between rounded-[10px] bg-gray-50 px-4 py-3">
-              <p className="text-sm font-semibold" style={{ color: '#101828' }}>
+            <div className="bg-foam mb-4 flex items-center justify-between rounded-[14px] px-4 py-3">
+              <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
                 Total a emitir
               </p>
-              <p className="text-lg font-bold" style={{ color: '#175861' }}>
+              <p className="text-lg font-bold" style={{ color: 'var(--primary)' }}>
                 {fmtMoney(totalSeleccionado)}
               </p>
             </div>
@@ -2009,7 +2007,7 @@ function ComprobanteInternoManualModal({
             {step === 'socio' ? (
               <button
                 onClick={handleClose}
-                className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+                className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium transition"
               >
                 Cancelar
               </button>
@@ -2017,15 +2015,15 @@ function ComprobanteInternoManualModal({
               <>
                 <button
                   onClick={volverASocio}
-                  className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+                  className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium transition"
                 >
                   Atrás
                 </button>
                 <button
                   onClick={handleSubmit}
                   disabled={isPending || !isValid}
-                  className="flex-1 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-                  style={{ background: '#175861' }}
+                  className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                  style={{ background: 'var(--primary)' }}
                 >
                   {isPending ? 'Emitiendo...' : 'Emitir comprobante'}
                 </button>
@@ -2240,25 +2238,23 @@ function LoteModal({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex max-h-[90vh] w-full max-w-2xl flex-col bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-              Factura en lote
-            </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
+            <h2 className="text-deep text-lg font-bold">Factura en lote</h2>
+            <p className="text-ink-muted mt-0.5 text-sm">
               Emití un comprobante por cada socio con movimientos pendientes
             </p>
           </div>
           <button
             onClick={handleClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100"
+            className="hover:bg-foam text-ink-muted/60 rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         <div className="flex-1 space-y-4 overflow-y-auto p-6">
           {!result ? (
@@ -2268,7 +2264,7 @@ function LoteModal({
                 <div>
                   <label
                     className="mb-1.5 block text-xs font-semibold"
-                    style={{ color: '#101828' }}
+                    style={{ color: 'var(--ink)' }}
                   >
                     Fecha
                   </label>
@@ -2283,7 +2279,7 @@ function LoteModal({
                 <div>
                   <label
                     className="mb-1.5 block text-xs font-semibold"
-                    style={{ color: '#101828' }}
+                    style={{ color: 'var(--ink)' }}
                   >
                     Forma de pago
                   </label>
@@ -2303,7 +2299,7 @@ function LoteModal({
 
               {/* Filtro por concepto */}
               <div>
-                <p className="mb-2 text-xs font-semibold" style={{ color: '#101828' }}>
+                <p className="mb-2 text-xs font-semibold" style={{ color: 'var(--ink)' }}>
                   Filtrar por concepto
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -2316,8 +2312,8 @@ function LoteModal({
                         onClick={() => toggleConcepto(o.value)}
                         className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
                           active
-                            ? 'border-[#175861] bg-[#175861] text-white'
-                            : 'border-gray-200 bg-white text-gray-500 hover:border-gray-300'
+                            ? 'border-primary bg-primary text-white'
+                            : 'border-line-strong text-ink-muted hover:bg-teal-wash bg-white'
                         }`}
                       >
                         {o.label}
@@ -2328,13 +2324,13 @@ function LoteModal({
               </div>
 
               {/* Lista de socios */}
-              <div className="rounded-[10px] border border-gray-100 bg-white">
-                <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
+              <div className="border-line-faint rounded-[14px] border bg-white">
+                <div className="border-line-faint flex items-center justify-between border-b px-4 py-3">
                   <div>
-                    <p className="text-sm font-semibold" style={{ color: '#101828' }}>
+                    <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
                       Socios con pendientes ({elegibles.length})
                     </p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-ink-muted/60 text-xs">
                       Seleccionados: {sociosConSel} — Total: {fmtMoney(totalSeleccionado)}
                     </p>
                   </div>
@@ -2342,14 +2338,14 @@ function LoteModal({
                     <button
                       onClick={toggleAll}
                       className="text-xs font-medium underline underline-offset-2"
-                      style={{ color: '#175861' }}
+                      style={{ color: 'var(--primary)' }}
                     >
                       {allSelected ? 'Ninguno' : 'Todos'}
                     </button>
                   )}
                 </div>
                 {elegibles.length === 0 ? (
-                  <p className="px-4 py-6 text-center text-sm text-gray-400">
+                  <p className="text-ink-muted/60 px-4 py-6 text-center text-sm">
                     No hay socios con movimientos para los conceptos seleccionados.
                   </p>
                 ) : (
@@ -2364,36 +2360,39 @@ function LoteModal({
                       const someMovSel = selCount > 0 && !allMovSel;
 
                       return (
-                        <div key={s.id} className="border-b border-gray-50 last:border-0">
+                        <div key={s.id} className="border-line-faint border-b last:border-0">
                           {/* Fila del socio */}
-                          <div className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-gray-50">
+                          <div className="hover:bg-teal-wash flex items-center gap-3 px-4 py-2.5 text-sm">
                             <input
                               ref={(el) => {
                                 if (el) el.indeterminate = someMovSel;
                               }}
                               type="checkbox"
-                              className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+                              className="accent-primary h-4 w-4 cursor-pointer rounded"
                               checked={allMovSel}
                               onChange={() => toggleSocio(s.id, s.movsFiltrados)}
                             />
                             <div className="min-w-0 flex-1">
-                              <p className="truncate font-medium" style={{ color: '#101828' }}>
+                              <p className="truncate font-medium" style={{ color: 'var(--ink)' }}>
                                 {s.nombre}
                               </p>
-                              <p className="truncate text-xs text-gray-400">{s.email}</p>
+                              <p className="text-ink-muted/60 truncate text-xs">{s.email}</p>
                             </div>
                             <div className="text-right">
-                              <p className="text-sm font-medium" style={{ color: '#175861' }}>
+                              <p
+                                className="text-sm font-medium"
+                                style={{ color: 'var(--primary)' }}
+                              >
                                 {fmtMoney(totalSocio)}
                               </p>
-                              <p className="text-xs text-gray-400">
+                              <p className="text-ink-muted/60 text-xs">
                                 {selCount}/{s.movsFiltrados.length} mov.
                               </p>
                             </div>
                             <button
                               type="button"
                               onClick={() => toggleExpandSocio(s.id)}
-                              className="shrink-0 rounded-[6px] p-1 text-gray-400 hover:bg-gray-100"
+                              className="hover:bg-foam text-ink-muted/60 shrink-0 rounded-full p-1"
                               title={expanded ? 'Ocultar consumos' : 'Ver consumos'}
                             >
                               {expanded ? (
@@ -2405,22 +2404,22 @@ function LoteModal({
                           </div>
                           {/* Consumos expandidos */}
                           {expanded && (
-                            <div className="bg-gray-50 pb-1">
+                            <div className="bg-foam pb-1">
                               {s.movsFiltrados.map((m) => (
                                 <label
                                   key={m.id}
-                                  className="flex cursor-pointer items-center gap-3 border-b border-gray-100 py-2 pr-4 pl-11 text-sm last:border-0 hover:bg-gray-100"
+                                  className="border-line-faint hover:bg-teal-wash flex cursor-pointer items-center gap-3 border-b py-2 pr-4 pl-11 text-sm last:border-0"
                                 >
                                   <input
                                     type="checkbox"
-                                    className="h-3.5 w-3.5 cursor-pointer rounded accent-[#175861]"
+                                    className="accent-primary h-3.5 w-3.5 cursor-pointer rounded"
                                     checked={isMovSel(s.id, m.id)}
                                     onChange={() => toggleMov(s.id, m.id)}
                                   />
-                                  <span className="min-w-0 flex-1 truncate text-xs text-gray-700">
+                                  <span className="text-nav-ink min-w-0 flex-1 truncate text-xs">
                                     {m.concepto ?? m.servicioNombre ?? 'Servicio'}
                                   </span>
-                                  <span className="shrink-0 text-xs font-medium text-gray-600">
+                                  <span className="text-ink-muted shrink-0 text-xs font-medium">
                                     {fmtMoney(m.debe)}
                                   </span>
                                 </label>
@@ -2435,7 +2434,7 @@ function LoteModal({
               </div>
 
               {error && (
-                <div className="flex items-start gap-2 rounded-[10px] bg-red-50 p-3 text-sm text-red-700">
+                <div className="bg-danger-bg text-danger flex items-start gap-2 rounded-[14px] p-3 text-sm">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -2443,16 +2442,16 @@ function LoteModal({
             </>
           ) : (
             <div className="space-y-3">
-              <div className="rounded-[10px] bg-green-50 p-4 text-sm text-green-800">
+              <div className="bg-success-bg text-success rounded-[14px] p-4 text-sm">
                 <p className="font-semibold">{result.succeeded.length} comprobantes emitidos</p>
                 {result.skipped.length > 0 && (
-                  <p className="mt-0.5 text-green-700">
+                  <p className="text-success mt-0.5">
                     {result.skipped.length} socios omitidos (sin pendientes)
                   </p>
                 )}
               </div>
               {result.failed.length > 0 && (
-                <div className="rounded-[10px] bg-red-50 p-4 text-sm text-red-800">
+                <div className="bg-danger-bg text-danger rounded-[14px] p-4 text-sm">
                   <p className="mb-1 font-semibold">{result.failed.length} fallaron:</p>
                   <ul className="space-y-1 text-xs">
                     {result.failed.map((f) => {
@@ -2470,7 +2469,7 @@ function LoteModal({
           )}
         </div>
 
-        <div className="border-t border-gray-200 p-6">
+        <div className="border-line-soft border-t p-6">
           {/* Desglose completo (neto/exento/IVA/bruto) para club RI (pedido
           2026-08-03); club Monotributo no discrimina impuesto, muestra solo
           el total (pedido 2026-08-05). */}
@@ -2486,7 +2485,7 @@ function LoteModal({
           <div className="flex gap-3">
             <button
               onClick={handleClose}
-              className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+              className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium transition"
             >
               {result ? 'Cerrar' : 'Cancelar'}
             </button>
@@ -2494,8 +2493,8 @@ function LoteModal({
               <button
                 onClick={handleSubmit}
                 disabled={isPending || sociosConSel === 0}
-                className="flex-1 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-                style={{ background: '#175861' }}
+                className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                style={{ background: 'var(--primary)' }}
               >
                 {isPending
                   ? 'Emitiendo...'
@@ -2637,31 +2636,32 @@ function ComprobanteInternoLoteModal({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex max-h-[90vh] w-full max-w-2xl flex-col bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-              Comprobante interno por lote
-            </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
+            <h2 className="text-deep text-lg font-bold">Comprobante interno por lote</h2>
+            <p className="text-ink-muted mt-0.5 text-sm">
               Emití un comprobante interno por cada socio con cargos Interno pendientes
             </p>
           </div>
           <button
             onClick={handleClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100"
+            className="hover:bg-foam text-ink-muted/60 rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         <div className="flex-1 space-y-4 overflow-y-auto p-6">
           {!result ? (
             <>
               <div>
-                <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+                <label
+                  className="mb-1.5 block text-xs font-semibold"
+                  style={{ color: 'var(--ink)' }}
+                >
                   Fecha
                 </label>
                 <input
@@ -2672,13 +2672,13 @@ function ComprobanteInternoLoteModal({
                 />
               </div>
 
-              <div className="rounded-[10px] border border-gray-100 bg-white">
-                <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
+              <div className="border-line-faint rounded-[14px] border bg-white">
+                <div className="border-line-faint flex items-center justify-between border-b px-4 py-3">
                   <div>
-                    <p className="text-sm font-semibold" style={{ color: '#101828' }}>
+                    <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
                       Socios con cargos internos ({sociosInterno.length})
                     </p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-ink-muted/60 text-xs">
                       Seleccionados: {sociosConSel} — Total: {fmtMoney(totalSeleccionado)}
                     </p>
                   </div>
@@ -2686,14 +2686,14 @@ function ComprobanteInternoLoteModal({
                     <button
                       onClick={toggleAll}
                       className="text-xs font-medium underline underline-offset-2"
-                      style={{ color: '#175861' }}
+                      style={{ color: 'var(--primary)' }}
                     >
                       {allSelected ? 'Ninguno' : 'Todos'}
                     </button>
                   )}
                 </div>
                 {sociosInterno.length === 0 ? (
-                  <p className="px-4 py-6 text-center text-sm text-gray-400">
+                  <p className="text-ink-muted/60 px-4 py-6 text-center text-sm">
                     No hay socios con cargos internos pendientes.
                   </p>
                 ) : (
@@ -2708,35 +2708,38 @@ function ComprobanteInternoLoteModal({
                       const someMovSel = selCount > 0 && !allMovSel;
 
                       return (
-                        <div key={s.id} className="border-b border-gray-50 last:border-0">
-                          <div className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-gray-50">
+                        <div key={s.id} className="border-line-faint border-b last:border-0">
+                          <div className="hover:bg-teal-wash flex items-center gap-3 px-4 py-2.5 text-sm">
                             <input
                               ref={(el) => {
                                 if (el) el.indeterminate = someMovSel;
                               }}
                               type="checkbox"
-                              className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+                              className="accent-primary h-4 w-4 cursor-pointer rounded"
                               checked={allMovSel}
                               onChange={() => toggleSocio(s.id, s.movimientos)}
                             />
                             <div className="min-w-0 flex-1">
-                              <p className="truncate font-medium" style={{ color: '#101828' }}>
+                              <p className="truncate font-medium" style={{ color: 'var(--ink)' }}>
                                 {s.nombre}
                               </p>
-                              <p className="truncate text-xs text-gray-400">{s.email}</p>
+                              <p className="text-ink-muted/60 truncate text-xs">{s.email}</p>
                             </div>
                             <div className="text-right">
-                              <p className="text-sm font-medium" style={{ color: '#175861' }}>
+                              <p
+                                className="text-sm font-medium"
+                                style={{ color: 'var(--primary)' }}
+                              >
                                 {fmtMoney(totalSocio)}
                               </p>
-                              <p className="text-xs text-gray-400">
+                              <p className="text-ink-muted/60 text-xs">
                                 {selCount}/{s.movimientos.length} mov.
                               </p>
                             </div>
                             <button
                               type="button"
                               onClick={() => toggleExpandSocio(s.id)}
-                              className="shrink-0 rounded-[6px] p-1 text-gray-400 hover:bg-gray-100"
+                              className="hover:bg-foam text-ink-muted/60 shrink-0 rounded-full p-1"
                               title={expanded ? 'Ocultar cargos' : 'Ver cargos'}
                             >
                               {expanded ? (
@@ -2747,22 +2750,22 @@ function ComprobanteInternoLoteModal({
                             </button>
                           </div>
                           {expanded && (
-                            <div className="bg-gray-50 pb-1">
+                            <div className="bg-foam pb-1">
                               {s.movimientos.map((m) => (
                                 <label
                                   key={m.id}
-                                  className="flex cursor-pointer items-center gap-3 border-b border-gray-100 py-2 pr-4 pl-11 text-sm last:border-0 hover:bg-gray-100"
+                                  className="border-line-faint hover:bg-teal-wash flex cursor-pointer items-center gap-3 border-b py-2 pr-4 pl-11 text-sm last:border-0"
                                 >
                                   <input
                                     type="checkbox"
-                                    className="h-3.5 w-3.5 cursor-pointer rounded accent-[#175861]"
+                                    className="accent-primary h-3.5 w-3.5 cursor-pointer rounded"
                                     checked={isMovSel(s.id, m.id)}
                                     onChange={() => toggleMov(s.id, m.id)}
                                   />
-                                  <span className="min-w-0 flex-1 truncate text-xs text-gray-700">
+                                  <span className="text-nav-ink min-w-0 flex-1 truncate text-xs">
                                     {m.concepto ?? m.servicioNombre ?? 'Servicio'}
                                   </span>
-                                  <span className="shrink-0 text-xs font-medium text-gray-600">
+                                  <span className="text-ink-muted shrink-0 text-xs font-medium">
                                     {fmtMoney(m.debe)}
                                   </span>
                                 </label>
@@ -2777,7 +2780,7 @@ function ComprobanteInternoLoteModal({
               </div>
 
               {error && (
-                <div className="flex items-start gap-2 rounded-[10px] bg-red-50 p-3 text-sm text-red-700">
+                <div className="bg-danger-bg text-danger flex items-start gap-2 rounded-[14px] p-3 text-sm">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{error}</span>
                 </div>
@@ -2785,16 +2788,16 @@ function ComprobanteInternoLoteModal({
             </>
           ) : (
             <div className="space-y-3">
-              <div className="rounded-[10px] bg-green-50 p-4 text-sm text-green-800">
+              <div className="bg-success-bg text-success rounded-[14px] p-4 text-sm">
                 <p className="font-semibold">{result.succeeded.length} comprobantes emitidos</p>
                 {result.skipped.length > 0 && (
-                  <p className="mt-0.5 text-green-700">
+                  <p className="text-success mt-0.5">
                     {result.skipped.length} socios omitidos (sin cargos seleccionados)
                   </p>
                 )}
               </div>
               {result.failed.length > 0 && (
-                <div className="rounded-[10px] bg-red-50 p-4 text-sm text-red-800">
+                <div className="bg-danger-bg text-danger rounded-[14px] p-4 text-sm">
                   <p className="mb-1 font-semibold">{result.failed.length} fallaron:</p>
                   <ul className="space-y-1 text-xs">
                     {result.failed.map((f) => {
@@ -2812,11 +2815,11 @@ function ComprobanteInternoLoteModal({
           )}
         </div>
 
-        <div className="border-t border-gray-200 p-6">
+        <div className="border-line-soft border-t p-6">
           <div className="flex gap-3">
             <button
               onClick={handleClose}
-              className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+              className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium transition"
             >
               {result ? 'Cerrar' : 'Cancelar'}
             </button>
@@ -2824,8 +2827,8 @@ function ComprobanteInternoLoteModal({
               <button
                 onClick={handleSubmit}
                 disabled={isPending || sociosConSel === 0}
-                className="flex-1 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-                style={{ background: '#175861' }}
+                className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                style={{ background: 'var(--primary)' }}
               >
                 {isPending
                   ? 'Emitiendo...'
@@ -2871,26 +2874,24 @@ function MarcarPagadaModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-sm rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal w-full max-w-sm bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-              Marcar como cobrada
-            </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
+            <h2 className="text-deep text-lg font-bold">Marcar como cobrada</h2>
+            <p className="text-ink-muted mt-0.5 text-sm">
               Factura {factura.codigo ?? factura.id.slice(0, 8)}
             </p>
           </div>
-          <button onClick={onClose} className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100">
+          <button onClick={onClose} className="hover:bg-foam text-ink-muted/60 rounded-full p-1">
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         <div className="space-y-4 p-6">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+            <label className="mb-1.5 block text-xs font-semibold" style={{ color: 'var(--ink)' }}>
               Medio de pago
             </label>
             <select
@@ -2905,22 +2906,22 @@ function MarcarPagadaModal({
               ))}
             </select>
           </div>
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-danger text-sm">{error}</p>}
         </div>
 
-        <div className="border-t border-gray-200 p-6">
+        <div className="border-line-soft border-t p-6">
           <div className="flex gap-3">
             <button
               onClick={onClose}
-              className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+              className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium transition"
             >
               Cancelar
             </button>
             <button
               onClick={handleSubmit}
               disabled={isPending}
-              className="flex-1 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-40"
-              style={{ background: '#175861' }}
+              className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-40"
+              style={{ background: 'var(--primary)' }}
             >
               {isPending ? 'Guardando...' : 'Confirmar'}
             </button>
@@ -2950,10 +2951,10 @@ function NcNdToggle({ esNc, onChange }: { esNc: boolean; onChange: (esNc: boolea
       <button
         type="button"
         onClick={() => onChange(true)}
-        className={`rounded-[10px] border px-3 py-2.5 text-sm font-medium transition ${
+        className={`rounded-full border px-3 py-2.5 text-sm font-medium transition ${
           esNc
-            ? 'border-[#175861] bg-[#EFF8F7] text-[#175861]'
-            : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+            ? 'border-primary bg-teal-wash text-primary'
+            : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
         }`}
       >
         Nota de Crédito
@@ -2961,10 +2962,10 @@ function NcNdToggle({ esNc, onChange }: { esNc: boolean; onChange: (esNc: boolea
       <button
         type="button"
         onClick={() => onChange(false)}
-        className={`rounded-[10px] border px-3 py-2.5 text-sm font-medium transition ${
+        className={`rounded-full border px-3 py-2.5 text-sm font-medium transition ${
           !esNc
-            ? 'border-[#175861] bg-[#EFF8F7] text-[#175861]'
-            : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+            ? 'border-primary bg-teal-wash text-primary'
+            : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
         }`}
       >
         Nota de Débito
@@ -3049,36 +3050,36 @@ function NotaCreditoModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-md rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal w-full max-w-md bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-[18px] font-bold" style={{ color: '#101828' }}>
+            <h2 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
               Emitir {esNc ? 'Nota de Crédito' : 'Nota de Débito'}
             </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
+            <p className="text-ink-muted mt-0.5 text-sm">
               Comprobante {factura.codigo ?? factura.id.slice(0, 8)} — {fmtMoney(factura.importe)}
             </p>
           </div>
           <button
             onClick={handleClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100"
+            className="hover:bg-foam text-ink-muted/60 rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         {result ? (
           <div className="space-y-4 p-6">
-            <div className="flex items-center gap-3 rounded-[10px] bg-teal-50 p-4">
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-teal-600" />
+            <div className="bg-teal-tint flex items-center gap-3 rounded-[14px] p-4">
+              <CheckCircle2 className="text-primary h-5 w-5 shrink-0" />
               <div>
-                <p className="font-semibold text-teal-900">{tipoNota} emitida correctamente</p>
+                <p className="text-deep font-semibold">{tipoNota} emitida correctamente</p>
                 {result.comprobanteNro && (
-                  <p className="text-sm text-teal-700">Nro: {result.comprobanteNro}</p>
+                  <p className="text-primary text-sm">Nro: {result.comprobanteNro}</p>
                 )}
-                {result.folioLocal && <p className="text-sm text-teal-700">{result.folioLocal}</p>}
+                {result.folioLocal && <p className="text-primary text-sm">{result.folioLocal}</p>}
               </div>
             </div>
             {result.pdfUrl && (
@@ -3086,7 +3087,7 @@ function NotaCreditoModal({
                 href={result.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-[10px] border border-gray-200 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                className="border-line-strong hover:bg-teal-wash text-nav-ink flex w-full items-center justify-center gap-2 rounded-full border py-2.5 text-sm font-medium"
               >
                 <Download className="h-4 w-4" />
                 Descargar PDF
@@ -3094,8 +3095,8 @@ function NotaCreditoModal({
             )}
             <button
               onClick={handleClose}
-              className="w-full rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
-              style={{ background: '#175861' }}
+              className="w-full rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+              style={{ background: 'var(--primary)' }}
             >
               Cerrar
             </button>
@@ -3113,7 +3114,10 @@ function NotaCreditoModal({
               />
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+                <label
+                  className="mb-1.5 block text-xs font-semibold"
+                  style={{ color: 'var(--ink)' }}
+                >
                   Motivo
                 </label>
                 <select
@@ -3138,10 +3142,10 @@ function NotaCreditoModal({
                 <div>
                   <label
                     className="mb-1.5 block text-xs font-semibold"
-                    style={{ color: '#101828' }}
+                    style={{ color: 'var(--ink)' }}
                   >
                     Importe {esNc ? 'a acreditar' : 'a debitar'}
-                    <span className="ml-1 font-normal text-gray-400">
+                    <span className="text-ink-muted/60 ml-1 font-normal">
                       {/* La ND puede superar el importe original: el dato va
                           como referencia, no como tope. */}
                       {!esNc
@@ -3162,7 +3166,10 @@ function NotaCreditoModal({
               )}
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+                <label
+                  className="mb-1.5 block text-xs font-semibold"
+                  style={{ color: 'var(--ink)' }}
+                >
                   Descripción (opcional)
                 </label>
                 <input
@@ -3174,14 +3181,14 @@ function NotaCreditoModal({
               </div>
 
               {error && (
-                <div className="flex items-start gap-2 rounded-[10px] bg-red-50 p-3 text-sm text-red-700">
+                <div className="bg-danger-bg text-danger flex items-start gap-2 rounded-[14px] p-3 text-sm">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{error}</span>
                 </div>
               )}
             </div>
 
-            <div className="border-t border-gray-200 p-6">
+            <div className="border-line-soft border-t p-6">
               {/* Mismo desglose que la factura (pedido 2026-08-10): este modal
               es el camino habitual y era el único sin el cuadro. */}
               <DesgloseNota
@@ -3199,15 +3206,15 @@ function NotaCreditoModal({
               <div className="flex gap-3">
                 <button
                   onClick={handleClose}
-                  className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+                  className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium transition"
                 >
                   Cancelar
                 </button>
                 <button
                   onClick={handleSubmit}
                   disabled={isPending || (needsImporte && !importe)}
-                  className="flex-1 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-                  style={{ background: '#175861' }}
+                  className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                  style={{ background: 'var(--primary)' }}
                 >
                   {isPending ? 'Emitiendo...' : `Emitir ${tipoNota}`}
                 </button>
@@ -3289,39 +3296,39 @@ function NotaCreditoInternaModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-md rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal w-full max-w-md bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-[18px] font-bold" style={{ color: '#101828' }}>
+            <h2 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
               Emitir Nota de Crédito interna
             </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
+            <p className="text-ink-muted mt-0.5 text-sm">
               Comprobante {factura.codigo ?? factura.id.slice(0, 8)} — {fmtMoney(factura.importe)}
             </p>
           </div>
           <button
             onClick={handleClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100"
+            className="hover:bg-foam text-ink-muted/60 rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         {result ? (
           <div className="space-y-4 p-6">
-            <div className="flex items-center gap-3 rounded-[10px] bg-teal-50 p-4">
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-teal-600" />
+            <div className="bg-teal-tint flex items-center gap-3 rounded-[14px] p-4">
+              <CheckCircle2 className="text-primary h-5 w-5 shrink-0" />
               <div>
-                <p className="font-semibold text-teal-900">NC interna emitida correctamente</p>
-                {result.codigo && <p className="text-sm text-teal-700">Nro: {result.codigo}</p>}
+                <p className="text-deep font-semibold">NC interna emitida correctamente</p>
+                {result.codigo && <p className="text-primary text-sm">Nro: {result.codigo}</p>}
               </div>
             </div>
             <button
               onClick={handleClose}
-              className="w-full rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
-              style={{ background: '#175861' }}
+              className="w-full rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+              style={{ background: 'var(--primary)' }}
             >
               Cerrar
             </button>
@@ -3330,7 +3337,10 @@ function NotaCreditoInternaModal({
           <>
             <div className="space-y-4 p-6">
               <div>
-                <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+                <label
+                  className="mb-1.5 block text-xs font-semibold"
+                  style={{ color: 'var(--ink)' }}
+                >
                   Motivo
                 </label>
                 <select
@@ -3355,10 +3365,10 @@ function NotaCreditoInternaModal({
                 <div>
                   <label
                     className="mb-1.5 block text-xs font-semibold"
-                    style={{ color: '#101828' }}
+                    style={{ color: 'var(--ink)' }}
                   >
                     Importe a acreditar
-                    <span className="ml-1 font-normal text-gray-400">
+                    <span className="text-ink-muted/60 ml-1 font-normal">
                       {acreditado > 0.001
                         ? `(disponible ${fmtMoney(disponible)} de ${fmtMoney(factura.importe)} — ya acreditado ${fmtMoney(acreditado)})`
                         : `(máx. ${fmtMoney(disponible)})`}
@@ -3375,7 +3385,10 @@ function NotaCreditoInternaModal({
               )}
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+                <label
+                  className="mb-1.5 block text-xs font-semibold"
+                  style={{ color: 'var(--ink)' }}
+                >
                   Descripción (opcional)
                 </label>
                 <input
@@ -3387,14 +3400,14 @@ function NotaCreditoInternaModal({
               </div>
 
               {error && (
-                <div className="flex items-start gap-2 rounded-[10px] bg-red-50 p-3 text-sm text-red-700">
+                <div className="bg-danger-bg text-danger flex items-start gap-2 rounded-[14px] p-3 text-sm">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{error}</span>
                 </div>
               )}
             </div>
 
-            <div className="border-t border-gray-200 p-6">
+            <div className="border-line-soft border-t p-6">
               {/* Mismo desglose que la factura (pedido 2026-08-10). El
               comprobante interno no tiene letra fiscal: rige la alícuota
               general, igual que emitirNotaCreditoInternaAction. */}
@@ -3413,15 +3426,15 @@ function NotaCreditoInternaModal({
               <div className="flex gap-3">
                 <button
                   onClick={handleClose}
-                  className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+                  className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium transition"
                 >
                   Cancelar
                 </button>
                 <button
                   onClick={handleSubmit}
                   disabled={isPending || (needsImporte && !importe)}
-                  className="flex-1 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-                  style={{ background: '#175861' }}
+                  className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                  style={{ background: 'var(--primary)' }}
                 >
                   {isPending ? 'Emitiendo...' : 'Emitir NC interna'}
                 </button>
@@ -3507,36 +3520,34 @@ function ReenviarFacturaModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-md rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal w-full max-w-md bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-[18px] font-bold" style={{ color: '#101828' }}>
+            <h2 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
               Reenviar comprobante legal rechazado
             </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
-              {fmtMoney(factura.importe)}
-            </p>
+            <p className="text-ink-muted mt-0.5 text-sm">{fmtMoney(factura.importe)}</p>
           </div>
           <button
             onClick={handleClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100"
+            className="hover:bg-foam text-ink-muted/60 rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         {result ? (
           <div className="space-y-4 p-6">
-            <div className="flex items-center gap-3 rounded-[10px] bg-teal-50 p-4">
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-teal-600" />
+            <div className="bg-teal-tint flex items-center gap-3 rounded-[14px] p-4">
+              <CheckCircle2 className="text-primary h-5 w-5 shrink-0" />
               <div>
-                <p className="font-semibold text-teal-900">Factura aceptada por ARCA</p>
+                <p className="text-deep font-semibold">Factura aceptada por ARCA</p>
                 {result.comprobanteNro && (
-                  <p className="text-sm text-teal-700">Nro: {result.comprobanteNro}</p>
+                  <p className="text-primary text-sm">Nro: {result.comprobanteNro}</p>
                 )}
-                {result.folioLocal && <p className="text-sm text-teal-700">{result.folioLocal}</p>}
+                {result.folioLocal && <p className="text-primary text-sm">{result.folioLocal}</p>}
               </div>
             </div>
             {result.pdfUrl && (
@@ -3544,7 +3555,7 @@ function ReenviarFacturaModal({
                 href={result.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-[10px] border border-gray-200 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                className="border-line-strong hover:bg-teal-wash text-nav-ink flex w-full items-center justify-center gap-2 rounded-full border py-2.5 text-sm font-medium"
               >
                 <Download className="h-4 w-4" />
                 Descargar PDF
@@ -3552,8 +3563,8 @@ function ReenviarFacturaModal({
             )}
             <button
               onClick={handleClose}
-              className="w-full rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
-              style={{ background: '#175861' }}
+              className="w-full rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+              style={{ background: 'var(--primary)' }}
             >
               Cerrar
             </button>
@@ -3562,7 +3573,7 @@ function ReenviarFacturaModal({
           <>
             <div className="space-y-4 p-6">
               {factura.motivoError && (
-                <div className="flex items-start gap-2 rounded-[10px] bg-red-50 p-3 text-sm text-red-700">
+                <div className="bg-danger-bg text-danger flex items-start gap-2 rounded-[14px] p-3 text-sm">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>
                     <strong>Motivo del rechazo:</strong> {factura.motivoError}
@@ -3571,7 +3582,10 @@ function ReenviarFacturaModal({
               )}
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+                <label
+                  className="mb-1.5 block text-xs font-semibold"
+                  style={{ color: 'var(--ink)' }}
+                >
                   Tipo de factura
                 </label>
                 <select
@@ -3593,7 +3607,10 @@ function ReenviarFacturaModal({
                   2026-08-19). */}
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+                <label
+                  className="mb-1.5 block text-xs font-semibold"
+                  style={{ color: 'var(--ink)' }}
+                >
                   Descripción (opcional)
                 </label>
                 <input
@@ -3604,33 +3621,33 @@ function ReenviarFacturaModal({
                 />
               </div>
 
-              <p className="text-xs text-gray-400">
+              <p className="text-ink-muted/60 text-xs">
                 Los cargos incluidos son los mismos del intento original — no se vuelven a elegir.
                 Si el error era del socio (CUIT, condición de IVA), corregilo en su perfil antes de
                 reenviar.
               </p>
 
               {error && (
-                <div className="flex items-start gap-2 rounded-[10px] bg-red-50 p-3 text-sm text-red-700">
+                <div className="bg-danger-bg text-danger flex items-start gap-2 rounded-[14px] p-3 text-sm">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{error}</span>
                 </div>
               )}
             </div>
 
-            <div className="border-t border-gray-200 p-6">
+            <div className="border-line-soft border-t p-6">
               <div className="flex gap-3">
                 <button
                   onClick={handleClose}
-                  className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+                  className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium transition"
                 >
                   Cancelar
                 </button>
                 <button
                   onClick={handleSubmit}
                   disabled={isPending}
-                  className="flex-1 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-                  style={{ background: '#175861' }}
+                  className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                  style={{ background: 'var(--primary)' }}
                 >
                   {isPending ? 'Reenviando...' : 'Reenviar'}
                 </button>
@@ -3718,14 +3735,14 @@ function LoteNotaCreditoModal({
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex max-h-[85vh] w-full max-w-md flex-col rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex max-h-[85vh] w-full max-w-md flex-col bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-[18px] font-bold" style={{ color: '#101828' }}>
+            <h2 className="text-[18px] font-bold" style={{ color: 'var(--ink)' }}>
               Anular en lote (Nota de Crédito)
             </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
+            <p className="text-ink-muted mt-0.5 text-sm">
               {facturas.length} comprobante{facturas.length === 1 ? '' : 's'} — Total{' '}
               {fmtMoney(total.toFixed(2))}
             </p>
@@ -3733,17 +3750,17 @@ function LoteNotaCreditoModal({
           <button
             onClick={handleClose}
             disabled={running}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100 disabled:opacity-40"
+            className="hover:bg-foam text-ink-muted/60 rounded-full p-1 disabled:opacity-40"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         <div className="flex-1 space-y-4 overflow-y-auto p-6">
           {!resultados && !running && (
             <>
-              <div className="flex items-start gap-2 rounded-[10px] bg-amber-50 p-3 text-sm text-amber-800">
+              <div className="bg-warning-bg text-warning flex items-start gap-2 rounded-[14px] p-3 text-sm">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>
                   Se va a emitir una <strong>nota de crédito por el total</strong> de cada factura
@@ -3751,13 +3768,13 @@ function LoteNotaCreditoModal({
                   corriente del socio. No se puede deshacer.
                 </span>
               </div>
-              <div className="max-h-48 space-y-1 overflow-y-auto rounded-[10px] border border-gray-100 p-3">
+              <div className="border-line-faint max-h-48 space-y-1 overflow-y-auto rounded-[14px] border p-3">
                 {facturas.map((f) => (
                   <div key={f.id} className="flex justify-between text-sm">
-                    <span className="text-gray-600">
+                    <span className="text-ink-muted">
                       {f.codigo ?? f.id.slice(0, 8)} · {f.socioNombre}
                     </span>
-                    <span className="font-medium text-gray-700">{fmtMoney(f.importe)}</span>
+                    <span className="text-nav-ink font-medium">{fmtMoney(f.importe)}</span>
                   </div>
                 ))}
               </div>
@@ -3766,41 +3783,41 @@ function LoteNotaCreditoModal({
 
           {running && (
             <div className="flex flex-col items-center gap-2 py-6">
-              <p className="text-sm font-medium text-gray-700">
+              <p className="text-nav-ink text-sm font-medium">
                 Emitiendo {Math.min(progreso + 1, facturas.length)} de {facturas.length}…
               </p>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-gray-100">
+              <div className="bg-foam h-2 w-full overflow-hidden rounded-full">
                 <div
                   className="h-full rounded-full transition-all"
                   style={{
                     width: `${(progreso / facturas.length) * 100}%`,
-                    background: '#175861',
+                    background: 'var(--primary)',
                   }}
                 />
               </div>
-              <p className="text-xs text-gray-400">No cierres esta ventana.</p>
+              <p className="text-ink-muted/60 text-xs">No cierres esta ventana.</p>
             </div>
           )}
 
           {resultados && (
             <>
               <div className="flex gap-3">
-                <div className="flex-1 rounded-[10px] bg-teal-50 p-3 text-center">
-                  <p className="text-lg font-bold text-teal-700">{okCount}</p>
-                  <p className="text-xs text-teal-600">emitidas</p>
+                <div className="bg-teal-tint flex-1 rounded-[14px] p-3 text-center">
+                  <p className="text-primary text-lg font-bold">{okCount}</p>
+                  <p className="text-primary text-xs">emitidas</p>
                 </div>
-                <div className="flex-1 rounded-[10px] bg-red-50 p-3 text-center">
-                  <p className="text-lg font-bold text-red-700">{failCount}</p>
-                  <p className="text-xs text-red-600">fallidas</p>
+                <div className="bg-danger-bg flex-1 rounded-[14px] p-3 text-center">
+                  <p className="text-danger text-lg font-bold">{failCount}</p>
+                  <p className="text-danger text-xs">fallidas</p>
                 </div>
               </div>
               {failCount > 0 && (
-                <div className="space-y-1 rounded-[10px] border border-red-100 p-3">
-                  <p className="mb-1 text-xs font-semibold text-red-700">Fallidas:</p>
+                <div className="border-danger/20 space-y-1 rounded-[14px] border p-3">
+                  <p className="text-danger mb-1 text-xs font-semibold">Fallidas:</p>
                   {resultados
                     .filter((r) => !r.ok)
                     .map((r, i) => (
-                      <p key={i} className="text-xs text-gray-600">
+                      <p key={i} className="text-ink-muted text-xs">
                         <span className="font-medium">{r.codigo}</span>: {r.mensaje}
                       </p>
                     ))}
@@ -3810,7 +3827,7 @@ function LoteNotaCreditoModal({
           )}
         </div>
 
-        <div className="border-t border-gray-200 p-6">
+        <div className="border-line-soft border-t p-6">
           {/* Mismo desglose que la factura (pedido 2026-08-10), sobre el total
           del lote. Ya emitido no aplica: el resultado manda. */}
           {!resultados && (
@@ -3825,8 +3842,8 @@ function LoteNotaCreditoModal({
           {resultados ? (
             <button
               onClick={handleClose}
-              className="w-full rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
-              style={{ background: '#175861' }}
+              className="w-full rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+              style={{ background: 'var(--primary)' }}
             >
               Cerrar
             </button>
@@ -3835,15 +3852,15 @@ function LoteNotaCreditoModal({
               <button
                 onClick={handleClose}
                 disabled={running}
-                className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] transition hover:bg-gray-50 disabled:opacity-40"
+                className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium transition disabled:opacity-40"
               >
                 Cancelar
               </button>
               <button
                 onClick={handleEmitir}
                 disabled={running || facturas.length === 0}
-                className="flex-1 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-                style={{ background: '#175861' }}
+                className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                style={{ background: 'var(--primary)' }}
               >
                 {running ? 'Emitiendo…' : `Emitir ${facturas.length} NC`}
               </button>
@@ -4245,8 +4262,8 @@ export function VentasClient({
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button
-                className="flex items-center justify-center gap-2 rounded-[10px] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
-                style={{ background: '#175861' }}
+                className="flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+                style={{ background: 'var(--primary)' }}
               >
                 <Plus className="h-4 w-4" />
                 Nuevo comprobante
@@ -4305,7 +4322,7 @@ export function VentasClient({
       </div>
 
       {!puedeFacturar && (
-        <div className="rounded-[10px] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <div className="border-warning/20 bg-warning-bg text-warning rounded-[14px] border px-4 py-3 text-sm">
           <strong>Emisión bloqueada.</strong>{' '}
           {!posConfigurado ? (
             <>
@@ -4359,30 +4376,30 @@ export function VentasClient({
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 border-b border-gray-200">
+      <div className="flex flex-wrap gap-1.5">
         <button
           onClick={() => cambiarTab('afip')}
-          className={`px-4 py-2.5 text-sm font-semibold transition ${
+          className={`rounded-full border px-4 py-2 text-xs font-bold transition ${
             activeTab === 'afip'
-              ? 'border-b-2 border-[#175861] text-[#175861]'
-              : 'text-gray-500 hover:text-gray-700'
+              ? 'border-deep bg-deep text-white'
+              : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
           }`}
         >
           Comprobantes ARCA
-          <span className="ml-2 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
+          <span className="bg-foam text-ink-muted ml-2 rounded-full px-2 py-0.5 text-xs font-medium">
             {facturas.filter((f) => f.tipoFactura !== 'recibo').length}
           </span>
         </button>
         <button
           onClick={() => cambiarTab('recibos')}
-          className={`px-4 py-2.5 text-sm font-semibold transition ${
+          className={`rounded-full border px-4 py-2 text-xs font-bold transition ${
             activeTab === 'recibos'
-              ? 'border-b-2 border-[#175861] text-[#175861]'
-              : 'text-gray-500 hover:text-gray-700'
+              ? 'border-deep bg-deep text-white'
+              : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
           }`}
         >
           Comprobantes internos
-          <span className="ml-2 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
+          <span className="bg-foam text-ink-muted ml-2 rounded-full px-2 py-0.5 text-xs font-medium">
             {
               facturas.filter(
                 (f) =>
@@ -4396,15 +4413,15 @@ export function VentasClient({
 
       {/* Tabla afip / recibos */}
       {(activeTab === 'afip' || activeTab === 'recibos') && (
-        <div className="rounded-2xl border border-gray-200 bg-white">
-          <div className="space-y-3 border-b border-gray-100 p-4">
+        <div className="rounded-card shadow-marea bg-white">
+          <div className="border-line-faint space-y-3 border-b p-4">
             {/* Fila 1: búsqueda + exportar */}
             <div className="flex gap-2">
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Buscar por número, cliente o descripción..."
-                className="h-10 flex-1 rounded-[10px] border border-gray-200 bg-white px-4 text-sm focus:border-[#175861] focus:ring-1 focus:ring-[#175861] focus:outline-none"
+                className="border-line-strong focus:border-primary focus:ring-primary h-10 flex-1 rounded-[12px] border bg-white px-4 text-sm focus:ring-1 focus:outline-none"
               />
               {/* Atajo a los rechazados por ARCA: agrupados por causa, con los
                   datos del socio editables y reenvío en tanda. Solo aparece si
@@ -4413,11 +4430,11 @@ export function VentasClient({
                 <button
                   onClick={() => setVerRechazados(true)}
                   title="Ver y reenviar los comprobantes rechazados por ARCA"
-                  className="flex h-10 items-center gap-1.5 rounded-[10px] border border-red-200 bg-white px-3 text-sm font-medium text-red-600 transition hover:bg-red-50"
+                  className="flex h-10 items-center gap-1.5 rounded-full border border-red-200 bg-white px-3 text-sm font-medium text-red-600 transition hover:bg-red-50"
                 >
                   <AlertTriangle className="h-4 w-4" />
                   <span className="hidden sm:inline">Rechazados</span>
-                  <span className="rounded-full bg-red-100 px-1.5 text-xs font-bold">
+                  <span className="bg-danger-bg rounded-full px-1.5 text-xs font-bold">
                     {facturasRechazadas.length}
                   </span>
                 </button>
@@ -4434,7 +4451,7 @@ export function VentasClient({
                   <select
                     value={filterEstado}
                     onChange={(e) => setFilterEstado(e.target.value)}
-                    className="h-9 rounded-[8px] border border-gray-200 bg-white px-3 text-sm text-gray-600 focus:border-[#175861] focus:outline-none"
+                    className="border-line-strong focus:border-primary text-ink-muted h-10 rounded-[12px] border bg-white px-3 text-sm focus:outline-none"
                   >
                     <option value="">Todos los estados</option>
                     <option value="pendiente">Pendiente</option>
@@ -4444,7 +4461,7 @@ export function VentasClient({
                   <select
                     value={filterTipo}
                     onChange={(e) => setFilterTipo(e.target.value)}
-                    className="h-9 rounded-[8px] border border-gray-200 bg-white px-3 text-sm text-gray-600 focus:border-[#175861] focus:outline-none"
+                    className="border-line-strong focus:border-primary text-ink-muted h-10 rounded-[12px] border bg-white px-3 text-sm focus:outline-none"
                   >
                     <option value="">Todos los tipos</option>
                     <option value="afip">Facturas ARCA</option>
@@ -4458,7 +4475,7 @@ export function VentasClient({
                     value={filterArca}
                     onChange={(e) => setFilterArca(e.target.value)}
                     title="Estado del comprobante ante ARCA"
-                    className="h-9 rounded-[8px] border border-gray-200 bg-white px-3 text-sm text-gray-600 focus:border-[#175861] focus:outline-none"
+                    className="border-line-strong focus:border-primary text-ink-muted h-10 rounded-[12px] border bg-white px-3 text-sm focus:outline-none"
                   >
                     <option value="">ARCA: todos</option>
                     <option value="aceptado">ARCA: aceptados</option>
@@ -4471,19 +4488,19 @@ export function VentasClient({
                 value={filterDesde}
                 onChange={(e) => setFilterDesde(e.target.value)}
                 title="Desde"
-                className="h-9 rounded-[8px] border border-gray-200 bg-white px-3 text-sm text-gray-600 focus:border-[#175861] focus:outline-none"
+                className="border-line-strong focus:border-primary text-ink-muted h-10 rounded-[12px] border bg-white px-3 text-sm focus:outline-none"
               />
               <input
                 type="date"
                 value={filterHasta}
                 onChange={(e) => setFilterHasta(e.target.value)}
                 title="Hasta"
-                className="h-9 rounded-[8px] border border-gray-200 bg-white px-3 text-sm text-gray-600 focus:border-[#175861] focus:outline-none"
+                className="border-line-strong focus:border-primary text-ink-muted h-10 rounded-[12px] border bg-white px-3 text-sm focus:outline-none"
               />
               {(activeTab === 'afip' ? hasFiltrosAfip : hasFiltrosRecibos) && (
                 <button
                   onClick={limpiarFiltros}
-                  className="h-9 rounded-[8px] px-3 text-sm text-gray-400 transition hover:text-gray-600"
+                  className="text-ink-muted/60 hover:text-ink-muted h-9 rounded-[12px] px-3 text-sm transition"
                 >
                   Limpiar
                 </button>
@@ -4504,15 +4521,15 @@ export function VentasClient({
             ) : (
               <>
                 {selectedNc.size > 0 && (
-                  <div className="flex flex-wrap items-center gap-3 border-b border-gray-100 bg-[#F3F8F7] px-4 py-2.5">
-                    <span className="text-sm font-medium text-[#175861]">
+                  <div className="border-line-faint bg-teal-wash flex flex-wrap items-center gap-3 border-b px-4 py-2.5">
+                    <span className="text-primary text-sm font-medium">
                       {selectedNc.size} seleccionada{selectedNc.size === 1 ? '' : 's'}
                     </span>
                     {selectedNc.size > 1 && (
                       <button
                         onClick={() => setLoteNcOpen(true)}
-                        className="inline-flex items-center gap-1.5 rounded-[8px] px-3 py-1.5 text-sm font-semibold text-white transition hover:opacity-90"
-                        style={{ background: '#175861' }}
+                        className="inline-flex items-center gap-1.5 rounded-[12px] px-3 py-1.5 text-sm font-semibold text-white transition hover:opacity-90"
+                        style={{ background: 'var(--primary)' }}
                       >
                         <CornerDownLeft className="h-4 w-4" />
                         Emitir NC en lote
@@ -4520,7 +4537,7 @@ export function VentasClient({
                     )}
                     <button
                       onClick={() => setSelectedNc(new Set())}
-                      className="text-sm text-gray-500 transition hover:text-gray-700"
+                      className="text-ink-muted/85 hover:text-nav-ink text-sm transition"
                     >
                       Limpiar selección
                     </button>
@@ -4529,12 +4546,12 @@ export function VentasClient({
                 <TablaScrollX>
                   <table className="w-full min-w-[2300px] text-sm">
                     <thead>
-                      <tr className="bg-gray-50 text-left text-xs font-semibold text-gray-500">
+                      <tr className="text-primary text-left text-xs font-semibold">
                         <th className="w-10 px-4 py-3">
                           <input
                             type="checkbox"
                             aria-label="Seleccionar todas las facturas elegibles"
-                            className="h-4 w-4 cursor-pointer accent-[#175861] disabled:opacity-40"
+                            className="accent-primary h-4 w-4 cursor-pointer disabled:opacity-40"
                             disabled={elegiblesNc.length === 0}
                             checked={
                               elegiblesNc.length > 0 &&
@@ -4572,15 +4589,15 @@ export function VentasClient({
                         return (
                           <tr
                             key={f.id}
-                            className={`border-t border-gray-100 transition hover:bg-gray-50/50 ${
-                              selectedNc.has(f.id) ? 'bg-[#F3F8F7]' : ''
+                            className={`border-line-faint hover:bg-teal-wash border-t transition ${
+                              selectedNc.has(f.id) ? 'bg-teal-wash' : ''
                             }`}
                           >
                             <td className="w-10 px-4 py-3">
                               <input
                                 type="checkbox"
                                 aria-label={`Seleccionar comprobante ${f.codigo ?? ''}`}
-                                className="h-4 w-4 cursor-pointer accent-[#175861] disabled:cursor-not-allowed disabled:opacity-30"
+                                className="accent-primary h-4 w-4 cursor-pointer disabled:cursor-not-allowed disabled:opacity-30"
                                 disabled={!eligible}
                                 title={
                                   eligible
@@ -4591,36 +4608,43 @@ export function VentasClient({
                                 onChange={() => toggleNc(f.id)}
                               />
                             </td>
-                            <td className="px-4 py-3 text-gray-500">{f.entreEmisor}</td>
-                            <td className="px-4 py-3 text-gray-500">{f.entreEmisorCuit}</td>
-                            <td className="px-4 py-3 text-gray-500">{f.numeroOperacionSC}</td>
-                            <td className="px-4 py-3 text-gray-500">{fmtDate(f.emision)}</td>
+                            <td className="text-ink-muted/85 px-4 py-3">{f.entreEmisor}</td>
+                            <td className="text-ink-muted/85 px-4 py-3">{f.entreEmisorCuit}</td>
+                            <td className="text-ink-muted/85 px-4 py-3">{f.numeroOperacionSC}</td>
+                            <td className="text-ink-muted/85 px-4 py-3">{fmtDate(f.emision)}</td>
                             {/* Solo la sigla (FC/NC/ND) — la letra va en su columna. */}
-                            <td className="px-4 py-3 text-gray-500">
+                            <td className="text-ink-muted/85 px-4 py-3">
                               {tipoSiglaSinLetra(f.tipoFactura)}
                             </td>
-                            <td className="px-4 py-3 text-gray-500">{f.letra}</td>
-                            <td className="px-4 py-3 font-medium" style={{ color: '#101828' }}>
+                            <td className="text-ink-muted/85 px-4 py-3">{f.letra}</td>
+                            <td className="px-4 py-3 font-medium" style={{ color: 'var(--ink)' }}>
                               {f.codigo ?? '—'}
                               {f.folioLocal && (
-                                <div className="text-xs font-normal text-gray-400">
+                                <div className="text-ink-muted/60 text-xs font-normal">
                                   {f.folioLocal}
                                 </div>
                               )}
                             </td>
-                            <td className="px-4 py-3 text-gray-500">{f.socioNumeroSocio ?? '—'}</td>
-                            <td className="px-4 py-3 font-medium" style={{ color: '#175861' }}>
+                            <td className="text-ink-muted/85 px-4 py-3">
+                              {f.socioNumeroSocio ?? '—'}
+                            </td>
+                            <td
+                              className="px-4 py-3 font-medium"
+                              style={{ color: 'var(--primary)' }}
+                            >
                               {f.socioRazonSocial}
                             </td>
-                            <td className="px-4 py-3 text-gray-500">{f.socioCuitDni}</td>
-                            <td className="px-4 py-3 text-gray-500">{fmtDate(f.vencimiento)}</td>
-                            <td className="px-4 py-3 font-mono text-xs text-gray-500">
+                            <td className="text-ink-muted/85 px-4 py-3">{f.socioCuitDni}</td>
+                            <td className="text-ink-muted/85 px-4 py-3">
+                              {fmtDate(f.vencimiento)}
+                            </td>
+                            <td className="text-ink-muted/85 px-4 py-3 font-mono text-xs">
                               {f.cae ?? '—'}
                             </td>
-                            <td className="px-4 py-3 text-gray-500">
+                            <td className="text-ink-muted/85 px-4 py-3">
                               {f.caeVencimiento ? fmtYmd(f.caeVencimiento) : '—'}
                             </td>
-                            <td className="px-4 py-3 text-xs text-gray-500">
+                            <td className="text-ink-muted/85 px-4 py-3 text-xs">
                               {f.desde ? (
                                 <div>
                                   <div>Desde {fmtDate(f.desde)}</div>
@@ -4630,18 +4654,18 @@ export function VentasClient({
                                 '—'
                               )}
                             </td>
-                            <td className="px-4 py-3 text-right text-gray-500">
+                            <td className="text-ink-muted/85 px-4 py-3 text-right">
                               {f.montoNeto ? fmtMoney(f.montoNeto) : '—'}
                             </td>
-                            <td className="px-4 py-3 text-right text-gray-500">
+                            <td className="text-ink-muted/85 px-4 py-3 text-right">
                               {f.montoExento ? fmtMoney(f.montoExento) : '—'}
                             </td>
-                            <td className="px-4 py-3 text-right text-gray-500">
+                            <td className="text-ink-muted/85 px-4 py-3 text-right">
                               {f.montoIva ? fmtMoney(f.montoIva) : '—'}
                             </td>
                             <td
                               className="px-4 py-3 text-right font-medium"
-                              style={{ color: '#101828' }}
+                              style={{ color: 'var(--ink)' }}
                             >
                               {fmtMoney(f.importe)}
                             </td>
@@ -4649,12 +4673,12 @@ export function VentasClient({
                               {f.rechazada ? (
                                 <span
                                   title={f.motivoError ?? undefined}
-                                  className="inline-block cursor-help rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-700"
+                                  className="bg-danger-bg text-danger inline-block cursor-help rounded-full px-3 py-1 text-xs font-medium"
                                 >
                                   Rechazado
                                 </span>
                               ) : (
-                                <span className="inline-block rounded-full bg-teal-50 px-3 py-1 text-xs font-medium text-[#175861]">
+                                <span className="text-primary bg-teal-tint inline-block rounded-full px-3 py-1 text-xs font-medium">
                                   Aceptado
                                 </span>
                               )}
@@ -4662,8 +4686,7 @@ export function VentasClient({
                             <td className="px-4 py-3 text-center">
                               <span
                                 className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${
-                                  ESTADO_BADGE[f.estado ?? 'pendiente'] ??
-                                  'bg-gray-100 text-gray-600'
+                                  ESTADO_BADGE[f.estado ?? 'pendiente'] ?? 'bg-foam text-ink-muted'
                                 }`}
                               >
                                 {ESTADO_LABEL[f.estado ?? 'pendiente'] ?? f.estado}
@@ -4675,7 +4698,7 @@ export function VentasClient({
                                   onClick={() => setPagarFactura(f)}
                                   disabled={f.estado === 'pagada'}
                                   title="Marcar como cobrada"
-                                  className="rounded-[6px] p-1.5 text-gray-400 transition hover:bg-gray-100 hover:text-[#175861] disabled:opacity-30 disabled:hover:bg-transparent"
+                                  className="hover:bg-foam hover:text-primary text-ink-muted/60 rounded-full p-1.5 transition disabled:opacity-30 disabled:hover:bg-transparent"
                                 >
                                   <Edit3 className="h-4 w-4" />
                                 </button>
@@ -4692,7 +4715,7 @@ export function VentasClient({
                                         ? 'Enviando…'
                                         : 'Enviar comprobante por email'
                                   }
-                                  className="rounded-[6px] p-1.5 text-gray-400 transition hover:bg-gray-100 hover:text-[#175861] disabled:opacity-30 disabled:hover:bg-transparent"
+                                  className="hover:bg-foam hover:text-primary text-ink-muted/60 rounded-full p-1.5 transition disabled:opacity-30 disabled:hover:bg-transparent"
                                 >
                                   <Send className="h-4 w-4" />
                                 </button>
@@ -4700,7 +4723,7 @@ export function VentasClient({
                                   onClick={() => abrirPdfFactura(f)}
                                   disabled={!f.codigo}
                                   title={f.codigo ? 'Ver / Descargar PDF' : 'PDF no disponible'}
-                                  className="rounded-[6px] p-1.5 text-gray-400 transition hover:bg-gray-100 hover:text-[#175861] disabled:opacity-30 disabled:hover:bg-transparent"
+                                  className="hover:bg-foam hover:text-primary text-ink-muted/60 rounded-full p-1.5 transition disabled:opacity-30 disabled:hover:bg-transparent"
                                 >
                                   <Download className="h-4 w-4" />
                                 </button>
@@ -4711,7 +4734,7 @@ export function VentasClient({
                                   <button
                                     onClick={() => setReenviarFactura(f)}
                                     title="Reenviar comprobante legal rechazado"
-                                    className="rounded-[6px] p-1.5 text-gray-400 transition hover:bg-red-50 hover:text-red-600"
+                                    className="hover:bg-danger-bg hover:text-danger text-ink-muted/60 rounded-full p-1.5 transition"
                                   >
                                     <RefreshCw className="h-4 w-4" />
                                   </button>
@@ -4723,7 +4746,7 @@ export function VentasClient({
                                   <button
                                     onClick={() => setNcFactura(f)}
                                     title="Emitir Nota de Crédito o Débito"
-                                    className="rounded-[6px] p-1.5 text-gray-400 transition hover:bg-amber-50 hover:text-amber-600"
+                                    className="hover:bg-warning-bg hover:text-warning text-ink-muted/60 rounded-full p-1.5 transition"
                                   >
                                     <CornerDownLeft className="h-4 w-4" />
                                   </button>
@@ -4759,7 +4782,7 @@ export function VentasClient({
               <TablaScrollX>
                 <table className="w-full min-w-[1700px] text-sm">
                   <thead>
-                    <tr className="bg-gray-50 text-left text-xs font-semibold text-gray-500">
+                    <tr className="text-primary text-left text-xs font-semibold">
                       <th className="px-4 py-3">Ente emisor</th>
                       <th className="px-4 py-3">CUIT emisor</th>
                       <th className="px-4 py-3">Número</th>
@@ -4780,33 +4803,33 @@ export function VentasClient({
                     {recibosPaginados.map((f) => (
                       <tr
                         key={f.id}
-                        className="border-t border-gray-100 transition hover:bg-gray-50/50"
+                        className="border-line-faint hover:bg-teal-wash border-t transition"
                       >
-                        <td className="px-4 py-3 text-gray-500">{f.entreEmisor}</td>
-                        <td className="px-4 py-3 text-gray-500">{f.entreEmisorCuit}</td>
-                        <td className="px-4 py-3 font-medium" style={{ color: '#101828' }}>
+                        <td className="text-ink-muted/85 px-4 py-3">{f.entreEmisor}</td>
+                        <td className="text-ink-muted/85 px-4 py-3">{f.entreEmisorCuit}</td>
+                        <td className="px-4 py-3 font-medium" style={{ color: 'var(--ink)' }}>
                           {f.codigo ?? '—'}
                         </td>
-                        <td className="px-4 py-3 text-gray-500">{tipoComprobanteLabel(f)}</td>
-                        <td className="px-4 py-3 text-gray-500">{f.numeroOperacionSC}</td>
-                        <td className="px-4 py-3 text-gray-500">{f.socioNumeroSocio ?? '—'}</td>
-                        <td className="px-4 py-3 font-medium" style={{ color: '#175861' }}>
+                        <td className="text-ink-muted/85 px-4 py-3">{tipoComprobanteLabel(f)}</td>
+                        <td className="text-ink-muted/85 px-4 py-3">{f.numeroOperacionSC}</td>
+                        <td className="text-ink-muted/85 px-4 py-3">{f.socioNumeroSocio ?? '—'}</td>
+                        <td className="px-4 py-3 font-medium" style={{ color: 'var(--primary)' }}>
                           {f.socioRazonSocial}
                         </td>
-                        <td className="px-4 py-3 text-gray-500">{f.socioCuitDni}</td>
-                        <td className="px-4 py-3 text-gray-500">{fmtDate(f.emision)}</td>
-                        <td className="px-4 py-3 text-right text-gray-500">
+                        <td className="text-ink-muted/85 px-4 py-3">{f.socioCuitDni}</td>
+                        <td className="text-ink-muted/85 px-4 py-3">{fmtDate(f.emision)}</td>
+                        <td className="text-ink-muted/85 px-4 py-3 text-right">
                           {f.montoNeto ? fmtMoney(f.montoNeto) : '—'}
                         </td>
-                        <td className="px-4 py-3 text-right text-gray-500">
+                        <td className="text-ink-muted/85 px-4 py-3 text-right">
                           {f.montoExento ? fmtMoney(f.montoExento) : '—'}
                         </td>
-                        <td className="px-4 py-3 text-right text-gray-500">
+                        <td className="text-ink-muted/85 px-4 py-3 text-right">
                           {f.montoIva ? fmtMoney(f.montoIva) : '—'}
                         </td>
                         <td
                           className="px-4 py-3 text-right font-medium"
-                          style={{ color: '#101828' }}
+                          style={{ color: 'var(--ink)' }}
                         >
                           {fmtMoney(f.importe)}
                         </td>
@@ -4827,7 +4850,7 @@ export function VentasClient({
                                         ? 'Ya acreditado por completo por NC internas'
                                         : 'Emitir Nota de Crédito interna'
                                     }
-                                    className="rounded-[6px] p-1.5 text-gray-400 transition hover:bg-gray-100 hover:text-[#175861] disabled:opacity-30 disabled:hover:bg-transparent"
+                                    className="hover:bg-foam hover:text-primary text-ink-muted/60 rounded-full p-1.5 transition disabled:opacity-30 disabled:hover:bg-transparent"
                                   >
                                     <CornerDownLeft className="h-4 w-4" />
                                   </button>
@@ -4838,7 +4861,7 @@ export function VentasClient({
                               target="_blank"
                               rel="noopener noreferrer"
                               title="Ver / Imprimir recibo"
-                              className="rounded-[6px] p-1.5 text-gray-400 transition hover:bg-gray-100 hover:text-[#175861]"
+                              className="hover:bg-foam hover:text-primary text-ink-muted/60 rounded-full p-1.5 transition"
                             >
                               <Printer className="h-4 w-4" />
                             </a>

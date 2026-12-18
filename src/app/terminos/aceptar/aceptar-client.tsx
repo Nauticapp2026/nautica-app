@@ -56,10 +56,10 @@ export function AceptarTerminosClient({
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F9FAFB] p-4">
-      <div className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
-        <div className="border-b border-gray-200 px-6 py-4">
-          <h1 className="text-lg font-bold text-[#101828]">Términos y Condiciones</h1>
+    <div className="bg-foam flex min-h-screen items-center justify-center p-4">
+      <div className="rounded-modal flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden bg-white shadow-2xl">
+        <div className="border-line-soft border-b px-6 py-4">
+          <h1 className="text-ink text-lg font-bold">Términos y Condiciones</h1>
           <p className="text-muted-foreground mt-0.5 text-xs">
             Versión {version} · publicada el {formatFecha(publicadoEn)}
           </p>
@@ -69,8 +69,8 @@ export function AceptarTerminosClient({
           <MarkdownView source={contenido} />
         </div>
 
-        <div className="border-t border-gray-200 px-6 py-4">
-          <label className="mb-4 flex items-start gap-3 text-sm text-gray-700">
+        <div className="border-line-soft border-t px-6 py-4">
+          <label className="text-nav-ink mb-4 flex items-start gap-3 text-sm">
             <Checkbox
               checked={acepta}
               onCheckedChange={(v) => setAcepta(v === true)}

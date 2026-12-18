@@ -35,14 +35,14 @@ export function Pagination({ page, totalItems, pageSize, onPageChange }: Paginat
   const paginas = Array.from({ length: fin - inicio + 1 }, (_, i) => inicio + i);
 
   const btnBase =
-    'inline-flex h-8 min-w-8 items-center justify-center rounded-[8px] border px-2 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-40';
+    'inline-flex h-8 min-w-8 items-center justify-center rounded-[12px] border px-2 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-40';
 
   return (
-    <div className="flex flex-col items-center justify-between gap-3 border-t border-gray-100 px-4 py-3 sm:flex-row">
-      <p className="text-xs text-gray-500">
-        Mostrando <span className="font-medium text-gray-700">{desde}</span>–
-        <span className="font-medium text-gray-700">{hasta}</span> de{' '}
-        <span className="font-medium text-gray-700">{totalItems}</span>
+    <div className="border-line-faint flex flex-col items-center justify-between gap-3 border-t px-4 py-3 sm:flex-row">
+      <p className="text-ink-muted/85 text-xs">
+        Mostrando <span className="text-nav-ink font-medium">{desde}</span>–
+        <span className="text-nav-ink font-medium">{hasta}</span> de{' '}
+        <span className="text-nav-ink font-medium">{totalItems}</span>
       </p>
 
       <div className="flex items-center gap-1.5">
@@ -51,7 +51,7 @@ export function Pagination({ page, totalItems, pageSize, onPageChange }: Paginat
           onClick={() => onPageChange(current - 1)}
           disabled={current === 1}
           aria-label="Página anterior"
-          className={`${btnBase} border-gray-200 text-gray-600 hover:bg-gray-50`}
+          className={`${btnBase} border-line-soft hover:bg-teal-wash text-ink-muted`}
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
@@ -65,7 +65,7 @@ export function Pagination({ page, totalItems, pageSize, onPageChange }: Paginat
             className={
               p === current
                 ? `${btnBase} bg-primary text-primary-foreground border-transparent`
-                : `${btnBase} border-gray-200 text-gray-600 hover:bg-gray-50`
+                : `${btnBase} border-line-soft hover:bg-teal-wash text-ink-muted`
             }
           >
             {p}
@@ -77,7 +77,7 @@ export function Pagination({ page, totalItems, pageSize, onPageChange }: Paginat
           onClick={() => onPageChange(current + 1)}
           disabled={current === pageCount}
           aria-label="Página siguiente"
-          className={`${btnBase} border-gray-200 text-gray-600 hover:bg-gray-50`}
+          className={`${btnBase} border-line-soft hover:bg-teal-wash text-ink-muted`}
         >
           <ChevronRight className="h-4 w-4" />
         </button>

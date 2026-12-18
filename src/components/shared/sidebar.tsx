@@ -31,11 +31,11 @@ import {
   Truck,
   Wrench,
   Ship,
-  Banknote,
   Briefcase,
   Receipt,
   HandCoins,
   ChevronDown,
+  Store,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -84,29 +84,25 @@ const NAV_BY_VARIANT: Record<SidebarVariant, NavEntry[]> = {
         { href: '/solicitudes-socio', label: 'Solicitudes', icon: UserPlus },
         { href: '/tareas', label: 'Tareas', icon: ClipboardList },
         { href: '/espacios', label: 'Espacios', icon: Anchor },
-      ],
-    },
-    {
-      id: 'finanzas',
-      label: 'Finanzas',
-      icon: Banknote,
-      items: [
-        { href: '/ventas', label: 'Ventas', icon: ShoppingCart },
-        { href: '/cobranzas', label: 'Cobranzas', icon: Wallet },
-        { href: '/tesoreria', label: 'Tesorería', icon: Landmark },
         { href: '/tarifario', label: 'Tarifario', icon: Tag },
+        { href: '/personal', label: 'Personal', icon: Contact },
       ],
     },
+    // Finanzas se fusionó acá (pedido de diseño, 2026-12-17): el corte entre
+    // "finanzas" y "administración" no existía para el club, que hace todo el
+    // circuito —vender, cobrar, pagar— desde el mismo lugar.
     {
       id: 'administracion',
       label: 'Administración',
       icon: Briefcase,
       items: [
-        { href: '/personal', label: 'Personal', icon: Contact },
+        { href: '/ventas', label: 'Ventas', icon: ShoppingCart },
+        { href: '/cobranzas', label: 'Cobranzas', icon: Wallet },
+        { href: '/tesoreria', label: 'Tesorería', icon: Landmark },
+        { href: '/bienes-de-uso', label: 'Bienes de uso', icon: Wrench },
         { href: '/proveedores', label: 'Proveedores', icon: Truck },
         { href: '/cuentas-a-pagar', label: 'Cuentas a pagar', icon: Receipt },
         { href: '/circuito-de-pagos', label: 'Circuito de pagos', icon: HandCoins },
-        { href: '/bienes-de-uso', label: 'Bienes de uso', icon: Wrench },
       ],
     },
     {
@@ -118,6 +114,7 @@ const NAV_BY_VARIANT: Record<SidebarVariant, NavEntry[]> = {
         { href: '/comunicaciones', label: 'Comunicaciones', icon: MessageSquare },
       ],
     },
+    { href: '/tienda', label: 'Tienda', icon: Store },
     { href: '/configuracion', label: 'Mi perfil', icon: Settings },
   ],
   'super-admin': [
@@ -129,19 +126,17 @@ const NAV_BY_VARIANT: Record<SidebarVariant, NavEntry[]> = {
     { href: '/super-admin/publicidades', label: 'Publicidades', icon: Megaphone },
     { href: '/super-admin/notificaciones', label: 'Notificaciones', icon: Bell },
     { href: '/super-admin/moderacion', label: 'Moderación', icon: Shield },
+    { href: '/super-admin/negocios', label: 'Negocios', icon: Store },
     { href: '/super-admin/pricing', label: 'Pricing', icon: Tag },
     { href: '/super-admin/terminos', label: 'Términos', icon: Scale },
   ],
 };
 
-function Badge({ n, active }: { n: number; active: boolean }) {
+// Contador de pendientes: naranja `alert-badge` (no rojo), solo número en negrita.
+function Badge({ n }: { n: number }) {
   if (n <= 0) return null;
   return (
-    <span
-      className={`flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold ${
-        active ? 'bg-white/25 text-white' : 'bg-red-500 text-white'
-      }`}
-    >
+    <span className="bg-alert-badge flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold text-white">
       {n > 99 ? '99+' : n}
     </span>
   );
@@ -258,13 +253,13 @@ export function Sidebar({
         key={href}
         href={href}
         onClick={() => setOpen(false)}
-        className={`flex items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium transition-colors ${
-          active ? 'bg-[#175861] text-white' : 'text-[#364153] hover:bg-gray-100'
+        className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
+          active ? 'bg-sage text-deep font-bold' : 'font-medium text-white/85 hover:bg-white/10'
         }`}
       >
         <Icon className="h-[18px] w-[18px] shrink-0" />
         <span className="flex-1">{label}</span>
-        <Badge n={badgeDe(href)} active={active} />
+        <Badge n={badgeDe(href)} />
       </Link>
     );
   };
@@ -273,16 +268,16 @@ export function Sidebar({
     <>
       {/* Top bar mobile y tablet: solo visible <lg. Es lo que toma el espacio del
           sidebar en el flex-col del layout (el aside abajo es fixed en mobile). */}
-      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-gray-200 bg-white px-4 py-2.5 lg:hidden">
+      <div className="bg-deep sticky top-0 z-30 flex items-center justify-between px-4 py-2.5 lg:hidden">
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="-ml-1 rounded-md p-2 text-gray-600 hover:bg-gray-100"
+          className="-ml-1 rounded-md p-2 text-white/80 hover:bg-white/10"
           aria-label="Abrir menú"
         >
           <Menu className="h-5 w-5" />
         </button>
-        <Image src="/logo-nauticapp.png" alt="NauticApp" width={92} height={32} priority />
+        <Image src="/landing/logoHeader.png" alt="NauticApp" width={112} height={21} priority />
         <div className="w-9" aria-hidden />
       </div>
 
@@ -290,14 +285,14 @@ export function Sidebar({
       {open && (
         <div
           onClick={() => setOpen(false)}
-          className="fixed inset-0 z-40 bg-black/40 lg:hidden"
+          className="bg-deep/45 fixed inset-0 z-40 lg:hidden"
           aria-hidden
         />
       )}
 
-      {/* Aside: drawer fijo deslizable en mobile, sticky en desktop. */}
+      {/* Aside: drawer fijo deslizable en mobile, sticky en desktop. Marea: fondo `deep`. */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-gray-200 bg-white transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:w-56 lg:translate-x-0 ${
+        className={`bg-deep fixed inset-y-0 left-0 z-50 flex w-72 flex-col transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:w-56 lg:translate-x-0 ${
           open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
@@ -305,16 +300,16 @@ export function Sidebar({
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="absolute top-3 right-3 rounded-md p-1.5 text-gray-500 hover:bg-gray-100 lg:hidden"
+          className="absolute top-3 right-3 rounded-md p-1.5 text-white/70 hover:bg-white/10 lg:hidden"
           aria-label="Cerrar menú"
         >
           <X className="h-5 w-5" />
         </button>
 
-        {/* Logo + subtítulo */}
+        {/* Logo (versión blanca) + subtítulo */}
         <div className="px-4 pt-5 pb-3">
-          <Image src="/logo-nauticapp.png" alt="NauticApp" width={120} height={41} priority />
-          <p className="mt-1.5 truncate text-xs text-gray-400">{subtitle}</p>
+          <Image src="/landing/logoHeader.png" alt="NauticApp" width={150} height={28} priority />
+          <p className="text-sage mt-1.5 truncate text-xs">{subtitle}</p>
         </div>
 
         {/* Nav */}
@@ -332,21 +327,21 @@ export function Sidebar({
                   type="button"
                   onClick={() => alternarGrupo(entrada.id)}
                   aria-expanded={expandido}
-                  className={`flex w-full items-center gap-3 rounded-[10px] px-3 py-2.5 text-sm font-medium transition-colors ${
-                    contieneActivo ? 'text-[#175861]' : 'text-[#364153] hover:bg-gray-100'
+                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
+                    contieneActivo ? 'text-white' : 'text-white/85 hover:bg-white/10'
                   }`}
                 >
                   <GrupoIcon className="h-[18px] w-[18px] shrink-0" />
                   <span className="flex-1 text-left">{entrada.label}</span>
-                  {!expandido && <Badge n={pendientes} active={false} />}
+                  {!expandido && <Badge n={pendientes} />}
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-gray-400 transition-transform ${
+                    className={`h-4 w-4 shrink-0 text-white/60 transition-transform ${
                       expandido ? 'rotate-180' : ''
                     }`}
                   />
                 </button>
                 {expandido && (
-                  <div className="mt-0.5 mb-1 ml-[22px] space-y-0.5 border-l border-gray-200 pl-2">
+                  <div className="border-sage/25 mt-0.5 mb-1 ml-[22px] space-y-0.5 border-l pl-2">
                     {entrada.items.map((i) => renderItem(i))}
                   </div>
                 )}
@@ -359,24 +354,19 @@ export function Sidebar({
         {variant === 'dashboard' && <SoporteButton />}
 
         {/* User */}
-        <div className="border-t border-gray-100 px-4 py-4">
+        <div className="border-sage/20 border-t px-4 py-4">
           <div className="flex items-center gap-3">
-            <div
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
-              style={{ background: '#E87040' }}
-            >
+            <div className="bg-alert-badge flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white">
               {userInitial}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold" style={{ color: '#101828' }}>
-                {userName}
-              </p>
-              <p className="truncate text-xs text-gray-400">{ROL_LABELS[rol] ?? rol}</p>
+              <p className="truncate text-sm font-semibold text-white">{userName}</p>
+              <p className="truncate text-xs text-white/70">{ROL_LABELS[rol] ?? rol}</p>
             </div>
             <form action={logout}>
               <button
                 type="submit"
-                className="rounded-[6px] p-1 text-gray-400 transition hover:bg-gray-100 hover:text-gray-600"
+                className="rounded-[6px] p-1 text-white/70 transition hover:bg-white/10 hover:text-white"
                 title="Cerrar sesión"
               >
                 <LogOut className="h-3.5 w-3.5" />
@@ -406,14 +396,14 @@ function SoporteButton() {
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-3 rounded-[14px] border border-[#D6E5E6] bg-[#F4F8F8] p-2.5 transition-colors hover:bg-[#E8F0F1]"
+        className="bg-sage/10 hover:bg-sage/20 flex items-center gap-3 rounded-2xl p-2.5 transition-colors"
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#669E9D] text-white">
+        <span className="bg-sage text-deep flex h-9 w-9 shrink-0 items-center justify-center rounded-full">
           <MessageCircle className="h-[18px] w-[18px]" />
         </span>
         <span className="min-w-0 flex-1 leading-tight">
-          <span className="block text-sm font-bold text-[#175861]">¿Necesitas ayuda?</span>
-          <span className="block text-xs text-gray-500">Soporte por WhatsApp</span>
+          <span className="block text-sm font-bold text-white">¿Necesitas ayuda?</span>
+          <span className="block text-xs text-white/70">Soporte por WhatsApp</span>
         </span>
       </a>
     </div>

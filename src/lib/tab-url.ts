@@ -63,8 +63,14 @@ export type CobranzasTab = (typeof COBRANZAS_TAB_IDS)[number];
 export const SOLICITUDES_TAB_IDS = ['pendientes', 'resueltas'] as const;
 export type SolicitudesTab = (typeof SOLICITUDES_TAB_IDS)[number];
 
-export const MODERACION_TAB_IDS = ['comunicaciones', 'publicaciones'] as const;
+export const MODERACION_TAB_IDS = ['comunicaciones', 'publicaciones', 'reportes'] as const;
 export type ModeracionTab = (typeof MODERACION_TAB_IDS)[number];
+
+export const NEGOCIOS_TAB_IDS = ['restaurantes', 'servicios'] as const;
+export type NegociosTab = (typeof NEGOCIOS_TAB_IDS)[number];
+
+export const TIENDA_TAB_IDS = ['datos', 'productos', 'pedidos'] as const;
+export type TiendaTab = (typeof TIENDA_TAB_IDS)[number];
 
 /**
  * Valida el `?tab=` de la URL contra las pestañas conocidas. Un valor viejo o

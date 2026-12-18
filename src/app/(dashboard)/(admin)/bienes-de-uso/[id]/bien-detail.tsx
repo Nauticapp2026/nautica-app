@@ -56,7 +56,7 @@ export function BienDetail({
     <div className="p-4 md:p-8">
       <Link
         href="/bienes-de-uso"
-        className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-gray-800"
+        className="text-ink-muted/85 hover:text-ink mb-4 inline-flex items-center gap-1.5 text-sm font-medium"
       >
         <ArrowLeft className="h-4 w-4" />
         Volver a Bienes de uso
@@ -74,31 +74,31 @@ export function BienDetail({
           </p>
         </div>
         <span
-          className={`self-start rounded-full px-3 py-1 text-xs font-semibold ${estado?.clase ?? 'bg-gray-100 text-gray-600'}`}
+          className={`self-start rounded-full px-3 py-1 text-xs font-semibold ${estado?.clase ?? 'bg-foam text-ink-muted'}`}
         >
           {b.estado === 'otro' && b.estadoDetalle ? b.estadoDetalle : (estado?.label ?? b.estado)}
         </span>
       </div>
 
       {b.fechaBaja && (
-        <div className="mb-6 rounded-[10px] border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700">
+        <div className="border-line-soft bg-foam text-nav-ink mb-6 rounded-[14px] border p-3 text-sm">
           <span className="font-semibold">Dado de baja el {fechaLegible(b.fechaBaja)}</span>
           {b.motivoBaja && ` · ${b.motivoBaja}`}
           {b.motivoBajaDetalle && ` — ${b.motivoBajaDetalle}`}
         </div>
       )}
 
-      <div className="-mx-4 mb-6 overflow-x-auto border-b border-gray-200 md:mx-0">
-        <div className="flex min-w-max gap-0 px-4 whitespace-nowrap md:px-0">
+      <div className="-mx-4 mb-6 overflow-x-auto md:mx-0">
+        <div className="flex min-w-max gap-1.5 px-4 whitespace-nowrap md:px-0">
           {TABS.map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               type="button"
               onClick={() => cambiarTab(id)}
-              className={`flex shrink-0 items-center gap-2 px-4 pb-3 text-sm font-medium transition ${
+              className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition ${
                 tab === id
-                  ? 'border-b-2 border-[#175861] text-[#175861]'
-                  : 'text-gray-500 hover:text-gray-700'
+                  ? 'border-deep bg-deep text-white'
+                  : 'border-line-strong text-nav-ink hover:bg-teal-wash bg-white'
               }`}
             >
               <Icon className="h-3.5 w-3.5" />

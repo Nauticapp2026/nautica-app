@@ -1,25 +1,31 @@
 import { redirect } from 'next/navigation';
 import { getCurrentUser, getPostLoginRedirect } from '@/lib/auth/session';
-import { Header } from '@/components/landing/header';
-import { Hero } from '@/components/landing/hero';
-import { ComoFunciona } from '@/components/landing/como-funciona';
-import { GestionFeatures } from '@/components/landing/gestion-features';
-import { Navega } from '@/components/landing/navega';
-// import { Ecosistema } from '@/components/landing/ecosistema'; // oculto momentáneamente
-import { Pricing } from '@/components/landing/pricing';
-import { PorQue } from '@/components/landing/por-que';
-import { Footer } from '@/components/landing/footer';
-import { WhatsappFlotante } from '@/components/landing/whatsapp-flotante';
+import { Header } from '@/components/landing-v2/header';
+import { Hero } from '@/components/landing-v2/hero';
+import { Recorrido } from '@/components/landing-v2/recorrido';
+import { ComoFunciona } from '@/components/landing-v2/como-funciona';
+import { GestionFeatures } from '@/components/landing-v2/gestion-features';
+import { Navega } from '@/components/landing-v2/navega';
+// import { Ecosistema } from '@/components/landing-v2/ecosistema'; // oculto momentáneamente (Ecosistema Nautishop + Sumá tu negocio)
+import { Pricing } from '@/components/landing-v2/pricing';
+import { PorQue } from '@/components/landing-v2/por-que';
+import { Footer } from '@/components/landing-v2/footer';
+import { WhatsappFlotante } from '@/components/landing-v2/whatsapp-flotante';
 
+import './v2/v2.css';
+
+// El estilo de la landing cuelga de la clase `.v2` (ver v2/v2.css), así que el
+// wrapper va acá y no en el layout raíz: no afecta a ninguna otra ruta.
 export default async function Home() {
   const user = await getCurrentUser();
   if (user) redirect(await getPostLoginRedirect());
 
   return (
-    <>
+    <div className="v2">
       <Header />
       <main>
         <Hero />
+        <Recorrido />
         <ComoFunciona />
         <GestionFeatures />
         <Navega />
@@ -29,6 +35,6 @@ export default async function Home() {
       </main>
       <Footer />
       <WhatsappFlotante />
-    </>
+    </div>
   );
 }

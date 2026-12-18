@@ -60,8 +60,8 @@ Si necesitás compartir constantes / types / enums entre el cliente y un server 
 
 - Para gating en server: usar `requireSuperAdmin()` de `src/lib/auth/session.ts`. No exige `getActiveMarina` (un super admin no necesita estar en ninguna guardería).
 - Server actions del panel viven en `src/app/actions/super-admin/`, todas empiezan con `await requireSuperAdmin()` y validan con Zod.
-- Tablas globales (no scopeadas) — `pricing_plans`, `platform_settings`, `platform_publicidades`, `tc_versiones`. Si agregás otra, sus policies son: SELECT público (si la lee la landing) o solo super admin, INSERT/UPDATE/DELETE solo `is_super_admin()`.
-- Routing: el panel está en `/super-admin/` (fuera del `(dashboard)`). Reusa el `Sidebar` con `variant="super-admin"`. Si querés agregar una sección, agregá item al nav en `src/components/shared/sidebar.tsx` (dentro del módulo, no como prop — los icons de lucide no cruzan el boundary server→client). Secciones actuales (en el orden del nav): Inicio, Guarderías, Usuarios, Salidas, Comunicaciones, Publicidades, Notificaciones, Moderación, Pricing, Términos. **Salidas** es la única sección que cruza datos de todos los clubes a propósito (listado para Prefectura, con Excel server-side vía exceljs).
+- Tablas globales (no scopeadas) — `pricing_plans`, `platform_settings`, `platform_publicidades`, `terminos_versiones`. Si agregás otra, sus policies son: SELECT público (si la lee la landing) o solo super admin, INSERT/UPDATE/DELETE solo `is_super_admin()`.
+- Routing: el panel está en `/super-admin/` (fuera del `(dashboard)`). Reusa el `Sidebar` con `variant="super-admin"`. Si querés agregar una sección, agregá item al nav en `src/components/shared/sidebar.tsx` (dentro del módulo, no como prop — los icons de lucide no cruzan el boundary server→client). Secciones actuales (en el orden del nav): Inicio, Guarderías, Usuarios, Salidas, Comunicaciones, Publicidades, Notificaciones, Moderación, Negocios, Pricing, Términos. **Salidas** es la única sección que cruza datos de todos los clubes a propósito (listado para Prefectura, con Excel server-side vía exceljs).
 
 ### 7. Design system — respetar tokens shadcn
 
@@ -69,6 +69,35 @@ Si necesitás compartir constantes / types / enums entre el cliente y un server 
 - **No overridear `focus-visible:border-*` ni `focus-visible:ring-*`** de inputs. El ring neutro default es la decisión de diseño. Si necesitás un `<select>` nativo en un lugar donde el shadcn `Select` es overkill (ej. dentro de filas de tabla), copiá las mismas clases de tokens del Input (`border-input focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]`).
 - Para botones destructivos: `Button variant="outline"` + `className="border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"`.
 - Headers de página: `<h1 className="page-title">` y `<p className="page-subtitle">`. Las clases están en globals.css.
+
+### 7.1. Estética "Marea" (panel web, super admin y pantallas de acceso)
+
+Es el mismo lenguaje visual de la app mobile (`lib/marea.ts` del repo mobile y su sección "Estética Marea"). Se aplicó a todo el panel menos la landing y el recibo imprimible (ver excepciones). Es solo piel: no cambia contenido, orden ni funcionalidad.
+
+**Un solo origen de colores.** La paleta vive en `src/app/globals.css` (bloque "Marea"). En el código va como clase (`bg-primary`, `bg-deep`, `bg-foam`, `text-ink`, `text-ink-muted`, `border-line-strong`…) o, dentro de un `style`, como `var(--ink)`. **No se escribe un hex a mano** (si cambia un valor, se cambia en `globals.css` y en `lib/marea.ts` de mobile). Tokens: `primary`/`primary-hover`, `deep`, `sea`, `sage`, `foam`, `mark-slate`, `teal-tint`, `teal-wash`; texto y líneas `ink`, `ink-muted`, `nav-ink`, `line-strong` (borde de controles), `line-soft` (divisor fino dentro de una tarjeta), `line-faint` (separador de filas); estados `success`/`danger`/`warning` (+ `-bg`) y `alert-badge` (contador de pendientes).
+
+**Formas y reglas de uso:**
+
+- Tarjetas: `rounded-card` (20px) + `shadow-marea`, fondo blanco, **sin borde gris**. Modales: `rounded-modal` (24px), velo `bg-deep/45`. Menús y desplegables flotantes: `shadow-marea-lift`.
+- Botones (shadcn `Button`, `botonPrimario`/`botonSecundario` de `form-ui.tsx`): en píldora (`rounded-full`). Secundario = `outline` con `border-line-strong text-nav-ink hover:bg-teal-wash`. Inputs y selects: `rounded-[12px]`.
+- **Alto de los campos: 40 px (`h-10`)**, el del design system (tarjeta Formulario). Vale para `Input`, `Select`, `Textarea` (alto mínimo aparte), los `inputCls`/`selectCls` propios de cada pantalla, los filtros y los `<input type="date">`. El borde de los controles es `border-line-strong` (`--input` apunta a ese mismo token). Un botón o un cuadrado de filtro que va **en la misma fila** que un campo también mide `h-10` (`h-10 w-10` si es cuadrado), para que no quede desalineado. **No se usa** `h-9`, `h-11` ni `h-12` en un campo de formulario. Excepciones deliberadas: los campos compactos de 32 px dentro de filas de tabla, los de ancho fijo con `!h-9 !w-*` (Personal, Proveedores, Bienes de uso), la píldora de estado de la ficha del socio y las pantallas de acceso (login, crear cuenta, onboarding), que son 48 px.
+- Pestañas y filtros: **píldoras**, nunca subrayado (`border-b-2`). Activa `bg-deep text-white`; inactiva blanca con `border-line-strong text-nav-ink hover:bg-teal-wash`.
+- Tablas: encabezado en `text-primary`, sin mayúsculas ni `bg-gray-*`; filas separadas con `border-line-faint`; hover `hover:bg-teal-wash`.
+- Chips y etiquetas: `rounded-full`, fondo `teal-tint` con texto `primary`. Un chip de estado usa `success`/`danger`/`warning` y **siempre lleva una palabra** (nunca solo color).
+- `sage` no va como texto sobre blanco; `sea` no va para texto chico (usar `ink-muted`); `mark-slate` (gris del isotipo) es solo para piezas de marca y tampoco va como texto: el texto gris de un chip o etiqueta es `ink-muted` (`mark-slate` sobre `foam` tiene contraste 4,0, menos del 4,5 que pide el texto chico). Fondo de pantalla: `bg-foam`.
+- Colores de Tailwind crudos (`red-*`, `amber-*`, `green-*`, `gray-*`, `purple-*`…) no se usan: se reemplazan por el token que corresponda.
+
+**Excepciones deliberadas (no "arreglarlas"):**
+
+- Botones destructivos: siguen con la receta de la regla 7 (`border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700`); no se migran a tokens.
+- Modo oscuro: **no se usa**. `.dark` queda en `globals.css` inactivo, no se borra.
+- La escala de grises genérica de shadcn (`--muted`, `--border`, etc.) se dejó como estaba.
+- El logo sigue siendo el PNG (`public/landing/logoHeader.png`), no vectores.
+- Los QR públicos (`qr/*`) dejan `PRIMARY`/`HEADER` como hex: la librería que dibuja el QR no entiende variables CSS.
+- Colores propios con significado: las tres tarjetas de plan (Esencial/Premium/Élite), los avatares de colores de Equipo, los colores de cada columna del tablero de Tareas y las celdas por tipo de novedad de la planilla de Personal.
+- Fuera del alcance: la landing (`/` y `v2`) y el recibo imprimible `ventas/recibo/[id]`.
+
+Al agregar una pantalla nueva: partir de `Card`/`rounded-card shadow-marea`, `Button`, `Input` y las pestañas en píldora; no copiar clases de pantallas viejas con `rounded-2xl`, `border-gray-*` o `uppercase tracking-wide`.
 
 ### 8. Documentación del socio: el aislamiento vive en el código, no en la RLS
 
@@ -148,7 +177,7 @@ Regla del usuario, permanente: una feature sin su manual actualizado no está te
 - **Expo Push** — notificaciones push a iOS/Android. Tokens en tabla `device_tokens`. Envío en `src/lib/push-notifications.ts`. Cron en `api/cron/notificaciones-push` **tres veces por día** (11/17/23 UTC = 8/14/20 ART): esas tres corridas son los turnos Mañana/Tarde/Noche de las push programadas (`super-admin/notificaciones/turnos.ts` — si cambiás el horario en `vercel.json`, cambialo ahí también). Una push fallida **no se reintenta** (decisión de producto).
 - **tusfacturas.app** — emisión de facturas AFIP. Cliente y mappers en `src/lib/tusfacturas/`. Las credenciales `TUSFACTURAS_*` son las master de NauticaApp (solo para el alta del POS); cada guardería factura con sus propias credenciales que TusFacturas devuelve al alta.
 - **Vercel Cron** — cinco jobs: `api/cron/mensuales` (auto-emisión + débito automático Payway, una vez por día para los clubes cuyo día de facturación es hoy), `api/cron/notificaciones-push` (3 corridas por día, ver arriba), `api/cron/historial-plan-mensual` y `api/cron/vencimientos-documentos` (todos los días 11 UTC = 8 ART: avisa al socio, con campanita y push, que su seguro o su certificado náutico vence en 7 días o menos; idempotente por el índice único de `notificaciones`, mig 0171) y `api/cron/mantenimiento-bienes` (mismo horario: manda por mail —Resend— los avisos de los planes de mantenimiento preventivo de Bienes de uso, uno "previo" a ≤7 días y otro "el día"; idempotente por `bien_uso_avisos`; `?dryRun=1` solo informa a quién avisaría). Si tocás ese código, considerar idempotencia (pueden correrse dos veces).
-- **Pre-launch gate** — Basic Auth sobre toda la web, en `src/middleware.ts`. **Está apagado desde el 2026-09-16** (se borraron las env vars `PRELAUNCH_GATE_USER` y `PRELAUNCH_GATE_PASSWORD` en Vercel; la web es pública). El código queda: para reactivarlo alcanza con volver a setear las dos vars y redeployar. Rutas excluidas del gate cuando está activo: `/auth/*`, `/api/cron/*`, `/api/webhooks/*`, `/api/devices/*`, `/api/mareas/*`, `/api/reglamento/*`, `/api/delete-account`, `/eliminar-cuenta`, `/privacidad`, `/terminos*`.
+- **Pre-launch gate** — Basic Auth sobre toda la web, en `src/middleware.ts`. **Está apagado desde el 2026-09-16** (se borraron las env vars `PRELAUNCH_GATE_USER` y `PRELAUNCH_GATE_PASSWORD` en Vercel; la web es pública). El código queda: para reactivarlo alcanza con volver a setear las dos vars y redeployar. Rutas excluidas del gate cuando está activo: `/auth/*`, `/api/cron/*`, `/api/webhooks/*`, `/api/devices/*`, `/api/mareas/*`, `/api/reglamento/*`, `/api/delete-account`, `/eliminar-cuenta`, `/privacidad`, `/terminos*`, `/publicacion/*`.
 - **Buscadores (SEO)** — `src/app/robots.ts` y `src/app/sitemap.ts` generan `/robots.txt` y `/sitemap.xml`; la lista de rutas privadas y el `NOINDEX` viven en `src/lib/seo.ts`. Solo se indexan la landing, `/terminos`, `/privacidad` y `/eliminar-cuenta`. Si agregás una sección nueva a la app (una ruta top-level dentro de `(dashboard)`), sumala a `RUTAS_PRIVADAS`; si agregás un árbol de rutas nuevo fuera de los layouts que ya exportan `NOINDEX`, exportalo desde su layout.
 - **Gate de Términos y Condiciones** — el gate que obliga a aceptar T&C vive en el layout de `(dashboard)`, no en middleware. Esto es intencional: middleware corre en Edge Runtime y no puede consultar la DB (Drizzle/Supabase no son compatibles con Edge). Si necesitás agregar un gate similar que requiera consultar la DB, hacerlo en el layout del grupo de rutas correspondiente, no en `middleware.ts`.
 

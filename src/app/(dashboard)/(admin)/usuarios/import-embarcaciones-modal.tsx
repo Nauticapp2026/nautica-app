@@ -19,9 +19,9 @@ import {
 type Step = 'pick' | 'preview' | 'done';
 
 const TONE_CLASSES: Record<'ok' | 'warn' | 'error', string> = {
-  ok: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  warn: 'bg-amber-50 text-amber-800 border-amber-200',
-  error: 'bg-red-50 text-red-700 border-red-200',
+  ok: 'bg-success-bg text-success border-success/20',
+  warn: 'bg-warning-bg text-warning border-warning/20',
+  error: 'bg-danger-bg text-danger border-danger/20',
 };
 
 export function ImportEmbarcacionesModal({
@@ -101,15 +101,13 @@ export function ImportEmbarcacionesModal({
   const aProcesar = resumen?.aCrear ?? 0;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden bg-white shadow-2xl">
         {/* Header */}
-        <div className="flex items-start justify-between border-b border-gray-100 p-6 pb-4">
+        <div className="border-line-faint flex items-start justify-between border-b p-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-              Importar embarcaciones desde Excel
-            </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
+            <h2 className="text-deep text-lg font-bold">Importar embarcaciones desde Excel</h2>
+            <p className="text-ink-muted mt-0.5 text-sm">
               {step === 'pick' && 'Subí la plantilla con las embarcaciones a importar.'}
               {step === 'preview' &&
                 `Revisá las ${preview.length} filas antes de confirmar la importación.`}
@@ -118,7 +116,7 @@ export function ImportEmbarcacionesModal({
           </div>
           <button
             onClick={handleClose}
-            className="rounded-full p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
             aria-label="Cerrar"
           >
             <X className="h-5 w-5" />
@@ -135,20 +133,20 @@ export function ImportEmbarcacionesModal({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50 px-6 py-4">
+        <div className="border-line-faint bg-foam flex items-center justify-between gap-3 border-t px-6 py-4">
           {step === 'pick' && (
             <>
               <button
                 onClick={handleClose}
-                className="rounded-[10px] px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100"
+                className="text-nav-ink hover:bg-teal-wash rounded-full px-4 py-2 text-sm font-bold"
               >
                 Cancelar
               </button>
               <button
                 onClick={handlePreview}
                 disabled={!file || isPending}
-                className="flex items-center gap-2 rounded-[10px] px-4 py-2 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50"
-                style={{ background: '#175861' }}
+                className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50"
+                style={{ background: 'var(--primary)' }}
               >
                 {isPending ? 'Procesando...' : 'Ver previsualización'}
               </button>
@@ -160,19 +158,19 @@ export function ImportEmbarcacionesModal({
               <button
                 onClick={() => setStep('pick')}
                 disabled={isPending}
-                className="rounded-[10px] px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 disabled:opacity-50"
+                className="text-nav-ink hover:bg-teal-wash rounded-full px-4 py-2 text-sm font-bold disabled:opacity-50"
               >
                 ← Volver
               </button>
               <div className="flex items-center gap-3">
-                <span className="text-sm text-gray-600">
+                <span className="text-ink-muted text-sm">
                   Se van a crear <strong>{aProcesar}</strong> embarcaciones
                 </span>
                 <button
                   onClick={handleConfirm}
                   disabled={isPending || aProcesar === 0}
-                  className="flex items-center gap-2 rounded-[10px] px-4 py-2 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50"
-                  style={{ background: '#175861' }}
+                  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50"
+                  style={{ background: 'var(--primary)' }}
                 >
                   {isPending ? 'Importando...' : 'Confirmar importación'}
                 </button>
@@ -183,8 +181,8 @@ export function ImportEmbarcacionesModal({
           {step === 'done' && (
             <button
               onClick={handleClose}
-              className="ml-auto rounded-[10px] px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
-              style={{ background: '#175861' }}
+              className="ml-auto rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
+              style={{ background: 'var(--primary)' }}
             >
               Cerrar
             </button>
@@ -207,12 +205,12 @@ function PickStep({
 }) {
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+      <div className="border-line-soft bg-foam rounded-xl border p-4">
         <div className="flex items-start gap-3">
-          <FileSpreadsheet className="mt-0.5 h-5 w-5 shrink-0 text-[#175861]" />
-          <div className="flex-1 text-sm text-gray-700">
-            <p className="font-semibold text-gray-900">¿No tenés la plantilla?</p>
-            <p className="mt-1 text-gray-600">
+          <FileSpreadsheet className="text-primary mt-0.5 h-5 w-5 shrink-0" />
+          <div className="text-nav-ink flex-1 text-sm">
+            <p className="text-ink font-semibold">¿No tenés la plantilla?</p>
+            <p className="text-ink-muted mt-1">
               Descargá el archivo, completalo con los datos de las embarcaciones y volvé a subirlo
               acá. Recordá que cada embarcación se vincula a un socio por su email, así que los
               socios tienen que estar cargados primero.
@@ -220,7 +218,7 @@ function PickStep({
             <a
               href="/templates/embarcaciones.xlsx"
               download="plantilla-embarcaciones.xlsx"
-              className="mt-3 inline-flex items-center gap-1.5 rounded-[10px] border border-[#175861] px-3 py-1.5 text-sm font-medium text-[#175861] hover:bg-[#175861] hover:text-white"
+              className="border-primary text-primary hover:bg-primary mt-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium hover:text-white"
             >
               <Download className="h-4 w-4" />
               Descargar plantilla
@@ -230,25 +228,25 @@ function PickStep({
       </div>
 
       <div>
-        <label className="mb-2 block text-sm font-medium text-gray-700">Tu archivo</label>
+        <label className="text-nav-ink mb-2 block text-sm font-medium">Tu archivo</label>
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="flex w-full items-center gap-3 rounded-xl border-2 border-dashed border-gray-300 bg-white px-4 py-6 text-left transition hover:border-[#175861] hover:bg-[#F0F8F8]"
+          className="border-line-strong hover:border-primary hover:bg-teal-wash flex w-full items-center gap-3 rounded-[14px] border-2 border-dashed bg-white px-4 py-6 text-left transition"
         >
-          <Upload className="h-5 w-5 text-gray-400" />
+          <Upload className="text-ink-muted/60 h-5 w-5" />
           <div className="flex-1">
             {file ? (
               <>
-                <p className="text-sm font-medium text-gray-900">{file.name}</p>
-                <p className="text-xs text-gray-500">
+                <p className="text-ink text-sm font-medium">{file.name}</p>
+                <p className="text-ink-muted/85 text-xs">
                   {(file.size / 1024).toFixed(1)} KB · Hacé clic para elegir otro archivo
                 </p>
               </>
             ) : (
               <>
-                <p className="text-sm font-medium text-gray-900">Elegir archivo .xlsx</p>
-                <p className="text-xs text-gray-500">Hacé clic acá para seleccionar tu Excel</p>
+                <p className="text-ink text-sm font-medium">Elegir archivo .xlsx</p>
+                <p className="text-ink-muted/85 text-xs">Hacé clic acá para seleccionar tu Excel</p>
               </>
             )}
           </div>
@@ -282,27 +280,27 @@ function PreviewStep({
         <Stat label="Con error" value={resumen.conError} tone="error" />
       </div>
 
-      <div className="scroll-x-hint overflow-x-auto rounded-xl border border-gray-200">
+      <div className="scroll-x-hint border-line-soft overflow-x-auto rounded-[14px] border">
         <table className="w-full text-sm">
-          <thead className="bg-gray-50 text-left">
+          <thead className="text-left">
             <tr>
-              <th className="px-3 py-2 font-semibold text-gray-700">Fila</th>
-              <th className="px-3 py-2 font-semibold text-gray-700">Embarcación</th>
-              <th className="px-3 py-2 font-semibold text-gray-700">Dueño (email)</th>
-              <th className="px-3 py-2 font-semibold text-gray-700">Matrícula</th>
-              <th className="px-3 py-2 font-semibold text-gray-700">Estado</th>
-              <th className="px-3 py-2 font-semibold text-gray-700">Detalle</th>
+              <th className="text-primary px-3 py-2 font-semibold">Fila</th>
+              <th className="text-primary px-3 py-2 font-semibold">Embarcación</th>
+              <th className="text-primary px-3 py-2 font-semibold">Dueño (email)</th>
+              <th className="text-primary px-3 py-2 font-semibold">Matrícula</th>
+              <th className="text-primary px-3 py-2 font-semibold">Estado</th>
+              <th className="text-primary px-3 py-2 font-semibold">Detalle</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => {
               const tone = STATUS_TONE[r.status];
               return (
-                <tr key={r.rowIndex} className="border-t border-gray-100">
-                  <td className="px-3 py-2 text-gray-500">{r.rowIndex}</td>
-                  <td className="px-3 py-2 text-gray-900">{r.raw.nombre || '—'}</td>
-                  <td className="px-3 py-2 text-gray-700">{r.raw.emailSocio || '—'}</td>
-                  <td className="px-3 py-2 text-gray-700">{r.raw.matricula || '—'}</td>
+                <tr key={r.rowIndex} className="border-line-faint border-t">
+                  <td className="text-ink-muted/85 px-3 py-2">{r.rowIndex}</td>
+                  <td className="text-ink px-3 py-2">{r.raw.nombre || '—'}</td>
+                  <td className="text-nav-ink px-3 py-2">{r.raw.emailSocio || '—'}</td>
+                  <td className="text-nav-ink px-3 py-2">{r.raw.matricula || '—'}</td>
                   <td className="px-3 py-2">
                     <span
                       className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${TONE_CLASSES[tone]}`}
@@ -310,7 +308,7 @@ function PreviewStep({
                       {STATUS_LABEL[r.status]}
                     </span>
                   </td>
-                  <td className="px-3 py-2 text-xs text-gray-600">{r.mensaje}</td>
+                  <td className="text-ink-muted px-3 py-2 text-xs">{r.mensaje}</td>
                 </tr>
               );
             })}
@@ -330,10 +328,10 @@ function Stat({
   value: number;
   tone?: 'ok' | 'warn' | 'error';
 }) {
-  const cls = tone ? TONE_CLASSES[tone] : 'bg-gray-50 text-gray-700 border-gray-200';
+  const cls = tone ? TONE_CLASSES[tone] : 'bg-foam text-nav-ink border-line-soft';
   return (
-    <div className={`rounded-xl border px-3 py-2 ${cls}`}>
-      <p className="text-xs tracking-wide uppercase opacity-80">{label}</p>
+    <div className={`rounded-[14px] border px-3 py-2 ${cls}`}>
+      <p className="text-xs opacity-80">{label}</p>
       <p className="text-lg font-bold">{value}</p>
     </div>
   );
@@ -352,9 +350,9 @@ function DoneStep({
   return (
     <div className="space-y-5">
       <div className="flex flex-col items-center gap-2 py-4 text-center">
-        <CheckCircle2 className="h-12 w-12 text-emerald-500" />
-        <h3 className="text-xl font-bold text-gray-900">Importación completada</h3>
-        <p className="text-sm text-gray-600">
+        <CheckCircle2 className="text-success h-12 w-12" />
+        <h3 className="text-ink text-xl font-bold">Importación completada</h3>
+        <p className="text-ink-muted text-sm">
           Las embarcaciones quedaron vinculadas a sus dueños y sin amarra asignada todavía.
         </p>
       </div>
@@ -365,11 +363,11 @@ function DoneStep({
       </div>
 
       {summary.falladas.length > 0 && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4">
-          <p className="mb-2 text-sm font-semibold text-red-800">
+        <div className="border-danger/20 bg-danger-bg rounded-[14px] border p-4">
+          <p className="text-danger mb-2 text-sm font-semibold">
             {summary.falladas.length} fila(s) fallaron:
           </p>
-          <ul className="space-y-1 text-xs text-red-700">
+          <ul className="text-danger space-y-1 text-xs">
             {summary.falladas.map((f) => (
               <li key={`${f.fila}-${f.nombre}`}>
                 Fila {f.fila} ({f.nombre}): {f.mensaje}

@@ -4,14 +4,14 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export function GuarderiaInactivaScreen({ guarderiaNombre }: { guarderiaNombre: string }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F9FAFB] p-4">
+    <div className="bg-foam flex min-h-screen items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>Tu guardería está pendiente de activación</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-muted-foreground text-sm">
-            La guardería <span className="font-semibold text-[#175861]">{guarderiaNombre}</span>{' '}
+            La guardería <span className="text-primary font-semibold">{guarderiaNombre}</span>{' '}
             todavía no fue activada por la plataforma. En cuanto el administrador de NauticaApp la
             habilite, vas a poder ingresar al dashboard con normalidad.
           </p>

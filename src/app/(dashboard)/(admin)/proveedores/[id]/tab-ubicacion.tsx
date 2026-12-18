@@ -40,7 +40,7 @@ function Domicilio({
   return (
     <div>
       <div className="mb-2 flex items-center justify-between gap-2">
-        <p className="text-sm font-semibold text-gray-800">{titulo}</p>
+        <p className="text-ink text-sm font-semibold">{titulo}</p>
         {accion}
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-[2fr_1fr_1fr]">
@@ -125,9 +125,9 @@ export function TabUbicacion({ det }: { det: ProveedorDetalle }) {
     <div className="space-y-6">
       <Tarjeta titulo="Ubicación y localización" acciones={botonGuardar}>
         {incompleto && (
-          <p className="mb-4 text-sm text-gray-500">
+          <p className="text-ink-muted/85 mb-4 text-sm">
             Todos los campos son obligatorios: completá los marcados con{' '}
-            <span className="text-red-500">*</span> para poder guardar.
+            <span className="text-danger">*</span> para poder guardar.
           </p>
         )}
         <div className="space-y-5">
@@ -151,7 +151,7 @@ export function TabUbicacion({ det }: { det: ProveedorDetalle }) {
             accion={
               <button
                 type="button"
-                className="text-xs font-semibold text-[#175861] hover:underline"
+                className="text-primary text-xs font-semibold hover:underline"
                 onClick={() =>
                   setF((x) => ({
                     ...x,
@@ -250,7 +250,7 @@ export function TabUbicacion({ det }: { det: ProveedorDetalle }) {
               maxLength={120}
               onChange={(e) => set('email', e.target.value)}
             />
-            {emailMal && <p className="mt-1 text-xs text-red-600">El correo no es válido.</p>}
+            {emailMal && <p className="text-danger mt-1 text-xs">El correo no es válido.</p>}
           </Campo>
           <Campo label="Notas" className="md:col-span-2">
             <textarea

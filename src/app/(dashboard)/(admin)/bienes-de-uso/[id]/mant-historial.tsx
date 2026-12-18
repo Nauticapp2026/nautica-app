@@ -49,7 +49,7 @@ function AccionesFila({
       <button
         type="button"
         aria-label="Editar"
-        className="rounded-[8px] p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+        className="hover:bg-teal-wash text-ink-muted/60 hover:text-nav-ink rounded-[12px] p-2"
         onClick={onEditar}
       >
         <Pencil className="h-4 w-4" />
@@ -58,7 +58,7 @@ function AccionesFila({
         type="button"
         aria-label="Eliminar"
         disabled={deshabilitado}
-        className="rounded-[8px] p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"
+        className="hover:bg-danger-bg hover:text-danger text-ink-muted/60 rounded-full p-2"
         onClick={onEliminar}
       >
         <Trash2 className="h-4 w-4" />
@@ -106,7 +106,9 @@ function CampoArchivo({
           {archivo ? archivo.name : guardado ? `Reemplazar ${rotulo}` : `Adjuntar ${rotulo}`}
         </span>
       </button>
-      {!archivo && guardado && <span className="truncate text-xs text-gray-500">{guardado}</span>}
+      {!archivo && guardado && (
+        <span className="text-ink-muted/85 truncate text-xs">{guardado}</span>
+      )}
     </div>
   );
 }
@@ -223,7 +225,7 @@ export function Intervenciones({
       }
     >
       {editando !== null && (
-        <div className="mb-4 rounded-[10px] border border-gray-200 bg-gray-50/60 p-4">
+        <div className="border-line-soft bg-foam/60 mb-4 rounded-[14px] border p-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <Campo label="Fecha" requerido>
               <input
@@ -324,24 +326,24 @@ export function Intervenciones({
       )}
 
       {det.intervenciones.length === 0 ? (
-        <p className="text-sm text-gray-500">Todavía no hay intervenciones registradas.</p>
+        <p className="text-ink-muted/85 text-sm">Todavía no hay intervenciones registradas.</p>
       ) : (
-        <ul className="divide-y divide-gray-100">
+        <ul className="divide-line-faint divide-y">
           {det.intervenciones.map((i) => (
             <li key={i.id} className="flex flex-wrap items-start gap-3 py-3">
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-gray-900">
+                <p className="text-ink text-sm font-semibold">
                   {fechaLegible(i.fecha)}
-                  {i.tipo && <span className="font-normal text-gray-600"> · {i.tipo}</span>}
+                  {i.tipo && <span className="text-ink-muted font-normal"> · {i.tipo}</span>}
                   {i.costo !== null && (
-                    <span className="font-normal text-gray-600">
+                    <span className="text-ink-muted font-normal">
                       {' '}
                       · {dinero(i.costo, i.moneda)}
                     </span>
                   )}
                 </p>
-                {i.descripcion && <p className="text-sm text-gray-700">{i.descripcion}</p>}
-                <p className="text-xs text-gray-500">
+                {i.descripcion && <p className="text-nav-ink text-sm">{i.descripcion}</p>}
+                <p className="text-ink-muted/85 text-xs">
                   {[
                     i.repuestos && `Repuestos: ${i.repuestos}`,
                     i.proveedorNombre && `Hizo: ${i.proveedorNombre}`,
@@ -356,7 +358,7 @@ export function Intervenciones({
                   href={i.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-[8px] border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#175861] hover:bg-gray-50"
+                  className="border-line-soft text-primary hover:bg-teal-wash rounded-[12px] border bg-white px-3 py-1.5 text-xs font-semibold"
                 >
                   Ver comprobante
                 </a>
@@ -423,7 +425,7 @@ export function Fallas({ det, catalogos }: { det: BienDetalle; catalogos: Catalo
       }
     >
       {editando !== null && (
-        <div className="mb-4 rounded-[10px] border border-gray-200 bg-gray-50/60 p-4">
+        <div className="border-line-soft bg-foam/60 mb-4 rounded-[14px] border p-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <Campo label="Fecha de la falla" requerido>
               <input
@@ -484,30 +486,32 @@ export function Fallas({ det, catalogos }: { det: BienDetalle; catalogos: Catalo
       )}
 
       {det.fallas.length === 0 ? (
-        <p className="text-sm text-gray-500">Todavía no hay fallas registradas.</p>
+        <p className="text-ink-muted/85 text-sm">Todavía no hay fallas registradas.</p>
       ) : (
-        <ul className="divide-y divide-gray-100">
+        <ul className="divide-line-faint divide-y">
           {det.fallas.map((x) => (
             <li key={x.id} className="flex flex-wrap items-start gap-3 py-3">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-sm font-semibold text-gray-900">
+                  <p className="text-ink text-sm font-semibold">
                     {fechaLegible(x.fecha)}
-                    {x.tipo && <span className="font-normal text-gray-600"> · {x.tipo}</span>}
+                    {x.tipo && <span className="text-ink-muted font-normal"> · {x.tipo}</span>}
                   </p>
                   {x.fechaResolucion ? (
-                    <span className="rounded-full bg-teal-50 px-2 py-0.5 text-xs font-medium text-[#175861]">
+                    <span className="bg-teal-tint text-primary rounded-full px-2 py-0.5 text-xs font-medium">
                       Resuelta el {fechaLegible(x.fechaResolucion)}
                     </span>
                   ) : (
-                    <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
+                    <span className="bg-warning-bg text-warning rounded-full px-2 py-0.5 text-xs font-medium">
                       Abierta
                     </span>
                   )}
                 </div>
-                {x.descripcion && <p className="text-sm text-gray-700">{x.descripcion}</p>}
+                {x.descripcion && <p className="text-nav-ink text-sm">{x.descripcion}</p>}
                 {x.accionCorrectiva && (
-                  <p className="text-xs text-gray-500">Acción correctiva: {x.accionCorrectiva}</p>
+                  <p className="text-ink-muted/85 text-xs">
+                    Acción correctiva: {x.accionCorrectiva}
+                  </p>
                 )}
               </div>
               <AccionesFila
@@ -579,7 +583,7 @@ export function Insumos({
       }
     >
       {editando !== null && (
-        <div className="mb-4 rounded-[10px] border border-gray-200 bg-gray-50/60 p-4">
+        <div className="border-line-soft bg-foam/60 mb-4 rounded-[14px] border p-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <Campo label="Tipo de insumo" requerido>
               <CatalogoSelect
@@ -649,9 +653,9 @@ export function Insumos({
       )}
 
       {det.insumos.length === 0 ? (
-        <p className="text-sm text-gray-500">Todavía no hay insumos cargados.</p>
+        <p className="text-ink-muted/85 text-sm">Todavía no hay insumos cargados.</p>
       ) : (
-        <ul className="divide-y divide-gray-100">
+        <ul className="divide-line-faint divide-y">
           {det.insumos.map((x) => {
             const proximo = x.ultimoCambio
               ? proximaFecha(x.ultimoCambio, x.frecuenciaTipo, x.frecuenciaValor)
@@ -661,24 +665,24 @@ export function Insumos({
               <li key={x.id} className="flex flex-wrap items-center gap-3 py-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-semibold text-gray-900">
+                    <p className="text-ink text-sm font-semibold">
                       {x.tipo}
                       {x.descripcion && (
-                        <span className="font-normal text-gray-600"> · {x.descripcion}</span>
+                        <span className="text-ink-muted font-normal"> · {x.descripcion}</span>
                       )}
                     </p>
                     {plazo === 'vencido' && (
-                      <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">
+                      <span className="bg-danger-bg text-danger rounded-full px-2 py-0.5 text-xs font-medium">
                         Cambio vencido
                       </span>
                     )}
                     {plazo === 'proximo' && (
-                      <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
+                      <span className="bg-warning-bg text-warning rounded-full px-2 py-0.5 text-xs font-medium">
                         Cambio próximo
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-ink-muted/85 text-xs">
                     {[
                       x.ultimoCambio && `Último cambio: ${fechaLegible(x.ultimoCambio)}`,
                       x.frecuenciaValor &&
@@ -768,7 +772,7 @@ export function Inspecciones({
       }
     >
       {editando !== null && (
-        <div className="mb-4 rounded-[10px] border border-gray-200 bg-gray-50/60 p-4">
+        <div className="border-line-soft bg-foam/60 mb-4 rounded-[14px] border p-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <Campo label="Fecha" requerido>
               <input
@@ -831,34 +835,36 @@ export function Inspecciones({
       )}
 
       {det.inspecciones.length === 0 ? (
-        <p className="text-sm text-gray-500">Todavía no hay inspecciones registradas.</p>
+        <p className="text-ink-muted/85 text-sm">Todavía no hay inspecciones registradas.</p>
       ) : (
-        <ul className="divide-y divide-gray-100">
+        <ul className="divide-line-faint divide-y">
           {det.inspecciones.map((x) => {
             const res = RESULTADOS_INSPECCION.find((r) => r.value === x.resultado);
             return (
               <li key={x.id} className="flex flex-wrap items-start gap-3 py-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-semibold text-gray-900">
+                    <p className="text-ink text-sm font-semibold">
                       {fechaLegible(x.fecha)}
-                      {x.tipo && <span className="font-normal text-gray-600"> · {x.tipo}</span>}
+                      {x.tipo && <span className="text-ink-muted font-normal"> · {x.tipo}</span>}
                     </p>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-xs font-medium ${res?.clase ?? 'bg-gray-100 text-gray-600'}`}
+                      className={`rounded-full px-2 py-0.5 text-xs font-medium ${res?.clase ?? 'bg-foam text-ink-muted'}`}
                     >
                       {res?.label ?? x.resultado}
                     </span>
                   </div>
-                  {x.observaciones && <p className="text-sm text-gray-700">{x.observaciones}</p>}
-                  {x.inspector && <p className="text-xs text-gray-500">Inspector: {x.inspector}</p>}
+                  {x.observaciones && <p className="text-nav-ink text-sm">{x.observaciones}</p>}
+                  {x.inspector && (
+                    <p className="text-ink-muted/85 text-xs">Inspector: {x.inspector}</p>
+                  )}
                 </div>
                 {x.url && (
                   <a
                     href={x.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-[8px] border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#175861] hover:bg-gray-50"
+                    className="border-line-soft text-primary hover:bg-teal-wash rounded-[12px] border bg-white px-3 py-1.5 text-xs font-semibold"
                   >
                     Ver comprobante
                   </a>

@@ -622,6 +622,105 @@ export async function sendPushLavadoSolicitado(solicitudId: string): Promise<{ s
   return { sent: rows.length };
 }
 
+// =============================================================================
+// Push de pedidos gastro (transaccionales, disparados desde el mobile o la
+// server action de la tienda del club).
+//
+// Las campanitas las escriben los triggers Postgres (mig mobile 0037 para el
+// pedido nuevo al dueno, mig mobile 0041 para el cambio de estado al cliente),
+// con push_sent_at NULL y el orden_id en el payload. Estas funciones solo
+// despachan el push a partir de esa fila. Idempotentes via push_sent_at.
+// Para la tienda del club no hay fila de pedido nuevo (el trigger ignora dueno
+// null), asi que sendPushOrdenNueva simplemente no encuentra nada y retorna.
+// =============================================================================
+
+function formatTotalGastro(valor: unknown): string | null {
+  const n = Number(valor);
+  if (!Number.isFinite(n)) return null;
+  return `$${n.toLocaleString('es-AR', { maximumFractionDigits: 0 })}`;
+}
+
+/** Push al dueno del restaurante cuando entra un pedido nuevo. */
+export async function sendPushOrdenNueva(ordenId: string): Promise<void> {
+  const [notif] = await db
+    .select({
+      id: notificaciones.id,
+      userId: notificaciones.userId,
+      payload: notificaciones.payload,
+    })
+    .from(notificaciones)
+    .where(
+      and(
+        eq(notificaciones.tipo, 'orden_restaurante'),
+        isNull(notificaciones.pushSentAt),
+        sql`${notificaciones.payload}->>'orden_id' = ${ordenId}`,
+      ),
+    )
+    .orderBy(desc(notificaciones.createdAt))
+    .limit(1);
+
+  if (!notif) return;
+
+  const payload = (notif.payload ?? {}) as Record<string, unknown>;
+  const restoNombre =
+    typeof payload.restaurante_nombre === 'string' ? payload.restaurante_nombre : null;
+  const cliente = typeof payload.cliente_nombre === 'string' ? payload.cliente_nombre : null;
+  const total = formatTotalGastro(payload.total);
+
+  await sendPushToUser({
+    userId: notif.userId,
+    title: restoNombre ? `Nuevo pedido en ${restoNombre}` : 'Nuevo pedido en tu restaurante',
+    body:
+      [cliente ? `De ${cliente}` : null, total].filter(Boolean).join(' - ') || 'Abrilo en la app.',
+    data: { tipo: 'orden_restaurante', ordenId, notificacion_id: notif.id },
+  });
+
+  await db
+    .update(notificaciones)
+    .set({ pushSentAt: new Date() })
+    .where(eq(notificaciones.id, notif.id));
+}
+
+/** Push al cliente cuando su pedido pasa a atendido o cancelado. */
+export async function sendPushOrdenEstado(ordenId: string): Promise<void> {
+  const [notif] = await db
+    .select({
+      id: notificaciones.id,
+      userId: notificaciones.userId,
+      payload: notificaciones.payload,
+    })
+    .from(notificaciones)
+    .where(
+      and(
+        eq(notificaciones.tipo, 'orden_estado'),
+        isNull(notificaciones.pushSentAt),
+        sql`${notificaciones.payload}->>'orden_id' = ${ordenId}`,
+      ),
+    )
+    .orderBy(desc(notificaciones.createdAt))
+    .limit(1);
+
+  if (!notif) return;
+
+  const payload = (notif.payload ?? {}) as Record<string, unknown>;
+  const cancelado = payload.estado === 'cancelada';
+  const restoNombre =
+    typeof payload.restaurante_nombre === 'string' ? payload.restaurante_nombre : null;
+  const total = formatTotalGastro(payload.total);
+
+  await sendPushToUser({
+    userId: notif.userId,
+    title: cancelado ? 'Tu pedido fue cancelado' : 'Tu pedido fue atendido',
+    body: [restoNombre, total].filter(Boolean).join(' - ') || 'Mira el detalle en la app.',
+    data: { tipo: 'orden_estado', ordenId, notificacion_id: notif.id },
+  });
+
+  await db
+    .update(notificaciones)
+    .set({ pushSentAt: new Date() })
+    .where(eq(notificaciones.id, notif.id));
+}
+
 export async function registerDeviceToken({
   userId,
   expoPushToken,

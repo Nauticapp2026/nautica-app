@@ -122,8 +122,8 @@ export function AlertasOperativasList({ alertas }: { alertas: AlertaOperativa[] 
 
 function SectionTitle({ label, count }: { label: string; count: number }) {
   return (
-    <h3 className="mb-3 text-sm font-semibold text-[#364153]">
-      {label} <span className="ml-1 text-gray-400">({count})</span>
+    <h3 className="text-nav-ink mb-3 text-sm font-semibold">
+      {label} <span className="text-ink-muted/60 ml-1">({count})</span>
     </h3>
   );
 }
@@ -142,15 +142,15 @@ function AlertaCard({
   closingPorteria: boolean;
 }) {
   const isCritica = alerta.tipo === 'sin_respuesta';
-  const cardBorder = isCritica ? 'border-red-200' : 'border-amber-200';
-  const cardBg = isCritica ? 'bg-red-50/50' : 'bg-amber-50/40';
+  const cardBorder = isCritica ? 'border-danger/20' : 'border-warning/20';
+  const cardBg = isCritica ? 'bg-danger-bg' : 'bg-warning-bg';
 
   return (
-    <div className={`rounded-[12px] border ${cardBorder} ${cardBg} px-4 py-4`}>
+    <div className={`rounded-2xl border ${cardBorder} ${cardBg} px-4 py-4`}>
       <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-start">
         <div
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
-            isCritica ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white ${
+            isCritica ? 'text-danger' : 'text-warning'
           }`}
         >
           {isCritica ? <AlertTriangle className="h-5 w-5" /> : <Ship className="h-5 w-5" />}
@@ -158,13 +158,13 @@ function AlertaCard({
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <p className="truncate text-sm font-semibold text-[#101828]">{alerta.socioNombre}</p>
+            <p className="text-ink truncate text-sm font-semibold">{alerta.socioNombre}</p>
             {alerta.embarcacion && (
-              <span className="truncate text-xs text-gray-500">· {alerta.embarcacion}</span>
+              <span className="text-ink-muted/85 truncate text-xs">· {alerta.embarcacion}</span>
             )}
           </div>
 
-          <div className="mt-1 grid grid-cols-1 gap-x-4 gap-y-1 text-xs text-gray-600 sm:grid-cols-2">
+          <div className="text-ink-muted mt-1 grid grid-cols-1 gap-x-4 gap-y-1 text-xs sm:grid-cols-2">
             <Field label="Hora prometida" value={fmtNaive(alerta.hasta)} />
             <Field label="Alerta creada" value={fmtRelative(alerta.createdAt)} />
             {isCritica && alerta.hasta && (
@@ -173,7 +173,7 @@ function AlertaCard({
             {alerta.socioTelefono && <Field label="Teléfono" value={alerta.socioTelefono} />}
           </div>
 
-          {alerta.mensaje && <p className="mt-2 text-xs text-gray-500">{alerta.mensaje}</p>}
+          {alerta.mensaje && <p className="text-ink-muted/85 mt-2 text-xs">{alerta.mensaje}</p>}
         </div>
 
         <div className="flex shrink-0 flex-row flex-wrap gap-2 sm:flex-col">
@@ -182,7 +182,7 @@ function AlertaCard({
               href={buildWhatsappUrl(alerta.socioTelefono)!}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-[10px] border border-green-200 bg-white px-3 py-1.5 text-xs font-medium text-green-700 hover:bg-green-50"
+              className="hover:bg-teal-wash border-teal-tint text-primary inline-flex items-center gap-1.5 rounded-full border bg-white px-3 py-1.5 text-xs font-medium"
             >
               <MessageCircle className="h-3.5 w-3.5" />
               WhatsApp
@@ -193,7 +193,7 @@ function AlertaCard({
               type="button"
               disabled={closingPorteria || loading}
               onClick={() => onCerrarPorteria(alerta.porteriaId)}
-              className="inline-flex items-center gap-1.5 rounded-[10px] border border-red-200 bg-white px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-white px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
             >
               <X className="h-3.5 w-3.5" />
               {closingPorteria ? 'Cerrando…' : 'Cerrar salida'}
@@ -204,7 +204,7 @@ function AlertaCard({
               type="button"
               disabled={loading || closingPorteria}
               onClick={() => onResolver(alerta.id)}
-              className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#175861] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#124a52] disabled:opacity-60"
+              className="hover:bg-primary-hover bg-primary inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-white disabled:opacity-60"
             >
               <Check className="h-3.5 w-3.5" />
               {loading ? 'Guardando…' : 'Marcar resuelta'}
@@ -219,20 +219,20 @@ function AlertaCard({
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <span className="text-gray-400">{label}: </span>
-      <span className="font-medium text-[#364153]">{value}</span>
+      <span className="text-ink-muted/60">{label}: </span>
+      <span className="text-nav-ink font-medium">{value}</span>
     </div>
   );
 }
 
 function EmptyState() {
   return (
-    <div className="rounded-[12px] border border-dashed border-gray-200 bg-white px-6 py-8 text-center">
-      <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-green-50 text-green-600">
+    <div className="border-teal-tint rounded-2xl border-[1.5px] border-dashed bg-white px-6 py-8 text-center">
+      <div className="bg-success-bg text-success mx-auto flex h-10 w-10 items-center justify-center rounded-full">
         <Check className="h-5 w-5" />
       </div>
-      <p className="mt-3 text-sm font-medium text-[#101828]">Sin alertas pendientes</p>
-      <p className="mt-1 text-xs text-gray-500">
+      <p className="text-ink mt-3 text-sm font-medium">Sin alertas pendientes</p>
+      <p className="text-ink-muted/85 mt-1 text-xs">
         Todas las embarcaciones activas están dentro de horario o ya confirmaron arribo.
       </p>
     </div>

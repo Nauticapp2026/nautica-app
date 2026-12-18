@@ -82,15 +82,15 @@ export function GuarderiasClient({ guarderias }: { guarderias: GuarderiaRow[] })
       </div>
 
       {globalError && (
-        <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div className="border-danger/20 bg-danger-bg text-danger rounded-[14px] border px-3 py-2 text-sm">
           {globalError}
         </div>
       )}
 
       <Card className="overflow-hidden p-0">
         <div className="scroll-x-hint overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200 text-sm">
-            <thead className="text-muted-foreground bg-gray-50 text-left text-xs font-semibold tracking-wider uppercase">
+          <table className="divide-line-faint min-w-full divide-y text-sm">
+            <thead className="text-muted-foreground text-left text-xs font-semibold">
               <tr>
                 <th className="w-8 px-2 py-3"></th>
                 <th className="px-4 py-3">Guardería</th>
@@ -106,7 +106,7 @@ export function GuarderiasClient({ guarderias }: { guarderias: GuarderiaRow[] })
                 <th className="px-4 py-3 text-right">Acciones</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-line-faint divide-y">
               {filtered.length === 0 ? (
                 <tr>
                   <td colSpan={12} className="text-muted-foreground px-4 py-6 text-center text-sm">
@@ -226,13 +226,13 @@ function GuarderiaFila({
             onClick={() => setOpen((v) => !v)}
             disabled={!hasHistorial}
             aria-label={open ? 'Cerrar historial' : 'Abrir historial'}
-            className="text-muted-foreground hover:text-[#175861] disabled:cursor-not-allowed disabled:opacity-30"
+            className="text-muted-foreground hover:text-primary disabled:cursor-not-allowed disabled:opacity-30"
           >
             {open ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
           </button>
         </td>
         <td className="px-4 py-3">
-          <div className="font-semibold text-[#175861]">{guarderia.nombre}</div>
+          <div className="text-primary font-semibold">{guarderia.nombre}</div>
           <div className="text-muted-foreground text-xs">/{guarderia.slug}</div>
         </td>
         <td className="text-muted-foreground px-4 py-3 text-xs">{ubicacion || '—'}</td>
@@ -247,15 +247,15 @@ function GuarderiaFila({
             title={guarderia.activa ? 'Click para desactivar' : 'Click para activar'}
             className={
               guarderia.activa
-                ? 'inline-flex items-center gap-1 rounded-full bg-[#D9EBE9] px-2 py-0.5 text-xs font-semibold text-[#175861] transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50'
-                : 'inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-700 transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50'
+                ? 'bg-teal-tint text-primary inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50'
+                : 'bg-warning-bg text-warning inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold transition-opacity hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50'
             }
           >
             <span
               className={
                 guarderia.activa
-                  ? 'h-1.5 w-1.5 rounded-full bg-[#175861]'
-                  : 'h-1.5 w-1.5 rounded-full bg-amber-600'
+                  ? 'bg-primary h-1.5 w-1.5 rounded-full'
+                  : 'bg-warning h-1.5 w-1.5 rounded-full'
               }
             />
             {guarderia.activa ? 'Activa' : 'Pendiente'}
@@ -264,7 +264,7 @@ function GuarderiaFila({
         <td className="px-4 py-3 text-right tabular-nums">{guarderia.usuarios}</td>
         <td className="px-4 py-3 text-right tabular-nums">{guarderia.espacios}</td>
         <td className="px-4 py-3 text-right tabular-nums">{guarderia.embarcaciones}</td>
-        <td className="px-4 py-3 text-right font-semibold text-[#175861] tabular-nums">
+        <td className="text-primary px-4 py-3 text-right font-semibold tabular-nums">
           {formatMonto(guarderia.tarifaActual)}
         </td>
         <td className="px-4 py-3 text-right tabular-nums">{formatMonto(guarderia.facturadoMes)}</td>
@@ -282,7 +282,7 @@ function GuarderiaFila({
               onClick={handleReset}
               disabled={filaPending}
               title="Borrar toda la operación del club y dejarlo como recién creado"
-              className="border-amber-200 text-amber-700 hover:bg-amber-50 hover:text-amber-800"
+              className="border-warning/30 text-warning hover:bg-warning-bg hover:text-warning"
             >
               <RotateCcw />
               Resetear
@@ -302,7 +302,7 @@ function GuarderiaFila({
         </td>
       </tr>
       {open && hasHistorial && (
-        <tr className="bg-gray-50">
+        <tr className="bg-foam">
           <td></td>
           <td colSpan={11} className="px-4 py-4">
             <HistorialPanel historial={guarderia.historial} />
@@ -316,12 +316,10 @@ function GuarderiaFila({
 function HistorialPanel({ historial }: { historial: PlanHistorialEntry[] }) {
   return (
     <div className="space-y-2">
-      <p className="text-xs font-semibold tracking-wider text-[#175861] uppercase">
-        Historial de plan
-      </p>
-      <div className="overflow-hidden rounded-md border border-gray-200 bg-white">
+      <p className="text-primary text-xs font-semibold">Historial de plan</p>
+      <div className="rounded-card shadow-marea overflow-hidden bg-white">
         <table className="w-full text-xs">
-          <thead className="bg-gray-100 text-left text-[10px] font-semibold tracking-wider text-gray-600 uppercase">
+          <thead className="text-ink-muted text-left text-[10px] font-semibold">
             <tr>
               <th className="px-3 py-2">Desde</th>
               <th className="px-3 py-2">Plan</th>
@@ -332,14 +330,14 @@ function HistorialPanel({ historial }: { historial: PlanHistorialEntry[] }) {
           </thead>
           <tbody>
             {historial.map((h, idx) => (
-              <tr key={`${h.efectivoDesde}-${idx}`} className="border-t border-gray-100">
-                <td className="px-3 py-2 text-gray-700">{formatDate(h.efectivoDesde)}</td>
+              <tr key={`${h.efectivoDesde}-${idx}`} className="border-line-faint border-t">
+                <td className="text-nav-ink px-3 py-2">{formatDate(h.efectivoDesde)}</td>
                 <td className="px-3 py-2">
                   <PlanBadge plan={h.planSlug} />
                 </td>
                 <td className="px-3 py-2 text-right tabular-nums">{formatMonto(h.rate)}</td>
                 <td className="px-3 py-2 text-right tabular-nums">{h.espacios}</td>
-                <td className="px-3 py-2 text-right font-semibold text-[#175861] tabular-nums">
+                <td className="text-primary px-3 py-2 text-right font-semibold tabular-nums">
                   {formatMonto(h.montoMensual)}
                 </td>
               </tr>
@@ -354,13 +352,13 @@ function HistorialPanel({ historial }: { historial: PlanHistorialEntry[] }) {
 function PlanBadge({ plan }: { plan: GuarderiaRow['plan'] }) {
   if (!plan) return <span className="text-muted-foreground text-xs">—</span>;
   const styles: Record<string, string> = {
-    esencial: 'bg-gray-100 text-gray-700',
-    club: 'bg-[#669E9D]/15 text-[#669E9D]',
-    elite: 'bg-[#ABC2B3]/30 text-[#175861]',
+    esencial: 'bg-foam text-ink-muted',
+    club: 'bg-sea/15 text-primary',
+    elite: 'bg-sage/30 text-primary',
   };
   return (
     <span
-      className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold capitalize ${styles[plan] ?? 'bg-gray-100 text-gray-700'}`}
+      className={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold capitalize ${styles[plan] ?? 'bg-foam text-ink-muted'}`}
     >
       {plan}
     </span>

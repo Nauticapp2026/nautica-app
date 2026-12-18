@@ -10,7 +10,7 @@ import { MEDIOS_PAGO } from '@/lib/medios-pago';
 export const FORMAS_PAGO = MEDIOS_PAGO;
 
 export const inputCls =
-  'h-11 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm text-[#101828] focus:border-[#175861] focus:outline-none focus:ring-1 focus:ring-[#175861]';
+  'h-10 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 // Filtra a digitos + un separador decimal (acepta coma o punto).
 // El usuario ve lo que tipea sin reformatear en cada keystroke.
@@ -32,7 +32,7 @@ export function montoToNumberStr(input: string): string {
 export function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+      <label className="mb-1.5 block text-xs font-semibold" style={{ color: 'var(--ink)' }}>
         {label}
       </label>
       {children}

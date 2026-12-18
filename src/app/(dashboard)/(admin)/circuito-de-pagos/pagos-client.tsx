@@ -112,19 +112,19 @@ export function PagosClient({ filas }: { filas: FilaPago[] }) {
       </div>
 
       {filas.length === 0 ? (
-        <div className="rounded-2xl border border-gray-200 bg-white">
+        <div className="rounded-card shadow-marea bg-white">
           <EmptyState
-            icon={<HandCoins className="h-6 w-6 text-gray-400" />}
+            icon={<HandCoins className="text-ink-muted/60 h-6 w-6" />}
             text="Todavía no hay pagos registrados."
             description="Con “Nuevo pago” pagás comprobantes autorizados (estado A) de un proveedor, con uno o varios medios de pago, o le entregás un anticipo."
           />
         </div>
       ) : (
-        <div className="rounded-2xl border border-gray-200 bg-white">
-          <div className="space-y-3 border-b border-gray-100 p-4">
+        <div className="rounded-card shadow-marea bg-white">
+          <div className="border-line-faint space-y-3 border-b p-4">
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative w-full">
-                <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                <Search className="text-ink-muted/60 pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
                 <input
                   className={`${inputCls} pl-9`}
                   placeholder="Buscar por Nº de proveedor, CUIT o razón social"
@@ -172,7 +172,7 @@ export function PagosClient({ filas }: { filas: FilaPago[] }) {
               <ExportarMenu
                 onExportar={exportar}
                 disabled={visibles.length === 0}
-                className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-gray-200 bg-white px-4 text-sm font-medium whitespace-nowrap text-gray-700 hover:bg-gray-50"
+                className="border-line-strong text-nav-ink hover:bg-teal-wash inline-flex h-10 items-center gap-1.5 rounded-full border bg-white px-4 text-sm font-medium whitespace-nowrap"
               />
             </div>
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -192,10 +192,10 @@ export function PagosClient({ filas }: { filas: FilaPago[] }) {
               />
             </div>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-              <span className="text-gray-500">
+              <span className="text-ink-muted/85">
                 {visibles.length} pago{visibles.length === 1 ? '' : 's'}
               </span>
-              <span className="text-gray-700">
+              <span className="text-nav-ink">
                 Total pagado (sin anulados): <strong>{formatoMoneda(totalPes, 'PES')}</strong>
                 {visibles.some((x) => x.moneda === 'DOL') && (
                   <>
@@ -207,7 +207,7 @@ export function PagosClient({ filas }: { filas: FilaPago[] }) {
               {hayFiltros && (
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1 text-[#175861] hover:underline"
+                  className="text-primary inline-flex items-center gap-1 hover:underline"
                   onClick={() => setF(SIN_FILTROS)}
                 >
                   <FilterX className="h-4 w-4" />
@@ -218,14 +218,14 @@ export function PagosClient({ filas }: { filas: FilaPago[] }) {
           </div>
 
           {visibles.length === 0 ? (
-            <p className="p-8 text-center text-sm text-gray-500">
+            <p className="text-ink-muted/85 p-8 text-center text-sm">
               No hay pagos que coincidan con los filtros.
             </p>
           ) : (
             <div className="scroll-x-hint overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-gray-200 text-left text-xs tracking-wide text-gray-500 uppercase">
+                  <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs">
                     <th className={th}>Fecha de pago</th>
                     <th className={th}>Nº prov.</th>
                     <th className={th}>CUIT</th>
@@ -245,8 +245,8 @@ export function PagosClient({ filas }: { filas: FilaPago[] }) {
                     return (
                       <tr
                         key={x.id}
-                        className={`border-b border-gray-100 transition hover:bg-gray-50 ${
-                          anulado ? 'text-gray-400' : ''
+                        className={`border-line-faint hover:bg-teal-wash border-b transition ${
+                          anulado ? 'text-ink-muted/60' : ''
                         }`}
                       >
                         <td className={td}>{fechaLegible(x.fechaPago)}</td>
@@ -270,7 +270,7 @@ export function PagosClient({ filas }: { filas: FilaPago[] }) {
                         <td className={td}>
                           <Link
                             href={`/circuito-de-pagos/${x.id}`}
-                            className="font-semibold text-[#175861] hover:underline"
+                            className="text-primary font-semibold hover:underline"
                           >
                             {x.codigo}
                           </Link>
@@ -278,7 +278,7 @@ export function PagosClient({ filas }: { filas: FilaPago[] }) {
                         <td className={td}>
                           <span
                             className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-                              anulado ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700'
+                              anulado ? 'bg-danger-bg text-danger' : 'bg-success-bg text-success'
                             }`}
                           >
                             {estadoPagoLabel(x.estado)}
@@ -289,12 +289,12 @@ export function PagosClient({ filas }: { filas: FilaPago[] }) {
                         </td>
                         <td className={td}>
                           {anulado ? (
-                            <span className="text-gray-300">—</span>
+                            <span className="text-line-strong">—</span>
                           ) : anulando === x.id ? (
                             <span className="flex items-center gap-2">
                               <button
                                 type="button"
-                                className="rounded-[8px] border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
+                                className="rounded-[12px] border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
                                 disabled={pending}
                                 onClick={() => anular(x.id)}
                               >
@@ -311,7 +311,7 @@ export function PagosClient({ filas }: { filas: FilaPago[] }) {
                           ) : (
                             <button
                               type="button"
-                              className="rounded-[8px] border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 hover:text-red-700"
+                              className="rounded-[12px] border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 hover:text-red-700"
                               onClick={() => setAnulando(x.id)}
                             >
                               Anular
@@ -346,7 +346,7 @@ function FechaRango({
 }) {
   return (
     <div>
-      <p className="text-xs font-medium text-gray-600">{titulo}</p>
+      <p className="text-ink-muted text-xs font-medium">{titulo}</p>
       <div className="mt-1 flex gap-2">
         <input
           type="date"

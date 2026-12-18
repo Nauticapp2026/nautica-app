@@ -7,10 +7,10 @@
 import type { Opcion } from '@/lib/catalogos-club';
 
 export const ESTADOS_BIEN: (Opcion & { clase: string })[] = [
-  { value: 'activo', label: 'Activo', clase: 'bg-teal-50 text-[#175861]' },
-  { value: 'inactivo', label: 'Inactivo', clase: 'bg-gray-100 text-gray-600' },
-  { value: 'en_reparacion', label: 'En reparación', clase: 'bg-amber-50 text-amber-700' },
-  { value: 'otro', label: 'Otro', clase: 'bg-sky-50 text-sky-700' },
+  { value: 'activo', label: 'Activo', clase: 'bg-teal-tint text-primary' },
+  { value: 'inactivo', label: 'Inactivo', clase: 'bg-foam text-ink-muted' },
+  { value: 'en_reparacion', label: 'En reparación', clase: 'bg-warning-bg text-warning' },
+  { value: 'otro', label: 'Otro', clase: 'bg-foam text-ink-muted' },
 ];
 
 export const FORMAS_ADQUISICION: Opcion[] = [
@@ -40,9 +40,9 @@ export const FRECUENCIAS: Opcion[] = [
 ];
 
 export const RESULTADOS_INSPECCION: (Opcion & { clase: string })[] = [
-  { value: 'ok', label: 'Sin observaciones', clase: 'bg-teal-50 text-[#175861]' },
-  { value: 'observado', label: 'Con observaciones', clase: 'bg-amber-50 text-amber-700' },
-  { value: 'no_apto', label: 'No apto para operar', clase: 'bg-red-50 text-red-700' },
+  { value: 'ok', label: 'Sin observaciones', clase: 'bg-teal-tint text-primary' },
+  { value: 'observado', label: 'Con observaciones', clase: 'bg-warning-bg text-warning' },
+  { value: 'no_apto', label: 'No apto para operar', clase: 'bg-danger-bg text-danger' },
 ];
 
 export const ROLES_EMPLEADO_BIEN = ['autorizado', 'mantenimiento'] as const;

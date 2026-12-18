@@ -95,7 +95,7 @@ function ConfigMantenimiento({ det, personal }: { det: BienDetalle; personal: Pe
               {emails.map((e) => (
                 <span
                   key={e}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#D9EBE9] px-2.5 py-1 text-xs font-medium text-[#175861]"
+                  className="bg-teal-tint text-primary inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium"
                 >
                   {e}
                   <button
@@ -134,7 +134,7 @@ function ConfigMantenimiento({ det, personal }: { det: BienDetalle; personal: Pe
               Agregar
             </button>
           </div>
-          {nuevoMal && <p className="mt-1 text-xs text-red-600">El correo no es válido.</p>}
+          {nuevoMal && <p className="text-danger mt-1 text-xs">El correo no es válido.</p>}
         </Campo>
         <Campo
           label="Responsables de mantenimiento"
@@ -212,7 +212,7 @@ function Planes({ det, hoy }: { det: BienDetalle; hoy: string }) {
       }
     >
       {editando !== null && (
-        <div className="mb-4 rounded-[10px] border border-gray-200 bg-gray-50/60 p-4">
+        <div className="border-line-soft bg-foam/60 mb-4 rounded-[14px] border p-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Campo label="Qué se revisa" requerido className="md:col-span-2">
               <input
@@ -278,11 +278,11 @@ function Planes({ det, hoy }: { det: BienDetalle; hoy: string }) {
             <label className="flex cursor-pointer items-center gap-2">
               <input
                 type="checkbox"
-                className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+                className="accent-primary h-4 w-4 cursor-pointer rounded"
                 checked={f.activo}
                 onChange={(e) => set('activo', e.target.checked)}
               />
-              <span className="text-sm text-gray-700">Plan activo (se avisa por mail)</span>
+              <span className="text-nav-ink text-sm">Plan activo (se avisa por mail)</span>
             </label>
           </div>
           <div className="mt-4 flex justify-end gap-2">
@@ -308,34 +308,36 @@ function Planes({ det, hoy }: { det: BienDetalle; hoy: string }) {
       )}
 
       {det.planes.length === 0 ? (
-        <p className="text-sm text-gray-500">Todavía no hay planes de mantenimiento cargados.</p>
+        <p className="text-ink-muted/85 text-sm">
+          Todavía no hay planes de mantenimiento cargados.
+        </p>
       ) : (
-        <ul className="divide-y divide-gray-100">
+        <ul className="divide-line-faint divide-y">
           {det.planes.map((p) => {
             const plazo = p.activo ? estadoPlazo(p.proximaFecha, hoy) : 'sin_fecha';
             return (
               <li key={p.id} className="flex flex-wrap items-center gap-3 py-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-semibold text-gray-900">{p.descripcion}</p>
+                    <p className="text-ink text-sm font-semibold">{p.descripcion}</p>
                     {!p.activo && (
-                      <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
+                      <span className="bg-foam text-ink-muted rounded-full px-2 py-0.5 text-xs font-medium">
                         Inactivo
                       </span>
                     )}
                     {plazo === 'vencido' && p.proximaFecha && (
-                      <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">
+                      <span className="bg-danger-bg text-danger rounded-full px-2 py-0.5 text-xs font-medium">
                         Vencido hace {Math.abs(diasHasta(p.proximaFecha, hoy))}{' '}
                         {Math.abs(diasHasta(p.proximaFecha, hoy)) === 1 ? 'día' : 'días'}
                       </span>
                     )}
                     {plazo === 'proximo' && (
-                      <span className="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
+                      <span className="bg-warning-bg text-warning rounded-full px-2 py-0.5 text-xs font-medium">
                         Próximo
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-ink-muted/85 text-xs">
                     Cada {p.frecuenciaValor} {labelDe(FRECUENCIAS, p.frecuenciaTipo).toLowerCase()}
                     {p.ultimaFecha && ` · Último: ${fechaLegible(p.ultimaFecha)}`}
                     {p.proximaFecha
@@ -346,7 +348,7 @@ function Planes({ det, hoy }: { det: BienDetalle; hoy: string }) {
                 <button
                   type="button"
                   aria-label="Editar"
-                  className="rounded-[8px] p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+                  className="hover:bg-teal-wash text-ink-muted/60 hover:text-nav-ink rounded-[12px] p-2"
                   onClick={() => abrir(p)}
                 >
                   <Pencil className="h-4 w-4" />
@@ -355,7 +357,7 @@ function Planes({ det, hoy }: { det: BienDetalle; hoy: string }) {
                   type="button"
                   aria-label="Eliminar"
                   disabled={pending}
-                  className="rounded-[8px] p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                  className="hover:bg-danger-bg hover:text-danger text-ink-muted/60 rounded-full p-2"
                   onClick={() => {
                     if (window.confirm(`¿Eliminar el plan “${p.descripcion}”?`)) {
                       ejecutar(() => eliminarPlanAction(bienId, p.id), 'Plan eliminado.');

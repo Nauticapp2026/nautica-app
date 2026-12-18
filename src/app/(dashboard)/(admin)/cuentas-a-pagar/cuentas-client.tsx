@@ -173,19 +173,19 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
       </div>
 
       {filas.length === 0 ? (
-        <div className="rounded-2xl border border-gray-200 bg-white">
+        <div className="rounded-card shadow-marea bg-white">
           <EmptyState
-            icon={<Receipt className="h-6 w-6 text-gray-400" />}
+            icon={<Receipt className="text-ink-muted/60 h-6 w-6" />}
             text="Todavía no hay comprobantes cargados."
             description="Con “Nuevo comprobante” cargás una factura, nota de crédito o de débito de un proveedor del Maestro de Proveedores."
           />
         </div>
       ) : (
-        <div className="rounded-2xl border border-gray-200 bg-white">
-          <div className="space-y-3 border-b border-gray-100 p-4">
+        <div className="rounded-card shadow-marea bg-white">
+          <div className="border-line-faint space-y-3 border-b p-4">
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative w-full">
-                <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
+                <Search className="text-ink-muted/60 pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
                 <input
                   className={`${inputCls} pl-9`}
                   placeholder="Buscar por proveedor, CUIT, Nº de proveedor, Nº de comprobante o imputación"
@@ -230,13 +230,13 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
               <ExportarMenu
                 onExportar={exportar}
                 disabled={visibles.length === 0}
-                className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-gray-200 bg-white px-4 text-sm font-medium whitespace-nowrap text-gray-700 hover:bg-gray-50"
+                className="border-line-strong text-nav-ink hover:bg-teal-wash inline-flex h-10 items-center gap-1.5 rounded-full border bg-white px-4 text-sm font-medium whitespace-nowrap"
               />
             </div>
 
             {masFiltros && (
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                <label className="block text-xs font-medium text-gray-600">
+                <label className="text-ink-muted block text-xs font-medium">
                   Tipo de comprobante
                   <select
                     className={`${inputCls} mt-1`}
@@ -252,7 +252,7 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
                     <option value="ANT">Anticipo a proveedor</option>
                   </select>
                 </label>
-                <label className="block text-xs font-medium text-gray-600">
+                <label className="text-ink-muted block text-xs font-medium">
                   Imputación contable
                   <select
                     className={`${inputCls} mt-1`}
@@ -267,7 +267,7 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
                     ))}
                   </select>
                 </label>
-                <label className="block text-xs font-medium text-gray-600">
+                <label className="text-ink-muted block text-xs font-medium">
                   Adjunto
                   <select
                     className={`${inputCls} mt-1`}
@@ -302,7 +302,7 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
                   onHasta={(v) => set('pagoHasta', v)}
                 />
                 <div>
-                  <p className="text-xs font-medium text-gray-600">Monto bruto</p>
+                  <p className="text-ink-muted text-xs font-medium">Monto bruto</p>
                   <div className="mt-1 flex gap-2">
                     <input
                       className={inputCls}
@@ -324,10 +324,10 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
             )}
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-              <span className="text-gray-500">
+              <span className="text-ink-muted/85">
                 {visibles.length} comprobante{visibles.length === 1 ? '' : 's'}
               </span>
-              <span className="text-gray-700">
+              <span className="text-nav-ink">
                 Saldo a pagar: <strong>{formatoMoneda(saldoPes, 'PES')}</strong>
                 {visibles.some((x) => x.moneda === 'DOL') && (
                   <>
@@ -339,7 +339,7 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
               {hayFiltros && (
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1 text-[#175861] hover:underline"
+                  className="text-primary inline-flex items-center gap-1 hover:underline"
                   onClick={() => setF(SIN_FILTROS)}
                 >
                   <FilterX className="h-4 w-4" />
@@ -348,7 +348,7 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
               )}
               {elegidosEnVista.length > 0 && (
                 <span className="ml-auto flex flex-wrap items-center gap-2">
-                  <span className="text-gray-600">{elegidosEnVista.length} seleccionados</span>
+                  <span className="text-ink-muted">{elegidosEnVista.length} seleccionados</span>
                   <button
                     type="button"
                     className={botonPrimario}
@@ -371,14 +371,14 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
           </div>
 
           {visibles.length === 0 ? (
-            <p className="p-8 text-center text-sm text-gray-500">
+            <p className="text-ink-muted/85 p-8 text-center text-sm">
               No hay comprobantes que coincidan con los filtros.
             </p>
           ) : (
             <div className="scroll-x-hint overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-gray-200 text-left text-xs tracking-wide text-gray-500 uppercase">
+                  <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs">
                     <th className={th}>
                       <input
                         type="checkbox"
@@ -413,8 +413,8 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
                   {visibles.map((x) => (
                     <tr
                       key={x.id}
-                      className={`border-b border-gray-100 transition hover:bg-gray-50 ${
-                        x.estado === 'X' ? 'text-gray-400' : ''
+                      className={`border-line-faint hover:bg-teal-wash border-b transition ${
+                        x.estado === 'X' ? 'text-ink-muted/60' : ''
                       }`}
                     >
                       <td className={td}>
@@ -432,18 +432,18 @@ export function CuentasClient({ filas }: { filas: FilaComprobante[] }) {
                             target="_blank"
                             rel="noopener noreferrer"
                             title={x.adjuntoNombre ?? 'Ver adjunto'}
-                            className="text-[#175861] hover:text-[#0f4249]"
+                            className="text-primary hover:text-primary-hover"
                           >
                             <Paperclip className="h-4 w-4" />
                           </a>
                         ) : (
-                          <span className="text-gray-300">—</span>
+                          <span className="text-line-strong">—</span>
                         )}
                       </td>
                       <td className={td}>
                         <Link
                           href={`/cuentas-a-pagar/${x.id}`}
-                          className="font-semibold text-[#175861] hover:underline"
+                          className="text-primary font-semibold hover:underline"
                         >
                           {x.codigo}
                         </Link>
@@ -506,7 +506,7 @@ function RangoFechas({
 }) {
   return (
     <div>
-      <p className="text-xs font-medium text-gray-600">{titulo}</p>
+      <p className="text-ink-muted text-xs font-medium">{titulo}</p>
       <div className="mt-1 flex gap-2">
         <input
           type="date"

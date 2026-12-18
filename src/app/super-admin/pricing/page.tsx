@@ -15,7 +15,7 @@ export default async function SuperAdminPricingPage() {
         <h1 className="page-title">Pricing de la landing</h1>
         <p className="page-subtitle mt-1">
           El precio que se muestra en la landing es{' '}
-          <code className="rounded bg-gray-100 px-1 font-mono text-xs">rate × capacidad</code>. La
+          <code className="bg-foam rounded px-1 font-mono text-xs">rate × capacidad</code>. La
           capacidad la elige el visitante con el slider.
         </p>
       </div>

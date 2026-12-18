@@ -29,10 +29,10 @@ function fmtMoney(value: number): string {
 }
 
 const COBRO_ESTADO_BADGE: Record<string, string> = {
-  aprobado: 'bg-teal-50 text-[#175861]',
-  rechazado: 'bg-red-50 text-red-700',
-  error: 'bg-orange-50 text-orange-700',
-  pendiente: 'bg-amber-50 text-amber-700',
+  aprobado: 'bg-teal-tint text-primary',
+  rechazado: 'bg-danger-bg text-danger',
+  error: 'bg-warning-bg text-warning',
+  pendiente: 'bg-warning-bg text-warning',
 };
 
 const COBRO_ESTADO_LABEL: Record<string, string> = {
@@ -103,37 +103,37 @@ export function PaywayCobrosList({
       )}
       {/* KPIs rápidos */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-gray-200 bg-white p-4">
-          <p className="text-xs font-medium text-gray-500">Total cobrado</p>
-          <p className="mt-1 text-xl font-bold" style={{ color: '#175861' }}>
+        <div className="rounded-card shadow-marea bg-white p-4">
+          <p className="text-ink-muted/85 text-xs font-medium">Total cobrado</p>
+          <p className="mt-1 text-xl font-bold" style={{ color: 'var(--primary)' }}>
             {fmtMoney(totalAprobado)}
           </p>
         </div>
-        <div className="rounded-2xl border border-gray-200 bg-white p-4">
-          <p className="text-xs font-medium text-gray-500">Aprobados</p>
-          <p className="mt-1 text-xl font-bold text-[#101828]">
+        <div className="rounded-card shadow-marea bg-white p-4">
+          <p className="text-ink-muted/85 text-xs font-medium">Aprobados</p>
+          <p className="text-ink mt-1 text-xl font-bold">
             {cobros.filter((c) => c.estado === 'aprobado').length}
           </p>
         </div>
-        <div className="rounded-2xl border border-gray-200 bg-white p-4">
-          <p className="text-xs font-medium text-gray-500">Con error / Rechazados</p>
-          <p className="mt-1 text-xl font-bold text-red-600">{countRechazados}</p>
+        <div className="rounded-card shadow-marea bg-white p-4">
+          <p className="text-ink-muted/85 text-xs font-medium">Con error / Rechazados</p>
+          <p className="text-danger mt-1 text-xl font-bold">{countRechazados}</p>
         </div>
       </div>
 
       {/* Tabla */}
-      <div className="rounded-2xl border border-gray-200 bg-white">
-        <div className="flex flex-col gap-3 border-b border-gray-100 p-4 sm:flex-row">
+      <div className="rounded-card shadow-marea bg-white">
+        <div className="border-line-faint flex flex-col gap-3 border-b p-4 sm:flex-row">
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar por socio..."
-            className="h-10 flex-1 rounded-[10px] border border-gray-200 bg-white px-4 text-sm focus:border-[#175861] focus:ring-1 focus:ring-[#175861] focus:outline-none"
+            className="border-line-strong focus:border-primary focus:ring-primary h-10 flex-1 rounded-[12px] border bg-white px-4 text-sm focus:ring-1 focus:outline-none"
           />
           <select
             value={filterEstado}
             onChange={(e) => setFilterEstado(e.target.value)}
-            className="h-10 rounded-[10px] border border-gray-200 bg-white px-3 text-sm focus:border-[#175861] focus:ring-1 focus:ring-[#175861] focus:outline-none"
+            className="border-line-strong focus:border-primary focus:ring-primary h-10 rounded-[12px] border bg-white px-3 text-sm focus:ring-1 focus:outline-none"
           >
             <option value="">Todos los estados</option>
             <option value="aprobado">Aprobado</option>
@@ -147,11 +147,11 @@ export function PaywayCobrosList({
             <button
               onClick={() => setVerRechazados(true)}
               title="Ver los cobros rechazados agrupados por motivo y reintentar"
-              className="flex h-10 shrink-0 items-center gap-1.5 rounded-[10px] border border-red-200 bg-white px-3 text-sm font-medium text-red-600 transition hover:bg-red-50"
+              className="flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-red-200 bg-white px-3 text-sm font-medium text-red-600 transition hover:bg-red-50"
             >
               <AlertTriangle className="h-4 w-4" />
               <span className="hidden sm:inline">Rechazados</span>
-              <span className="rounded-full bg-red-100 px-1.5 text-xs font-bold">
+              <span className="bg-danger-bg rounded-full px-1.5 text-xs font-bold">
                 {rechazados.length}
               </span>
             </button>
@@ -171,7 +171,7 @@ export function PaywayCobrosList({
           <div className="scroll-x-hint overflow-x-auto">
             <table className="w-full min-w-[640px] text-sm">
               <thead>
-                <tr className="bg-gray-50 text-left text-xs font-semibold text-gray-500">
+                <tr className="text-primary text-left text-xs font-semibold">
                   <th className="px-4 py-3">Socio</th>
                   <th className="px-4 py-3">Fecha</th>
                   <th className="px-4 py-3 text-right">Monto</th>
@@ -184,23 +184,26 @@ export function PaywayCobrosList({
                 {filtrados.map((c) => (
                   <tr
                     key={c.id}
-                    className="border-t border-gray-100 transition hover:bg-gray-50/50"
+                    className="border-line-faint hover:bg-teal-wash border-t transition"
                   >
-                    <td className="px-4 py-3 font-medium" style={{ color: '#175861' }}>
+                    <td className="px-4 py-3 font-medium" style={{ color: 'var(--primary)' }}>
                       {c.socioNombre}
                     </td>
-                    <td className="px-4 py-3 text-gray-500">{fmtDate(c.createdAt)}</td>
-                    <td className="px-4 py-3 text-right font-medium" style={{ color: '#101828' }}>
+                    <td className="text-ink-muted/85 px-4 py-3">{fmtDate(c.createdAt)}</td>
+                    <td
+                      className="px-4 py-3 text-right font-medium"
+                      style={{ color: 'var(--ink)' }}
+                    >
                       {fmtMoney(c.monto / 100)}
                     </td>
                     <td className="px-4 py-3">
                       <span
-                        className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${COBRO_ESTADO_BADGE[c.estado] ?? 'bg-gray-100 text-gray-600'}`}
+                        className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${COBRO_ESTADO_BADGE[c.estado] ?? 'bg-foam text-ink-muted'}`}
                       >
                         {COBRO_ESTADO_LABEL[c.estado] ?? c.estado}
                       </span>
                     </td>
-                    <td className="max-w-[200px] truncate px-4 py-3 text-xs text-gray-400">
+                    <td className="text-ink-muted/60 max-w-[200px] truncate px-4 py-3 text-xs">
                       {c.errorMensaje ?? '—'}
                     </td>
                     <td className="px-4 py-3">
@@ -210,7 +213,7 @@ export function PaywayCobrosList({
                             onClick={() => handleReintentar(c)}
                             disabled={isPending && retryingId === c.id}
                             title="Reintentar cobro"
-                            className="flex items-center gap-1.5 rounded-[6px] border border-gray-200 px-2.5 py-1 text-xs font-medium text-gray-600 transition hover:bg-gray-50 disabled:opacity-50"
+                            className="border-line-soft hover:bg-teal-wash text-ink-muted flex items-center gap-1.5 rounded-[6px] border px-2.5 py-1 text-xs font-medium transition disabled:opacity-50"
                           >
                             <RefreshCw
                               className={`h-3.5 w-3.5 ${isPending && retryingId === c.id ? 'animate-spin' : ''}`}

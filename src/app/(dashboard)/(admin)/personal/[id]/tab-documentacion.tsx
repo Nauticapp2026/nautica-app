@@ -31,7 +31,7 @@ export function TabDocumentacion({ det }: { det: LegajoDetalle }) {
           </Tarjeta>
         );
       })}
-      <p className="text-xs text-gray-500">
+      <p className="text-ink-muted/85 text-xs">
         Archivos PDF, JPG, PNG o WebP de hasta 8 MB. Se guardan en un espacio privado: solo los ve
         la administración del club.
       </p>

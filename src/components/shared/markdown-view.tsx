@@ -21,7 +21,7 @@ function renderBlocks(source: string): ReactNode[] {
   const flushList = () => {
     if (listItems && listItems.length > 0) {
       blocks.push(
-        <ul key={`ul-${key++}`} className="my-3 list-disc space-y-1 pl-6 text-sm text-gray-700">
+        <ul key={`ul-${key++}`} className="text-nav-ink my-3 list-disc space-y-1 pl-6 text-sm">
           {listItems.map((it, i) => (
             <li key={i}>{renderInline(it)}</li>
           ))}
@@ -35,7 +35,7 @@ function renderBlocks(source: string): ReactNode[] {
     if (paragraphLines && paragraphLines.length > 0) {
       const text = paragraphLines.join(' ');
       blocks.push(
-        <p key={`p-${key++}`} className="my-2 text-sm leading-relaxed text-gray-700">
+        <p key={`p-${key++}`} className="text-nav-ink my-2 text-sm leading-relaxed">
           {renderInline(text)}
         </p>,
       );
@@ -57,7 +57,7 @@ function renderBlocks(source: string): ReactNode[] {
     if (line.startsWith('### ')) {
       flushAll();
       blocks.push(
-        <h3 key={`h3-${key++}`} className="mt-5 mb-2 text-base font-semibold text-[#175861]">
+        <h3 key={`h3-${key++}`} className="text-primary mt-5 mb-2 text-base font-semibold">
           {renderInline(line.slice(4))}
         </h3>,
       );
@@ -66,7 +66,7 @@ function renderBlocks(source: string): ReactNode[] {
     if (line.startsWith('## ')) {
       flushAll();
       blocks.push(
-        <h2 key={`h2-${key++}`} className="mt-6 mb-2 text-lg font-bold text-[#175861]">
+        <h2 key={`h2-${key++}`} className="text-primary mt-6 mb-2 text-lg font-bold">
           {renderInline(line.slice(3))}
         </h2>,
       );
@@ -75,7 +75,7 @@ function renderBlocks(source: string): ReactNode[] {
     if (line.startsWith('# ')) {
       flushAll();
       blocks.push(
-        <h1 key={`h1-${key++}`} className="mt-2 mb-4 text-2xl font-bold text-[#175861]">
+        <h1 key={`h1-${key++}`} className="text-primary mt-2 mb-4 text-2xl font-bold">
           {renderInline(line.slice(2))}
         </h1>,
       );
@@ -89,7 +89,7 @@ function renderBlocks(source: string): ReactNode[] {
     }
     if (line === '---') {
       flushAll();
-      blocks.push(<hr key={`hr-${key++}`} className="my-4 border-gray-200" />);
+      blocks.push(<hr key={`hr-${key++}`} className="border-line-soft my-4" />);
       continue;
     }
     if (!paragraphLines) paragraphLines = [];

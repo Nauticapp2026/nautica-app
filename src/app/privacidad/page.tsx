@@ -99,10 +99,10 @@ export default function PrivacidadPage() {
     <>
       <Header />
       <main className="mx-auto max-w-3xl px-4 py-16 md:px-8">
-        <h1 className="mb-2 text-3xl font-bold text-[#175861]">Política de Privacidad</h1>
-        <p className="mb-10 text-sm text-gray-500">Última actualización: mayo de 2026</p>
+        <h1 className="text-primary mb-2 text-3xl font-bold">Política de Privacidad</h1>
+        <p className="text-ink-muted/85 mb-10 text-sm">Última actualización: mayo de 2026</p>
 
-        <p className="mb-8 text-gray-700">
+        <p className="text-nav-ink mb-8">
           En NauticApp nos tomamos en serio la privacidad de nuestros usuarios. Esta política
           describe qué datos recopilamos, cómo los usamos y cuáles son tus derechos, de acuerdo con
           la Ley de Protección de Datos Personales N.° 25.326 de la República Argentina y las
@@ -112,8 +112,8 @@ export default function PrivacidadPage() {
         <div className="space-y-8">
           {sections.map((section) => (
             <section key={section.title}>
-              <h2 className="mb-3 text-lg font-semibold text-[#175861]">{section.title}</h2>
-              <p className="whitespace-pre-line text-gray-700">{section.content}</p>
+              <h2 className="text-primary mb-3 text-lg font-semibold">{section.title}</h2>
+              <p className="text-nav-ink whitespace-pre-line">{section.content}</p>
             </section>
           ))}
         </div>

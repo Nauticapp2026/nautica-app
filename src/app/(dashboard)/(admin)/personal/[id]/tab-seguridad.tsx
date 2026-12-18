@@ -98,18 +98,18 @@ function SeguridadSocial({
           <label className="flex cursor-pointer items-center gap-2">
             <input
               type="checkbox"
-              className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+              className="accent-primary h-4 w-4 cursor-pointer rounded"
               checked={f.aptoMedico}
               onChange={(x) => set('aptoMedico', x.target.checked)}
             />
-            <span className="text-sm font-medium text-gray-800">
+            <span className="text-ink text-sm font-medium">
               Cuenta con apto médico preocupacional
             </span>
           </label>
         </div>
       </div>
       <div className="mt-4">
-        <p className="mb-2 text-sm font-medium text-gray-700">Apto médico preocupacional</p>
+        <p className="text-nav-ink mb-2 text-sm font-medium">Apto médico preocupacional</p>
         <AdjuntoInline empleadoId={e.id} tipo="apto_medico" doc={det.documentos['apto_medico']} />
       </div>
     </Tarjeta>
@@ -173,12 +173,12 @@ function Financiero({ det, catalogos }: { det: LegajoDetalle; catalogos: Catalog
             placeholder="0000000000000000000000"
             onChange={(x) => set('cbu', x.target.value)}
           />
-          {cbu && !cbu.ok && <p className="mt-1 text-xs text-red-600">{cbu.error}</p>}
-          {cbu?.ok && <p className="mt-1 text-xs text-[#175861]">CBU válido.</p>}
+          {cbu && !cbu.ok && <p className="text-danger mt-1 text-xs">{cbu.error}</p>}
+          {cbu?.ok && <p className="text-primary mt-1 text-xs">CBU válido.</p>}
         </Campo>
       </div>
       <div className="mt-4">
-        <p className="mb-2 text-sm font-medium text-gray-700">Constancia de CBU / CVU</p>
+        <p className="text-nav-ink mb-2 text-sm font-medium">Constancia de CBU / CVU</p>
         <AdjuntoInline empleadoId={e.id} tipo="copia_cbu" doc={det.documentos['copia_cbu']} />
       </div>
     </Tarjeta>

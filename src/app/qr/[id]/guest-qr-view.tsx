@@ -34,7 +34,7 @@ export function GuestQrView({ id, clubName, socioFullName, estado, arribadaEn }:
       </div>
 
       <div
-        className="flex items-center gap-3 rounded-2xl px-4 py-4 text-white"
+        className="rounded-card flex items-center gap-3 px-4 py-4 text-white"
         style={{
           background: `linear-gradient(135deg, ${PRIMARY} 0%, ${HEADER} 100%)`,
         }}
@@ -55,14 +55,14 @@ export function GuestQrView({ id, clubName, socioFullName, estado, arribadaEn }:
         type="button"
         onClick={() => setShowQr(true)}
         disabled={isExpired}
-        className="flex items-center justify-center gap-2 rounded-[10px] py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+        className="flex items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         style={{ background: PRIMARY }}
       >
         <QrCode size={18} /> Mostrar QR
       </button>
 
       {isExpired && (
-        <p className="text-center text-xs text-red-600">Este código ya no está activo.</p>
+        <p className="text-danger text-center text-xs">Este código ya no está activo.</p>
       )}
     </section>
   );
@@ -71,13 +71,13 @@ export function GuestQrView({ id, clubName, socioFullName, estado, arribadaEn }:
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-sm font-semibold" style={{ color: '#101828' }}>
+      <label className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
         {label}
       </label>
       <input
         readOnly
         value={value}
-        className="h-11 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm outline-none"
+        className="border-line-strong h-10 w-full rounded-[12px] border bg-white px-4 text-sm outline-none"
       />
     </div>
   );
@@ -159,7 +159,7 @@ function QrFullScreen({
         </div>
 
         <div className="text-center">
-          {isExpired && <p className="mt-3 text-xs text-red-500">Este código ya no está activo.</p>}
+          {isExpired && <p className="text-danger mt-3 text-xs">Este código ya no está activo.</p>}
         </div>
       </div>
     </div>

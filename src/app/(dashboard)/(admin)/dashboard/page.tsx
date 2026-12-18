@@ -8,7 +8,6 @@ import {
   documentos,
   embarcaciones,
   espacios,
-  facturacion,
   memberships,
   movimientosCuentaCorriente,
   porteria,
@@ -17,23 +16,23 @@ import {
 import { and, asc, count, desc, eq, gte, inArray, lte, sql, sum } from 'drizzle-orm';
 
 import { contarSociosConFacturasVencidas } from '@/lib/vencimientos-socio';
-import { listarSegurosPorVencer } from '@/lib/documentacion-vencimientos';
-import { DIAS_AVISO_VENCIMIENTO, fechaLegible, textoVencimiento } from '@/lib/documentacion-fechas';
-import { todayArg } from '@/lib/dates';
-import { AlertasOperativasList, type AlertaOperativa } from './alertas-operativas';
-import { EmptyState } from '@/components/shared/empty-state';
 import {
-  AlertTriangle,
-  Anchor,
-  Bell,
-  CalendarClock,
-  FileText,
-  MessageSquare,
-  Plus,
-  Ship,
-  TrendingUp,
-  Users,
-} from 'lucide-react';
+  contarOcupacion,
+  contarPendientes,
+  contarSociosDocsIncompletos,
+  DIAS_AVISO_PENDIENTES,
+  type Ocupacion,
+} from '@/lib/dashboard/pendientes';
+import { listarSegurosPorVencer } from '@/lib/documentacion-vencimientos';
+import { DIAS_AVISO_VENCIMIENTO } from '@/lib/documentacion-fechas';
+import { listarEnElAgua } from '@/lib/dashboard/salidas';
+import { AlertasOperativasList, type AlertaOperativa } from './alertas-operativas';
+import { PendientesCard, type ItemPendiente } from './pendientes-card';
+import { SociosEnElAgua } from './socios-en-el-agua';
+import { TendenciaCobranza } from './tendencia-cobranza';
+import { resumenPlata } from '@/lib/dashboard/plata';
+import { EmptyState } from '@/components/shared/empty-state';
+import { Bell, Landmark, LayoutGrid, MessageSquare, Users, Wallet } from 'lucide-react';
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -60,6 +59,23 @@ function formatCurrency(value: string | null): string {
   }).format(n);
 }
 
+// "12 ocupados · 8 libres", con los reservados solo si los hay. Mismo texto
+// que el resumen de la pantalla /espacios.
+function resumenOcupacion(o: Ocupacion): string {
+  if (o.total === 0 && o.bloqueados === 0) return 'Sin espacios cargados';
+  if (o.total === 0) return `${o.bloqueados} bloqueados, ninguno alquilable`;
+  return [
+    `${o.ocupados} ${o.ocupados === 1 ? 'ocupado' : 'ocupados'}`,
+    o.reservados > 0 ? `${o.reservados} ${o.reservados === 1 ? 'reservado' : 'reservados'}` : null,
+    `${o.disponibles} ${o.disponibles === 1 ? 'libre' : 'libres'}`,
+    // Los bloqueados no entran en el total, así que se nombran aparte: si no,
+    // la cuenta "8 / 322" no cierra con los espacios que el club ve en pantalla.
+    o.bloqueados > 0 ? `${o.bloqueados} bloqueados` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
 function formatShortDate(date: Date | null): string {
   if (!date) return '';
   return date.toLocaleDateString('es-AR', {
@@ -73,14 +89,15 @@ function formatShortDate(date: Date | null): string {
 
 function MetricCard({
   icon,
-  iconBg,
+  iconCls,
   value,
   label,
   sublabel,
   href,
 }: {
   icon: React.ReactNode;
-  iconBg: string;
+  /** Clases de fondo y color del ícono, según el tema del indicador (marca, plata, problema). */
+  iconCls: string;
   value: string;
   label: string;
   sublabel?: string;
@@ -88,19 +105,16 @@ function MetricCard({
 }) {
   const inner = (
     <>
-      <div
-        className="mb-3 flex h-10 w-10 items-center justify-center rounded-[10px]"
-        style={{ background: iconBg }}
-      >
+      <div className={`mb-3 flex h-10 w-10 items-center justify-center rounded-[14px] ${iconCls}`}>
         {icon}
       </div>
-      <p className="text-2xl font-bold" style={{ color: '#101828' }}>
-        {value}
-      </p>
-      <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
-        {label}
-      </p>
-      {sublabel && <p className="mt-1 text-xs text-gray-400">{sublabel}</p>}
+      <p className="text-deep text-[26px] font-extrabold">{value}</p>
+      <p className="text-ink-muted mt-0.5 text-[13px]">{label}</p>
+      {sublabel && (
+        <p className="bg-teal-tint text-primary mt-2 inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold">
+          {sublabel}
+        </p>
+      )}
     </>
   );
 
@@ -108,14 +122,14 @@ function MetricCard({
     return (
       <Link
         href={href}
-        className="block rounded-2xl border border-gray-200 bg-white p-5 transition hover:border-[#175861] hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#175861]"
+        className="rounded-card shadow-marea hover:shadow-marea-lift focus-visible:ring-primary block bg-white p-5 transition focus:outline-none focus-visible:ring-2"
       >
         {inner}
       </Link>
     );
   }
 
-  return <div className="rounded-2xl border border-gray-200 bg-white p-5">{inner}</div>;
+  return <div className="rounded-card shadow-marea bg-white p-5">{inner}</div>;
 }
 
 const TIPO_LABEL: Record<string, string> = {
@@ -124,23 +138,8 @@ const TIPO_LABEL: Record<string, string> = {
 };
 
 const TIPO_CLS: Record<string, string> = {
-  socios: 'bg-purple-100 text-purple-700',
-  publica: 'bg-blue-100 text-blue-700',
-};
-
-const ROL_LABELS: Record<string, string> = {
-  administrador_general: 'Admin',
-  administrativo: 'Administrativo',
-  operario: 'Operario',
-  marinero: 'Marinero',
-  contable: 'Contable',
-  mantenimiento: 'Mantenimiento',
-  comunicaciones: 'Comunicaciones',
-  restaurantes: 'Restaurantes',
-  socio: 'Socio',
-  invitado: 'Invitado',
-  proveedor: 'Proveedor',
-  seguridad: 'Portería / Seguridad',
+  socios: 'bg-teal-tint text-primary',
+  publica: 'bg-sage/40 text-deep',
 };
 
 // ─── Page ────────────────────────────────────────────────────────────────────
@@ -155,11 +154,10 @@ export default async function DashboardPage() {
   }
 
   const gId = ctx.activeMembership.guarderiaId;
-  const rolLabel = ROL_LABELS[ctx.activeMembership.rol] ?? ctx.activeMembership.rol;
+  // Saludo por nombre de pila; si el perfil no lo tiene cargado, el email.
+  const saludo = ctx.profile.nombre?.trim() || ctx.profile.email;
 
   const now = new Date();
-  const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-  const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
   // Umbral de morosidad: socios con al menos un cargo no pagado anterior a
   // esta fecha entran como "deuda 2+ meses".
   const dosMesesAtras = new Date(now.getFullYear(), now.getMonth() - 2, now.getDate());
@@ -167,12 +165,14 @@ export default async function DashboardPage() {
   const [
     [{ totalEmbarcaciones }],
     [{ totalSocios }],
-    [{ totalIngresos }],
-    operariosList,
+    ocupacion,
+    pendientes,
+    plata,
+    enElAgua,
     comunicacionesList,
     alertasOperativasRows,
     morososRows,
-    docsRows,
+    sociosDocsIncompletos,
   ] = await Promise.all([
     // Solo embarcaciones cuyo dueño sigue siendo socio activo del club. Eliminar
     // un socio es baja blanda (la membresía pasa a 'removed' y sus barcos quedan
@@ -203,35 +203,13 @@ export default async function DashboardPage() {
         ),
       ),
 
-    db
-      .select({ totalIngresos: sum(facturacion.importe) })
-      .from(facturacion)
-      .where(
-        and(
-          eq(facturacion.guarderiaId, gId),
-          eq(facturacion.estado, 'pagada'),
-          gte(facturacion.emision, startOfMonth),
-          lte(facturacion.emision, endOfMonth),
-        ),
-      ),
+    contarOcupacion(gId),
 
-    db
-      .select({
-        id: memberships.id,
-        nombre: profiles.nombre,
-        apellido: profiles.apellido,
-        email: profiles.email,
-        rol: memberships.rol,
-      })
-      .from(memberships)
-      .innerJoin(profiles, eq(profiles.id, memberships.userId))
-      .where(
-        and(
-          eq(memberships.guarderiaId, gId),
-          inArray(memberships.rol, ['operario', 'marinero']),
-          eq(memberships.status, 'active'),
-        ),
-      ),
+    contarPendientes(gId),
+
+    resumenPlata(gId),
+
+    listarEnElAgua(gId),
 
     db
       .select({
@@ -292,24 +270,7 @@ export default async function DashboardPage() {
         ),
       ),
 
-    // Para calcular socios con documentación incompleta. Traemos cada
-    // (socioId, tipo de documento) y agrupamos en JS — un socio se considera
-    // completo si tiene al menos un documento de cada uno de los 3 tipos.
-    db
-      .select({
-        profileId: profiles.id,
-        tipo: documentos.tipo,
-      })
-      .from(memberships)
-      .innerJoin(profiles, eq(profiles.id, memberships.userId))
-      .leftJoin(documentos, eq(documentos.profileId, profiles.id))
-      .where(
-        and(
-          eq(memberships.guarderiaId, gId),
-          eq(memberships.rol, 'socio'),
-          eq(memberships.status, 'active'),
-        ),
-      ),
+    contarSociosDocsIncompletos(gId),
   ]);
 
   // Socios morosos + monto total a cobrar. `morososRows` son CANDIDATOS: tienen
@@ -341,21 +302,6 @@ export default async function DashboardPage() {
   }
   const deudaTotal = String(deudaAcum);
 
-  // Socios con documentación incompleta: un socio se considera completo si
-  // tiene al menos un documento de cada uno de los 3 tipos.
-  const TIPOS_REQUERIDOS = new Set(['carnet_nautico', 'matricula', 'seguro']);
-  const tiposPorSocio = new Map<string, Set<string>>();
-  for (const r of docsRows) {
-    if (!tiposPorSocio.has(r.profileId)) tiposPorSocio.set(r.profileId, new Set());
-    if (r.tipo && TIPOS_REQUERIDOS.has(r.tipo)) {
-      tiposPorSocio.get(r.profileId)!.add(r.tipo);
-    }
-  }
-  let sociosDocsIncompletos = 0;
-  for (const tipos of tiposPorSocio.values()) {
-    if (tipos.size < TIPOS_REQUERIDOS.size) sociosDocsIncompletos++;
-  }
-
   // Socios con al menos una factura YA vencida (pedido del cliente 2026-09-15).
   // Es otra cosa que "moroso": moroso mira el saldo neto y pide 2+ meses de
   // antigüedad; esto mira el VENCIMIENTO de cada comprobante, así que avisa el
@@ -365,7 +311,112 @@ export default async function DashboardPage() {
   // Seguros que vencen en los próximos 7 días o ya vencieron (pedido del cliente
   // 2026-10-19). Solo SEGUROS: el certificado náutico es del socio y no se le muestra al club.
   const segurosPorVencer = await listarSegurosPorVencer(gId);
-  const hoyArg = todayArg();
+
+  // Bloque "Requiere atención": una línea por cosa que está esperando al admin,
+  // solo si tiene algo. El orden es por urgencia — primero la plata vencida,
+  // después lo que vence, al final lo que espera una respuesta sin plazo.
+  // Las alertas de portería NO entran acá: tienen su propia tarjeta con el
+  // detalle y las acciones. Los seguros por vencer sí (pedido de diseño
+  // 2026-12-17): el detalle vive en Usuarios, con el filtro del link.
+  const itemsPendientes: ItemPendiente[] = [];
+
+  if (morososIds.length > 0) {
+    itemsPendientes.push({
+      id: 'morosos',
+      label: 'Socios con deuda de 2+ meses',
+      cantidad: morososIds.length,
+      detalle: `${formatCurrency(deudaTotal)} a cobrar`,
+      tono: 'danger',
+      href: '/usuarios?filtro=morosos',
+    });
+  }
+
+  const cp = pendientes.cuentasAPagar;
+  if (cp.vencidos + cp.proximos > 0) {
+    itemsPendientes.push({
+      id: 'cuentas-a-pagar',
+      label: 'Comprobantes a pagar',
+      cantidad: cp.vencidos + cp.proximos,
+      detalle: [
+        `${formatCurrency(String(cp.monto))} de saldo`,
+        cp.vencidos > 0 ? `${cp.vencidos} ya vencido${cp.vencidos !== 1 ? 's' : ''}` : null,
+      ]
+        .filter(Boolean)
+        .join(' · '),
+      tono: cp.vencidos > 0 ? 'danger' : 'warning',
+      href: '/cuentas-a-pagar',
+    });
+  }
+
+  if (sociosFacturasVencidas > 0) {
+    itemsPendientes.push({
+      id: 'facturas-vencidas',
+      label: 'Socios con facturas vencidas',
+      cantidad: sociosFacturasVencidas,
+      tono: 'warning',
+      href: '/usuarios?filtro=facturas-vencidas',
+    });
+  }
+
+  const mant = pendientes.mantenimientos;
+  if (mant.vencidos + mant.proximos > 0) {
+    itemsPendientes.push({
+      id: 'mantenimientos',
+      label: 'Mantenimientos de bienes de uso',
+      cantidad: mant.vencidos + mant.proximos,
+      detalle:
+        mant.vencidos > 0
+          ? `${mant.vencidos} atrasado${mant.vencidos !== 1 ? 's' : ''}`
+          : `vencen en los próximos ${DIAS_AVISO_PENDIENTES} días`,
+      tono: mant.vencidos > 0 ? 'danger' : 'warning',
+      href: '/bienes-de-uso',
+    });
+  }
+
+  if (segurosPorVencer.length > 0) {
+    const vencidos = segurosPorVencer.filter((s) => s.dias < 0).length;
+    itemsPendientes.push({
+      id: 'seguros-por-vencer',
+      label: 'Seguros de socios por vencer',
+      cantidad: segurosPorVencer.length,
+      detalle:
+        vencidos > 0
+          ? `${vencidos} ya vencido${vencidos !== 1 ? 's' : ''}`
+          : `vencen en los próximos ${DIAS_AVISO_VENCIMIENTO} días`,
+      tono: vencidos > 0 ? 'danger' : 'warning',
+      href: '/usuarios?filtro=seguros-por-vencer',
+    });
+  }
+
+  if (pendientes.solicitudesSocio > 0) {
+    itemsPendientes.push({
+      id: 'solicitudes-socio',
+      label: 'Solicitudes de socio sin responder',
+      cantidad: pendientes.solicitudesSocio,
+      tono: 'info',
+      href: '/solicitudes-socio',
+    });
+  }
+
+  if (pendientes.lavados > 0) {
+    itemsPendientes.push({
+      id: 'lavados',
+      label: 'Pedidos de lavado sin tomar',
+      cantidad: pendientes.lavados,
+      tono: 'info',
+      href: '/tareas',
+    });
+  }
+
+  if (sociosDocsIncompletos > 0) {
+    itemsPendientes.push({
+      id: 'docs-incompletas',
+      label: 'Socios con documentación incompleta',
+      cantidad: sociosDocsIncompletos,
+      tono: 'info',
+      href: '/usuarios?filtro=docs-incompletas',
+    });
+  }
 
   const alertasOperativas: AlertaOperativa[] = alertasOperativasRows.map((r) => ({
     id: r.id,
@@ -388,174 +439,79 @@ export default async function DashboardPage() {
     <div className="space-y-6 p-4 md:p-8">
       {/* Header */}
       <div>
-        <h1 className="page-title">Bienvenido, {rolLabel}</h1>
+        <h1 className="page-title">Hola, {saludo}</h1>
         <p className="page-subtitle mt-1">{formatDate()}</p>
       </div>
 
-      {/* Metric cards */}
-      {/* Seis tarjetas: 3 por fila en desktop. Con 5 columnas la sexta quedaba
-          sola en una segunda fila. */}
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+      {/* Estado del club: cuatro indicadores, 4 por fila en desktop. Lo que
+          requiere una acción NO vive acá — va al bloque de pendientes. */}
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        {/* Ícono por tema: operación en teal, gente en mar, plata en salvia. */}
         <MetricCard
-          icon={<Ship className="h-5 w-5 text-white" />}
-          iconBg="#175861"
-          value={String(totalEmbarcaciones)}
-          label="Embarcaciones en guardería"
+          icon={<LayoutGrid className="h-5 w-5" />}
+          iconCls="bg-primary text-white"
+          value={ocupacion.total === 0 ? '—' : `${ocupacion.ocupados} / ${ocupacion.total}`}
+          label="Espacios ocupados"
+          sublabel={resumenOcupacion(ocupacion)}
+          href="/espacios"
         />
         <MetricCard
-          icon={<Users className="h-5 w-5 text-white" />}
-          iconBg="#669E9D"
+          icon={<Users className="h-5 w-5" />}
+          iconCls="bg-sea text-deep"
           value={String(totalSocios)}
           label="Socios activos"
+          sublabel={`${totalEmbarcaciones} ${totalEmbarcaciones === 1 ? 'embarcación' : 'embarcaciones'}`}
+          href="/usuarios"
         />
         <MetricCard
-          icon={<TrendingUp className="h-5 w-5 text-white" />}
-          iconBg="#ABC2B3"
-          value={formatCurrency(totalIngresos)}
-          label="Ingresos del mes"
+          icon={<Wallet className="h-5 w-5" />}
+          iconCls="bg-sage text-deep"
+          value={formatCurrency(String(plata.cobradoMes))}
+          label="Cobrado en el mes"
+          sublabel={`${formatCurrency(String(plata.totalACobrar))} por cobrar`}
+          href="/cobranzas"
         />
         <MetricCard
-          icon={<AlertTriangle className="h-5 w-5 text-white" />}
-          iconBg="#B42318"
-          value={String(morososIds.length)}
-          label="Socios con deuda 2+ meses"
-          sublabel={`${formatCurrency(deudaTotal)} a cobrar`}
-          href="/usuarios?filtro=morosos"
-        />
-        <MetricCard
-          icon={<CalendarClock className="h-5 w-5 text-white" />}
-          iconBg="#D92D20"
-          value={String(sociosFacturasVencidas)}
-          label="Socios con facturas vencidas"
-          href="/usuarios?filtro=facturas-vencidas"
-        />
-        <MetricCard
-          icon={<FileText className="h-5 w-5 text-white" />}
-          iconBg="#B54708"
-          value={String(sociosDocsIncompletos)}
-          label="Socios con documentación incompleta"
-          href="/usuarios?filtro=docs-incompletas"
+          icon={<Landmark className="h-5 w-5" />}
+          iconCls="bg-teal-tint text-primary"
+          value={formatCurrency(String(plata.saldoTesoreria))}
+          label="Saldo de tesorería"
+          sublabel={`${formatCurrency(String(plata.totalAPagar))} por pagar`}
+          href="/tesoreria"
         />
       </div>
 
-      {/* Alertas + Operarios */}
+      {/* Lo que pasa en el agua, en una sola fila: a la izquierda lo que
+          necesita una acción YA (alertas), a la derecha el movimiento normal
+          del día. Van primero porque son lo único urgente de la pantalla, y
+          juntos porque se leen de corrido (pedido de diseño, 2026-12-17).
+          En mobile se apilan, alertas arriba. */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {/* Alertas operativas — monitoreo de retorno de embarcaciones */}
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
+        {/* Alertas operativas — retornos vencidos y socios que no contestan */}
+        <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
           <div className="mb-4 flex items-center gap-2">
-            <Bell className="h-4 w-4" style={{ color: '#175861' }} />
-            <h2 className="text-base font-semibold" style={{ color: '#101828' }}>
-              Alertas
-            </h2>
+            <Bell className="h-4 w-4" style={{ color: 'var(--primary)' }} />
+            <h2 className="text-deep text-[15px] font-bold">Alertas</h2>
           </div>
           <AlertasOperativasList alertas={alertasOperativas} />
         </div>
 
-        {/* Operarios / Marineros */}
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
-          <div className="mb-4 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Anchor className="h-4 w-4" style={{ color: '#175861' }} />
-              <h2 className="text-base font-semibold" style={{ color: '#101828' }}>
-                Operarios / Marineros
-              </h2>
-            </div>
-          </div>
-          {operariosList.length === 0 ? (
-            <EmptyState
-              icon={<Ship className="h-7 w-7 opacity-40" />}
-              text="No hay operarios ni marineros cargados."
-            />
-          ) : (
-            <div className="space-y-2">
-              {operariosList.map((o) => {
-                const nombre = [o.nombre, o.apellido].filter(Boolean).join(' ') || o.email;
-                const inicial = (o.nombre?.[0] ?? o.email?.[0] ?? '?').toUpperCase();
-                return (
-                  <div
-                    key={o.id}
-                    className="flex items-center gap-3 rounded-[10px] border border-gray-100 bg-gray-50 px-4 py-3"
-                  >
-                    <div
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
-                      style={{ background: '#669E9D' }}
-                    >
-                      {inicial}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium" style={{ color: '#101828' }}>
-                        {nombre}
-                      </p>
-                      <p className="truncate text-xs text-gray-400">{o.email}</p>
-                    </div>
-                    <span className="shrink-0 rounded-full border border-gray-200 bg-white px-2 py-0.5 text-xs font-medium text-gray-500">
-                      {ROL_LABELS[o.rol] ?? o.rol}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
+        {/* Quién está navegando y quién sale hoy. Ocupa el lugar que tenía el
+            listado de Operarios / Marineros. */}
+        <SociosEnElAgua enElAgua={enElAgua} />
       </div>
 
-      {/* Documentación con vencimiento próximo — solo seguros, fecha cargada por el club */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
-        <div className="mb-1 flex items-center gap-2">
-          <FileText className="h-4 w-4" style={{ color: '#175861' }} />
-          <h2 className="text-base font-semibold" style={{ color: '#101828' }}>
-            Documentación con vencimiento próximo
-          </h2>
-        </div>
-        <p className="mb-4 text-xs text-gray-500">
-          Seguros de socios que vencen en los próximos {DIAS_AVISO_VENCIMIENTO} días o que ya
-          vencieron. La fecha se carga en la ficha de cada socio, en Documentación.
-        </p>
-        {segurosPorVencer.length === 0 ? (
-          <EmptyState
-            icon={<FileText className="h-7 w-7 opacity-40" />}
-            text={`No hay seguros por vencer en los próximos ${DIAS_AVISO_VENCIMIENTO} días.`}
-          />
-        ) : (
-          <div className="space-y-2">
-            {segurosPorVencer.map((s) => {
-              const nombre = [s.nombre, s.apellido].filter(Boolean).join(' ') || s.email || 'Socio';
-              const vencido = s.dias < 0;
-              return (
-                <Link
-                  key={s.documentoId}
-                  href={`/usuarios/${s.socioId}?tab=documentacion`}
-                  className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[10px] border border-gray-100 bg-gray-50 px-4 py-3 transition hover:bg-gray-100"
-                >
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium" style={{ color: '#101828' }}>
-                      {nombre}
-                    </p>
-                    <p className="text-xs text-gray-500">
-                      Seguro · vence el {fechaLegible(s.vencimiento)}
-                    </p>
-                  </div>
-                  <span
-                    className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                      vencido ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-700'
-                    }`}
-                  >
-                    {textoVencimiento(s.vencimiento, hoyArg)}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        )}
-      </div>
+      {/* Requiere atención — índice de pendientes de todas las secciones */}
+      <PendientesCard items={itemsPendientes} />
+
+      {/* Cómo viene la cobranza, mes a mes */}
+      <TendenciaCobranza puntos={plata.tendencia} />
 
       {/* Comunicaciones recientes */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-4 md:p-6">
+      <div className="rounded-card shadow-marea bg-white p-4 md:p-6">
         <div className="mb-4 flex items-center gap-2">
-          <MessageSquare className="h-4 w-4" style={{ color: '#175861' }} />
-          <h2 className="text-base font-semibold" style={{ color: '#101828' }}>
-            Comunicaciones recientes
-          </h2>
+          <MessageSquare className="h-4 w-4" style={{ color: 'var(--primary)' }} />
+          <h2 className="text-deep text-[15px] font-bold">Comunicaciones recientes</h2>
         </div>
         {comunicacionesList.length === 0 ? (
           <EmptyState
@@ -567,20 +523,17 @@ export default async function DashboardPage() {
             {comunicacionesList.map((c) => {
               const tipoKey = c.tipo ?? 'socios';
               return (
-                <div
-                  key={c.id}
-                  className="rounded-[10px] border border-gray-100 bg-gray-50 px-4 py-3"
-                >
+                <div key={c.id} className="bg-foam rounded-[14px] px-4 py-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold" style={{ color: '#101828' }}>
+                      <p className="truncate text-sm font-semibold" style={{ color: 'var(--ink)' }}>
                         {c.titulo}
                       </p>
-                      <p className="mt-0.5 text-xs text-gray-400">{formatShortDate(c.fecha)}</p>
+                      <p className="text-ink-muted/60 mt-0.5 text-xs">{formatShortDate(c.fecha)}</p>
                     </div>
                     <span
                       className={`mt-0.5 shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                        TIPO_CLS[tipoKey] ?? 'bg-gray-100 text-gray-600'
+                        TIPO_CLS[tipoKey] ?? 'bg-foam text-ink-muted'
                       }`}
                     >
                       {TIPO_LABEL[tipoKey] ?? tipoKey}

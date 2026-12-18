@@ -167,7 +167,7 @@ export function TablaScrollX({
           ref={pistaRef}
           aria-hidden="true"
           onPointerDown={handlePointerDownPista}
-          className="fixed z-40 cursor-pointer border-t border-gray-200 bg-white/95 backdrop-blur"
+          className="border-line-soft fixed z-40 cursor-pointer border-t bg-white/95 backdrop-blur"
           style={{
             left: geo.left,
             width: geo.width,
@@ -180,7 +180,7 @@ export function TablaScrollX({
               e.stopPropagation();
               handlePointerDownThumb(e);
             }}
-            className="absolute top-1/2 h-2 -translate-y-1/2 cursor-grab rounded-full bg-gray-400 transition-colors hover:bg-gray-500 active:cursor-grabbing active:bg-gray-600"
+            className="bg-sea hover:bg-primary active:bg-deep absolute top-1/2 h-2 -translate-y-1/2 cursor-grab rounded-full transition-colors active:cursor-grabbing"
             style={{ width: thumbWidth, left: thumbLeft }}
           />
         </div>

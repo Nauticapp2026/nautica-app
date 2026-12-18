@@ -29,7 +29,7 @@ const TIPO_DOC_OPTS = [
 ];
 
 const inputCls =
-  'h-9 w-full rounded-[8px] border border-gray-200 bg-white px-2.5 text-sm text-[#101828] focus:border-[#175861] focus:ring-1 focus:ring-[#175861] focus:outline-none';
+  'h-10 w-full rounded-[12px] border border-line-strong bg-white px-2.5 text-sm text-ink focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none';
 
 export type RechazadaFactura = {
   id: string;
@@ -302,27 +302,25 @@ export function RechazadosModal({
   const volvieronAFallar = Object.values(resultados).filter((r) => r.estado === 'error').length;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-              Comprobantes rechazados
-            </h2>
-            <p className="mt-0.5 text-sm text-gray-500">
+            <h2 className="text-deep text-lg font-bold">Comprobantes rechazados</h2>
+            <p className="text-ink-muted/85 mt-0.5 text-sm">
               {facturas.length} rechazado{facturas.length === 1 ? '' : 's'} por ARCA, agrupados por
               motivo. Corregí los datos y reenviá desde acá.
             </p>
           </div>
           <button
             onClick={onClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         <div className="space-y-5 overflow-y-auto p-6">
           {grupos.map((g) => {
@@ -330,25 +328,25 @@ export function RechazadosModal({
             return (
               <section
                 key={g.causa.id}
-                className="overflow-hidden rounded-[12px] border border-gray-200"
+                className="border-line-soft overflow-hidden rounded-[12px] border"
               >
-                <header className="border-b border-gray-200 bg-gray-50 px-4 py-3">
+                <header className="border-line-soft bg-foam border-b px-4 py-3">
                   <div className="flex items-start gap-2">
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                    <AlertTriangle className="text-warning mt-0.5 h-4 w-4 shrink-0" />
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold" style={{ color: '#101828' }}>
+                      <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
                         {g.causa.titulo}
-                        <span className="ml-2 rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">
+                        <span className="bg-danger-bg text-danger ml-2 rounded-full px-2 py-0.5 text-xs font-medium">
                           {g.items.length}
                         </span>
                       </p>
-                      <p className="mt-1 text-xs text-gray-600">{g.causa.queHacer}</p>
+                      <p className="text-ink-muted mt-1 text-xs">{g.causa.queHacer}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => toggleGrupo(g.items)}
                       disabled={enviando}
-                      className="ml-auto shrink-0 rounded-[8px] border border-gray-200 bg-white px-2 py-1 text-xs font-medium text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+                      className="border-line-soft hover:bg-teal-wash text-ink-muted ml-auto shrink-0 rounded-[12px] border bg-white px-2 py-1 text-xs font-medium disabled:opacity-50"
                     >
                       {todosDelGrupoSeleccionados(g.items) ? 'Ninguno' : 'Todos'}
                     </button>
@@ -358,30 +356,30 @@ export function RechazadosModal({
                 {/* Editor de datos del socio: solo tiene sentido si la causa se
                     arregla con datos nuestros. Si no, se dice y no se ofrece. */}
                 {g.causa.editableEnLaApp && sociosGrupo.length > 0 && (
-                  <div className="space-y-3 border-b border-gray-100 bg-white px-4 py-3">
+                  <div className="border-line-faint space-y-3 border-b bg-white px-4 py-3">
                     {sociosGrupo.map((s) => {
                       const f = forms[s.id];
                       if (!f) return null;
                       return (
-                        <div key={s.id} className="rounded-[10px] bg-gray-50 p-3">
+                        <div key={s.id} className="bg-foam rounded-[14px] p-3">
                           <div className="mb-2 flex items-center justify-between gap-2">
-                            <p className="text-sm font-semibold" style={{ color: '#101828' }}>
+                            <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
                               {s.nombre}
                             </p>
                             <a
                               href={`/usuarios/${s.id}?tab=impositivos`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex items-center gap-1 text-xs text-[#175861] hover:underline"
+                              className="text-primary flex items-center gap-1 text-xs hover:underline"
                             >
                               Ficha completa
                               <ExternalLink className="h-3 w-3" />
                             </a>
                           </div>
-                          <label className="mb-2 flex items-center gap-2 text-xs text-gray-600">
+                          <label className="text-ink-muted mb-2 flex items-center gap-2 text-xs">
                             <input
                               type="checkbox"
-                              className="accent-[#175861]"
+                              className="accent-primary"
                               checked={f.facturaFiscal}
                               onChange={(e) => setForm(s.id, { facturaFiscal: e.target.checked })}
                             />
@@ -400,7 +398,7 @@ export function RechazadosModal({
                             {f.facturaFiscal ? (
                               <>
                                 <div>
-                                  <label className="mb-1 block text-xs font-medium text-gray-500">
+                                  <label className="text-ink-muted/85 mb-1 block text-xs font-medium">
                                     Tipo doc.
                                   </label>
                                   <select
@@ -419,7 +417,7 @@ export function RechazadosModal({
                                   </select>
                                 </div>
                                 <div>
-                                  <label className="mb-1 block text-xs font-medium text-gray-500">
+                                  <label className="text-ink-muted/85 mb-1 block text-xs font-medium">
                                     N° documento
                                   </label>
                                   <input
@@ -431,7 +429,7 @@ export function RechazadosModal({
                                   />
                                 </div>
                                 <div className="col-span-2 sm:col-span-1">
-                                  <label className="mb-1 block text-xs font-medium text-gray-500">
+                                  <label className="text-ink-muted/85 mb-1 block text-xs font-medium">
                                     Cond. IVA
                                   </label>
                                   <select
@@ -453,7 +451,7 @@ export function RechazadosModal({
                             ) : (
                               <>
                                 <div>
-                                  <label className="mb-1 block text-xs font-medium text-gray-500">
+                                  <label className="text-ink-muted/85 mb-1 block text-xs font-medium">
                                     CUIT
                                   </label>
                                   <input
@@ -463,7 +461,7 @@ export function RechazadosModal({
                                   />
                                 </div>
                                 <div>
-                                  <label className="mb-1 block text-xs font-medium text-gray-500">
+                                  <label className="text-ink-muted/85 mb-1 block text-xs font-medium">
                                     Nombre o Razón Social
                                   </label>
                                   <input
@@ -473,7 +471,7 @@ export function RechazadosModal({
                                   />
                                 </div>
                                 <div className="col-span-2 sm:col-span-1">
-                                  <label className="mb-1 block text-xs font-medium text-gray-500">
+                                  <label className="text-ink-muted/85 mb-1 block text-xs font-medium">
                                     Cond. IVA
                                   </label>
                                   <select
@@ -500,7 +498,7 @@ export function RechazadosModal({
                   </div>
                 )}
 
-                <ul className="divide-y divide-gray-100">
+                <ul className="divide-line-faint divide-y">
                   {g.items.map((f) => {
                     const reenviable = REENVIABLES.has(f.tipoFactura ?? '');
                     const res = resultados[f.id];
@@ -508,36 +506,36 @@ export function RechazadosModal({
                       <li key={f.id} className="flex items-center gap-3 px-4 py-2.5 text-sm">
                         <input
                           type="checkbox"
-                          className="accent-[#175861] disabled:opacity-30"
+                          className="accent-primary disabled:opacity-30"
                           checked={seleccion.has(f.id)}
                           disabled={!reenviable || enviando || res?.estado === 'ok'}
                           onChange={() => toggle(f.id)}
                         />
-                        <span className="w-20 shrink-0 text-xs font-medium text-gray-500">
+                        <span className="text-ink-muted/85 w-20 shrink-0 text-xs font-medium">
                           {TIPO_LABEL[f.tipoFactura ?? ''] ?? f.tipoFactura ?? '—'}
                         </span>
-                        <span className="min-w-0 flex-1 truncate" style={{ color: '#101828' }}>
+                        <span className="min-w-0 flex-1 truncate" style={{ color: 'var(--ink)' }}>
                           {f.socioNombre}
                         </span>
-                        <span className="shrink-0 text-gray-600">{fmtMoney(f.importe)}</span>
+                        <span className="text-ink-muted shrink-0">{fmtMoney(f.importe)}</span>
                         <span className="w-40 shrink-0 text-right text-xs">
                           {res?.estado === 'enviando' ? (
-                            <span className="inline-flex items-center gap-1 text-gray-500">
+                            <span className="text-ink-muted/85 inline-flex items-center gap-1">
                               <Loader2 className="h-3 w-3 animate-spin" />
                               Enviando…
                             </span>
                           ) : res?.estado === 'ok' ? (
-                            <span className="inline-flex items-center gap-1 text-[#027A48]">
+                            <span className="text-success inline-flex items-center gap-1">
                               <Check className="h-3 w-3" />
                               {res.comprobante ?? 'Enviado'}
                             </span>
                           ) : res?.estado === 'error' ? (
-                            <span className="text-red-600" title={res.mensaje}>
+                            <span className="text-danger" title={res.mensaje}>
                               Volvió a fallar
                             </span>
                           ) : !reenviable ? (
                             <span
-                              className="text-gray-400"
+                              className="text-ink-muted/60"
                               title="Las NC y ND se rehacen desde el comprobante original"
                             >
                               No se reenvía
@@ -554,18 +552,18 @@ export function RechazadosModal({
         </div>
 
         {errorGlobal && (
-          <div className="mx-6 mb-3 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          <div className="border-danger/20 bg-danger-bg text-danger mx-6 mb-3 rounded-[14px] border px-3 py-2 text-sm">
             {errorGlobal}
           </div>
         )}
 
         {(enviadasOk > 0 || volvieronAFallar > 0) && (
-          <div className="mx-6 mb-3 rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700">
+          <div className="border-line-soft bg-foam text-nav-ink mx-6 mb-3 rounded-[14px] border px-3 py-2 text-sm">
             {enviadasOk > 0 && (
-              <span className="font-semibold text-[#027A48]">{enviadasOk} enviado(s). </span>
+              <span className="text-success font-semibold">{enviadasOk} enviado(s). </span>
             )}
             {volvieronAFallar > 0 && (
-              <span className="font-semibold text-red-600">
+              <span className="text-danger font-semibold">
                 {volvieronAFallar} volvieron a fallar — pasá el mouse por el resultado para ver el
                 motivo.
               </span>
@@ -573,8 +571,8 @@ export function RechazadosModal({
           </div>
         )}
 
-        <div className="flex items-center justify-between gap-3 border-t border-gray-200 p-6">
-          <p className="text-xs text-gray-500">
+        <div className="border-line-soft flex items-center justify-between gap-3 border-t p-6">
+          <p className="text-ink-muted/85 text-xs">
             {seleccionados} seleccionado{seleccionados === 1 ? '' : 's'}
             {modificados > 0 && ` · ${modificados} socio(s) con cambios sin guardar`}
           </p>
@@ -583,7 +581,7 @@ export function RechazadosModal({
               type="button"
               onClick={onClose}
               disabled={enviando}
-              className="rounded-[10px] border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#101828] hover:bg-gray-50 disabled:opacity-60"
+              className="border-line-strong text-ink hover:bg-teal-wash rounded-full border bg-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
             >
               Cerrar
             </button>
@@ -591,7 +589,7 @@ export function RechazadosModal({
               type="button"
               onClick={guardarYEnviar}
               disabled={enviando || (seleccionados === 0 && modificados === 0)}
-              className="rounded-[10px] bg-[#175861] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f4249] disabled:opacity-60"
+              className="bg-primary hover:bg-primary-hover rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
             >
               {enviando
                 ? 'Procesando…'

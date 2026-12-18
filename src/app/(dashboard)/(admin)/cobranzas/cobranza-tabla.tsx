@@ -95,7 +95,7 @@ export function CobranzaTabla({
   if (cobranzas.length === 0) {
     return (
       <EmptyState
-        icon={<Receipt className="h-6 w-6 text-gray-400" />}
+        icon={<Receipt className="text-ink-muted/60 h-6 w-6" />}
         text={
           filtradoExterno
             ? 'Ninguna cobranza coincide con los filtros.'
@@ -106,7 +106,7 @@ export function CobranzaTabla({
             ? 'Probá con otro socio u otro rango de fechas.'
             : 'Cuando registres una cobranza con “Nueva cobranza”, va a aparecer acá.'
         }
-        className="rounded-2xl border border-gray-200 bg-white"
+        className="rounded-card shadow-marea bg-white"
       />
     );
   }
@@ -157,10 +157,10 @@ export function CobranzaTabla({
       <div className="flex justify-end">
         <ExportarMenu onExportar={exportar} />
       </div>
-      <div className="scroll-x-hint overflow-x-auto rounded-2xl border border-gray-200 bg-white">
+      <div className="scroll-x-hint rounded-card shadow-marea overflow-x-auto bg-white">
         <table className="w-full min-w-[1500px] text-sm">
           <thead>
-            <tr className="border-b border-gray-200 text-left text-xs font-medium text-gray-500">
+            <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs font-medium">
               <th className="px-4 py-3">Ente emisor</th>
               <th className="px-4 py-3">Tipo de recibo</th>
               <th className="px-4 py-3">Nº cliente</th>
@@ -178,36 +178,36 @@ export function CobranzaTabla({
           </thead>
           <tbody>
             {cobranzas.map((c) => (
-              <tr key={c.id} className="border-b border-gray-100 last:border-0">
-                <td className="px-4 py-3 text-gray-700">{c.entreEmisor}</td>
-                <td className="px-4 py-3 text-gray-700">
+              <tr key={c.id} className="border-line-faint border-b last:border-0">
+                <td className="text-nav-ink px-4 py-3">{c.entreEmisor}</td>
+                <td className="text-nav-ink px-4 py-3">
                   {c.tipoRecibo ? TIPO_RECIBO_LABEL[c.tipoRecibo] : '—'}
                 </td>
-                <td className="px-4 py-3 text-gray-700">{c.numeroSocio ?? '—'}</td>
-                <td className="px-4 py-3 font-medium text-[#101828]">{c.socioRazonSocial}</td>
-                <td className="px-4 py-3 text-gray-700">
+                <td className="text-nav-ink px-4 py-3">{c.numeroSocio ?? '—'}</td>
+                <td className="text-ink px-4 py-3 font-medium">{c.socioRazonSocial}</td>
+                <td className="text-nav-ink px-4 py-3">
                   {c.fecha ? formatArgentinaDate(c.fecha) : '—'}
                 </td>
-                <td className="px-4 py-3 text-gray-700">{c.codigo ?? '—'}</td>
+                <td className="text-nav-ink px-4 py-3">{c.codigo ?? '—'}</td>
                 {/* Anulado: el cobro quedó revertido — el monto efectivo es $0. */}
-                <td className="px-4 py-3 text-right font-semibold text-[#101828]">
+                <td className="text-ink px-4 py-3 text-right font-semibold">
                   {c.anulada ? fmtMoney('0') : fmtMoney(c.importe)}
                 </td>
-                <td className="px-4 py-3 text-gray-700">{instrumentoCobro(c.formas, 0)}</td>
-                <td className="px-4 py-3 text-gray-700">{instrumentoCobro(c.formas, 1)}</td>
-                <td className="px-4 py-3 text-gray-700">{instrumentoCobro(c.formas, 2)}</td>
+                <td className="text-nav-ink px-4 py-3">{instrumentoCobro(c.formas, 0)}</td>
+                <td className="text-nav-ink px-4 py-3">{instrumentoCobro(c.formas, 1)}</td>
+                <td className="text-nav-ink px-4 py-3">{instrumentoCobro(c.formas, 2)}</td>
                 <td className="px-4 py-3">
                   {c.anulada ? (
-                    <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">
+                    <span className="bg-danger-bg text-danger inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium">
                       Anulado
                     </span>
                   ) : (
-                    <span className="inline-flex items-center rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">
+                    <span className="bg-success-bg text-success inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium">
                       Vigente
                     </span>
                   )}
                 </td>
-                <td className="px-4 py-3 text-gray-700">
+                <td className="text-nav-ink px-4 py-3">
                   {c.anuladaAt ? formatArgentinaDate(c.anuladaAt) : '—'}
                 </td>
                 <td className="px-4 py-3">
@@ -218,7 +218,7 @@ export function CobranzaTabla({
                       href={`/ventas/recibo/${c.id}?from=cobranzas`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-[8px] border border-gray-200 px-2.5 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50"
+                      className="border-line-soft hover:bg-teal-wash text-nav-ink inline-flex items-center gap-1 rounded-[12px] border px-2.5 py-1.5 text-xs font-medium transition"
                     >
                       <Eye className="h-3.5 w-3.5" />
                       Ver
@@ -229,14 +229,14 @@ export function CobranzaTabla({
                           <button
                             onClick={() => handleAnular(c.id)}
                             disabled={isPending}
-                            className="rounded-[8px] bg-red-600 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-red-700 disabled:opacity-50"
+                            className="bg-danger hover:bg-danger/90 rounded-[12px] px-2.5 py-1.5 text-xs font-semibold text-white transition disabled:opacity-50"
                           >
                             {isPending ? 'Anulando…' : 'Confirmar'}
                           </button>
                           <button
                             onClick={() => setAnulandoId(null)}
                             disabled={isPending}
-                            className="rounded-[8px] border border-gray-200 px-2.5 py-1.5 text-xs font-medium text-gray-600 transition hover:bg-gray-50"
+                            className="border-line-soft hover:bg-teal-wash text-ink-muted rounded-[12px] border px-2.5 py-1.5 text-xs font-medium transition"
                           >
                             Cancelar
                           </button>
@@ -254,7 +254,7 @@ export function CobranzaTabla({
                               ? undefined
                               : motivoBloqueoAnulacion(periodoAnulacion)
                           }
-                          className="rounded-[8px] border border-red-200 px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:border-gray-200 disabled:text-gray-400 disabled:hover:bg-transparent"
+                          className="disabled:border-line-strong disabled:text-ink-muted/60 rounded-full border border-red-200 px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:hover:bg-transparent"
                         >
                           Anular recibo
                         </button>

@@ -77,18 +77,18 @@ export function ProveedoresClient({ filas, areas }: { filas: FilaProveedor[]; ar
       </div>
 
       {filas.length === 0 ? (
-        <div className="rounded-2xl border border-gray-200 bg-white">
+        <div className="rounded-card shadow-marea bg-white">
           <EmptyState
-            icon={<Truck className="h-6 w-6 text-gray-400" />}
+            icon={<Truck className="text-ink-muted/60 h-6 w-6" />}
             text="Todavía no hay proveedores cargados."
             description="Con “Nuevo proveedor” cargás la razón social y el CUIT; el resto de los datos es opcional y se completa cuando lo necesites."
           />
         </div>
       ) : (
-        <div className="rounded-2xl border border-gray-200 bg-white">
-          <div className="flex flex-col gap-3 border-b border-gray-100 p-4 lg:flex-row lg:items-center">
+        <div className="rounded-card shadow-marea bg-white">
+          <div className="border-line-faint flex flex-col gap-3 border-b p-4 lg:flex-row lg:items-center">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
+              <Search className="text-ink-muted/60 pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <input
                 className={`${inputCls} pl-9`}
                 placeholder="Buscar por código, razón social, nombre comercial o CUIT"
@@ -123,19 +123,19 @@ export function ProveedoresClient({ filas, areas }: { filas: FilaProveedor[]; ar
             <ExportarMenu
               onExportar={exportar}
               disabled={visibles.length === 0}
-              className="inline-flex h-10 items-center gap-1.5 rounded-[10px] border border-gray-200 bg-white px-4 text-sm font-medium whitespace-nowrap text-gray-700 hover:bg-gray-50"
+              className="border-line-strong text-nav-ink hover:bg-teal-wash inline-flex h-10 items-center gap-1.5 rounded-full border bg-white px-4 text-sm font-medium whitespace-nowrap"
             />
           </div>
 
           {visibles.length === 0 ? (
-            <p className="p-8 text-center text-sm text-gray-500">
+            <p className="text-ink-muted/85 p-8 text-center text-sm">
               No hay proveedores que coincidan con la búsqueda.
             </p>
           ) : (
             <div className="scroll-x-hint overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-gray-200 text-left text-xs tracking-wide text-gray-500 uppercase">
+                  <tr className="border-line-soft text-ink-muted/85 border-b text-left text-xs">
                     <th className="px-4 py-3 font-semibold">Código</th>
                     <th className="px-4 py-3 font-semibold">Razón social</th>
                     <th className="px-4 py-3 font-semibold">CUIT</th>
@@ -151,44 +151,44 @@ export function ProveedoresClient({ filas, areas }: { filas: FilaProveedor[]; ar
                     return (
                       <tr
                         key={f.id}
-                        className="border-b border-gray-100 transition hover:bg-gray-50"
+                        className="border-line-faint hover:bg-teal-wash border-b transition"
                       >
-                        <td className="px-4 py-3 text-gray-500">{f.codigo}</td>
+                        <td className="text-ink-muted/85 px-4 py-3">{f.codigo}</td>
                         <td className="px-4 py-3">
                           <Link
                             href={`/proveedores/${f.id}`}
-                            className="font-semibold text-[#175861] hover:underline"
+                            className="text-primary font-semibold hover:underline"
                           >
                             {f.nombre}
                           </Link>
                           {f.nombreComercial && (
-                            <p className="text-xs text-gray-500">{f.nombreComercial}</p>
+                            <p className="text-ink-muted/85 text-xs">{f.nombreComercial}</p>
                           )}
                         </td>
-                        <td className="px-4 py-3 text-gray-700">{f.cuit ?? '—'}</td>
-                        <td className="px-4 py-3 text-gray-700">{f.areaSector ?? '—'}</td>
-                        <td className="px-4 py-3 text-gray-700">{f.telefono ?? '—'}</td>
+                        <td className="text-nav-ink px-4 py-3">{f.cuit ?? '—'}</td>
+                        <td className="text-nav-ink px-4 py-3">{f.areaSector ?? '—'}</td>
+                        <td className="text-nav-ink px-4 py-3">{f.telefono ?? '—'}</td>
                         <td className="px-4 py-3">
                           <span
-                            className={`rounded-full px-2 py-0.5 text-xs font-medium ${est?.clase ?? 'bg-gray-100 text-gray-600'}`}
+                            className={`rounded-full px-2 py-0.5 text-xs font-medium ${est?.clase ?? 'bg-foam text-ink-muted'}`}
                           >
                             {est?.label ?? f.estado}
                           </span>
                         </td>
                         <td className="px-4 py-3">
                           {f.requisitosVencidos > 0 ? (
-                            <span className="inline-flex items-center gap-1 text-xs font-medium text-red-700">
+                            <span className="text-danger inline-flex items-center gap-1 text-xs font-medium">
                               <AlertTriangle className="h-3.5 w-3.5" />
                               {f.requisitosVencidos} vencido{f.requisitosVencidos === 1 ? '' : 's'}
                             </span>
                           ) : f.requisitosPendientes > 0 ? (
-                            <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-700">
+                            <span className="text-warning inline-flex items-center gap-1 text-xs font-medium">
                               <AlertTriangle className="h-3.5 w-3.5" />
                               {f.requisitosPendientes} pendiente
                               {f.requisitosPendientes === 1 ? '' : 's'}
                             </span>
                           ) : (
-                            <span className="text-xs text-gray-400">—</span>
+                            <span className="text-ink-muted/60 text-xs">—</span>
                           )}
                         </td>
                       </tr>
@@ -232,24 +232,22 @@ function NuevoProveedor({ onCerrar }: { onCerrar: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-4"
+      className="bg-deep/45 fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
     >
-      <div className="max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-white p-5 shadow-xl sm:max-w-lg sm:rounded-2xl md:p-6">
+      <div className="rounded-t-modal sm:rounded-modal max-h-[92vh] w-full overflow-y-auto bg-white p-5 shadow-xl sm:max-w-lg md:p-6">
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-              Nuevo proveedor
-            </h2>
-            <p className="mt-0.5 text-sm text-gray-500">
+            <h2 className="text-deep text-lg font-bold">Nuevo proveedor</h2>
+            <p className="text-ink-muted/85 mt-0.5 text-sm">
               Alcanza con la razón social. El resto se completa por solapas.
             </p>
           </div>
           <button
             type="button"
             aria-label="Cerrar"
-            className="rounded-[8px] p-2 text-gray-400 hover:bg-gray-100"
+            className="hover:bg-teal-wash text-ink-muted/60 rounded-[12px] p-2"
             onClick={onCerrar}
           >
             <X className="h-5 w-5" />

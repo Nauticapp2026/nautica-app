@@ -77,11 +77,11 @@ function CallbackHandler() {
     <div className="text-center">
       {errorMsg ? (
         <>
-          <p className="text-sm font-semibold text-red-600">No se pudo completar el ingreso</p>
-          <p className="mt-2 text-xs text-gray-500">{errorMsg}</p>
+          <p className="text-danger text-sm font-semibold">No se pudo completar el ingreso</p>
+          <p className="text-ink-muted/85 mt-2 text-xs">{errorMsg}</p>
         </>
       ) : (
-        <p className="text-sm text-gray-500">Procesando autenticación…</p>
+        <p className="text-ink-muted/85 text-sm">Procesando autenticación…</p>
       )}
     </div>
   );
@@ -90,7 +90,7 @@ function CallbackHandler() {
 export default function AuthCallbackPage() {
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
-      <Suspense fallback={<p className="text-sm text-gray-500">Procesando autenticación…</p>}>
+      <Suspense fallback={<p className="text-ink-muted/85 text-sm">Procesando autenticación…</p>}>
         <CallbackHandler />
       </Suspense>
     </div>

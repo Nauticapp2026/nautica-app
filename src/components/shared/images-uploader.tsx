@@ -83,7 +83,7 @@ export function ImagesUploader({
         {urls.map((url, i) => (
           <div
             key={url}
-            className="group relative h-20 w-20 overflow-hidden rounded-[10px] border border-gray-200 bg-gray-50"
+            className="group border-line-soft bg-foam relative h-20 w-20 overflow-hidden rounded-[14px] border"
           >
             <Image
               src={url}
@@ -98,7 +98,7 @@ export function ImagesUploader({
               onClick={() => remove(i)}
               title="Quitar imagen"
               aria-label="Quitar imagen"
-              className="absolute top-1 right-1 hidden h-5 w-5 items-center justify-center rounded-full bg-red-500 text-white shadow group-hover:flex hover:bg-red-600"
+              className="bg-danger hover:bg-danger/90 absolute top-1 right-1 hidden h-5 w-5 items-center justify-center rounded-full text-white shadow group-hover:flex"
             >
               <X className="h-3 w-3" strokeWidth={3} />
             </button>
@@ -109,7 +109,7 @@ export function ImagesUploader({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={uploading}
-            className="flex h-20 w-20 flex-col items-center justify-center gap-1 rounded-[10px] border border-dashed border-gray-300 bg-white text-gray-400 transition-colors hover:border-[#175861] hover:text-[#175861] disabled:cursor-not-allowed disabled:opacity-50"
+            className="border-line-strong hover:border-primary hover:text-primary text-ink-muted/60 flex h-20 w-20 flex-col items-center justify-center gap-1 rounded-[14px] border border-dashed bg-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
           >
             {uploading ? (
               <Loader2 className="h-5 w-5 animate-spin" />
@@ -130,7 +130,7 @@ export function ImagesUploader({
         className="hidden"
         onChange={(e) => void handleFiles(e.target.files)}
       />
-      <p className="mt-2 text-xs text-gray-500">
+      <p className="text-ink-muted/85 mt-2 text-xs">
         {recommendedSize && (
           <>
             Tamaño recomendado: <span className="font-semibold">{recommendedSize}</span>.{' '}

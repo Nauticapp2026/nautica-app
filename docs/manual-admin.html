@@ -248,9 +248,8 @@
 
 <p>El menú lateral izquierdo es la navegación principal. Está ordenado en <strong>carpetas</strong>: hacé clic en el nombre de una carpeta para abrirla o cerrarla. La carpeta de la pantalla en la que estás queda abierta sola, y el menú recuerda cuáles abriste. Si hay solicitudes de socios pendientes, el aviso rojo se ve en la carpeta <strong>Operación</strong> aunque esté cerrada.</p>
 
-<ul><li><strong>Dashboard</strong> — resumen operativo del día</li><li><strong>Operación</strong></li></ul><ul class="nested"><li>- <strong>Socios</strong> — listado y perfil de los socios del club</li><li><strong>Solicitudes</strong> — pedidos de nuevos socios desde la app mobile</li><li><strong>Tareas</strong> — tablero operativo para el equipo (Operarios y Marineros)</li><li><strong>Espacios</strong> — amarras, camas y ubicaciones</li></ul>- <strong>Finanzas</strong>
-<ul class="nested"><li>- <strong>Ventas</strong> — emisión y seguimiento de facturas y comprobantes internos</li><li><strong>Cobranzas</strong> — registrar cobros y ver el historial de débito automático</li><li><strong>Tesorería</strong> — cierre de caja y registro de movimientos</li><li><strong>Tarifario</strong> — precios y servicios</li></ul>- <strong>Administración</strong>
-<ul class="nested"><li>- <strong>Personal</strong> — legajo, horarios y novedades del personal del club</li><li><strong>Proveedores</strong> — Maestro de Proveedores, con sus datos fiscales, bancarios y documentación</li><li><strong>Bienes de uso</strong> — Equipos y Bienes Registrales: mantenimiento, reparaciones y datos contables</li><li><strong>Cuentas a pagar</strong> — comprobantes de proveedores, autorización y saldos</li><li><strong>Circuito de pagos</strong> — órdenes de pago a proveedores y pagos efectuados</li></ul>- <strong>Comunicación</strong>
+<ul><li><strong>Dashboard</strong> — resumen operativo del día</li><li><strong>Operación</strong></li></ul><ul class="nested"><li>- <strong>Socios</strong> — listado y perfil de los socios del club</li><li><strong>Solicitudes</strong> — pedidos de nuevos socios desde la app mobile</li><li><strong>Tareas</strong> — tablero operativo para el equipo (Operarios y Marineros)</li><li><strong>Espacios</strong> — amarras, camas y ubicaciones</li><li><strong>Tarifario</strong> — precios y servicios</li><li><strong>Personal</strong> — legajo, horarios y novedades del personal del club</li></ul>- <strong>Administración</strong>
+<ul class="nested"><li>- <strong>Ventas</strong> — emisión y seguimiento de facturas y comprobantes internos</li><li><strong>Cobranzas</strong> — registrar cobros y ver el historial de débito automático</li><li><strong>Tesorería</strong> — cierre de caja y registro de movimientos</li><li><strong>Bienes de uso</strong> — Equipos y Bienes Registrales: mantenimiento, reparaciones y datos contables</li><li><strong>Proveedores</strong> — Maestro de Proveedores, con sus datos fiscales, bancarios y documentación</li><li><strong>Cuentas a pagar</strong> — comprobantes de proveedores, autorización y saldos</li><li><strong>Circuito de pagos</strong> — órdenes de pago a proveedores y pagos efectuados</li></ul>- <strong>Comunicación</strong>
 <ul class="nested"><li>- <strong>Publicaciones</strong> — avisos de amarras y camas en NautiShop</li><li><strong>Comunicaciones</strong> — anuncios y novedades para socios</li></ul>- <strong>Mi perfil</strong> — datos del club, equipo, plan y datos impositivos
 
 <p>En la parte inferior del menú encontrás el botón <strong>¿Necesitás ayuda?</strong> para contactar soporte por WhatsApp.</p>
@@ -263,14 +262,11 @@
 
 <h3>Qué muestra</h3>
 
-<ul><li><strong>Embarcaciones en guardería</strong> — cantidad de embarcaciones de los socios activos del club. Las embarcaciones de un socio eliminado dejan de contarse, igual que él deja de figurar en Socios.</li><li><strong>Socios activos</strong> — total de socios con estado activo.</li><li><strong>Ingresos del mes</strong> — monto <strong>cobrado</strong> (facturas ya cobradas) en el mes en curso.</li><li><strong>Socios con deuda 2+ meses</strong> — socios con movimientos pendientes de cobro desde hace más de dos meses.</li><li><strong>Socios con documentación incompleta</strong> — socios a los que les falta subir documentación.</li></ul>
-<p>Más abajo, el Dashboard también muestra un panel de <strong>Operarios / Marineros</strong> (lista al personal de ambos roles, con un badge que indica cuál es cada uno), la sección <strong>Documentación con vencimiento próximo</strong> y un panel de <strong>Comunicaciones recientes</strong>.</p>
+<p>Arriba de todo, cuatro indicadores del estado del club. Cada uno lleva al detalle:</p>
 
-<h3>Documentación con vencimiento próximo</h3>
+<ul><li><strong>Espacios ocupados</strong> — cuántos lugares de guarda están ocupados sobre el total ("8 / 327"), con el desglose debajo ("8 ocupados · 2 reservados · 317 libres"). Cuenta por el <strong>estado</strong> de cada espacio, el mismo que ves en la pantalla Espacios. Los <strong>bloqueados</strong> quedan fuera del total y se nombran aparte en el desglose (ver "Bloquear un espacio", capítulo 7). Si todavía no cargaste espacios, muestra un guion.</li><li><strong>Socios activos</strong> — total de socios con estado activo, y debajo cuántas embarcaciones tienen entre todos. Las embarcaciones de un socio eliminado dejan de contarse, igual que él deja de figurar en Socios.</li><li><strong>Cobrado en el mes</strong> — la plata que <strong>entró</strong> este mes por cuenta corriente, por su fecha de pago. Debajo, cuánto falta cobrar en total: la suma de lo que deben todos los socios activos (solo los que están en rojo; el crédito a favor de uno no tapa la deuda de otro).</li><li><strong>Saldo de tesorería</strong> — el saldo consolidado de todas las cajas (efectivo, banco, cheques, etc.), el mismo número que la pantalla Tesorería. Debajo, cuánto falta pagar: el saldo de todos los comprobantes de Cuentas a pagar todavía abiertos, estén vencidos o no.</li></ul>
+<p>Debajo de los indicadores, <strong>Alertas</strong> y <strong>Socios en el agua</strong> van lado a lado: a la izquierda lo que necesita una acción ya, a la derecha el movimiento normal del día. Van primero porque son lo único urgente de la pantalla. En el celular se apilan, con Alertas arriba. Después siguen <strong>Requiere atención</strong>, la <strong>Cobranza de los últimos meses</strong> y <strong>Comunicaciones recientes</strong>.</p>
 
-<p>Esta sección te avisa qué <strong>seguros</strong> de tus socios están por vencer. Lista a los socios activos cuyo seguro <strong>vence en los próximos 7 días</strong> o <strong>ya venció</strong>, con el nombre, la fecha de vencimiento y una etiqueta: ámbar ("Vence en 5 días", "Vence hoy") o roja ("Venció hace 3 días"). Al tocar una fila vas directo a la <strong>Documentación</strong> de ese socio.</p>
-
-<ul><li><strong>La fecha la cargás vos, a mano.</strong> En la ficha del socio, pestaña <strong>Documentación</strong>, al lado de cada seguro tenés <strong>Cargar fecha</strong> (ver más abajo). Un seguro sin fecha no aparece en esta lista.</li><li>Si el socio tiene más de un seguro cargado, cuenta el <strong>predeterminado</strong> y, si no hay, el <strong>más reciente</strong>. Así, cuando sube un seguro nuevo, el viejo ya vencido deja de generar el aviso.</li><li>Cuando cargás la nueva fecha de vencimiento (o el socio renueva), el socio sale de la lista.</li><li><strong>El socio también recibe un aviso</strong>: 7 días antes de que venza le llega una notificación en la app (campanita y push) avisándole que su seguro vence y que lo renueve. Se le avisa una sola vez por cada fecha de vencimiento; si renueva y carga una fecha nueva, se le vuelve a avisar cuando corresponda. Si cargás una fecha que ya está dentro de los 7 días, el aviso le llega en la próxima revisión diaria, que corre todos los días a las 8 de la mañana.</li><li>Esta sección muestra <strong>solo seguros</strong>. El certificado náutico tiene su propio vencimiento, que <strong>carga y ve únicamente el socio</strong> (ver más abajo): el club no lo ve.</li></ul>
 <h3>Alertas operativas</h3>
 
 <p>Las alertas aparecen cuando hay embarcaciones que salieron y no confirmaron su regreso dentro del horario prometido.</p>
@@ -288,6 +284,41 @@
 <p><strong>Alertas de retorno próximo:</strong></p>
 
 <ol><li>Tienen una única acción: <strong>Marcar resuelta</strong>, para cerrar la alerta sin registrar arribo. Los botones WhatsApp y Cerrar salida solo aparecen en las alertas <strong>críticas</strong>.</li></ol>
+<h3>Socios en el agua</h3>
+
+<p>Quién está en el agua <strong>ahora</strong>, en dos grupos:</p>
+
+<ul><li><strong>Navegando</strong> — el socio pasó por portería y todavía no registró el arribo. Al lado, la hora a la que dijo que volvía. No tiene límite de días: si salió ayer y no volvió, sigue acá (y además lo vas a ver en Alertas).</li><li><strong>Por navegar</strong> — salidas cargadas para <strong>hoy</strong> que todavía no pasaron por portería, con la hora de salida prevista.</li></ul>
+<p>Cada línea muestra el socio y su embarcación. Si no hay nadie en ninguno de los dos grupos, el bloque te lo dice en vez de desaparecer.</p>
+
+<blockquote><strong>Por qué "por navegar" es solo de hoy.</strong> Una salida cargada que nunca se usa no se cancela sola. Sin el recorte por día, el bloque arrastraría salidas viejas para siempre y dejarías de mirarlo.</blockquote>
+
+<p>Este bloque reemplaza al panel de <strong>Operarios / Marineros</strong>, que listaba al personal pero no decía nada del día a día del club. El personal lo seguís viendo y gestionando en <strong>Mi perfil → Equipo</strong> (ver el capítulo 14) y en <strong>Tareas</strong>.</p>
+
+<h3>Requiere atención</h3>
+
+<p>Es el índice de pendientes del club: junta en un solo lugar todo lo que está esperando una acción tuya y que, si no, tendrías que ir a buscar sección por sección. Cada línea muestra cuántos hay y te lleva a la pantalla correspondiente. El número del encabezado es el total.</p>
+
+<p>Una línea aparece <strong>solo si tiene algo</strong>. Si no hay nada pendiente, el bloque te lo dice: <em>"Todo al día. No hay pendientes en el club."</em></p>
+
+<p>El color del contador indica la urgencia: <strong>rojo</strong> lo que ya se pasó de fecha, <strong>naranja</strong> lo que está por vencer, <strong>verde azulado</strong> lo que espera una respuesta sin plazo vencido.</p>
+
+<ul><li><strong>Socios con deuda de 2+ meses</strong> — socios con movimientos pendientes de cobro desde hace más de dos meses, con el total a cobrar al lado.</li><li><strong>Comprobantes a pagar</strong> — comprobantes de Cuentas a pagar, sin pagar, que vencen dentro de los próximos 7 días o ya vencieron. Muestra el saldo que falta pagar (descontando los pagos parciales ya aplicados) y cuántos están vencidos. Las notas de crédito y los movimientos negativos no se cuentan: restan deuda, no son algo a pagar.</li><li><strong>Socios con facturas vencidas</strong> — socios con al menos un comprobante cuyo vencimiento ya pasó.</li><li><strong>Mantenimientos de bienes de uso</strong> — planes de mantenimiento preventivo agendados para los próximos 7 días o atrasados.</li><li><strong>Seguros de socios por vencer</strong> — seguros que vencen dentro de los próximos 7 días o que ya vencieron. Te lleva a <strong>Socios</strong> con el filtro <strong>"Socios con el seguro por vencer"</strong> aplicado, donde ves el nombre de cada uno. Más abajo, el detalle de cómo funciona.</li><li><strong>Solicitudes de socio sin responder</strong> — personas que pidieron entrar al club y esperan tu aprobación.</li><li><strong>Pedidos de lavado sin tomar</strong> — lavados que pidió un socio desde la app y que ningún operario tomó todavía.</li><li><strong>Socios con documentación incompleta</strong> — socios a los que les falta subir documentación.</li></ul>
+<p>Las alertas de portería <strong>no</strong> aparecen acá: tienen su propia sección, arriba, con el detalle y los botones para resolverlas.</p>
+
+<h3>Seguros por vencer</h3>
+
+<p>El aviso de seguros por vencer es una línea del bloque <strong>Requiere atención</strong>: te dice cuántos son y cuántos ya vencieron. Antes era un bloque aparte con la lista completa; ahora el detalle vive en <strong>Socios</strong>, a un clic.</p>
+
+<p>Al tocar la línea vas a <strong>Socios</strong> con el filtro <strong>"Socios con el seguro por vencer"</strong> ya aplicado: ahí están los socios activos cuyo seguro vence en los próximos 7 días o ya venció. Desde la ficha de cada uno, en la pestaña <strong>Documentación</strong>, ves la fecha exacta y la cambiás.</p>
+
+<ul><li><strong>La fecha la cargás vos, a mano.</strong> En la ficha del socio, pestaña <strong>Documentación</strong>, al lado de cada seguro tenés <strong>Cargar fecha</strong> (ver más abajo). Un seguro sin fecha no genera el aviso.</li><li>Si el socio tiene más de un seguro cargado, cuenta el <strong>predeterminado</strong> y, si no hay, el <strong>más reciente</strong>. Así, cuando sube un seguro nuevo, el viejo ya vencido deja de generar el aviso.</li><li>Cuando cargás la nueva fecha de vencimiento (o el socio renueva), el socio sale de la lista.</li><li><strong>El socio también recibe un aviso</strong>: 7 días antes de que venza le llega una notificación en la app (campanita y push) avisándole que su seguro vence y que lo renueve. Se le avisa una sola vez por cada fecha de vencimiento; si renueva y carga una fecha nueva, se le vuelve a avisar cuando corresponda. Si cargás una fecha que ya está dentro de los 7 días, el aviso le llega en la próxima revisión diaria, que corre todos los días a las 8 de la mañana.</li><li>El aviso cuenta <strong>solo seguros</strong>. El certificado náutico tiene su propio vencimiento, que <strong>carga y ve únicamente el socio</strong> (ver más abajo): el club no lo ve.</li></ul>
+<h3>Cobranza de los últimos meses</h3>
+
+<p>Una barra por mes con lo que entró por cuenta corriente, para ver de un vistazo si el club está cobrando mejor o peor que antes — algo que un número suelto no te dice. Pasando el mouse por cada barra ves el mes y el monto.</p>
+
+<p>La última barra es el <strong>mes en curso</strong>, que todavía está incompleto: va en otro color para que no la leas como una caída. Un mes sin cobranza se dibuja como una barra mínima, no desaparece.</p>
+
 <hr>
 
 <h2>3. Socios</h2>
@@ -460,7 +491,7 @@
 <h4>Pestaña Documentación</h4>
 
 <ul><li><strong>Subir documento</strong> — seleccioná el tipo de documento y adjuntá el archivo. Si el tipo es <strong>Seguro</strong>, aparece al lado un campo <strong>Vence</strong> para cargar la fecha de vencimiento (es opcional: podés subirlo sin fecha y cargarla después).</li><li>Los documentos subidos aparecen listados con tipo, fecha y enlace para verlos.</li><li>Podés eliminar documentos desde esta misma pestaña.</li></ul>
-<p><strong>Vencimiento del seguro.</strong> En cada seguro de la lista ves "Vence el 24/10/2026" con una etiqueta que te dice cuántos días faltan (en ámbar cuando faltan 7 o menos, en rojo si ya venció), o "Sin fecha de vencimiento". Con <strong>Cargar fecha</strong> o <strong>Cambiar</strong> abrís el campo de fecha y confirmás con <strong>Guardar</strong>; <strong>Quitar fecha</strong> la borra. <strong>La fecha del seguro la carga solamente el club</strong>: el socio puede subir o reemplazar su seguro desde la app, pero no puede cargar ni cambiar la fecha. Esa fecha alimenta la sección <strong>Documentación con vencimiento próximo</strong> del Dashboard (ver el capítulo 2) y el aviso que recibe el socio.</p>
+<p><strong>Vencimiento del seguro.</strong> En cada seguro de la lista ves "Vence el 24/10/2026" con una etiqueta que te dice cuántos días faltan (en ámbar cuando faltan 7 o menos, en rojo si ya venció), o "Sin fecha de vencimiento". Con <strong>Cargar fecha</strong> o <strong>Cambiar</strong> abrís el campo de fecha y confirmás con <strong>Guardar</strong>; <strong>Quitar fecha</strong> la borra. <strong>La fecha del seguro la carga solamente el club</strong>: el socio puede subir o reemplazar su seguro desde la app, pero no puede cargar ni cambiar la fecha. Esa fecha alimenta la línea <strong>Seguros de socios por vencer</strong> del bloque Requiere atención del Dashboard (ver el capítulo 2) y el aviso que recibe el socio.</p>
 
 <p><strong>Certificado náutico.</strong> Su fecha de vencimiento es <strong>privada del socio</strong>: la carga él desde la app (en Mis documentos) y recibe su propio aviso 7 días antes. En el panel del club <strong>no se muestra ni se puede cargar</strong>, y no aparece en el Dashboard.</p>
 
@@ -597,7 +628,7 @@
 
 <p>Hay tres lugares donde ves la ocupación:</p>
 
-<ul><li>Las <strong>tarjetas de arriba</strong> muestran el total del club: espacios totales, ocupados, reservados y disponibles.</li><li>Cada tarjeta de la sección <strong>Áreas</strong> muestra los números de esa área.</li><li>La <strong>barra verde de cada área</strong> (la que abrís y cerrás para ver sus espacios) muestra a la derecha cuántos hay <strong>ocupados</strong> y cuántos <strong>libres</strong>, por ejemplo "12 ocupados · 8 libres". Si hay espacios reservados, se suman al final ("· 2 reservados"). Los números se actualizan solos cuando asignás, liberás o movés un espacio.</li></ul>
+<ul><li>Las <strong>tarjetas de arriba</strong> muestran el total del club: espacios totales, ocupados, reservados, disponibles y bloqueados.</li><li>Cada tarjeta de la sección <strong>Áreas</strong> muestra los números de esa área.</li><li>La <strong>barra verde de cada área</strong> (la que abrís y cerrás para ver sus espacios) muestra a la derecha cuántos hay <strong>ocupados</strong> y cuántos <strong>libres</strong>, por ejemplo "12 ocupados · 8 libres". Si hay espacios reservados o bloqueados, se suman al final ("· 2 reservados · 1 bloqueados"). Los números se actualizan solos cuando asignás, liberás o movés un espacio.</li></ul>
 <h3>Asignar operarios a un área</h3>
 
 <p>En la sección <strong>Áreas</strong> (arriba de Espacios), cada tarjeta de área tiene un botón <strong>Asignar</strong> junto a la lista de personal. Ahí elegís uno o más operarios para esa área. Esos operarios son los que van a ver y poder tomar las tareas de las embarcaciones ubicadas en esa área (lavados, salidas, etc.). También podés asignar operarios <strong>al crear el área</strong> (ver abajo); después los cambiás desde la tarjeta.</p>
@@ -619,11 +650,25 @@
 <ol><li>Hacé clic en el espacio ocupado y seleccioná <strong>Cambiar ubicación</strong>.</li><li>Elegí el espacio destino (puede estar en otra marina o nave).</li><li>Confirmá. El socio conserva su fecha de asignación original y sus embarcaciones se mueven con él, y el espacio de origen queda libre y disponible para otro socio.</li></ol>
 <h3>Liberar un espacio</h3>
 
-<p>Sacá al cliente desde la ficha del espacio. Esto detiene la facturación mensual desde el próximo ciclo (no toca los cargos ya generados) y desvincula cualquier embarcación que estuviera ahí. Si el espacio queda con <strong>Estado: Ocupado</strong> sin nadie asignado, el sistema lo baja solo a <strong>Disponible</strong>; si preferís reservarlo para alguien, podés dejarlo en <strong>Reservado</strong> a propósito.</p>
+<p>Sacá al cliente desde la ficha del espacio. Esto detiene la facturación mensual desde el próximo ciclo (no toca los cargos ya generados) y desvincula cualquier embarcación que estuviera ahí.</p>
+
+<blockquote><strong>El estado y el ocupante siempre van juntos.</strong> Si el espacio queda con <strong>Estado: Ocupado</strong> sin nadie asignado, el sistema lo baja solo a <strong>Disponible</strong> — si no, quedaría trabado: no se puede reasignar (la ficha del socio solo ofrece los disponibles) y tampoco se factura. Al revés también: si tiene un socio asignado y lo dejás en <strong>Disponible</strong>, el sistema lo sube a <strong>Ocupado</strong>, para que ese lugar no se le ofrezca a otro socio estando ocupado. <strong>Reservado</strong> se respeta en los dos casos: usalo cuando quieras guardarle el lugar a alguien.</blockquote>
 
 <p>Al <strong>borrar una embarcación</strong> que tenía un espacio asignado, el espacio se libera automáticamente en el mismo paso.</p>
 
 <blockquote><strong>Un espacio asignado a un socio se factura todos los meses, tenga o no una embarcación real ahí.</strong> No lo dejes "reservado sin uso" por mucho tiempo si no vas a completarlo pronto — mientras tenga un socio asignado, sigue generando el cargo mensual.</blockquote>
+
+<h3>Bloquear un espacio</h3>
+
+<p>Un espacio <strong>bloqueado</strong> es uno que el club no puede alquilar por una razón propia: está roto, está en obra, lo usa el dueño. No es lo mismo que <strong>Ocupado</strong> (eso implica un socio y una factura) ni que <strong>Disponible</strong> (no se lo podés dar a nadie).</p>
+
+<ol><li>Hacé clic en el espacio y elegí <strong>Estado: Bloqueado</strong>.</li><li>Escribí el <strong>motivo</strong> en el campo que aparece. Es texto libre y es obligatorio: un espacio bloqueado sin motivo no le dice nada al que lo mire la semana que viene.</li><li>Guardá.</li></ol>
+<p>Al elegir Bloqueado, el formulario se reduce: desaparecen Cliente, Embarcación, Tarifa y las medidas, porque a un espacio fuera de servicio no se le cobra. Vuelven apenas lo sacás de ese estado, con sus valores intactos. El motivo, en cambio, se borra al desbloquear: si volvés a bloquearlo hay que escribirlo de nuevo.</p>
+
+<p>Mientras está bloqueado:</p>
+
+<ul><li><strong>No se puede asignar ni recibir una mudanza.</strong> Si intentás darle el espacio a un socio, el sistema lo rechaza y te dice que lo desbloquees primero.</li><li><strong>No cuenta en el total de la tarjeta del Dashboard.</strong> Si el club tiene 327 espacios y bloqueás 5, la tarjeta pasa a decir "8 / 322" y abajo aclara "5 bloqueados". El total es lo que el club puede alquilar hoy: si contaran, el porcentaje de ocupación castigaría al club por tener un espacio roto. En la pantalla de Espacios, en cambio, "Total de espacios" sigue contándolos todos, porque ahí el número es el inventario.</li></ul>
+<blockquote><strong>Bloquear no libera al socio.</strong> Si el espacio tenía un cliente asignado y lo bloqueás, el socio <strong>sigue asignado y se le sigue facturando</strong>. Es a propósito: bloquear es una nota operativa, no una baja. El formulario te avisa cuando pasa. Si lo que querés es dejar de cobrarle, liberá el espacio desde la ficha del socio antes de bloquearlo.</blockquote>
 
 <h3>Reordenar espacios</h3>
 
@@ -640,7 +685,7 @@
 <p>Arriba a la derecha, junto a <strong>Importar áreas</strong>, hay un selector de área y el botón <strong>Exportar</strong>:</p>
 
 <ol><li>En el selector elegí <strong>Todas las áreas</strong> o <strong>una sola</strong> (por ejemplo, "Marina Norte").</li><li>Hacé clic en <strong>Exportar</strong> y elegí el formato: <strong>Excel</strong>, <strong>PDF</strong> o <strong>CSV</strong>.</li></ol>
-<p>El archivo trae una fila por espacio, con estas columnas: <strong>Área, Tipo</strong> (Marina o Nave), <strong>Ubicación</strong> (el peine, o el lado y el piso), <strong>Espacio, Estado</strong> (Disponible, Ocupado o Reservado), <strong>Cliente, Embarcación, Tarifa, Eslora, Manga y Puntual</strong>. Las medidas salen con su unidad (m o ft), la de la tarifa del espacio. Si exportás un área sola, el nombre del archivo lleva el nombre del área.</p>
+<p>El archivo trae una fila por espacio, con estas columnas: <strong>Área, Tipo</strong> (Marina o Nave), <strong>Ubicación</strong> (el peine, o el lado y el piso), <strong>Espacio, Estado</strong> (Disponible, Ocupado, Reservado o Bloqueado), <strong>Cliente, Embarcación, Tarifa, Eslora, Manga y Puntual</strong>. Las medidas salen con su unidad (m o ft), la de la tarifa del espacio. Si exportás un área sola, el nombre del archivo lleva el nombre del área.</p>
 
 <h3>Carga masiva de áreas</h3>
 
@@ -754,7 +799,7 @@
 
 <p>Las tarjetas superiores muestran:</p>
 
-<ul><li><strong>Pendientes de cobro</strong> — <strong>cantidad</strong> de comprobantes de deuda (facturas, notas de débito y comprobantes internos) aceptados y todavía sin cobrar. No cuenta las rechazadas por ARCA ni las notas de crédito: por eso coincide con lo que Cobranzas ofrece cobrar.</li><li><strong>Cobradas este mes</strong> — <strong>cantidad</strong> de comprobantes de deuda que quedaron cobrados en el mes vigente (por fecha de cobro, no de emisión).</li><li><strong>Vencidas</strong> — cantidad de comprobantes de deuda sin cobrar cuyo vencimiento ya pasó. Es el mismo criterio del puntito rojo de Socios y de la tarjeta del Dashboard.</li><li><strong>Total facturado</strong> — <strong>monto</strong> facturado a ARCA: facturas y notas de débito menos notas de crédito, solo comprobantes aceptados. No entran los comprobantes internos ni los recibos de cobranza. Tiene un desplegable de período: <strong>Mes vigente</strong> (por defecto), <strong>Histórico</strong> o <strong>Personalizado</strong>, que abre dos fechas desde/hasta. El período se toma por fecha de emisión.</li></ul>
+<ul><li><strong>Pendientes de cobro</strong> — <strong>cantidad</strong> de comprobantes de deuda (facturas, notas de débito y comprobantes internos) aceptados y todavía sin cobrar. No cuenta las rechazadas por ARCA ni las notas de crédito: por eso coincide con lo que Cobranzas ofrece cobrar.</li><li><strong>Cobradas este mes</strong> — <strong>cantidad</strong> de comprobantes de deuda que quedaron cobrados en el mes vigente (por fecha de cobro, no de emisión).</li><li><strong>Vencidas</strong> — cantidad de comprobantes de deuda sin cobrar cuyo vencimiento ya pasó. Es el mismo criterio del puntito rojo de Socios y de la línea <strong>Socios con facturas vencidas</strong> del bloque Requiere atención del Dashboard.</li><li><strong>Total facturado</strong> — <strong>monto</strong> facturado a ARCA: facturas y notas de débito menos notas de crédito, solo comprobantes aceptados. No entran los comprobantes internos ni los recibos de cobranza. Tiene un desplegable de período: <strong>Mes vigente</strong> (por defecto), <strong>Histórico</strong> o <strong>Personalizado</strong>, que abre dos fechas desde/hasta. El período se toma por fecha de emisión.</li></ul>
 <p>Cada tarjeta lleva debajo una línea corta que aclara qué cuenta.</p>
 
 <h3>Emitir una factura individual</h3>
@@ -1517,7 +1562,7 @@
 <ol><li>Las <strong>notas de crédito se cargan en positivo</strong>: el sistema las muestra y las resta como negativas.</li><li><strong>Adjunto</strong> (opcional, también se puede agregar después) y observaciones. <strong>Cargar comprobante.</strong></li></ol>
 <p><strong>Qué tipo de comprobante se puede cargar según el proveedor.</strong> El sistema solo ofrece (y solo acepta) los tipos que corresponden a la condición frente al IVA que el proveedor tiene en el Maestro de Proveedores, para que no se carguen comprobantes incorrectos:<table></p>
 
-<thead><table><tbody><tr><th>Condición del proveedor</th><th>Comprobantes que se pueden cargar</th></tr></tbody></table></thead><tbody><table><tbody><tr><td>---</td><td>---</td></tr>
+<thead><table><tbody><tr><th>Condición del proveedor</th><th>Comprobantes que se pueden cargar</th></tr></tbody></table></thead><tbody><table><tbody><tr><td>-------------------------</td><td>-------------------------------------------------------------------------------------------------</td></tr>
 <tr><td><strong>Responsable Inscripto</strong></td><td>Facturas, notas de crédito y de débito <strong>A, B, M o E</strong></td></tr>
 <tr><td><strong>Monotributo</strong></td><td>Facturas, notas de crédito y de débito <strong>C o E</strong></td></tr>
 <tr><td><strong>Exento</strong></td><td>Facturas, notas de crédito y de débito <strong>C o E</strong></td></tr>

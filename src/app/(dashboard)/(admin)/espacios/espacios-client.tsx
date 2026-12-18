@@ -60,7 +60,7 @@ import { ExportarMenu } from '@/components/shared/exportar-menu';
 import { exportarTabla, type FormatoExportacion } from '@/lib/exportar-tabla';
 import { ImportAreasModal } from './import-areas-modal';
 
-export type EstadoEspacio = 'ocupado' | 'reservado' | 'disponible';
+export type EstadoEspacio = 'ocupado' | 'reservado' | 'disponible' | 'bloqueado';
 
 export type EspacioCell = {
   id: string;
@@ -73,6 +73,8 @@ export type EspacioCell = {
   puntual: number | null;
   embarcacionId: string | null;
   embarcacionNombre: string | null;
+  /** Por qué está fuera de servicio. Solo con estado = 'bloqueado'. */
+  motivoBloqueo: string | null;
 };
 
 export type AreaView = {
@@ -110,9 +112,11 @@ export type LugarEspacio =
   | { tipo: 'nave'; lado: string; piso: string };
 
 const ESTADO_CLS: Record<EstadoEspacio, string> = {
-  ocupado: 'bg-red-100 text-red-700 border-red-200',
-  reservado: 'bg-amber-100 text-amber-700 border-amber-200',
-  disponible: 'bg-[#D9EBE9] text-[#175861] border-[#C2DCDA]',
+  ocupado: 'bg-danger-bg text-danger border-danger/25',
+  reservado: 'bg-warning-bg text-warning border-warning/25',
+  disponible: 'bg-teal-tint text-primary border-transparent',
+  // Gris apagado: no es un estado de alerta, es un espacio que no juega.
+  bloqueado: 'bg-foam text-ink-muted border-line-strong',
 };
 
 // Saca el espacio de su container actual y lo inserta en el target en
@@ -206,8 +210,9 @@ function countEspacios(a: AreaView): {
   ocupado: number;
   reservado: number;
   disponible: number;
+  bloqueado: number;
 } {
-  const acc = { total: 0, ocupado: 0, reservado: 0, disponible: 0 };
+  const acc = { total: 0, ocupado: 0, reservado: 0, disponible: 0, bloqueado: 0 };
   const collect = (arr: EspacioCell[]) => {
     for (const e of arr) {
       acc.total++;
@@ -222,13 +227,19 @@ function countEspacios(a: AreaView): {
 // Resumen de ocupación para el encabezado de cada área (pedido del cliente
 // 2026-10-19): "12 ocupados · 8 libres". Los reservados solo se nombran si hay, para
 // que la suma cierre con el total sin ensuciar el caso común.
-function resumenOcupacion(c: { ocupado: number; reservado: number; disponible: number }): string {
+function resumenOcupacion(c: {
+  ocupado: number;
+  reservado: number;
+  disponible: number;
+  bloqueado: number;
+}): string {
   const partes = [
     `${c.ocupado} ${c.ocupado === 1 ? 'ocupado' : 'ocupados'}`,
     `${c.disponible} ${c.disponible === 1 ? 'libre' : 'libres'}`,
   ];
   if (c.reservado > 0)
     partes.push(`${c.reservado} ${c.reservado === 1 ? 'reservado' : 'reservados'}`);
+  if (c.bloqueado > 0) partes.push(`${c.bloqueado} bloqueados`);
   return partes.join(' · ');
 }
 
@@ -240,7 +251,7 @@ function rolAreaLabel(tipo: 'marina' | 'nave', plural = true): string {
 }
 
 const inputCls =
-  'h-11 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm text-[#101828] focus:border-[#175861] focus:outline-none focus:ring-1 focus:ring-[#175861]';
+  'h-10 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 export function EspaciosClient({
   areas,
@@ -703,6 +714,7 @@ export function EspaciosClient({
       ocupado: 'Ocupado',
       reservado: 'Reservado',
       disponible: 'Disponible',
+      bloqueado: 'Bloqueado',
     };
     const medida = (v: number | null, unidad: 'metros' | 'pies' | null | undefined) => {
       if (v == null) return '';
@@ -758,13 +770,14 @@ export function EspaciosClient({
   }
 
   const totales = useMemo(() => {
-    const t = { total: 0, ocupado: 0, reservado: 0, disponible: 0 };
+    const t = { total: 0, ocupado: 0, reservado: 0, disponible: 0, bloqueado: 0 };
     for (const a of areas) {
       const c = countEspacios(a);
       t.total += c.total;
       t.ocupado += c.ocupado;
       t.reservado += c.reservado;
       t.disponible += c.disponible;
+      t.bloqueado += c.bloqueado;
     }
     return t;
   }, [areas]);
@@ -775,13 +788,14 @@ export function EspaciosClient({
   );
 
   const totalesFiltrados = useMemo(() => {
-    const t = { total: 0, ocupado: 0, reservado: 0, disponible: 0 };
+    const t = { total: 0, ocupado: 0, reservado: 0, disponible: 0, bloqueado: 0 };
     for (const a of areasFiltradas) {
       const c = countEspacios(a);
       t.total += c.total;
       t.ocupado += c.ocupado;
       t.reservado += c.reservado;
       t.disponible += c.disponible;
+      t.bloqueado += c.bloqueado;
     }
     return t;
   }, [areasFiltradas]);
@@ -801,7 +815,7 @@ export function EspaciosClient({
             onChange={(e) => setExportArea(e.target.value)}
             aria-label="Área a exportar"
             title="Elegí qué área exportar"
-            className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-10 max-w-[200px] rounded-[10px] border bg-white px-3 text-sm text-gray-700 outline-none focus-visible:ring-[3px]"
+            className="border-input focus-visible:border-ring focus-visible:ring-ring/50 text-nav-ink h-10 max-w-[200px] rounded-[12px] border bg-white px-3 text-sm outline-none focus-visible:ring-[3px]"
           >
             <option value="todas">Todas las áreas</option>
             {areas.map((a) => (
@@ -814,7 +828,7 @@ export function EspaciosClient({
           <button
             type="button"
             onClick={() => setImportModalOpen(true)}
-            className="flex items-center justify-center gap-2 rounded-[10px] border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+            className="border-line-strong text-nav-ink hover:bg-teal-wash flex items-center justify-center gap-2 rounded-full border bg-white px-4 py-2.5 text-sm font-medium transition"
           >
             <Upload className="h-4 w-4" />
             Importar áreas
@@ -822,7 +836,7 @@ export function EspaciosClient({
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="flex items-center justify-center gap-2 rounded-[10px] bg-[#175861] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0f4249]"
+            className="bg-primary hover:bg-primary-hover flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition-colors"
           >
             <Plus className="h-4 w-4" />
             Nueva área
@@ -833,26 +847,25 @@ export function EspaciosClient({
       <ImportAreasModal open={importModalOpen} onClose={() => setImportModalOpen(false)} />
 
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard label="Total de espacios" value={totales.total} accent="#101828" />
-        <StatCard label="Ocupados" value={totales.ocupado} accent="#B42318" />
-        <StatCard label="Reservados" value={totales.reservado} accent="#B54708" />
-        <StatCard label="Disponibles" value={totales.disponible} accent="#039855" />
+        <StatCard label="Total de espacios" value={totales.total} accent="var(--deep)" />
+        <StatCard label="Ocupados" value={totales.ocupado} accent="var(--danger)" />
+        <StatCard label="Reservados" value={totales.reservado} accent="var(--warning)" />
+        <StatCard label="Disponibles" value={totales.disponible} accent="var(--success)" />
+        <StatCard label="Bloqueados" value={totales.bloqueado} accent="var(--ink-muted)" />
       </div>
 
       {/* Buscador de espacios para asignar a un cliente */}
-      <section className="mb-6 rounded-2xl border border-gray-200 bg-white p-5">
+      <section className="rounded-card shadow-marea mb-6 bg-white p-5">
         <div className="mb-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Search className="h-4 w-4" style={{ color: '#669E9D' }} />
-            <h2 className="text-base font-bold" style={{ color: '#101828' }}>
-              Buscar espacio
-            </h2>
+            <Search className="text-primary h-4 w-4" />
+            <h2 className="text-deep text-[15px] font-bold">Buscar espacio</h2>
           </div>
           {hayFiltroActivo && (
             <button
               type="button"
               onClick={limpiarBusqueda}
-              className="text-xs font-semibold text-[#175861] hover:underline"
+              className="text-primary text-xs font-semibold hover:underline"
             >
               Limpiar
             </button>
@@ -861,7 +874,7 @@ export function EspaciosClient({
 
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-5">
           <div>
-            <label className="mb-1 block text-xs font-semibold text-gray-600">
+            <label className="text-nav-ink mb-1 block text-xs font-semibold">
               Eslora del barco
             </label>
             <input
@@ -873,9 +886,7 @@ export function EspaciosClient({
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-gray-600">
-              Manga del barco
-            </label>
+            <label className="text-nav-ink mb-1 block text-xs font-semibold">Manga del barco</label>
             <input
               className={inputCls}
               inputMode="decimal"
@@ -885,7 +896,7 @@ export function EspaciosClient({
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-gray-600">Unidad</label>
+            <label className="text-nav-ink mb-1 block text-xs font-semibold">Unidad</label>
             <select
               className={inputCls}
               value={searchUnidad}
@@ -896,7 +907,7 @@ export function EspaciosClient({
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-semibold text-gray-600">Tipo</label>
+            <label className="text-nav-ink mb-1 block text-xs font-semibold">Tipo</label>
             <select
               className={inputCls}
               value={searchTipoBusqueda}
@@ -908,12 +919,12 @@ export function EspaciosClient({
             </select>
           </div>
           <div className="flex items-end">
-            <label className="flex h-11 cursor-pointer items-center gap-2 rounded-[10px] border border-gray-200 bg-white px-4 text-sm text-[#101828]">
+            <label className="border-line-strong text-ink flex h-10 cursor-pointer items-center gap-2 rounded-[12px] border bg-white px-4 text-sm">
               <input
                 type="checkbox"
                 checked={searchSoloDisponibles}
                 onChange={(e) => setSearchSoloDisponibles(e.target.checked)}
-                className="h-4 w-4 accent-[#175861]"
+                className="accent-primary h-4 w-4"
               />
               Solo disponibles
             </label>
@@ -922,16 +933,16 @@ export function EspaciosClient({
 
         {hayFiltroActivo && (
           <div className="mt-5">
-            <p className="mb-2 text-xs text-gray-500">
+            <p className="text-ink-muted/85 mb-2 text-xs">
               {searchResults.length === 0
                 ? 'No se encontraron espacios que cumplan los criterios.'
                 : `${searchResults.length} espacio${searchResults.length === 1 ? '' : 's'} encontrado${searchResults.length === 1 ? '' : 's'}.`}
             </p>
             {searchResults.length > 0 && (
-              <div className="scroll-x-hint overflow-x-auto rounded-[10px] border border-gray-100">
+              <div className="scroll-x-hint border-line-faint overflow-x-auto rounded-[14px] border">
                 <table className="w-full min-w-[640px] text-sm">
                   <thead>
-                    <tr className="bg-gray-50 text-left text-xs font-semibold text-gray-500">
+                    <tr className="text-primary text-left text-xs font-semibold">
                       <th className="px-4 py-3">Ubicación</th>
                       <th className="px-4 py-3 text-right">Eslora</th>
                       <th className="px-4 py-3 text-right">Manga</th>
@@ -941,16 +952,16 @@ export function EspaciosClient({
                   </thead>
                   <tbody>
                     {searchResults.map((r) => (
-                      <tr key={r.cell.id} className="border-t border-gray-100 hover:bg-gray-50/50">
-                        <td className="px-4 py-3 font-medium" style={{ color: '#175861' }}>
+                      <tr key={r.cell.id} className="border-line-faint hover:bg-teal-wash border-t">
+                        <td className="px-4 py-3 font-medium" style={{ color: 'var(--primary)' }}>
                           {r.lugarLabel}
                         </td>
-                        <td className="px-4 py-3 text-right text-gray-600">
+                        <td className="text-ink-muted px-4 py-3 text-right">
                           {r.cell.eslora != null
                             ? `${r.cell.eslora} ${searchUnidad === 'm' ? 'm' : 'pies'}`
                             : '—'}
                         </td>
-                        <td className="px-4 py-3 text-right text-gray-600">
+                        <td className="text-ink-muted px-4 py-3 text-right">
                           {r.cell.manga != null
                             ? `${r.cell.manga} ${searchUnidad === 'm' ? 'm' : 'pies'}`
                             : '—'}
@@ -959,17 +970,21 @@ export function EspaciosClient({
                           <span
                             className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${
                               r.cell.estado === 'disponible'
-                                ? 'bg-green-100 text-green-700'
+                                ? 'bg-success-bg text-success'
                                 : r.cell.estado === 'reservado'
-                                  ? 'bg-amber-100 text-amber-700'
-                                  : 'bg-red-100 text-red-700'
+                                  ? 'bg-warning-bg text-warning'
+                                  : r.cell.estado === 'bloqueado'
+                                    ? 'bg-foam text-ink-muted'
+                                    : 'bg-danger-bg text-danger'
                             }`}
                           >
                             {r.cell.estado === 'disponible'
                               ? 'Disponible'
                               : r.cell.estado === 'reservado'
                                 ? 'Reservado'
-                                : 'Ocupado'}
+                                : r.cell.estado === 'bloqueado'
+                                  ? 'Bloqueado'
+                                  : 'Ocupado'}
                           </span>
                         </td>
                         <td className="px-4 py-3 text-right">
@@ -982,7 +997,7 @@ export function EspaciosClient({
                                 lugar: r.lugar,
                               })
                             }
-                            className="inline-flex items-center gap-1 rounded-[8px] border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#175861] hover:bg-gray-50"
+                            className="border-line-strong text-primary hover:bg-teal-wash inline-flex items-center gap-1 rounded-full border bg-white px-3 py-1.5 text-xs font-bold"
                           >
                             Editar / Asignar
                           </button>
@@ -997,12 +1012,10 @@ export function EspaciosClient({
         )}
       </section>
 
-      <section className="mb-6 rounded-2xl border border-gray-200 bg-white p-5">
+      <section className="rounded-card shadow-marea mb-6 bg-white p-5">
         <div className="mb-3 flex items-center gap-2">
-          <Building2 className="h-4 w-4" style={{ color: '#669E9D' }} />
-          <h2 className="text-base font-bold" style={{ color: '#101828' }}>
-            Areas ({areas.length})
-          </h2>
+          <Building2 className="text-primary h-4 w-4" />
+          <h2 className="text-deep text-[15px] font-bold">Areas ({areas.length})</h2>
         </div>
         {areas.length === 0 ? (
           <EmptyState
@@ -1028,12 +1041,10 @@ export function EspaciosClient({
         )}
       </section>
 
-      <section className="mb-6 rounded-2xl border border-gray-200 bg-white p-5">
+      <section className="rounded-card shadow-marea mb-6 bg-white p-5">
         <div className="mb-3 flex items-center gap-2">
-          <Anchor className="h-4 w-4" style={{ color: '#669E9D' }} />
-          <h2 className="text-base font-bold" style={{ color: '#101828' }}>
-            Filtros de visualización
-          </h2>
+          <Anchor className="text-primary h-4 w-4" />
+          <h2 className="text-deep text-[15px] font-bold">Filtros de visualización</h2>
         </div>
         <div className="grid grid-cols-2 gap-3">
           <FiltroButton
@@ -1052,13 +1063,14 @@ export function EspaciosClient({
       </section>
 
       <div className="mb-4 flex flex-wrap items-center gap-5 text-sm">
-        <LeyendaItem color="bg-red-500" label={`Ocupado (${totalesFiltrados.ocupado})`} />
+        <LeyendaItem color="bg-danger" label={`Ocupado (${totalesFiltrados.ocupado})`} />
         <LeyendaItem color="bg-amber-400" label={`Reservado (${totalesFiltrados.reservado})`} />
-        <LeyendaItem color="bg-[#669E9D]" label={`Disponible (${totalesFiltrados.disponible})`} />
+        <LeyendaItem color="bg-sea" label={`Disponible (${totalesFiltrados.disponible})`} />
+        <LeyendaItem color="bg-ink-muted" label={`Bloqueado (${totalesFiltrados.bloqueado})`} />
       </div>
 
       {areasFiltradas.length === 0 ? (
-        <div className="rounded-2xl border border-gray-200 bg-white">
+        <div className="rounded-card shadow-marea bg-white">
           <EmptyState
             icon={
               filtro === 'marina' ? (
@@ -1153,7 +1165,7 @@ export function EspaciosClient({
                   if (!cell) return null;
                   return (
                     <div
-                      className={`inline-flex h-7 min-w-[2.25rem] cursor-grabbing items-center justify-center rounded-[8px] border px-2 text-xs font-semibold shadow-lg ${ESTADO_CLS[cell.estado]}`}
+                      className={`shadow-marea-lift inline-flex h-8 min-w-[2.5rem] cursor-grabbing items-center justify-center rounded-[10px] border px-2 text-xs font-bold ${ESTADO_CLS[cell.estado]}`}
                     >
                       {cell.nomenclatura}
                     </div>
@@ -1288,11 +1300,9 @@ export function EspaciosClient({
 
 function StatCard({ label, value, accent }: { label: string; value: number; accent: string }) {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-4">
-      <p className="text-xs" style={{ color: '#669E9D' }}>
-        {label}
-      </p>
-      <p className="mt-1 text-2xl font-bold" style={{ color: accent }}>
+    <div className="rounded-card shadow-marea bg-white p-4">
+      <p className="text-ink-muted text-xs">{label}</p>
+      <p className="mt-1 text-[26px] font-extrabold" style={{ color: accent }}>
         {value}
       </p>
     </div>
@@ -1307,7 +1317,13 @@ function AreaCard({
   onDelete,
 }: {
   area: AreaView;
-  counts: { total: number; ocupado: number; reservado: number; disponible: number };
+  counts: {
+    total: number;
+    ocupado: number;
+    reservado: number;
+    disponible: number;
+    bloqueado: number;
+  };
   operarios: SocioOpt[];
   marineros: SocioOpt[];
   onDelete: () => void;
@@ -1361,55 +1377,53 @@ function AreaCard({
   }
 
   return (
-    <div className="rounded-[14px] border border-gray-200 bg-white p-4">
+    <div className="bg-foam rounded-[16px] p-4">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm font-bold" style={{ color: '#101828' }}>
-            {area.nombre}
-          </p>
-          <p className="mt-0.5 text-xs text-gray-500">{counts.total} Espacios</p>
+          <p className="text-deep text-sm font-bold">{area.nombre}</p>
+          <p className="text-ink-muted/85 mt-0.5 text-xs">{counts.total} Espacios</p>
         </div>
         <button
           type="button"
           onClick={onDelete}
           title="Eliminar área"
-          className="rounded-[8px] p-1 text-red-500 hover:bg-red-50"
+          className="bg-danger-bg text-danger rounded-full p-1.5 hover:opacity-80"
         >
           <Trash2 className="h-4 w-4" />
         </button>
       </div>
       <div className="mt-3 flex flex-wrap gap-2 text-xs">
-        <CountChip color="bg-red-500" label={`Ocupado (${counts.ocupado})`} />
+        <CountChip color="bg-danger" label={`Ocupado (${counts.ocupado})`} />
         <CountChip color="bg-amber-400" label={`Reservado (${counts.reservado})`} />
-        <CountChip color="bg-[#669E9D]" label={`Disponible (${counts.disponible})`} />
+        <CountChip color="bg-sea" label={`Disponible (${counts.disponible})`} />
+        {counts.bloqueado > 0 && (
+          <CountChip color="bg-ink-muted" label={`Bloqueado (${counts.bloqueado})`} />
+        )}
       </div>
 
       {/* Operarios del área */}
-      <div className="relative mt-3 border-t border-gray-100 pt-3">
+      <div className="border-line-faint relative mt-3 border-t pt-3">
         <div className="flex items-center justify-between">
-          <span className="flex items-center gap-1.5 text-xs font-semibold text-gray-500">
+          <span className="text-ink-muted/85 flex items-center gap-1.5 text-xs font-semibold">
             <Users className="h-3.5 w-3.5" />
             {rolAreaLabel(area.tipo)}
           </span>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="rounded-[8px] border border-gray-200 px-2 py-1 text-xs font-medium text-gray-600 transition hover:bg-gray-50"
+            className="text-nav-ink border-line-strong hover:bg-teal-wash rounded-full border bg-white px-3 py-1 text-xs font-bold transition"
           >
             Asignar
           </button>
         </div>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {asignados.length === 0 ? (
-            <span className="text-xs text-gray-400">
+            <span className="text-ink-muted/60 text-xs">
               Sin {rolAreaLabel(area.tipo).toLowerCase()} asignados
             </span>
           ) : (
             asignados.map((n) => (
-              <span
-                key={n}
-                className="rounded-full bg-[#D9EBE9] px-2 py-0.5 text-xs text-[#175861]"
-              >
+              <span key={n} className="bg-teal-tint text-primary rounded-full px-2 py-0.5 text-xs">
                 {n}
               </span>
             ))
@@ -1417,9 +1431,9 @@ function AreaCard({
         </div>
 
         {open && (
-          <div className="absolute top-full right-0 left-0 z-20 mt-1 rounded-[10px] border border-gray-200 bg-white p-2 shadow-lg">
+          <div className="border-line-soft shadow-marea-lift absolute top-full right-0 left-0 z-20 mt-1 rounded-[16px] border bg-white p-2">
             {personal.length === 0 ? (
-              <p className="px-2 py-3 text-xs text-gray-400">
+              <p className="text-ink-muted/60 px-2 py-3 text-xs">
                 No hay {rolAreaLabel(area.tipo).toLowerCase()} en esta guardería.
               </p>
             ) : (
@@ -1427,27 +1441,27 @@ function AreaCard({
                 {personal.map((o) => (
                   <label
                     key={o.id}
-                    className="flex cursor-pointer items-center gap-2 rounded-[8px] px-2 py-1.5 text-sm hover:bg-gray-50"
+                    className="hover:bg-teal-wash flex cursor-pointer items-center gap-2 rounded-[12px] px-2 py-1.5 text-sm"
                   >
                     <input
                       type="checkbox"
                       checked={sel.includes(o.id)}
                       onChange={() => toggle(o.id)}
-                      className="h-4 w-4 cursor-pointer accent-[#175861]"
+                      className="accent-primary h-4 w-4 cursor-pointer"
                     />
-                    <span className="truncate text-[#101828]">{o.nombre}</span>
+                    <span className="text-ink truncate">{o.nombre}</span>
                   </label>
                 ))}
               </div>
             )}
-            <div className="mt-2 flex justify-end gap-2 border-t border-gray-100 pt-2">
+            <div className="border-line-faint mt-2 flex justify-end gap-2 border-t pt-2">
               <button
                 type="button"
                 onClick={() => {
                   setSel(personalIds);
                   setOpen(false);
                 }}
-                className="rounded-[8px] px-2.5 py-1 text-xs font-medium text-gray-600 hover:bg-gray-50"
+                className="text-nav-ink hover:bg-teal-wash rounded-full px-3 py-1 text-xs font-bold"
               >
                 Cancelar
               </button>
@@ -1455,8 +1469,8 @@ function AreaCard({
                 type="button"
                 onClick={guardar}
                 disabled={saving}
-                className="rounded-[8px] px-2.5 py-1 text-xs font-semibold text-white transition hover:opacity-90 disabled:opacity-40"
-                style={{ background: '#175861' }}
+                className="rounded-full px-3 py-1 text-xs font-bold text-white transition hover:opacity-90 disabled:opacity-40"
+                style={{ background: 'var(--primary)' }}
               >
                 {saving ? 'Guardando...' : 'Guardar'}
               </button>
@@ -1470,7 +1484,7 @@ function AreaCard({
 
 function CountChip({ color, label }: { color: string; label: string }) {
   return (
-    <span className="flex items-center gap-1.5 text-gray-600">
+    <span className="text-ink-muted flex items-center gap-1.5">
       <span className={`h-2 w-2 rounded-sm ${color}`} />
       {label}
     </span>
@@ -1492,10 +1506,10 @@ function FiltroButton({
     <button
       type="button"
       onClick={onClick}
-      className={`flex items-center justify-center gap-2 rounded-[10px] px-4 py-3 text-sm font-semibold transition-colors ${
+      className={`flex items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-semibold transition-colors ${
         active
-          ? 'bg-[#175861] text-white'
-          : 'border border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+          ? 'bg-primary text-white'
+          : 'border-line-strong text-nav-ink hover:bg-teal-wash border bg-white'
       }`}
     >
       {icon}
@@ -1506,7 +1520,7 @@ function FiltroButton({
 
 function LeyendaItem({ color, label }: { color: string; label: string }) {
   return (
-    <span className="flex items-center gap-2 text-gray-600">
+    <span className="text-ink-muted flex items-center gap-2">
       <span className={`h-3 w-3 rounded-sm ${color}`} />
       {label}
     </span>
@@ -1533,30 +1547,30 @@ function MarinaSection({
   onAddEspacio: (marinaId: string) => Promise<void>;
 }) {
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white">
+    <section className="rounded-card shadow-marea bg-white">
       <button
         type="button"
         onClick={onToggleCollapsed}
         aria-expanded={!collapsed}
-        className={`flex w-full items-center gap-2 bg-[#175861] px-5 py-3 text-left text-sm font-semibold text-white transition-colors hover:bg-[#0f4249] ${
-          collapsed ? 'rounded-2xl' : 'rounded-t-2xl'
+        className={`bg-deep hover:bg-deep/90 flex w-full items-center gap-2 px-5 py-3 text-left text-sm font-bold text-white transition-colors ${
+          collapsed ? 'rounded-card' : 'rounded-t-card'
         }`}
       >
         <ChevronDown className={`h-4 w-4 transition-transform ${collapsed ? '-rotate-90' : ''}`} />
         <Building2 className="h-4 w-4" />
         {area.nombre}
-        <span className="ml-auto pl-3 text-xs font-normal text-white/85">
+        <span className="text-sage ml-auto pl-3 text-xs font-normal">
           {resumenOcupacion(countEspacios(area))}
         </span>
       </button>
       {collapsed ? null : (
         <div className="space-y-5 p-5">
           {area.peines.length === 0 ? (
-            <p className="py-4 text-center text-xs text-gray-400">Sin peines cargados.</p>
+            <p className="text-ink-muted/60 py-4 text-center text-xs">Sin peines cargados.</p>
           ) : (
             area.peines.map((p) => (
               <div key={p.marinaId}>
-                <div className="mb-2 flex items-center justify-between gap-2 text-xs text-gray-500">
+                <div className="text-ink-muted/85 mb-2 flex items-center justify-between gap-2 text-xs">
                   <div className="flex min-w-0 items-center gap-2">
                     <Anchor className="h-3.5 w-3.5 shrink-0" />
                     <NombreEditable
@@ -1570,7 +1584,7 @@ function MarinaSection({
                     type="button"
                     onClick={() => onDeletePeine(p)}
                     title={`Eliminar ${p.nombre}`}
-                    className="rounded-[8px] p-1 text-red-500 hover:bg-red-50"
+                    className="bg-danger-bg text-danger rounded-full p-1.5 hover:opacity-80"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -1622,31 +1636,31 @@ function NaveSection({
   };
 
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white">
+    <section className="rounded-card shadow-marea bg-white">
       <button
         type="button"
         onClick={onToggleCollapsed}
         aria-expanded={!collapsed}
-        className={`flex w-full items-center gap-2 bg-[#175861] px-5 py-3 text-left text-sm font-semibold text-white transition-colors hover:bg-[#0f4249] ${
-          collapsed ? 'rounded-2xl' : 'rounded-t-2xl'
+        className={`bg-deep hover:bg-deep/90 flex w-full items-center gap-2 px-5 py-3 text-left text-sm font-bold text-white transition-colors ${
+          collapsed ? 'rounded-card' : 'rounded-t-card'
         }`}
       >
         <ChevronDown className={`h-4 w-4 transition-transform ${collapsed ? '-rotate-90' : ''}`} />
         <Anchor className="h-4 w-4" />
         {area.nombre}
-        <span className="ml-auto pl-3 text-xs font-normal text-white/85">
+        <span className="text-sage ml-auto pl-3 text-xs font-normal">
           {resumenOcupacion(countEspacios(area))}
         </span>
       </button>
       {collapsed ? null : (
         <div className="p-5">
           {area.lados.length === 0 ? (
-            <p className="py-4 text-center text-xs text-gray-400">Sin lados cargados.</p>
+            <p className="text-ink-muted/60 py-4 text-center text-xs">Sin lados cargados.</p>
           ) : (
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {area.lados.map((l) => (
                 <div key={l.ladoId}>
-                  <div className="mb-2 flex items-center gap-2 text-xs text-gray-500">
+                  <div className="text-ink-muted/85 mb-2 flex items-center gap-2 text-xs">
                     <Anchor className="h-3.5 w-3.5" />
                     {l.nombre}
                   </div>
@@ -1673,7 +1687,7 @@ function NaveSection({
                     type="button"
                     onClick={() => onAddPiso(l.ladoId)}
                     disabled={pendingAddPiso}
-                    className="mt-1 inline-flex w-full items-center justify-center gap-1.5 rounded-[10px] border border-dashed border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-500 transition-colors hover:border-[#175861] hover:text-[#175861] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="border-line-strong hover:border-primary hover:text-primary text-ink-muted/85 mt-1 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-dashed bg-white px-3 py-2 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     {pendingAddPiso ? 'Agregando...' : 'Agregar piso'}
@@ -1752,7 +1766,7 @@ function NombreEditable({
           onClick={empezar}
           aria-label={`Renombrar ${ariaLabel}`}
           title={`Renombrar ${ariaLabel}`}
-          className="rounded-[6px] p-0.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-[#175861]"
+          className="bg-foam text-primary hover:bg-teal-tint rounded-full p-1 transition-colors"
         >
           <Pencil className={iconoClassName} />
         </button>
@@ -1780,7 +1794,7 @@ function NombreEditable({
         }}
         // Mismas clases de tokens que el Input de shadcn (CLAUDE.md regla 7),
         // en tamaño compacto para la cabecera.
-        className="border-input focus-visible:border-ring focus-visible:ring-ring/50 h-6 w-40 rounded-md border bg-white px-1.5 text-xs text-[#101828] focus-visible:ring-[3px] focus-visible:outline-none disabled:opacity-50"
+        className="border-input focus-visible:border-ring focus-visible:ring-ring/50 text-ink h-6 w-40 rounded-[10px] border bg-white px-1.5 text-xs focus-visible:ring-[3px] focus-visible:outline-none disabled:opacity-50"
       />
       <button
         type="button"
@@ -1788,7 +1802,7 @@ function NombreEditable({
         disabled={pending}
         aria-label="Guardar nombre"
         title="Guardar"
-        className="rounded-[6px] p-0.5 text-[#175861] hover:bg-[#D9EBE9] disabled:opacity-50"
+        className="text-primary hover:bg-teal-tint rounded-full p-1 disabled:opacity-50"
       >
         {pending ? <Loader2 className="h-3 w-3 animate-spin" /> : <Check className="h-3 w-3" />}
       </button>
@@ -1798,7 +1812,7 @@ function NombreEditable({
         disabled={pending}
         aria-label="Cancelar"
         title="Cancelar"
-        className="rounded-[6px] p-0.5 text-gray-400 hover:bg-gray-100 disabled:opacity-50"
+        className="hover:bg-foam text-ink-muted/60 rounded-full p-1 disabled:opacity-50"
       >
         <X className="h-3 w-3" />
       </button>
@@ -1832,27 +1846,27 @@ function DroppablePiso({
         <NombreEditable
           nombre={nombre}
           ariaLabel={`el piso ${nombre}`}
-          textoClassName="text-[11px] text-gray-400"
+          textoClassName="text-[11px] text-ink-muted/60"
           onGuardar={(nuevo) => renamePisoAction(pisoId, nuevo)}
         />
         <button
           type="button"
           onClick={onDeletePiso}
           title={`Eliminar ${nombre}`}
-          className="rounded-[8px] p-0.5 text-red-500 hover:bg-red-50"
+          className="bg-danger-bg text-danger rounded-full p-1 hover:opacity-80"
         >
           <Trash2 className="h-3 w-3" />
         </button>
       </div>
       <div
         ref={setNodeRef}
-        className={`min-h-[2.5rem] rounded-[10px] border p-1.5 transition-colors ${
-          isOver ? 'border-[#175861] bg-[#D9EBE9]/40' : 'border-dashed border-transparent'
+        className={`min-h-[2.5rem] rounded-[14px] border p-1.5 transition-colors ${
+          isOver ? 'border-primary bg-teal-tint/40' : 'border-dashed border-transparent'
         }`}
       >
         <div className="flex flex-wrap items-center gap-2">
           {espacios.length === 0 ? (
-            <p className="px-1 py-1 text-[11px] text-gray-400">Sin espacios.</p>
+            <p className="text-ink-muted/60 px-1 py-1 text-[11px]">Sin espacios.</p>
           ) : (
             <SortableContext
               items={espacios.map((e) => `nave:${e.id}`)}
@@ -1896,13 +1910,13 @@ function DroppablePeine({
   return (
     <div
       ref={setNodeRef}
-      className={`min-h-[2.5rem] rounded-[10px] border p-1.5 transition-colors ${
-        isOver ? 'border-[#175861] bg-[#D9EBE9]/40' : 'border-dashed border-transparent'
+      className={`min-h-[2.5rem] rounded-[14px] border p-1.5 transition-colors ${
+        isOver ? 'border-primary bg-teal-tint/40' : 'border-dashed border-transparent'
       }`}
     >
       <div className="flex flex-wrap items-center gap-2">
         {espacios.length === 0 ? (
-          <p className="px-1 py-1 text-[11px] text-gray-400">Sin espacios.</p>
+          <p className="text-ink-muted/60 px-1 py-1 text-[11px]">Sin espacios.</p>
         ) : (
           <SortableContext
             items={espacios.map((e) => `marina:${e.id}`)}
@@ -1960,7 +1974,7 @@ function SortableEspacio({
         onClick={onEdit}
         title={`Editar espacio ${cell.nomenclatura} — arrastrá para mover o reordenar`}
         disabled={isMoving}
-        className={`inline-flex h-7 min-w-[2.25rem] cursor-grab items-center justify-center rounded-[8px] border px-2 text-xs font-semibold transition-colors hover:brightness-95 active:cursor-grabbing disabled:cursor-wait ${ESTADO_CLS[cell.estado]}`}
+        className={`inline-flex h-8 min-w-[2.5rem] cursor-grab items-center justify-center rounded-[10px] border px-2 text-xs font-bold transition-colors hover:brightness-95 active:cursor-grabbing disabled:cursor-wait ${ESTADO_CLS[cell.estado]}`}
         {...listeners}
         {...attributes}
       >
@@ -1974,7 +1988,7 @@ function SortableEspacio({
         }}
         title={`Eliminar espacio ${cell.nomenclatura}`}
         aria-label={`Eliminar espacio ${cell.nomenclatura}`}
-        className="absolute -top-1.5 -right-1.5 hidden h-4 w-4 items-center justify-center rounded-full bg-red-500 text-white shadow transition-colors group-hover:flex hover:bg-red-600"
+        className="bg-danger hover:bg-danger/90 absolute -top-1.5 -right-1.5 hidden h-4 w-4 items-center justify-center rounded-full text-white shadow transition-colors group-hover:flex"
       >
         <X className="h-3 w-3" strokeWidth={3} />
       </button>
@@ -1991,7 +2005,7 @@ function AddEspacioButton({ onAdd }: { onAdd: () => Promise<void> }) {
       disabled={pending}
       title="Agregar espacio"
       aria-label="Agregar espacio"
-      className="inline-flex h-7 min-w-[2.25rem] items-center justify-center rounded-[8px] border border-dashed border-gray-300 bg-white px-2 text-gray-400 transition-colors hover:border-[#175861] hover:text-[#175861] disabled:cursor-not-allowed disabled:opacity-50"
+      className="border-line-strong hover:border-primary hover:text-primary text-ink-muted/60 inline-flex h-8 min-w-[2.5rem] items-center justify-center rounded-[10px] border border-dashed bg-white px-2 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
     >
       <Plus className="h-3.5 w-3.5" />
     </button>
@@ -2118,20 +2132,18 @@ function NuevaAreaModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex w-full max-w-lg flex-col rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex w-full max-w-lg flex-col bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
-          <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-            Nueva área
-          </h2>
+          <h2 className="text-deep text-lg font-bold">Nueva área</h2>
           <button
             onClick={onClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         <div className="space-y-4 p-6">
           <div className="flex gap-5">
@@ -2150,7 +2162,7 @@ function NuevaAreaModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">
               Nombre del área*
             </label>
             <input
@@ -2162,19 +2174,19 @@ function NuevaAreaModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">
-              {rolAreaLabel(tipo)} <span className="font-normal text-gray-400">(opcional)</span>
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">
+              {rolAreaLabel(tipo)} <span className="text-ink-muted/60 font-normal">(opcional)</span>
             </label>
             {personalModal.length === 0 ? (
-              <p className="text-xs text-gray-400">
+              <p className="text-ink-muted/60 text-xs">
                 No hay {rolAreaLabel(tipo).toLowerCase()} en esta guardería.
               </p>
             ) : (
-              <div className="max-h-32 space-y-1 overflow-y-auto rounded-[10px] border border-gray-200 p-2">
+              <div className="border-line-soft max-h-32 space-y-1 overflow-y-auto rounded-[14px] border p-2">
                 {personalModal.map((o) => (
                   <label
                     key={o.id}
-                    className="flex cursor-pointer items-center gap-2 rounded-[8px] px-2 py-1 text-sm hover:bg-gray-50"
+                    className="hover:bg-teal-wash flex cursor-pointer items-center gap-2 rounded-[12px] px-2 py-1 text-sm"
                   >
                     <input
                       type="checkbox"
@@ -2184,14 +2196,14 @@ function NuevaAreaModal({
                           prev.includes(o.id) ? prev.filter((x) => x !== o.id) : [...prev, o.id],
                         )
                       }
-                      className="h-4 w-4 cursor-pointer accent-[#175861]"
+                      className="accent-primary h-4 w-4 cursor-pointer"
                     />
-                    <span className="truncate text-[#101828]">{o.nombre}</span>
+                    <span className="text-ink truncate">{o.nombre}</span>
                   </label>
                 ))}
               </div>
             )}
-            <p className="mt-1 text-xs text-gray-400">
+            <p className="text-ink-muted/60 mt-1 text-xs">
               Los {rolAreaLabel(tipo).toLowerCase()} verán y podrán tomar las tareas de esta área.
               Después podés cambiarlos desde la tarjeta del área.
             </p>
@@ -2200,7 +2212,7 @@ function NuevaAreaModal({
           {tipo === 'marina' ? (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-sm font-semibold text-gray-700">
+                <label className="text-nav-ink mb-1 block text-sm font-semibold">
                   Cantidad de peines
                 </label>
                 <input
@@ -2213,7 +2225,7 @@ function NuevaAreaModal({
                 />
               </div>
               <div>
-                <label className="mb-1 block text-sm font-semibold text-gray-700">
+                <label className="text-nav-ink mb-1 block text-sm font-semibold">
                   Cantidad de amarras
                 </label>
                 <input
@@ -2235,7 +2247,7 @@ function NuevaAreaModal({
                     className="grid grid-cols-[1fr_1fr_auto_auto] items-end gap-2 sm:grid-cols-[1fr_1fr_1fr_auto_auto]"
                   >
                     <div>
-                      <label className="mb-1 block text-xs font-semibold text-gray-600">Lado</label>
+                      <label className="text-nav-ink mb-1 block text-xs font-semibold">Lado</label>
                       <input
                         className={inputCls}
                         placeholder="A"
@@ -2244,9 +2256,7 @@ function NuevaAreaModal({
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-semibold text-gray-600">
-                        Pisos
-                      </label>
+                      <label className="text-nav-ink mb-1 block text-xs font-semibold">Pisos</label>
                       <input
                         className={inputCls}
                         type="number"
@@ -2257,9 +2267,7 @@ function NuevaAreaModal({
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-semibold text-gray-600">
-                        Camas
-                      </label>
+                      <label className="text-nav-ink mb-1 block text-xs font-semibold">Camas</label>
                       <input
                         className={inputCls}
                         type="number"
@@ -2273,10 +2281,10 @@ function NuevaAreaModal({
                       type="button"
                       onClick={() => updateLado(idx, { confirmado: !l.confirmado })}
                       title={l.confirmado ? 'Lado marcado como listo' : 'Marcar como listo'}
-                      className={`flex h-11 w-11 items-center justify-center rounded-[10px] border ${
+                      className={`flex h-10 w-10 items-center justify-center rounded-full border ${
                         l.confirmado
-                          ? 'border-green-300 bg-green-50 text-green-700'
-                          : 'border-gray-200 bg-white text-gray-400 hover:bg-gray-50'
+                          ? 'border-success/30 bg-success-bg text-success'
+                          : 'border-line-strong hover:bg-teal-wash text-ink-muted/60 bg-white'
                       }`}
                     >
                       <Check className="h-4 w-4" />
@@ -2286,7 +2294,7 @@ function NuevaAreaModal({
                       onClick={() => removeLado(idx)}
                       disabled={lados.length === 1}
                       title="Quitar lado"
-                      className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-gray-200 bg-white text-red-500 hover:bg-red-50 disabled:opacity-40"
+                      className="border-line-strong text-danger hover:bg-danger-bg flex h-10 w-10 items-center justify-center rounded-full border bg-white disabled:opacity-40"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -2298,7 +2306,7 @@ function NuevaAreaModal({
                 <button
                   type="button"
                   onClick={addLado}
-                  className="flex items-center gap-1 text-sm font-semibold text-[#175861] hover:underline"
+                  className="text-primary flex items-center gap-1 text-sm font-semibold hover:underline"
                 >
                   Agregar lado
                   <Plus className="h-3.5 w-3.5" />
@@ -2307,15 +2315,15 @@ function NuevaAreaModal({
             </div>
           )}
 
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-danger text-sm">{error}</p>}
         </div>
 
-        <div className="flex justify-end gap-3 border-t border-gray-200 p-6">
+        <div className="border-line-soft flex justify-end gap-3 border-t p-6">
           <button
             type="button"
             onClick={onClose}
             disabled={pending}
-            className="rounded-[10px] border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#101828] hover:bg-gray-50 disabled:opacity-60"
+            className="border-line-strong text-ink hover:bg-teal-wash rounded-full border bg-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
             Cancelar
           </button>
@@ -2323,7 +2331,7 @@ function NuevaAreaModal({
             type="button"
             onClick={submit}
             disabled={pending}
-            className="rounded-[10px] bg-[#175861] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f4249] disabled:opacity-60"
+            className="bg-primary hover:bg-primary-hover rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
           >
             {pending ? 'Guardando…' : 'Guardar área'}
           </button>
@@ -2350,18 +2358,16 @@ function ConfirmDeleteModal({
   const canConfirm = confirmText === 'ELIMINAR' && !pending;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex w-full max-w-md flex-col rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex w-full max-w-md flex-col bg-white shadow-2xl">
         <div className="p-6">
-          <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-            Eliminar área
-          </h2>
-          <p className="mt-2 text-sm text-gray-600">
+          <h2 className="text-deep text-lg font-bold">Eliminar área</h2>
+          <p className="text-ink-muted mt-2 text-sm">
             ¿Seguro querés eliminar <strong>{area.nombre}</strong>? Se borran también todos los
             peines, lados, pisos y espacios asociados. Esta acción no se puede deshacer.
           </p>
           <div className="mt-4">
-            <label htmlFor="confirm-area-text" className="text-sm text-gray-700">
+            <label htmlFor="confirm-area-text" className="text-nav-ink text-sm">
               Para confirmar, escribí <strong>ELIMINAR</strong>:
             </label>
             <input
@@ -2372,17 +2378,17 @@ function ConfirmDeleteModal({
               autoFocus
               autoComplete="off"
               placeholder="ELIMINAR"
-              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 mt-2 w-full rounded-[10px] border bg-transparent px-3 py-2 text-sm outline-none placeholder:text-gray-400 focus-visible:ring-[3px]"
+              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 placeholder:text-ink-muted/60 mt-2 w-full rounded-[12px] border bg-transparent px-3 py-2 text-sm outline-none focus-visible:ring-[3px]"
             />
           </div>
-          {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+          {error && <p className="text-danger mt-3 text-sm">{error}</p>}
         </div>
-        <div className="flex justify-end gap-3 border-t border-gray-200 p-6">
+        <div className="border-line-soft flex justify-end gap-3 border-t p-6">
           <button
             type="button"
             onClick={onCancel}
             disabled={pending}
-            className="rounded-[10px] border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#101828] hover:bg-gray-50 disabled:opacity-60"
+            className="border-line-strong text-ink hover:bg-teal-wash rounded-full border bg-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
             Cancelar
           </button>
@@ -2390,7 +2396,7 @@ function ConfirmDeleteModal({
             type="button"
             onClick={onConfirm}
             disabled={!canConfirm}
-            className="rounded-[10px] bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="bg-danger hover:bg-danger/90 rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pending ? 'Eliminando…' : 'Eliminar'}
           </button>
@@ -2414,24 +2420,22 @@ function ConfirmDeleteEspacioModal({
   onConfirm: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex w-full max-w-md flex-col rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex w-full max-w-md flex-col bg-white shadow-2xl">
         <div className="p-6">
-          <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-            Eliminar espacio
-          </h2>
-          <p className="mt-2 text-sm text-gray-600">
+          <h2 className="text-deep text-lg font-bold">Eliminar espacio</h2>
+          <p className="text-ink-muted mt-2 text-sm">
             ¿Seguro querés eliminar el espacio <strong>{espacio.nomenclatura}</strong>? Esta acción
             no se puede deshacer.
           </p>
-          {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+          {error && <p className="text-danger mt-3 text-sm">{error}</p>}
         </div>
-        <div className="flex justify-end gap-3 border-t border-gray-200 p-6">
+        <div className="border-line-soft flex justify-end gap-3 border-t p-6">
           <button
             type="button"
             onClick={onCancel}
             disabled={pending}
-            className="rounded-[10px] border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#101828] hover:bg-gray-50 disabled:opacity-60"
+            className="border-line-strong text-ink hover:bg-teal-wash rounded-full border bg-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
             Cancelar
           </button>
@@ -2439,7 +2443,7 @@ function ConfirmDeleteEspacioModal({
             type="button"
             onClick={onConfirm}
             disabled={pending}
-            className="rounded-[10px] bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+            className="bg-danger hover:bg-danger/90 rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
           >
             {pending ? 'Eliminando…' : 'Eliminar'}
           </button>
@@ -2472,13 +2476,11 @@ function ConfirmDeleteContenedorModal({
   const canConfirm = confirmText === 'ELIMINAR' && !pending;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex w-full max-w-md flex-col rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex w-full max-w-md flex-col bg-white shadow-2xl">
         <div className="p-6">
-          <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-            Eliminar {tipoLabel}
-          </h2>
-          <p className="mt-2 text-sm text-gray-600">
+          <h2 className="text-deep text-lg font-bold">Eliminar {tipoLabel}</h2>
+          <p className="text-ink-muted mt-2 text-sm">
             ¿Seguro querés eliminar el {tipoLabel} <strong>{contenedor.nombre}</strong>? Se van a
             borrar también <strong>{contenedor.espaciosCount}</strong>{' '}
             {contenedor.espaciosCount === 1 ? 'espacio' : 'espacios'}
@@ -2488,7 +2490,7 @@ function ConfirmDeleteContenedorModal({
             . Esta acción no se puede deshacer.
           </p>
           <div className="mt-4">
-            <label htmlFor="confirm-contenedor-text" className="text-sm text-gray-700">
+            <label htmlFor="confirm-contenedor-text" className="text-nav-ink text-sm">
               Para confirmar, escribí <strong>ELIMINAR</strong>:
             </label>
             <input
@@ -2499,17 +2501,17 @@ function ConfirmDeleteContenedorModal({
               autoFocus
               autoComplete="off"
               placeholder="ELIMINAR"
-              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 mt-2 w-full rounded-[10px] border bg-transparent px-3 py-2 text-sm outline-none placeholder:text-gray-400 focus-visible:ring-[3px]"
+              className="border-input focus-visible:border-ring focus-visible:ring-ring/50 placeholder:text-ink-muted/60 mt-2 w-full rounded-[12px] border bg-transparent px-3 py-2 text-sm outline-none focus-visible:ring-[3px]"
             />
           </div>
-          {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+          {error && <p className="text-danger mt-3 text-sm">{error}</p>}
         </div>
-        <div className="flex justify-end gap-3 border-t border-gray-200 p-6">
+        <div className="border-line-soft flex justify-end gap-3 border-t p-6">
           <button
             type="button"
             onClick={onCancel}
             disabled={pending}
-            className="rounded-[10px] border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#101828] hover:bg-gray-50 disabled:opacity-60"
+            className="border-line-strong text-ink hover:bg-teal-wash rounded-full border bg-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
             Cancelar
           </button>
@@ -2517,7 +2519,7 @@ function ConfirmDeleteContenedorModal({
             type="button"
             onClick={onConfirm}
             disabled={!canConfirm}
-            className="rounded-[10px] bg-red-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="bg-danger hover:bg-danger/90 rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
           >
             {pending ? 'Eliminando…' : 'Eliminar'}
           </button>
@@ -2531,6 +2533,7 @@ const ESTADO_LABEL: Record<EstadoEspacio, string> = {
   disponible: 'Disponible',
   ocupado: 'Ocupado',
   reservado: 'Reservado',
+  bloqueado: 'Bloqueado',
 };
 
 function EditarEspacioModal({
@@ -2564,6 +2567,10 @@ function EditarEspacioModal({
   const [embarcacionId, setEmbarcacionId] = useState<string>(cell.embarcacionId ?? '');
   const [nomenclatura, setNomenclatura] = useState<string>(cell.nomenclatura);
   const [estado, setEstado] = useState<EstadoEspacio>(cell.estado);
+  const [motivoBloqueo, setMotivoBloqueo] = useState<string>(cell.motivoBloqueo ?? '');
+  // Un espacio bloqueado no se le alquila a nadie: el formulario se reduce a la
+  // nomenclatura, el estado y el motivo (pedido de diseño, 2026-12-17).
+  const bloqueado = estado === 'bloqueado';
   const [servicioId, setServicioId] = useState<string>(cell.servicioId ?? '');
   const [eslora, setEslora] = useState<string>(cell.eslora != null ? String(cell.eslora) : '');
   const [manga, setManga] = useState<string>(cell.manga != null ? String(cell.manga) : '');
@@ -2587,6 +2594,10 @@ function EditarEspacioModal({
       setError('La nomenclatura es obligatoria.');
       return;
     }
+    if (estado === 'bloqueado' && !motivoBloqueo.trim()) {
+      setError('Escribí por qué se bloquea el espacio.');
+      return;
+    }
     const toNum = (s: string): number | null => {
       if (s.trim() === '') return null;
       const n = Number(s);
@@ -2600,6 +2611,7 @@ function EditarEspacioModal({
         embarcacionId: embarcacionId || null,
         nomenclatura: nomenclatura.trim(),
         estado,
+        motivoBloqueo: estado === 'bloqueado' ? motivoBloqueo.trim() : null,
         servicioId: servicioId || null,
         eslora: toNum(eslora),
         manga: toNum(manga),
@@ -2616,83 +2628,84 @@ function EditarEspacioModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-              Editar espacio {cell.nomenclatura}
-            </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
-              {breadcrumb}
-            </p>
+            <h2 className="text-deep text-lg font-bold">Editar espacio {cell.nomenclatura}</h2>
+            <p className="text-ink-muted mt-0.5 text-sm">{breadcrumb}</p>
           </div>
           <button
             onClick={onClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         <div className="flex-1 space-y-4 overflow-y-auto p-6">
-          <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">
-              Cliente (socio)
-            </label>
-            <select
-              className={inputCls}
-              value={ocupanteId}
-              onChange={(e) => {
-                const newId = e.target.value;
-                setOcupanteId(newId);
-                // Si la embarcación actual no pertenece al nuevo socio, resetear.
-                const sigueValida = embarcaciones.some(
-                  (b) => b.id === embarcacionId && b.profileId === newId,
-                );
-                if (!sigueValida) setEmbarcacionId('');
-              }}
-            >
-              <option value="">Seleccione una opción…</option>
-              {socios.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.nombre}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {(() => {
-            const embsDelSocio = ocupanteId
-              ? embarcaciones.filter((b) => b.profileId === ocupanteId)
-              : [];
-            if (embsDelSocio.length === 0) return null;
-            return (
+          {!bloqueado && (
+            <>
               <div>
-                <label className="mb-1 block text-sm font-semibold text-gray-700">
-                  Embarcación
+                <label className="text-nav-ink mb-1 block text-sm font-semibold">
+                  Cliente (socio)
                 </label>
                 <select
                   className={inputCls}
-                  value={embarcacionId}
-                  onChange={(e) => setEmbarcacionId(e.target.value)}
+                  value={ocupanteId}
+                  onChange={(e) => {
+                    const newId = e.target.value;
+                    setOcupanteId(newId);
+                    // Si la embarcación actual no pertenece al nuevo socio, resetear.
+                    const sigueValida = embarcaciones.some(
+                      (b) => b.id === embarcacionId && b.profileId === newId,
+                    );
+                    if (!sigueValida) setEmbarcacionId('');
+                  }}
                 >
-                  <option value="">Sin embarcación asignada</option>
-                  {embsDelSocio.map((b) => (
-                    <option key={b.id} value={b.id}>
-                      {b.nombre}
+                  <option value="">Seleccione una opción…</option>
+                  {socios.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.nombre}
                     </option>
                   ))}
                 </select>
               </div>
-            );
-          })()}
+
+              {(() => {
+                const embsDelSocio = ocupanteId
+                  ? embarcaciones.filter((b) => b.profileId === ocupanteId)
+                  : [];
+                if (embsDelSocio.length === 0) return null;
+                return (
+                  <div>
+                    <label className="text-nav-ink mb-1 block text-sm font-semibold">
+                      Embarcación
+                    </label>
+                    <select
+                      className={inputCls}
+                      value={embarcacionId}
+                      onChange={(e) => setEmbarcacionId(e.target.value)}
+                    >
+                      <option value="">Sin embarcación asignada</option>
+                      {embsDelSocio.map((b) => (
+                        <option key={b.id} value={b.id}>
+                          {b.nombre}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                );
+              })()}
+            </>
+          )}
 
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">
-              Nomenclatura <span className="font-normal text-gray-400">(Nombre del espacio)</span>
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">
+              Nomenclatura{' '}
+              <span className="text-ink-muted/60 font-normal">(Nombre del espacio)</span>
             </label>
             <input
               className={inputCls}
@@ -2702,17 +2715,17 @@ function EditarEspacioModal({
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">Estado</label>
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">Estado</label>
             <div className="flex flex-wrap gap-2">
-              {(['disponible', 'ocupado', 'reservado'] as const).map((st) => (
+              {(['disponible', 'ocupado', 'reservado', 'bloqueado'] as const).map((st) => (
                 <button
                   key={st}
                   type="button"
                   onClick={() => setEstado(st)}
-                  className={`rounded-[10px] px-4 py-2 text-sm font-semibold transition-colors ${
+                  className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                     estado === st
-                      ? 'bg-[#175861] text-white'
-                      : 'border border-gray-200 bg-white text-gray-600 hover:bg-gray-50'
+                      ? 'bg-primary text-white'
+                      : 'border-line-strong text-nav-ink hover:bg-teal-wash border bg-white'
                   }`}
                 >
                   {ESTADO_LABEL[st]}
@@ -2721,69 +2734,92 @@ function EditarEspacioModal({
             </div>
           </div>
 
-          <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">Tarifa</label>
-            <select
-              className={inputCls}
-              value={servicioId}
-              onChange={(e) => onTarifaChange(e.target.value)}
-            >
-              <option value="">Tarifa</option>
-              {serviciosEspacios.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.nombre} —{' '}
-                  {s.precio.toLocaleString('es-AR', {
-                    style: 'currency',
-                    currency: 'ARS',
-                    maximumFractionDigits: 0,
-                  })}
-                </option>
-              ))}
-            </select>
-          </div>
+          {bloqueado && (
+            <div>
+              <label className="text-nav-ink mb-1 block text-sm font-semibold">Motivo</label>
+              <input
+                className={inputCls}
+                value={motivoBloqueo}
+                onChange={(e) => setMotivoBloqueo(e.target.value)}
+                placeholder="Está rota, la usa el dueño, en obra…"
+                autoFocus
+              />
+              {cell.ocupanteId && (
+                <p className="bg-warning-bg text-warning mt-2 rounded-[12px] px-3 py-2 text-xs">
+                  Este espacio tiene un socio asignado. Al bloquearlo sigue asignado y se le sigue
+                  facturando: si no querés eso, liberalo antes desde la ficha del socio.
+                </p>
+              )}
+            </div>
+          )}
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-gray-700">Eslora</label>
-              <input
-                className={inputCls}
-                type="number"
-                min={0}
-                step="0.01"
-                value={eslora}
-                onChange={(e) => setEslora(e.target.value)}
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-gray-700">Manga</label>
-              <input
-                className={inputCls}
-                type="number"
-                min={0}
-                step="0.01"
-                value={manga}
-                onChange={(e) => setManga(e.target.value)}
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-gray-700">Puntual</label>
-              <input
-                className={inputCls}
-                type="number"
-                min={0}
-                step="0.01"
-                value={puntual}
-                onChange={(e) => setPuntual(e.target.value)}
-              />
-            </div>
-          </div>
+          {!bloqueado && (
+            <>
+              <div>
+                <label className="text-nav-ink mb-1 block text-sm font-semibold">Tarifa</label>
+                <select
+                  className={inputCls}
+                  value={servicioId}
+                  onChange={(e) => onTarifaChange(e.target.value)}
+                >
+                  <option value="">Tarifa</option>
+                  {serviciosEspacios.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.nombre} —{' '}
+                      {s.precio.toLocaleString('es-AR', {
+                        style: 'currency',
+                        currency: 'ARS',
+                        maximumFractionDigits: 0,
+                      })}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div>
+                  <label className="text-nav-ink mb-1 block text-xs font-semibold">Eslora</label>
+                  <input
+                    className={inputCls}
+                    type="number"
+                    min={0}
+                    step="0.01"
+                    value={eslora}
+                    onChange={(e) => setEslora(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="text-nav-ink mb-1 block text-xs font-semibold">Manga</label>
+                  <input
+                    className={inputCls}
+                    type="number"
+                    min={0}
+                    step="0.01"
+                    value={manga}
+                    onChange={(e) => setManga(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="text-nav-ink mb-1 block text-xs font-semibold">Puntual</label>
+                  <input
+                    className={inputCls}
+                    type="number"
+                    min={0}
+                    step="0.01"
+                    value={puntual}
+                    onChange={(e) => setPuntual(e.target.value)}
+                  />
+                </div>
+              </div>
+            </>
+          )}
 
           {cell.ocupanteId && (
             <div className="text-center">
               <button
                 type="button"
                 onClick={onCambiarUbicacion}
-                className="text-sm font-semibold text-[#175861] underline hover:text-[#0f4249]"
+                className="text-primary hover:text-primary-hover text-sm font-semibold underline"
               >
                 Cambiar ubicación
               </button>
@@ -2794,21 +2830,21 @@ function EditarEspacioModal({
             <button
               type="button"
               onClick={onDelete}
-              className="text-sm font-semibold text-red-600 underline hover:text-red-700"
+              className="text-danger text-sm font-semibold underline hover:opacity-80"
             >
               Eliminar
             </button>
           </div>
 
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-danger text-sm">{error}</p>}
         </div>
 
-        <div className="flex justify-end gap-3 border-t border-gray-200 p-6">
+        <div className="border-line-soft flex justify-end gap-3 border-t p-6">
           <button
             type="button"
             onClick={onClose}
             disabled={pending}
-            className="rounded-[10px] border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#101828] hover:bg-gray-50 disabled:opacity-60"
+            className="border-line-strong text-ink hover:bg-teal-wash rounded-full border bg-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
             Cancelar
           </button>
@@ -2816,7 +2852,7 @@ function EditarEspacioModal({
             type="button"
             onClick={submit}
             disabled={pending}
-            className="rounded-[10px] bg-[#175861] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f4249] disabled:opacity-60"
+            className="bg-primary hover:bg-primary-hover rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
           >
             {pending ? 'Guardando…' : 'Guardar'}
           </button>
@@ -2864,41 +2900,35 @@ function CambiarUbicacionModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex max-h-[92vh] w-full max-w-md flex-col overflow-hidden bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-              Cambiar ubicación
-            </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
-              {ocupanteNombre}
-            </p>
+            <h2 className="text-deep text-lg font-bold">Cambiar ubicación</h2>
+            <p className="text-ink-muted mt-0.5 text-sm">{ocupanteNombre}</p>
           </div>
           <button
             onClick={onClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         <div className="flex-1 space-y-4 overflow-y-auto p-6">
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">
               Ubicación actual
             </label>
-            <p className="text-sm text-gray-600">{origenLabel}</p>
+            <p className="text-ink-muted text-sm">{origenLabel}</p>
           </div>
 
           <div>
-            <label className="mb-1 block text-sm font-semibold text-gray-700">
-              Nueva ubicación
-            </label>
+            <label className="text-nav-ink mb-1 block text-sm font-semibold">Nueva ubicación</label>
             {destinos.length === 0 ? (
-              <p className="text-sm text-gray-500">
+              <p className="text-ink-muted/85 text-sm">
                 No hay espacios disponibles para mudar al cliente.
               </p>
             ) : (
@@ -2917,15 +2947,15 @@ function CambiarUbicacionModal({
             )}
           </div>
 
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {error && <p className="text-danger text-sm">{error}</p>}
         </div>
 
-        <div className="flex justify-end gap-3 border-t border-gray-200 p-6">
+        <div className="border-line-soft flex justify-end gap-3 border-t p-6">
           <button
             type="button"
             onClick={onClose}
             disabled={pending}
-            className="rounded-[10px] border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#101828] hover:bg-gray-50 disabled:opacity-60"
+            className="border-line-strong text-ink hover:bg-teal-wash rounded-full border bg-white px-5 py-2.5 text-sm font-semibold disabled:opacity-60"
           >
             Cancelar
           </button>
@@ -2933,7 +2963,7 @@ function CambiarUbicacionModal({
             type="button"
             onClick={submit}
             disabled={pending || destinos.length === 0}
-            className="rounded-[10px] bg-[#175861] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0f4249] disabled:opacity-60"
+            className="bg-primary hover:bg-primary-hover rounded-full px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
           >
             {pending ? 'Mudando…' : 'Confirmar'}
           </button>

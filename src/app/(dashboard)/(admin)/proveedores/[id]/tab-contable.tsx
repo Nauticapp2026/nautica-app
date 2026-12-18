@@ -174,7 +174,7 @@ function CuentasBancarias({
       }
     >
       {editando !== null && (
-        <div className="mb-4 rounded-[10px] border border-gray-200 bg-gray-50/60 p-4">
+        <div className="border-line-soft bg-foam/60 mb-4 rounded-[14px] border p-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Campo label="Banco">
               <CatalogoSelect
@@ -204,8 +204,8 @@ function CuentasBancarias({
                 placeholder="0000000000000000000000"
                 onChange={(e) => set('cbu', e.target.value)}
               />
-              {cbu && !cbu.ok && <p className="mt-1 text-xs text-red-600">{cbu.error}</p>}
-              {cbu?.ok && <p className="mt-1 text-xs text-[#175861]">CBU válido.</p>}
+              {cbu && !cbu.ok && <p className="text-danger mt-1 text-xs">{cbu.error}</p>}
+              {cbu?.ok && <p className="text-primary mt-1 text-xs">CBU válido.</p>}
             </Campo>
             <Campo label="Alias" ayuda="De 6 a 20 caracteres: letras, números, puntos o guiones.">
               <input
@@ -264,22 +264,22 @@ function CuentasBancarias({
       )}
 
       {det.cuentas.length === 0 ? (
-        <p className="text-sm text-gray-500">Todavía no hay cuentas bancarias cargadas.</p>
+        <p className="text-ink-muted/85 text-sm">Todavía no hay cuentas bancarias cargadas.</p>
       ) : (
-        <ul className="divide-y divide-gray-100">
+        <ul className="divide-line-faint divide-y">
           {det.cuentas.map((c) => (
             <li key={c.id} className="flex flex-wrap items-center gap-3 py-3">
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-gray-900">
+                <p className="text-ink text-sm font-semibold">
                   {c.banco ?? 'Cuenta'}
                   {c.tipoCuenta && (
-                    <span className="font-normal text-gray-500">
+                    <span className="text-ink-muted/85 font-normal">
                       {' '}
                       · {labelDe(TIPOS_CUENTA, c.tipoCuenta)}
                     </span>
                   )}
                 </p>
-                <p className="text-xs break-all text-gray-500">
+                <p className="text-ink-muted/85 text-xs break-all">
                   {[
                     c.cbu && `CBU ${c.cbu}`,
                     c.alias && `Alias ${c.alias}`,
@@ -293,7 +293,7 @@ function CuentasBancarias({
               <button
                 type="button"
                 aria-label="Editar"
-                className="rounded-[8px] p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+                className="hover:bg-teal-wash text-ink-muted/60 hover:text-nav-ink rounded-[12px] p-2"
                 onClick={() => abrir(c)}
               >
                 <Pencil className="h-4 w-4" />
@@ -302,7 +302,7 @@ function CuentasBancarias({
                 type="button"
                 aria-label="Eliminar"
                 disabled={pending}
-                className="rounded-[8px] p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                className="hover:bg-danger-bg hover:text-danger text-ink-muted/60 rounded-full p-2"
                 onClick={() => {
                   if (window.confirm('¿Quitar esta cuenta bancaria?')) {
                     ejecutar(

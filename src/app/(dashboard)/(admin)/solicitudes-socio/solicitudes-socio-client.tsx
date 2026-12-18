@@ -104,13 +104,13 @@ export function SolicitudesSocioClient({
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 md:px-8 md:py-8">
       <header className="mb-5">
-        <h1 className="text-2xl font-bold text-[#101828]">Solicitudes</h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <h1 className="page-title">Solicitudes</h1>
+        <p className="page-subtitle mt-1">
           Pedidos de usuarios para sumarse como socios a tu club.
         </p>
       </header>
 
-      <div className="mb-5 flex gap-1 rounded-[10px] border border-gray-200 bg-white p-1">
+      <div className="border-line-strong mb-5 flex gap-1 rounded-full border bg-white p-1">
         <TabButton
           label={`Pendientes${pendientes.length > 0 ? ` · ${pendientes.length}` : ''}`}
           active={tab === 'pendientes'}
@@ -124,7 +124,7 @@ export function SolicitudesSocioClient({
       </div>
 
       {errorBanner ? (
-        <div className="mb-4 rounded-[10px] border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="border-danger/20 bg-danger-bg text-danger mb-4 rounded-[14px] border px-4 py-3 text-sm">
           {errorBanner}
         </div>
       ) : null}
@@ -133,9 +133,9 @@ export function SolicitudesSocioClient({
         <EmptyState
           icon={
             tab === 'pendientes' ? (
-              <UserCheck className="h-7 w-7 text-gray-400" />
+              <UserCheck className="text-ink-muted/60 h-7 w-7" />
             ) : (
-              <UserX className="h-7 w-7 text-gray-400" />
+              <UserX className="text-ink-muted/60 h-7 w-7" />
             )
           }
           text={
@@ -183,8 +183,8 @@ function TabButton({
     <button
       type="button"
       onClick={onClick}
-      className={`flex-1 rounded-[8px] px-4 py-2 text-sm font-medium transition-colors ${
-        active ? 'bg-[#175861] text-white' : 'text-[#4A5565] hover:bg-gray-50'
+      className={`flex-1 rounded-full px-4 py-2 text-sm font-bold transition-colors ${
+        active ? 'bg-deep text-white' : 'text-nav-ink hover:bg-teal-wash'
       }`}
     >
       {label}
@@ -207,32 +207,32 @@ function SolicitudCard({
   const initial = (solicitud.nombre?.[0] ?? solicitud.email[0]).toUpperCase();
 
   return (
-    <article className="rounded-[14px] border border-gray-200 bg-white p-4">
+    <article className="rounded-card shadow-marea bg-white p-4">
       <div className="flex items-start gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#175861] text-base font-bold text-white">
+        <div className="bg-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-base font-bold text-white">
           {initial}
         </div>
 
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-3">
-            <h2 className="truncate text-base font-semibold text-[#101828]">{fullname}</h2>
+            <h2 className="text-ink truncate text-base font-semibold">{fullname}</h2>
             <EstadoBadge estado={solicitud.estado} />
           </div>
 
-          <div className="mt-2 space-y-1 text-sm text-gray-600">
+          <div className="text-ink-muted mt-2 space-y-1 text-sm">
             <p className="flex items-center gap-2">
-              <Mail className="h-3.5 w-3.5 shrink-0 text-gray-400" />
+              <Mail className="text-ink-muted/60 h-3.5 w-3.5 shrink-0" />
               <span className="truncate">{solicitud.email}</span>
             </p>
             {solicitud.telefono ? (
               <p className="flex items-center gap-2">
-                <Phone className="h-3.5 w-3.5 shrink-0 text-gray-400" />
+                <Phone className="text-ink-muted/60 h-3.5 w-3.5 shrink-0" />
                 <span className="truncate">{solicitud.telefono}</span>
               </p>
             ) : null}
             {solicitud.embarcacion ? (
               <p className="flex items-center gap-2">
-                <Anchor className="h-3.5 w-3.5 shrink-0 text-gray-400" />
+                <Anchor className="text-ink-muted/60 h-3.5 w-3.5 shrink-0" />
                 <span className="truncate">
                   {[
                     solicitud.embarcacion.modelo,
@@ -247,7 +247,7 @@ function SolicitudCard({
             ) : null}
           </div>
 
-          <p className="mt-2 text-xs text-gray-400">
+          <p className="text-ink-muted/60 mt-2 text-xs">
             Pedido {formatearRelativa(solicitud.createdAt)}
             {solicitud.estado !== 'pendiente' && solicitud.resolvedAt
               ? ` · resuelto ${formatearRelativa(solicitud.resolvedAt)}`
@@ -255,14 +255,14 @@ function SolicitudCard({
           </p>
 
           {solicitud.estado === 'rechazada' && solicitud.motivoRechazo ? (
-            <p className="mt-2 rounded-[8px] bg-red-50 px-3 py-2 text-xs text-red-700">
+            <p className="bg-danger-bg text-danger mt-2 rounded-[12px] px-3 py-2 text-xs">
               <span className="font-semibold">Motivo: </span>
               {solicitud.motivoRechazo}
             </p>
           ) : null}
 
           {solicitud.estado === 'pendiente' && !solicitud.tieneEmbarcacion ? (
-            <p className="mt-2 flex items-start gap-2 rounded-[8px] bg-amber-50 px-3 py-2 text-xs text-amber-800">
+            <p className="bg-warning-bg text-warning mt-2 flex items-start gap-2 rounded-[12px] px-3 py-2 text-xs">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <span>
                 No cargó embarcación en la app. Pedile que la registre antes de poder aprobarlo.
@@ -273,12 +273,12 @@ function SolicitudCard({
       </div>
 
       {solicitud.estado === 'pendiente' ? (
-        <div className="mt-3 flex gap-2 border-t border-gray-100 pt-3">
+        <div className="border-line-faint mt-3 flex gap-2 border-t pt-3">
           <button
             type="button"
             onClick={onRechazar}
             disabled={loading}
-            className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-[10px] border border-gray-200 bg-white text-sm font-medium text-[#4A5565] transition-colors hover:bg-gray-50 disabled:opacity-50"
+            className="border-line-strong text-nav-ink hover:bg-teal-wash flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full border bg-white text-sm font-medium transition-colors disabled:opacity-50"
           >
             <X className="h-4 w-4" />
             Rechazar
@@ -292,7 +292,7 @@ function SolicitudCard({
                 ? 'El solicitante todavía no cargó embarcación.'
                 : undefined
             }
-            className="flex h-10 flex-1 items-center justify-center gap-1.5 rounded-[10px] bg-[#175861] text-sm font-semibold text-white transition-colors hover:bg-[#124850] disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-primary hover:bg-primary-hover flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Check className="h-4 w-4" />
             {loading ? 'Aprobando…' : 'Aprobar'}
@@ -306,20 +306,20 @@ function SolicitudCard({
 function EstadoBadge({ estado }: { estado: EstadoSolicitud }) {
   if (estado === 'aprobada') {
     return (
-      <span className="shrink-0 rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-700">
+      <span className="bg-success-bg text-success shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium">
         Aprobada
       </span>
     );
   }
   if (estado === 'rechazada') {
     return (
-      <span className="shrink-0 rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-700">
+      <span className="bg-danger-bg text-danger shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium">
         Rechazada
       </span>
     );
   }
   return (
-    <span className="shrink-0 rounded-full bg-yellow-100 px-2.5 py-0.5 text-xs font-medium text-yellow-700">
+    <span className="bg-warning-bg text-warning shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium">
       Pendiente
     </span>
   );
@@ -340,26 +340,26 @@ function RechazoModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4"
+      className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center px-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-[16px] bg-white p-6"
+        className="rounded-modal w-full max-w-md bg-white p-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <h3 className="text-lg font-bold text-[#101828]">Rechazar solicitud</h3>
-        <p className="mt-1 text-sm text-gray-600">
+        <h3 className="text-deep text-lg font-bold">Rechazar solicitud</h3>
+        <p className="text-ink-muted mt-1 text-sm">
           Vas a rechazar el pedido de {nombreCompleto(solicitud)}. Si querés, agregá un motivo que
           el usuario va a ver en la app.
         </p>
 
-        <label className="mt-4 block text-sm font-medium text-[#4A5565]">Motivo (opcional)</label>
+        <label className="text-ink-muted mt-4 block text-sm font-medium">Motivo (opcional)</label>
         <textarea
           value={motivo}
           onChange={(e) => setMotivo(e.target.value)}
           placeholder="Ej: No coincide con nuestros registros."
           rows={3}
-          className="mt-1.5 w-full rounded-[10px] border border-gray-200 bg-white p-3 text-sm text-[#101828] focus:border-[#175861] focus:ring-1 focus:ring-[#175861] focus:outline-none"
+          className="border-line-strong text-ink focus:border-primary focus:ring-primary mt-1.5 w-full rounded-[12px] border bg-white p-3 text-sm focus:ring-1 focus:outline-none"
         />
 
         <div className="mt-5 flex gap-2">
@@ -367,7 +367,7 @@ function RechazoModal({
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="flex-1 rounded-[10px] border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-[#4A5565] transition-colors hover:bg-gray-50 disabled:opacity-50"
+            className="border-line-strong text-ink-muted hover:bg-teal-wash flex-1 rounded-full border bg-white px-4 py-2.5 text-sm font-medium transition-colors disabled:opacity-50"
           >
             Cancelar
           </button>
@@ -375,7 +375,7 @@ function RechazoModal({
             type="button"
             onClick={() => onConfirm(motivo)}
             disabled={loading}
-            className="flex-1 rounded-[10px] bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-50"
+            className="bg-danger hover:bg-danger/90 flex-1 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition-colors disabled:opacity-50"
           >
             {loading ? 'Rechazando…' : 'Rechazar'}
           </button>

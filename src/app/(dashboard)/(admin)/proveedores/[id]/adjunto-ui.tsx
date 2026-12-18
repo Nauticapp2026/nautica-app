@@ -35,18 +35,18 @@ export function AdjuntoFijo({
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-[10px] border border-dashed border-gray-300 bg-gray-50/60 px-3 py-2">
-      <FileText className="h-4 w-4 shrink-0 text-[#669E9D]" />
-      <span className="min-w-0 flex-1 truncate text-sm text-gray-700">
+    <div className="border-line-strong bg-foam/60 flex flex-wrap items-center gap-2 rounded-[14px] border border-dashed px-3 py-2">
+      <FileText className="text-sea h-4 w-4 shrink-0" />
+      <span className="text-nav-ink min-w-0 flex-1 truncate text-sm">
         {adjunto?.nombre ?? rotulo}
-        {!adjunto && <span className="ml-1 text-xs text-gray-400">(sin archivo)</span>}
+        {!adjunto && <span className="text-ink-muted/60 ml-1 text-xs">(sin archivo)</span>}
       </span>
       {adjunto?.url && (
         <a
           href={adjunto.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-[8px] border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#175861] hover:bg-gray-50"
+          className="border-line-soft text-primary hover:bg-teal-wash rounded-[12px] border bg-white px-3 py-1.5 text-xs font-semibold"
         >
           Ver
         </a>
@@ -83,7 +83,7 @@ export function AdjuntoFijo({
               );
             }
           }}
-          className="rounded-[8px] p-2 text-gray-400 transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+          className="hover:bg-danger-bg hover:text-danger text-ink-muted/60 rounded-full p-2 transition disabled:opacity-50"
         >
           <Trash2 className="h-4 w-4" />
         </button>

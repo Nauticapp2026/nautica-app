@@ -21,9 +21,45 @@
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
+  --input: var(--line-strong); /* borde de controles: mismo token que line-strong */
   --ring: oklch(0.708 0 0);
   --radius: 0.625rem;
+
+  /*
+   * Marea — paleta de marca del design system. ÚNICO ORIGEN de estos colores:
+   * en el código van como clase (`bg-primary`, `text-ink`, `bg-foam`…) o como
+   * `var(--ink)` en un style; no se escribe el hex a mano. Mismos nombres que
+   * en la app mobile (`lib/marea.ts`), sin el prefijo `v2-` del manual.
+   * Si cambia un valor, se cambia acá y en `lib/marea.ts` de mobile.
+   */
+  /* Marca (`--primary` y `--primary-foreground` están arriba, son los de shadcn) */
+  --primary-hover: #0f4249;
+  --deep: #0b2f35; /* verde profundo: sidebar, bloques oscuros, texto sobre foam */
+  --sea: #669e9d; /* acento medio: íconos y bloques. No es color de texto chico sobre blanco */
+  --sage: #abc2b3; /* salvia: acento y activo del sidebar. Nunca texto sobre blanco */
+  --foam: #eef5f2; /* fondo de pantalla */
+  --mark-slate: #677b85; /* gris pizarra del isotipo: solo piezas de marca */
+  --teal-tint: #d9ebe9; /* fondo de chips y etiquetas (texto primary) */
+  --teal-wash: #eff8f7; /* fondo de opción seleccionada (borde y texto primary) */
+  /* Texto y líneas */
+  --ink: #101828; /* títulos */
+  --ink-muted: #4a5565; /* bajadas y subtítulos */
+  --nav-ink: #364153; /* navegación inactiva y botón secundario */
+  --line-strong: #d1d5dc; /* borde de controles y cajas de listados */
+  --line-soft: #edf2f0; /* divisor fino dentro de una tarjeta (encabezado de tabla, secciones) */
+  --line-faint: #f2f5f4; /* separador de filas de tabla */
+  /* Estados: siempre acompañados de una palabra, nunca solo color */
+  --success: #027a48;
+  --success-bg: #ecfdf3;
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --warning: #93370d;
+  /* Amarillo, no rosado: con #fff4e6 un chip de aviso era casi idéntico a uno
+     de error (--danger-bg es #fef3f2) y en los chips chicos de Espacios no se
+     distinguían. Si cambia este valor, cambiarlo también en lib/marea.ts del
+     repo mobile. */
+  --warning-bg: #fef0c7;
+  --alert-badge: #e87040; /* contadores de pendientes */
 }
 
 .dark {
@@ -69,6 +105,33 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-primary-hover: var(--primary-hover);
+  --color-deep: var(--deep);
+  --color-sea: var(--sea);
+  --color-sage: var(--sage);
+  --color-foam: var(--foam);
+  --color-mark-slate: var(--mark-slate);
+  --color-teal-tint: var(--teal-tint);
+  --color-teal-wash: var(--teal-wash);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-nav-ink: var(--nav-ink);
+  --color-line-strong: var(--line-strong);
+  --color-line-soft: var(--line-soft);
+  --color-line-faint: var(--line-faint);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-alert-badge: var(--alert-badge);
+  /* Superficies Marea: tarjeta (20px) y modal (24px), con sombra larga teñida de `deep`
+     en lugar de borde gris. */
+  --radius-card: 20px;
+  --radius-modal: 24px;
+  --shadow-marea: 0 12px 28px -22px rgb(11 47 53 / 0.55);
+  --shadow-marea-lift: 0 30px 50px -28px rgb(11 47 53 / 0.55);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -87,21 +150,22 @@
 
 /*
  * Design system — tipografía de encabezados de página.
- * Titulo: 30px regular #101828. Subtítulo: 16px regular #4a5565.
- * Color principal de acentos/botones: #175861.
+ * Titulo: 30px regular, en `deep` (como en las pantallas del manual, que lo pintan
+ * del verde profundo sobre el fondo `foam`). Subtítulo: 16px regular (`ink-muted`).
+ * Color principal de acentos/botones: `primary`.
  */
 @layer components {
   .page-title {
     font-size: 30px;
     font-weight: 400;
     line-height: 1.2;
-    color: #101828;
+    color: var(--deep);
   }
   .page-subtitle {
     font-size: 16px;
     font-weight: 400;
     line-height: 1.4;
-    color: #4a5565;
+    color: var(--ink-muted);
   }
   /* Tablas anchas con scroll horizontal: una sombra suave en el borde que
    * todavía tiene contenido escondido, para que en celular se note que se

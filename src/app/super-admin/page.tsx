@@ -53,31 +53,31 @@ export default async function SuperAdminHomePage() {
   const cards = [
     {
       icon: <Building2 className="h-5 w-5 text-white" />,
-      iconBg: '#175861',
+      iconBg: 'var(--primary)',
       value: formatNumber(metrics.guarderiasCount),
       label: 'Guarderías activas',
     },
     {
       icon: <Users className="h-5 w-5 text-white" />,
-      iconBg: '#669E9D',
+      iconBg: 'var(--sea)',
       value: formatNumber(metrics.profilesCount),
       label: 'Cuentas',
     },
     {
       icon: <ShieldCheck className="h-5 w-5 text-white" />,
-      iconBg: '#ABC2B3',
+      iconBg: 'var(--sage)',
       value: formatNumber(metrics.superAdminsCount),
       label: 'Super admins',
     },
     {
       icon: <Anchor className="h-5 w-5 text-white" />,
-      iconBg: '#677B85',
+      iconBg: 'var(--mark-slate)',
       value: formatNumber(metrics.espaciosCount),
       label: 'Espacios totales',
     },
     {
       icon: <Ship className="h-5 w-5 text-white" />,
-      iconBg: '#175861',
+      iconBg: 'var(--primary)',
       value: formatNumber(metrics.embarcacionesCount),
       label: 'Embarcaciones',
     },
@@ -111,19 +111,17 @@ function MetricCard({
   label: string;
 }) {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-5">
+    <div className="rounded-card shadow-marea bg-white p-5">
       <div
-        className="mb-3 flex h-10 w-10 items-center justify-center rounded-[10px]"
+        className="mb-3 flex h-10 w-10 items-center justify-center rounded-[14px]"
         style={{ background: iconBg }}
       >
         {icon}
       </div>
-      <p className="text-2xl font-bold" style={{ color: '#101828' }}>
+      <p className="text-2xl font-bold" style={{ color: 'var(--ink)' }}>
         {value}
       </p>
-      <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
-        {label}
-      </p>
+      <p className="text-ink-muted mt-0.5 text-sm">{label}</p>
     </div>
   );
 }

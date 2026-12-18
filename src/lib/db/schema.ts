@@ -61,7 +61,14 @@ export const invitationStatusEnum = pgEnum('invitation_status', [
   'expired',
 ]);
 
-export const estadoEspacioEnum = pgEnum('estado_espacio', ['disponible', 'ocupado', 'reservado']);
+export const estadoEspacioEnum = pgEnum('estado_espacio', [
+  'disponible',
+  'ocupado',
+  'reservado',
+  // El club no lo puede alquilar por una razon suya: roto, en obra, lo usa el
+  // dueno. El porque va en `motivoBloqueo` (mig 0182).
+  'bloqueado',
+]);
 
 export const estadoSocioEnum = pgEnum('estado_socio', ['activo', 'moroso']);
 
@@ -350,6 +357,39 @@ export const medidaEnum = pgEnum('medida', [
   'hasta_74',
   'hasta_86',
   'hasta_105',
+]);
+
+// Marketplace de usuarios (mobile-owned). Los tres enums los creó la app
+// móvil; acá se espejan solo para tipar las lecturas del admin.
+//
+// `tipo_embarcacion` y `tipo_propiedad` quedaron NULLABLE en la mig mobile
+// 0046: las publicaciones nuevas ya no los cargan, usan el par
+// `categoria` + `subtipo` (texto libre, dos niveles). Las viejas siguen con
+// el enum y sin categoría, así que al mostrar una publicación hay que mirar
+// los dos lados — ver `etiquetaTipo()` en src/lib/marketplace/publicacion.ts.
+export const tipoEmbarcacionMarketplaceEnum = pgEnum('tipo_embarcacion_marketplace', [
+  'lancha',
+  'yate',
+  'velero',
+  'semirrigido',
+  'jet_ski',
+  'day_cruiser',
+  'moto_agua',
+]);
+
+export const tipoPropiedadMarketplaceEnum = pgEnum('tipo_propiedad_marketplace', [
+  'casa_isla',
+  'casa_muelle',
+  'casa_amarra',
+  'terreno_vacio',
+  'terreno_muelle',
+]);
+
+export const tipoOperacionMarketplaceEnum = pgEnum('tipo_operacion_marketplace', [
+  'venta',
+  'alquiler',
+  'charter',
+  'alquiler_temporario',
 ]);
 
 // =============================================================================
@@ -863,6 +903,8 @@ export const espacios = pgTable(
     lugar: text('lugar'),
     tipo: text('tipo'),
     estado: estadoEspacioEnum('estado').default('disponible'),
+    /** Solo con estado = 'bloqueado'. Texto libre: la razon cambia por club. */
+    motivoBloqueo: text('motivo_bloqueo'),
     eslora: numeric('eslora', { precision: 8, scale: 2 }),
     manga: numeric('manga', { precision: 8, scale: 2 }),
     global: numeric('global', { precision: 12, scale: 2 }),
@@ -1694,6 +1736,294 @@ export const solicitudesLavado = pgTable(
     uniqueIndex('solicitudes_lavado_socio_activa_unique')
       .on(t.socioId)
       .where(sql`${t.estado} in ('pendiente', 'aceptada')`),
+  ],
+);
+
+// Servicios del directorio, cargados por usuarios desde la app móvil
+// (mobile-owned, migs mobile 0010/0014/0015; `aprobado` en la 0038). Nombre
+// marketplace_servicios porque `servicios` ya existía acá con otro dominio.
+export const marketplaceServicios = pgTable(
+  'marketplace_servicios',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    comercianteId: uuid('comerciante_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'cascade' }),
+    nombreServicio: text('nombre_servicio').notNull(),
+    categoria: text('categoria').notNull(),
+    proveedorEmpresa: text('proveedor_empresa').notNull(),
+    telefono: text('telefono').notNull(),
+    email: text('email'),
+    precioHora: numeric('precio_hora', { precision: 10, scale: 2 }),
+    descripcion: text('descripcion'),
+    /** Localidad/zona opcional del servicio (mig mobile 0042). */
+    zona: text('zona'),
+    aprobado: boolean('aprobado').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index('marketplace_servicios_comerciante_id_idx').on(t.comercianteId),
+    index('marketplace_servicios_categoria_idx').on(t.categoria),
+  ],
+);
+
+// ─── Publicaciones del marketplace (mobile-owned, migs mobile 0013/0046) ─────
+//
+// Las carga un usuario desde la app. El admin NO las crea ni las edita: solo
+// las lee para moderar (pausar una publicación reportada) y para la página
+// pública `/publicacion/...` que alimenta el botón Compartir de la app.
+//
+// Hasta hoy estas tres tablas no estaban espejadas acá. Se espejan ahora
+// porque la pantalla de reportes y la página pública necesitan casi todas
+// las columnas, y hacerlo con SQL crudo dejaría los tipos a mano, que es
+// justo lo que este archivo existe para evitar.
+//
+// `estado` es texto, no enum: lo define la app ('activa' | 'pausada').
+// `vence_el` nace en now() + 90 días (mig 0046); una publicación vencida
+// deja de ser pública aunque siga en 'activa'.
+
+export const marketplaceEmbarcaciones = pgTable('marketplace_embarcaciones', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  ownerId: uuid('owner_id')
+    .notNull()
+    .references(() => profiles.id, { onDelete: 'cascade' }),
+  /** Nullable desde la mig mobile 0046: las nuevas usan categoria + subtipo. */
+  tipoEmbarcacion: tipoEmbarcacionMarketplaceEnum('tipo_embarcacion'),
+  tipoOperacion: tipoOperacionMarketplaceEnum('tipo_operacion').notNull(),
+  titulo: text('titulo').notNull(),
+  descripcion: text('descripcion'),
+  whatsapp: text('whatsapp'),
+  telefono: text('telefono'),
+  email: text('email'),
+  precio: numeric('precio').notNull(),
+  moneda: text('moneda').notNull(),
+  precioConvenir: boolean('precio_convenir').notNull().default(false),
+  permuta: boolean('permuta').notNull().default(false),
+  periodoAlquiler: text('periodo_alquiler'),
+  ano: integer('ano'),
+  marca: text('marca'),
+  condicion: text('condicion'),
+  esloraM: numeric('eslora_m'),
+  mangaM: numeric('manga_m'),
+  puntalM: numeric('puntal_m'),
+  combustible: text('combustible'),
+  personas: integer('personas'),
+  potenciaHp: integer('potencia_hp'),
+  motores: integer('motores'),
+  hsUso: integer('hs_uso'),
+  aguaPotable: boolean('agua_potable'),
+  vhf: boolean('vhf'),
+  equipamiento: text('equipamiento').array(),
+  imagenUrls: text('imagen_urls').array(),
+  videoUrl: text('video_url'),
+  ubicacion: text('ubicacion'),
+  zona: text('zona'),
+  /** Identificadores de dos niveles de la mig 0046 (reemplazan al enum viejo). */
+  categoria: text('categoria'),
+  subtipo: text('subtipo'),
+  /** Fichas libres de la mig 0046: lo que cambia según la categoría. */
+  detalles: jsonb('detalles').notNull(),
+  papeles: jsonb('papeles').notNull(),
+  estado: text('estado').notNull(),
+  venceEl: timestamp('vence_el', { withTimezone: true }).notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const marketplacePropiedades = pgTable('marketplace_propiedades', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  ownerId: uuid('owner_id')
+    .notNull()
+    .references(() => profiles.id, { onDelete: 'cascade' }),
+  /** Nullable desde la mig mobile 0046: las nuevas usan categoria + subtipo. */
+  tipoPropiedad: tipoPropiedadMarketplaceEnum('tipo_propiedad'),
+  tipoOperacion: tipoOperacionMarketplaceEnum('tipo_operacion').notNull(),
+  titulo: text('titulo').notNull(),
+  descripcion: text('descripcion'),
+  whatsapp: text('whatsapp'),
+  telefono: text('telefono'),
+  email: text('email'),
+  precio: numeric('precio').notNull(),
+  moneda: text('moneda').notNull(),
+  precioConvenir: boolean('precio_convenir').notNull().default(false),
+  permuta: boolean('permuta').notNull().default(false),
+  financiacion: boolean('financiacion').notNull().default(false),
+  periodoAlquiler: text('periodo_alquiler'),
+  expensas: numeric('expensas'),
+  ambientes: integer('ambientes'),
+  dormitorios: integer('dormitorios'),
+  banos: integer('banos'),
+  anoConstruccion: integer('ano_construccion'),
+  superficieTotal: numeric('superficie_total'),
+  superficieCubierta: numeric('superficie_cubierta'),
+  amenities: text('amenities').array(),
+  imagenUrls: text('imagen_urls').array(),
+  videoUrl: text('video_url'),
+  ubicacion: text('ubicacion'),
+  zona: text('zona'),
+  categoria: text('categoria'),
+  subtipo: text('subtipo'),
+  detalles: jsonb('detalles').notNull(),
+  papeles: jsonb('papeles').notNull(),
+  estado: text('estado').notNull(),
+  venceEl: timestamp('vence_el', { withTimezone: true }).notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+});
+
+// Denuncias de usuarios sobre una publicación (mig mobile 0046). `refId`
+// apunta a marketplace_embarcaciones o marketplace_propiedades según `tipo`,
+// y NO tiene FK: por eso el join se hace a mano y una publicación borrada
+// puede dejar su reporte huérfano (la pantalla lo muestra como tal en vez
+// de esconderlo).
+//
+// La RLS solo deja ver las filas propias, así que el super admin la lee por
+// Drizzle (service role, fuera de RLS), igual que el resto del panel.
+export const marketplaceReportes = pgTable(
+  'marketplace_reportes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    /** 'embarcacion' | 'propiedad' — qué tabla mirar para `refId`. */
+    tipo: text('tipo').notNull(),
+    refId: uuid('ref_id').notNull(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'cascade' }),
+    /** 'datos_falsos' | 'duplicada' | 'estafa' | 'otro'. */
+    motivo: text('motivo').notNull(),
+    comentario: text('comentario'),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [unique('marketplace_reportes_unico').on(t.tipo, t.refId, t.userId)],
+);
+
+// =============================================================================
+// GASTRO — restaurantes de usuarios de la app móvil (mobile-owned, mig mobile
+// 0037_restaurantes.sql). Prefijo gastro_ porque `restaurantes` ya es el
+// módulo Restaurante por club del admin. El schema lo administra la app
+// móvil; esto es solo el reflejo para los tipos. Desde la mig mobile 0038
+// los negocios nuevos nacen con aprobado=false y el super admin los aprueba
+// desde /super-admin/negocios.
+// =============================================================================
+
+export const gastroRestaurantes = pgTable(
+  'gastro_restaurantes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    // Dueño usuario (negocio de la app) o dueño club (tienda, mig mobile
+    // 0039): exactamente uno de los dos, check en la base.
+    ownerId: uuid('owner_id').references(() => profiles.id, { onDelete: 'cascade' }),
+    guarderiaId: uuid('guarderia_id').references(() => guarderias.id, { onDelete: 'cascade' }),
+    nombre: text('nombre').notNull(),
+    descripcion: text('descripcion'),
+    /** restaurant | parrilla | parador (check en la base). */
+    categoria: text('categoria').notNull().default('restaurant'),
+    whatsapp: text('whatsapp'),
+    telefono: text('telefono'),
+    direccion: text('direccion'),
+    horarios: text('horarios'),
+    imagenUrls: text('imagen_urls').array().notNull().default([]),
+    cartaUrls: text('carta_urls').array().notNull().default([]),
+    activo: boolean('activo').notNull().default(true),
+    aprobado: boolean('aprobado').notNull().default(false),
+    /** "Cocina cerrada": la carta se ve pero no se puede pedir (mig mobile 0041). */
+    pedidosPausados: boolean('pedidos_pausados').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex('restaurantes_owner_unique').on(t.ownerId),
+    uniqueIndex('gastro_restaurantes_guarderia_unique')
+      .on(t.guarderiaId)
+      .where(sql`guarderia_id is not null`),
+  ],
+);
+
+export const gastroProductos = pgTable(
+  'gastro_productos',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    restauranteId: uuid('restaurante_id')
+      .notNull()
+      .references(() => gastroRestaurantes.id, { onDelete: 'cascade' }),
+    nombre: text('nombre').notNull(),
+    descripcion: text('descripcion'),
+    /** promos | entradas | principales | bebidas (check en la base). */
+    categoria: text('categoria').notNull(),
+    precio: numeric('precio', { precision: 14, scale: 2 }).notNull(),
+    imagenUrl: text('imagen_url'),
+    ofertaDelDia: boolean('oferta_del_dia').notNull().default(false),
+    activo: boolean('activo').notNull().default(true),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index('gastro_productos_rest_idx').on(t.restauranteId)],
+);
+
+export const gastroOrdenes = pgTable(
+  'gastro_ordenes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    restauranteId: uuid('restaurante_id')
+      .notNull()
+      .references(() => gastroRestaurantes.id, { onDelete: 'cascade' }),
+    clienteId: uuid('cliente_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'cascade' }),
+    nombreCliente: text('nombre_cliente').notNull(),
+    telefonoCliente: text('telefono_cliente').notNull(),
+    notas: text('notas'),
+    /** Hora de retiro deseada, texto libre opcional (mig mobile 0041). */
+    retiro: text('retiro'),
+    total: numeric('total', { precision: 14, scale: 2 }).notNull(),
+    /** nueva | atendida | cancelada (check en la base). */
+    estado: text('estado').notNull().default('nueva'),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index('gastro_ordenes_rest_idx').on(t.restauranteId, t.createdAt),
+    index('gastro_ordenes_cliente_idx').on(t.clienteId, t.createdAt),
+  ],
+);
+
+export const gastroOrdenItems = pgTable(
+  'gastro_orden_items',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    ordenId: uuid('orden_id')
+      .notNull()
+      .references(() => gastroOrdenes.id, { onDelete: 'cascade' }),
+    productoId: uuid('producto_id').references(() => gastroProductos.id, {
+      onDelete: 'set null',
+    }),
+    // Snapshot al momento del pedido: no cambia si el dueño edita el producto.
+    nombre: text('nombre').notNull(),
+    precio: numeric('precio', { precision: 14, scale: 2 }).notNull(),
+    cantidad: integer('cantidad').notNull(),
+  },
+  (t) => [index('gastro_orden_items_orden_idx').on(t.ordenId)],
+);
+
+// Reseñas de restaurantes (mig mobile 0042), gemela de marketplaceResenias:
+// una por usuario y restaurante, calificación 1-5 con medios.
+export const gastroResenias = pgTable(
+  'gastro_resenias',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    restauranteId: uuid('restaurante_id')
+      .notNull()
+      .references(() => gastroRestaurantes.id, { onDelete: 'cascade' }),
+    autorId: uuid('autor_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'cascade' }),
+    calificacion: numeric('calificacion', { precision: 2, scale: 1 }).notNull(),
+    comentario: text('comentario'),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex('gastro_resenias_restaurante_id_autor_id_key').on(t.restauranteId, t.autorId),
+    index('gastro_resenias_restaurante_id_idx').on(t.restauranteId),
+    index('gastro_resenias_autor_id_idx').on(t.autorId),
   ],
 );
 

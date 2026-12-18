@@ -16,6 +16,7 @@ import {
 } from '@/lib/db/schema';
 import { and, desc, eq, inArray, isNull, notExists, sql } from 'drizzle-orm';
 import { getAvisoVencimientoBatch } from '@/lib/vencimientos-socio';
+import { listarSegurosPorVencer } from '@/lib/documentacion-vencimientos';
 import { UsuariosClient, type FiltroSocios } from './usuarios-client';
 
 export default async function UsuariosPage({
@@ -25,7 +26,10 @@ export default async function UsuariosPage({
 }) {
   const { filtro } = await searchParams;
   const initialFiltro: FiltroSocios | null =
-    filtro === 'morosos' || filtro === 'docs-incompletas' || filtro === 'facturas-vencidas'
+    filtro === 'morosos' ||
+    filtro === 'docs-incompletas' ||
+    filtro === 'facturas-vencidas' ||
+    filtro === 'seguros-por-vencer'
       ? filtro
       : null;
 
@@ -313,6 +317,13 @@ export default async function UsuariosPage({
   // escribe nunca. Ver src/lib/vencimientos-socio.ts.
   const avisoPorSocio = await getAvisoVencimientoBatch(profileIds, gId);
 
+  // Seguros por vencer, para el filtro que linkea el Dashboard. Se usa
+  // `listarSegurosPorVencer` y NO una query nueva sobre `documentos`: esa
+  // función ya filtra `tipo = 'seguro'`, que es lo único que el club puede ver
+  // (regla 8 del CLAUDE.md — el certificado náutico es del socio).
+  const segurosPorVencer = await listarSegurosPorVencer(gId);
+  const seguroVenceBySocio = new Map(segurosPorVencer.map((x) => [x.socioId, x.dias]));
+
   const sociosData = socios.map((s) => {
     // Un solo número, partido por signo para la columna (deuda o a favor).
     // Antes "a favor" mostraba el pool FIFO (disponible para aplicar) y la
@@ -354,6 +365,9 @@ export default async function UsuariosPage({
       embarcacion: s.profileId ? (embByProfile[s.profileId] ?? null) : null,
       ubicacion: s.profileId ? (ubicacionByProfile[s.profileId] ?? null) : null,
       docsCompletos,
+      // Días hasta el vencimiento del seguro (negativo = ya venció). `null` si
+      // no está por vencer o no tiene fecha cargada.
+      seguroVenceEnDias: seguroVenceBySocio.get(s.profileId) ?? null,
       datosIncompletos,
       fechaIngreso: s.membresiaCreatedAt?.toISOString() ?? null,
       invitados: invitadosBySocio.get(s.profileId) ?? [],

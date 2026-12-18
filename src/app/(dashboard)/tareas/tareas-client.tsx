@@ -114,7 +114,7 @@ const COLUMNAS: ColumnDef[] = [
     estado: 'preparar',
     label: 'Sale a navegar',
     icon: Settings,
-    header: 'bg-[#669999]',
+    header: 'bg-sea',
     body: 'bg-[#F4F8F8]',
   },
   {
@@ -128,7 +128,7 @@ const COLUMNAS: ColumnDef[] = [
     estado: 'guardada',
     label: 'Guardada',
     icon: Anchor,
-    header: 'bg-[#175760]',
+    header: 'bg-primary',
     body: 'bg-[#F1F6F6]',
   },
   {
@@ -153,10 +153,10 @@ const ESTADO_LABEL: Record<EstadoTarea, string> = {
 };
 
 const inputCls =
-  'h-11 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm text-[#101828] focus:border-[#175861] focus:outline-none focus:ring-1 focus:ring-[#175861]';
+  'h-10 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 const textareaCls =
-  'w-full rounded-[10px] border border-gray-200 bg-white px-4 py-2.5 text-sm text-[#101828] focus:border-[#175861] focus:outline-none focus:ring-1 focus:ring-[#175861]';
+  'w-full rounded-[12px] border border-line-strong bg-white px-4 py-2.5 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 const TZ_AR = 'America/Argentina/Buenos_Aires';
 const HISTORIAL_PAGE_SIZE = 20;
@@ -312,50 +312,50 @@ function TareaCard({
       // únicamente vía los selects del card (su rol no incluye editar
       // descripción/nota/embarcación).
       onClick={canEditAll ? () => onEdit(tarea) : undefined}
-      className={`${canEditAll ? 'cursor-pointer' : ''} rounded-[12px] border border-gray-200 bg-white p-3 shadow-sm transition-opacity ${canEditAll ? 'hover:shadow-md' : ''} ${busy ? 'opacity-60' : ''}`}
+      className={`${canEditAll ? 'cursor-pointer' : ''} shadow-marea rounded-[16px] bg-white p-3 transition-opacity ${canEditAll ? 'hover:shadow-marea-lift' : ''} ${busy ? 'opacity-60' : ''}`}
     >
       <div className="mb-1 flex items-start justify-between gap-2">
-        <p className="truncate text-xs font-medium text-gray-600">{tarea.socioNombre ?? '—'}</p>
+        <p className="text-ink-muted truncate text-xs font-medium">{tarea.socioNombre ?? '—'}</p>
         {tarea.estado !== 'lavado' && (
-          <span className="shrink-0 text-xs text-gray-500">{fmtHora(tarea.fechaHora)}</span>
+          <span className="text-ink-muted/85 shrink-0 text-xs">{fmtHora(tarea.fechaHora)}</span>
         )}
       </div>
 
-      <p className="text-base font-bold" style={{ color: '#101828' }}>
+      <p className="text-base font-bold" style={{ color: 'var(--ink)' }}>
         {tarea.embarcacionNombre ?? 'Sin embarcación'}
       </p>
 
       {tarea.salidaCancelada && (
-        <span className="mt-1 inline-flex items-center rounded-full bg-[#FCE8E8] px-2 py-0.5 text-xs font-semibold text-[#C0392B]">
+        <span className="bg-danger-bg text-danger mt-1 inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold">
           Cancelada
         </span>
       )}
 
       {!tarea.salidaCancelada && tarea.yaLlego && (
-        <span className="mt-1 inline-flex items-center rounded-full bg-[#E6F4EC] px-2 py-0.5 text-xs font-semibold text-[#175861]">
+        <span className="bg-success-bg text-success mt-1 inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold">
           Ya llegó
         </span>
       )}
 
-      {tarea.ubicacion && <p className="mt-0.5 text-xs text-gray-500">{tarea.ubicacion}</p>}
+      {tarea.ubicacion && <p className="text-ink-muted/85 mt-0.5 text-xs">{tarea.ubicacion}</p>}
 
       {tarea.estado === 'lavado' && tarea.solicitudDiaUso && (
-        <div className="mt-1 flex items-center gap-1 text-xs font-medium text-[#175861]">
+        <div className="text-primary mt-1 flex items-center gap-1 text-xs font-medium">
           <CalendarClock className="h-3 w-3 shrink-0" />
           <span>Para el {formatDiaUso(tarea.solicitudDiaUso)}</span>
         </div>
       )}
 
       {(tarea.descripcion || tarea.nota) && (
-        <div className="mt-2 flex items-start gap-1.5 text-xs text-gray-600">
-          <ClipboardList className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gray-400" />
+        <div className="text-ink-muted mt-2 flex items-start gap-1.5 text-xs">
+          <ClipboardList className="text-ink-muted/60 mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span className="line-clamp-2">{tarea.descripcion || tarea.nota}</span>
         </div>
       )}
 
       <div className="mt-3 space-y-2" onClick={(e) => e.stopPropagation()}>
         <select
-          className="h-8 w-full rounded-[8px] border border-gray-200 bg-white px-2 text-xs text-[#101828] focus:border-[#175861] focus:outline-none"
+          className="border-line-strong text-ink focus:border-primary h-8 w-full rounded-[12px] border bg-white px-2 text-xs focus:outline-none"
           value={tarea.operarioId ?? ''}
           onChange={(e) => changeOperario(e.target.value)}
           disabled={!puedeCambiarOperario || pending}
@@ -370,7 +370,7 @@ function TareaCard({
         </select>
         {!esTerminal && !cancelActiva && (
           <select
-            className="h-8 w-full rounded-[8px] border border-gray-200 bg-white px-2 text-xs text-[#175861] focus:border-[#175861] focus:outline-none"
+            className="border-line-strong text-primary focus:border-primary h-8 w-full rounded-[12px] border bg-white px-2 text-xs focus:outline-none"
             value=""
             onChange={(e) => {
               const dest = e.target.value as EstadoTarea;
@@ -391,7 +391,7 @@ function TareaCard({
         )}
         {tarea.estado === 'lavado' && tarea.solicitudLavadoEstado && (
           <select
-            className="h-8 w-full rounded-[8px] border border-gray-200 bg-white px-2 text-xs text-[#175861] focus:border-[#175861] focus:outline-none"
+            className="border-line-strong text-primary focus:border-primary h-8 w-full rounded-[12px] border bg-white px-2 text-xs focus:outline-none"
             value={tarea.solicitudLavadoEstado}
             onChange={(e) => changeEstadoLavado(e.target.value as EstadoSolicitudLavado)}
             disabled={!puedeEditarLavado || pending}
@@ -407,20 +407,18 @@ function TareaCard({
 
       {cancelando && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+          className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4"
           onClick={(e) => {
             e.stopPropagation();
             if (!pending) setCancelando(false);
           }}
         >
           <div
-            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl"
+            className="rounded-modal w-full max-w-md bg-white p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-base font-bold" style={{ color: '#101828' }}>
-              Cancelar solicitud de lavado
-            </h3>
-            <p className="mt-1 text-sm text-gray-600">
+            <h3 className="text-deep text-base font-bold">Cancelar solicitud de lavado</h3>
+            <p className="text-ink-muted mt-1 text-sm">
               El socio va a recibir una notificación con este motivo.
             </p>
             <textarea
@@ -432,7 +430,7 @@ function TareaCard({
               autoFocus
             />
             {motivoError && (
-              <div className="mt-2 flex items-center gap-2 rounded-[10px] border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+              <div className="border-danger/20 bg-danger-bg text-danger mt-2 flex items-center gap-2 rounded-[14px] border px-3 py-2 text-sm">
                 <AlertCircle className="h-4 w-4 shrink-0" />
                 {motivoError}
               </div>
@@ -442,7 +440,7 @@ function TareaCard({
                 type="button"
                 onClick={() => setCancelando(false)}
                 disabled={pending}
-                className="rounded-[10px] px-4 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-100"
+                className="text-nav-ink hover:bg-teal-wash rounded-full px-4 py-2 text-sm font-semibold"
               >
                 Volver
               </button>
@@ -450,7 +448,7 @@ function TareaCard({
                 type="button"
                 onClick={confirmarCancelacion}
                 disabled={pending}
-                className="rounded-[10px] border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-100 disabled:opacity-50"
+                className="rounded-full border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-100 disabled:opacity-50"
               >
                 {pending ? 'Cancelando…' : 'Confirmar cancelación'}
               </button>
@@ -534,26 +532,26 @@ function TareaModal({
   if (!open || !mode) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex max-h-[90vh] w-full max-w-xl flex-col rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex max-h-[90vh] w-full max-w-xl flex-col bg-white shadow-2xl">
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
+            <h2 className="text-deep text-lg font-bold">
               {editing ? 'Editar tarea' : 'Nueva tarea'}
             </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
+            <p className="text-ink-muted mt-0.5 text-sm">
               {editing ? 'Modificá los datos de la tarea.' : 'Cargá una tarea para la guardería.'}
             </p>
           </div>
-          <button onClick={onClose} className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100">
+          <button onClick={onClose} className="hover:bg-foam text-ink-muted/60 rounded-full p-1">
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         <div className="flex-1 space-y-4 overflow-y-auto p-6">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+            <label className="mb-1.5 block text-xs font-semibold" style={{ color: 'var(--ink)' }}>
               Descripción*
             </label>
             <textarea
@@ -567,7 +565,7 @@ function TareaModal({
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+              <label className="mb-1.5 block text-xs font-semibold" style={{ color: 'var(--ink)' }}>
                 Operario / Marinero
               </label>
               <select className={inputCls} value={form.operarioId} onChange={set('operarioId')}>
@@ -580,11 +578,11 @@ function TareaModal({
               </select>
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+              <label className="mb-1.5 block text-xs font-semibold" style={{ color: 'var(--ink)' }}>
                 Embarcación
               </label>
               <select
-                className={`${inputCls} disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500`}
+                className={`${inputCls} disabled:bg-foam disabled:text-ink-muted/85 disabled:cursor-not-allowed`}
                 value={form.embarcacionId}
                 onChange={set('embarcacionId')}
                 disabled={esLavado}
@@ -597,7 +595,7 @@ function TareaModal({
                 ))}
               </select>
               {esLavado && (
-                <p className="mt-1.5 text-xs text-gray-400">
+                <p className="text-ink-muted/60 mt-1.5 text-xs">
                   Definida por la solicitud de lavado del socio.
                 </p>
               )}
@@ -606,11 +604,11 @@ function TareaModal({
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+              <label className="mb-1.5 block text-xs font-semibold" style={{ color: 'var(--ink)' }}>
                 Estado
               </label>
               <select
-                className={`${inputCls} disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500`}
+                className={`${inputCls} disabled:bg-foam disabled:text-ink-muted/85 disabled:cursor-not-allowed`}
                 value={form.estado}
                 onChange={set('estado')}
                 // Si la tarea ya está en estado terminal (guardada/lavado) no
@@ -626,18 +624,18 @@ function TareaModal({
               </select>
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+              <label className="mb-1.5 block text-xs font-semibold" style={{ color: 'var(--ink)' }}>
                 Fecha y hora
               </label>
               <input
                 type="datetime-local"
-                className={`${inputCls} disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500`}
+                className={`${inputCls} disabled:bg-foam disabled:text-ink-muted/85 disabled:cursor-not-allowed`}
                 value={form.fechaHora}
                 onChange={set('fechaHora')}
                 disabled={esLavado}
               />
               {esLavado && (
-                <p className="mt-1.5 text-xs text-gray-400">
+                <p className="text-ink-muted/60 mt-1.5 text-xs">
                   Definido por la solicitud de lavado del socio.
                 </p>
               )}
@@ -645,7 +643,7 @@ function TareaModal({
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold" style={{ color: '#101828' }}>
+            <label className="mb-1.5 block text-xs font-semibold" style={{ color: 'var(--ink)' }}>
               Nota
             </label>
             <textarea
@@ -658,14 +656,14 @@ function TareaModal({
           </div>
 
           {error && (
-            <div className="flex items-center gap-2 rounded-[10px] border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+            <div className="border-danger/20 bg-danger-bg text-danger flex items-center gap-2 rounded-[14px] border px-3 py-2 text-sm">
               <AlertCircle className="h-4 w-4 shrink-0" />
               {error}
             </div>
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-2 border-t border-gray-200 p-4">
+        <div className="border-line-soft flex items-center justify-between gap-2 border-t p-4">
           <div>
             {editing && canEditAll && (
               <button
@@ -682,7 +680,7 @@ function TareaModal({
               type="button"
               onClick={onClose}
               disabled={isPending}
-              className="rounded-[10px] px-4 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-100"
+              className="text-nav-ink hover:bg-teal-wash rounded-full px-4 py-2 text-sm font-semibold"
             >
               Cancelar
             </button>
@@ -690,8 +688,8 @@ function TareaModal({
               type="button"
               onClick={handleSubmit}
               disabled={!isValid || isPending}
-              className="rounded-[10px] px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-              style={{ background: '#175861' }}
+              className="rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+              style={{ background: 'var(--primary)' }}
             >
               {isPending ? 'Guardando…' : editing ? 'Guardar cambios' : 'Crear tarea'}
             </button>
@@ -924,8 +922,8 @@ export function TareasClient({
           <button
             type="button"
             onClick={() => setModal({ mode: 'create' })}
-            className="flex shrink-0 items-center justify-center gap-1.5 rounded-[10px] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
-            style={{ background: '#175861' }}
+            className="flex shrink-0 items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+            style={{ background: 'var(--primary)' }}
           >
             <Plus className="h-4 w-4" />
             Nueva tarea
@@ -934,12 +932,12 @@ export function TareasClient({
       </div>
 
       {/* Vista: Tablero (kanban operativo) vs Historial (todo, sin filtrar) */}
-      <div className="flex w-fit gap-1 rounded-[12px] border border-gray-200 bg-white p-1">
+      <div className="border-line-strong flex w-fit gap-1 rounded-full border bg-white p-1">
         <button
           type="button"
           onClick={() => setVista('tablero')}
-          className={`inline-flex items-center gap-1.5 rounded-[8px] px-4 py-2 text-sm font-semibold transition-colors ${
-            vista === 'tablero' ? 'bg-[#175861] text-white' : 'text-gray-600 hover:bg-gray-50'
+          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold transition-colors ${
+            vista === 'tablero' ? 'bg-deep text-white' : 'text-nav-ink hover:bg-teal-wash'
           }`}
         >
           <ClipboardList className="h-4 w-4" />
@@ -948,8 +946,8 @@ export function TareasClient({
         <button
           type="button"
           onClick={() => setVista('historial')}
-          className={`inline-flex items-center gap-1.5 rounded-[8px] px-4 py-2 text-sm font-semibold transition-colors ${
-            vista === 'historial' ? 'bg-[#175861] text-white' : 'text-gray-600 hover:bg-gray-50'
+          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold transition-colors ${
+            vista === 'historial' ? 'bg-deep text-white' : 'text-nav-ink hover:bg-teal-wash'
           }`}
         >
           <History className="h-4 w-4" />
@@ -958,7 +956,7 @@ export function TareasClient({
       </div>
 
       {globalError && (
-        <div className="flex items-center gap-2 rounded-[10px] border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div className="border-danger/20 bg-danger-bg text-danger flex items-center gap-2 rounded-[14px] border px-3 py-2 text-sm">
           <AlertCircle className="h-4 w-4 shrink-0" />
           {globalError}
         </div>
@@ -974,16 +972,12 @@ export function TareasClient({
               // no deben sumar en el contador de la card.
               const count = agrupadas[col.estado].filter((t) => !t.salidaCancelada).length;
               return (
-                <div key={col.estado} className="rounded-2xl border border-gray-200 bg-white p-5">
+                <div key={col.estado} className="rounded-card shadow-marea bg-white p-5">
                   <div className="flex items-center justify-between">
-                    <p className="text-sm" style={{ color: '#669E9D' }}>
-                      {col.label}
-                    </p>
-                    <Icon className="h-4 w-4" style={{ color: '#669E9D' }} />
+                    <p className="text-ink-muted text-sm">{col.label}</p>
+                    <Icon className="text-sea h-4 w-4" />
                   </div>
-                  <p className="mt-2 text-3xl font-bold" style={{ color: '#175861' }}>
-                    {count}
-                  </p>
+                  <p className="text-deep mt-2 text-3xl font-extrabold">{count}</p>
                 </div>
               );
             })}
@@ -1018,7 +1012,7 @@ export function TareasClient({
             <button
               type="button"
               onClick={limpiarFiltros}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-[10px] border border-gray-200 px-4 text-sm font-medium text-gray-600 hover:bg-gray-50"
+              className="border-line-strong hover:bg-teal-wash text-nav-ink inline-flex h-10 items-center justify-center gap-2 rounded-full border px-4 text-sm font-medium"
             >
               <FilterX className="h-4 w-4" />
               Limpiar filtros
@@ -1026,12 +1020,12 @@ export function TareasClient({
           </div>
 
           {/* Tabs */}
-          <div className="flex w-fit gap-1 rounded-[12px] border border-gray-200 bg-white p-1">
+          <div className="border-line-strong flex w-fit gap-1 rounded-full border bg-white p-1">
             <button
               type="button"
               onClick={() => setTab('operativa')}
-              className={`rounded-[8px] px-4 py-2 text-sm font-semibold transition-colors ${
-                tab === 'operativa' ? 'bg-[#175861] text-white' : 'text-gray-600 hover:bg-gray-50'
+              className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${
+                tab === 'operativa' ? 'bg-deep text-white' : 'text-nav-ink hover:bg-teal-wash'
               }`}
             >
               Operativa
@@ -1039,8 +1033,8 @@ export function TareasClient({
             <button
               type="button"
               onClick={() => setTab('lavado')}
-              className={`rounded-[8px] px-4 py-2 text-sm font-semibold transition-colors ${
-                tab === 'lavado' ? 'bg-[#175861] text-white' : 'text-gray-600 hover:bg-gray-50'
+              className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${
+                tab === 'lavado' ? 'bg-deep text-white' : 'text-nav-ink hover:bg-teal-wash'
               }`}
             >
               Lavado ({agrupadas.lavado.length})
@@ -1081,8 +1075,8 @@ export function TareasClient({
                         e.preventDefault();
                         onDropOnColumn(col.estado);
                       }}
-                      className={`flex min-h-[280px] flex-col overflow-hidden rounded-2xl border ${
-                        isOver ? 'border-[#175861] ring-2 ring-[#175861]/30' : 'border-gray-200'
+                      className={`rounded-card shadow-marea flex min-h-[280px] flex-col overflow-hidden ${
+                        isOver ? 'ring-primary/40 ring-2' : ''
                       } ${col.body}`}
                     >
                       <div
@@ -1099,7 +1093,7 @@ export function TareasClient({
 
                       <div className="flex-1 space-y-2.5 p-3">
                         {lista.length === 0 ? (
-                          <div className="flex flex-col items-center justify-center gap-2 py-10 text-gray-400">
+                          <div className="text-ink-muted/60 flex flex-col items-center justify-center gap-2 py-10">
                             <ClipboardList className="h-6 w-6 opacity-40" />
                             <p className="text-xs">Sin tareas</p>
                           </div>
@@ -1185,7 +1179,7 @@ export function TareasClient({
             <button
               type="button"
               onClick={limpiarFiltros}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-[10px] border border-gray-200 px-4 text-sm font-medium text-gray-600 hover:bg-gray-50"
+              className="border-line-strong hover:bg-teal-wash text-nav-ink inline-flex h-10 items-center justify-center gap-2 rounded-full border px-4 text-sm font-medium"
             >
               <FilterX className="h-4 w-4" />
               Limpiar filtros
@@ -1198,11 +1192,11 @@ export function TareasClient({
               text="No hay registros para este criterio."
             />
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
+            <div className="rounded-card shadow-marea overflow-hidden bg-white">
               <div className="scroll-x-hint overflow-x-auto">
                 <table className="w-full min-w-[720px] text-sm">
                   <thead>
-                    <tr className="bg-gray-50 text-left text-xs font-semibold text-gray-500">
+                    <tr className="text-primary text-left text-xs font-semibold">
                       <th className="px-4 py-3">Embarcación</th>
                       <th className="px-4 py-3">Titular</th>
                       <th className="px-4 py-3">Tipo</th>
@@ -1213,22 +1207,20 @@ export function TareasClient({
                   </thead>
                   <tbody>
                     {historialPaginado.map((it) => (
-                      <tr key={it.id} className="border-t border-gray-100 hover:bg-gray-50/50">
-                        <td className="px-4 py-3 font-medium" style={{ color: '#101828' }}>
+                      <tr key={it.id} className="border-line-faint hover:bg-teal-wash border-t">
+                        <td className="px-4 py-3 font-medium" style={{ color: 'var(--ink)' }}>
                           {it.embarcacionNombre ?? 'Sin embarcación'}
                         </td>
-                        <td className="px-4 py-3 text-gray-500">{it.socioNombre ?? '—'}</td>
-                        <td className="px-4 py-3 text-gray-500">{it.tipo}</td>
-                        <td className="px-4 py-3 text-gray-500">
+                        <td className="text-ink-muted/85 px-4 py-3">{it.socioNombre ?? '—'}</td>
+                        <td className="text-ink-muted/85 px-4 py-3">{it.tipo}</td>
+                        <td className="text-ink-muted/85 px-4 py-3">
                           {it.horarioIso ? formatArgentinaDate(it.horarioIso) : '—'}
                         </td>
-                        <td className="px-4 py-3 text-gray-500">{it.operarioNombre ?? '—'}</td>
+                        <td className="text-ink-muted/85 px-4 py-3">{it.operarioNombre ?? '—'}</td>
                         <td className="px-4 py-3 text-center">
                           <span
                             className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${
-                              it.cancelado
-                                ? 'bg-[#FCE8E8] text-[#C0392B]'
-                                : 'bg-gray-100 text-gray-600'
+                              it.cancelado ? 'bg-danger-bg text-danger' : 'bg-foam text-ink-muted'
                             }`}
                           >
                             {it.cancelado ? 'Cancelado' : it.estadoLabel}

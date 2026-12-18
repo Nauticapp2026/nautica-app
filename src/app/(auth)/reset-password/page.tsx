@@ -8,7 +8,7 @@ import { PasswordChecks, PasswordInput } from '@/components/shared/password-inpu
 import { createClient } from '@/lib/supabase/client';
 
 const inputCls =
-  'w-full rounded-[10px] border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#175861] focus:ring-1 focus:ring-[#175861]';
+  'w-full rounded-[12px] border border-line-strong px-4 py-3 text-sm outline-none transition focus:border-primary focus:ring-1 focus:ring-primary';
 
 function ResetPasswordForm() {
   const searchParams = useSearchParams();
@@ -96,11 +96,11 @@ function ResetPasswordForm() {
   if (setupError) {
     return (
       <div className="space-y-4 text-center">
-        <p className="text-sm text-red-500">{setupError}</p>
+        <p className="text-danger text-sm">{setupError}</p>
         <Link
           href="/forgot-password"
           className="inline-block text-sm underline"
-          style={{ color: '#669E9D' }}
+          style={{ color: 'var(--ink-muted)' }}
         >
           Pedir nuevo link
         </Link>
@@ -109,20 +109,22 @@ function ResetPasswordForm() {
   }
 
   if (!sessionReady) {
-    return <p className="text-center text-sm text-gray-500">Verificando link…</p>;
+    return <p className="text-ink-muted/85 text-center text-sm">Verificando link…</p>;
   }
 
   if (done) {
     return (
       <div className="space-y-4 text-center">
-        <h1 className="text-lg font-semibold" style={{ color: '#101828' }}>
+        <h1 className="text-lg font-semibold" style={{ color: 'var(--ink)' }}>
           ¡Contraseña actualizada!
         </h1>
-        <p className="text-sm text-gray-500">Ya podés iniciar sesión con tu nueva contraseña.</p>
+        <p className="text-ink-muted/85 text-sm">
+          Ya podés iniciar sesión con tu nueva contraseña.
+        </p>
         <Link
           href="/login"
           className="inline-block text-sm font-medium underline"
-          style={{ color: '#669E9D' }}
+          style={{ color: 'var(--ink-muted)' }}
         >
           Ir al inicio de sesión
         </Link>
@@ -133,14 +135,14 @@ function ResetPasswordForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-1.5 text-center">
-        <h1 className="text-lg font-semibold" style={{ color: '#101828' }}>
+        <h1 className="text-lg font-semibold" style={{ color: 'var(--ink)' }}>
           Elegí una nueva contraseña
         </h1>
-        <p className="text-sm text-gray-500">Mínimo 8 caracteres.</p>
+        <p className="text-ink-muted/85 text-sm">Mínimo 8 caracteres.</p>
       </div>
 
       <div className="space-y-1.5">
-        <label className="text-sm font-semibold" style={{ color: '#101828' }}>
+        <label className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
           Nueva contraseña
         </label>
         <PasswordInput
@@ -155,7 +157,7 @@ function ResetPasswordForm() {
       </div>
 
       <div className="space-y-1.5">
-        <label className="text-sm font-semibold" style={{ color: '#101828' }}>
+        <label className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>
           Confirmar contraseña
         </label>
         <PasswordInput
@@ -171,13 +173,13 @@ function ResetPasswordForm() {
 
       <PasswordChecks password={password} confirm={confirm} />
 
-      {formError && <p className="text-sm text-red-500">{formError}</p>}
+      {formError && <p className="text-danger text-sm">{formError}</p>}
 
       <button
         type="submit"
         disabled={isPending}
-        className="mt-2 w-full rounded-[10px] py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
-        style={{ background: '#175861' }}
+        className="mt-2 w-full rounded-full py-3 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50"
+        style={{ background: 'var(--primary)' }}
       >
         {isPending ? 'Guardando...' : 'Guardar contraseña'}
       </button>
@@ -186,7 +188,7 @@ function ResetPasswordForm() {
         <Link
           href="/login"
           className="underline transition hover:opacity-80"
-          style={{ color: '#669E9D' }}
+          style={{ color: 'var(--ink-muted)' }}
         >
           Volver al login
         </Link>
@@ -197,11 +199,11 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-2xl">
+    <div className="rounded-modal w-full max-w-sm bg-white p-8 shadow-2xl">
       <div className="mb-6 flex justify-center">
         <Logo size={52} />
       </div>
-      <Suspense fallback={<p className="text-center text-sm text-gray-500">Cargando…</p>}>
+      <Suspense fallback={<p className="text-ink-muted/85 text-center text-sm">Cargando…</p>}>
         <ResetPasswordForm />
       </Suspense>
     </div>

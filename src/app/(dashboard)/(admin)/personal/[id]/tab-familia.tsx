@@ -153,7 +153,7 @@ function GrupoFamiliar({ det }: { det: LegajoDetalle }) {
       }
     >
       {editando !== null && (
-        <div className="mb-4 rounded-[10px] border border-gray-200 bg-gray-50/60 p-4">
+        <div className="border-line-soft bg-foam/60 mb-4 rounded-[14px] border p-4">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <Campo label="Parentesco" requerido>
               <Selector
@@ -228,19 +228,19 @@ function GrupoFamiliar({ det }: { det: LegajoDetalle }) {
       )}
 
       {det.familiares.length === 0 ? (
-        <p className="text-sm text-gray-500">Todavía no hay familiares cargados.</p>
+        <p className="text-ink-muted/85 text-sm">Todavía no hay familiares cargados.</p>
       ) : (
-        <ul className="divide-y divide-gray-100">
+        <ul className="divide-line-faint divide-y">
           {det.familiares.map((x) => (
             <li key={x.id} className="flex flex-wrap items-center gap-3 py-3">
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-gray-900">
+                <p className="text-ink text-sm font-semibold">
                   {x.apellido}, {x.nombre}{' '}
-                  <span className="font-normal text-gray-500">
+                  <span className="text-ink-muted/85 font-normal">
                     · {labelDe(PARENTESCOS, x.parentesco)}
                   </span>
                 </p>
-                <p className="text-xs text-gray-500">
+                <p className="text-ink-muted/85 text-xs">
                   {[
                     x.nroDocumento && `Doc. ${x.nroDocumento}`,
                     x.fechaNacimiento && `Nac. ${fechaLegible(x.fechaNacimiento)}`,
@@ -255,7 +255,7 @@ function GrupoFamiliar({ det }: { det: LegajoDetalle }) {
               <button
                 type="button"
                 aria-label="Editar"
-                className="rounded-[8px] p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+                className="hover:bg-teal-wash text-ink-muted/60 hover:text-nav-ink rounded-[12px] p-2"
                 onClick={() => abrir(x)}
               >
                 <Pencil className="h-4 w-4" />
@@ -264,7 +264,7 @@ function GrupoFamiliar({ det }: { det: LegajoDetalle }) {
                 type="button"
                 aria-label="Eliminar"
                 disabled={pending}
-                className="rounded-[8px] p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                className="hover:bg-danger-bg hover:text-danger text-ink-muted/60 rounded-full p-2"
                 onClick={() => {
                   if (window.confirm(`¿Quitar a ${x.nombre} ${x.apellido} del grupo familiar?`)) {
                     ejecutar(() => eliminarFamiliarAction(empleadoId, x.id), 'Familiar quitado.');
@@ -294,11 +294,11 @@ function Casilla({
     <label className="flex cursor-pointer items-center gap-2">
       <input
         type="checkbox"
-        className="h-4 w-4 cursor-pointer rounded accent-[#175861]"
+        className="accent-primary h-4 w-4 cursor-pointer rounded"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
       />
-      <span className="text-sm text-gray-700">{texto}</span>
+      <span className="text-nav-ink text-sm">{texto}</span>
     </label>
   );
 }

@@ -33,7 +33,11 @@ import { ASTILLEROS } from './astilleros';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
-export type FiltroSocios = 'morosos' | 'docs-incompletas' | 'facturas-vencidas';
+export type FiltroSocios =
+  | 'morosos'
+  | 'docs-incompletas'
+  | 'facturas-vencidas'
+  | 'seguros-por-vencer';
 
 type InvitadoItem = {
   id: string;
@@ -69,6 +73,8 @@ type Socio = {
   embarcacion: string | null;
   ubicacion: string | null;
   docsCompletos: boolean;
+  /** Días hasta el vencimiento del seguro (negativo = vencido). null = no aplica. */
+  seguroVenceEnDias?: number | null;
   datosIncompletos: boolean;
   fechaIngreso: string | null;
   invitados: InvitadoItem[];
@@ -79,6 +85,7 @@ const FILTRO_LABEL: Record<FiltroSocios, string> = {
   morosos: 'Socios con deuda 2+ meses',
   'docs-incompletas': 'Socios con documentación incompleta',
   'facturas-vencidas': 'Socios con facturas vencidas',
+  'seguros-por-vencer': 'Socios con el seguro por vencer',
 };
 
 function buildWhatsappUrl(telefono: string | null): string | null {
@@ -127,12 +134,12 @@ const CONDICION_IIBB_OPTS = [
 ];
 
 const inputCls =
-  'h-11 w-full rounded-[10px] border border-gray-200 bg-white px-4 text-sm text-[#101828] focus:border-[#175861] focus:outline-none focus:ring-1 focus:ring-[#175861]';
+  'h-10 w-full rounded-[12px] border border-line-strong bg-white px-4 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 // Inputs de filtro por columna (Nº socio / Nombre / Embarcación), en la barra
 // superior al lado del buscador.
 const colFilterCls =
-  'h-10 w-full rounded-[10px] border border-gray-200 bg-white px-3 text-sm text-[#101828] placeholder:text-gray-400 focus:border-[#175861] focus:outline-none focus:ring-1 focus:ring-[#175861]';
+  'h-10 w-full rounded-[12px] border border-line-strong bg-white px-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary';
 
 const EMPTY_FORM = {
   nombre: '',
@@ -177,7 +184,7 @@ function Field({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-xs font-semibold" style={{ color: '#101828' }}>
+      <label className="text-xs font-semibold" style={{ color: 'var(--ink)' }}>
         {label}
         {required && '*'}
       </label>
@@ -188,8 +195,8 @@ function Field({
 
 function SectionHeader({ title, action }: { title: string; action?: React.ReactNode }) {
   return (
-    <div className="flex items-center justify-between border-b border-gray-100 pb-2">
-      <p className="text-sm font-bold" style={{ color: '#101828' }}>
+    <div className="border-line-faint flex items-center justify-between border-b pb-2">
+      <p className="text-sm font-bold" style={{ color: 'var(--ink)' }}>
         {title}
       </p>
       {action}
@@ -328,32 +335,28 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="flex w-full max-w-lg flex-col rounded-2xl bg-white shadow-2xl">
+    <div className="bg-deep/45 fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="rounded-modal flex w-full max-w-lg flex-col bg-white shadow-2xl">
         {/* Header */}
         <div className="flex items-start justify-between p-6 pb-4">
           <div>
-            <h2 className="text-lg font-bold" style={{ color: '#101828' }}>
-              Alta de Socio
-            </h2>
-            <p className="mt-0.5 text-sm" style={{ color: '#669E9D' }}>
-              Completá los datos del nuevo socio
-            </p>
+            <h2 className="text-deep text-lg font-bold">Alta de Socio</h2>
+            <p className="text-ink-muted mt-0.5 text-sm">Completá los datos del nuevo socio</p>
           </div>
           <button
             onClick={handleClose}
-            className="rounded-[8px] p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+            className="hover:bg-foam text-ink-muted/60 hover:text-ink-muted rounded-full p-1"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="border-t border-gray-200" />
+        <div className="border-line-soft border-t" />
 
         {/* Error banner — visible siempre arriba */}
         {error && (
-          <div className="mx-6 mt-4 rounded-[10px] border border-red-200 bg-red-50 p-3">
-            <p className="text-sm font-medium text-red-700">{error}</p>
+          <div className="border-danger/25 bg-danger-bg mx-6 mt-4 rounded-[14px] border p-3">
+            <p className="text-danger text-sm font-medium">{error}</p>
           </div>
         )}
 
@@ -502,9 +505,9 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
                       type="checkbox"
                       checked={facturaFiscal}
                       onChange={(e) => setFacturaFiscal(e.target.checked)}
-                      className="h-3.5 w-3.5 cursor-pointer accent-[#175861]"
+                      className="accent-primary h-3.5 w-3.5 cursor-pointer"
                     />
-                    <span className="text-xs text-gray-500">
+                    <span className="text-ink-muted/85 text-xs">
                       Usar datos personales para facturación
                     </span>
                   </label>
@@ -515,15 +518,15 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
                   type="checkbox"
                   checked={comprobanteInterno}
                   onChange={(e) => setComprobanteInterno(e.target.checked)}
-                  className="h-3.5 w-3.5 cursor-pointer accent-[#175861]"
+                  className="accent-primary h-3.5 w-3.5 cursor-pointer"
                 />
-                <span className="text-xs text-gray-500">
+                <span className="text-ink-muted/85 text-xs">
                   Comprobante interno — los servicios que se le carguen arrancan como Interno (no
                   van por ARCA)
                 </span>
               </label>
               {facturaFiscal ? (
-                <p className="text-xs text-gray-500">
+                <p className="text-ink-muted/85 text-xs">
                   Se facturará con los datos personales (Generales). Completá la condición frente al
                   IVA en la sección Datos Personales.
                 </p>
@@ -703,14 +706,14 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
                       value={form.esloraM}
                       onChange={set('esloraM')}
                     />
-                    <div className="flex shrink-0 overflow-hidden rounded-[10px] border border-gray-200">
+                    <div className="border-line-strong flex shrink-0 overflow-hidden rounded-full border">
                       <button
                         type="button"
                         onClick={() => switchEsloraUnidad('m')}
                         className={`px-3 text-xs font-semibold transition ${
                           esloraUnidad === 'm'
-                            ? 'bg-[#175861] text-white'
-                            : 'bg-white text-gray-500 hover:bg-gray-50'
+                            ? 'bg-primary text-white'
+                            : 'text-nav-ink hover:bg-teal-wash bg-white'
                         }`}
                       >
                         m
@@ -720,8 +723,8 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
                         onClick={() => switchEsloraUnidad('ft')}
                         className={`px-3 text-xs font-semibold transition ${
                           esloraUnidad === 'ft'
-                            ? 'bg-[#175861] text-white'
-                            : 'bg-white text-gray-500 hover:bg-gray-50'
+                            ? 'bg-primary text-white'
+                            : 'text-nav-ink hover:bg-teal-wash bg-white'
                         }`}
                       >
                         ft
@@ -735,16 +738,16 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
             {/* Adjuntos */}
             <div className="space-y-4">
               <SectionHeader title="Documentación del socio" />
-              <p className="text-xs text-gray-400">
+              <p className="text-ink-muted/60 text-xs">
                 Certificado náutico, matrícula, seguro u otros documentos.
               </p>
 
-              <label className="flex min-h-16 cursor-pointer flex-col items-center justify-center gap-1 rounded-[10px] border-2 border-dashed border-gray-300 px-4 py-3 text-sm text-gray-500 hover:border-[#175861] hover:text-[#175861]">
+              <label className="border-line-strong hover:border-primary hover:text-primary text-ink-muted/85 flex min-h-16 cursor-pointer flex-col items-center justify-center gap-1 rounded-[14px] border-2 border-dashed px-4 py-3 text-sm">
                 <div className="flex items-center gap-2">
                   <Paperclip className="h-4 w-4" />
                   <span>Seleccionar documentos</span>
                 </div>
-                <span className="text-xs text-gray-400">
+                <span className="text-ink-muted/60 text-xs">
                   PDF, Word, Excel, imágenes — varios archivos
                 </span>
                 <input
@@ -764,14 +767,14 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
                   {adjuntos.map((a, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center gap-2 rounded-[8px] border border-gray-200 bg-gray-50 px-3 py-2"
+                      className="border-line-soft bg-foam flex items-center gap-2 rounded-[12px] border px-3 py-2"
                     >
-                      <FileText className="h-4 w-4 shrink-0 text-[#669E9D]" />
-                      <span className="min-w-0 flex-1 truncate text-xs text-gray-700">
+                      <FileText className="text-sea h-4 w-4 shrink-0" />
+                      <span className="text-nav-ink min-w-0 flex-1 truncate text-xs">
                         {a.file.name}
                       </span>
                       <select
-                        className="h-8 rounded-[6px] border border-gray-200 bg-white px-2 text-xs text-[#101828] focus:border-[#175861] focus:outline-none"
+                        className="border-line-strong text-ink focus:border-primary h-8 rounded-[6px] border bg-white px-2 text-xs focus:outline-none"
                         value={a.tipo}
                         onChange={(e) =>
                           updateAdjunto(idx, { tipo: e.target.value as TipoDocAdjunto })
@@ -787,7 +790,7 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
                         type="button"
                         onClick={() => removeAdjunto(idx)}
                         title="Quitar"
-                        className="rounded-[6px] p-1 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                        className="text-ink-muted/60 hover:bg-danger-bg hover:text-danger rounded-[6px] p-1"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -797,24 +800,24 @@ function CrearSocioModal({ open, onClose }: { open: boolean; onClose: () => void
               )}
             </div>
 
-            {uploadProgress && <p className="text-sm text-[#669E9D]">{uploadProgress}</p>}
+            {uploadProgress && <p className="text-ink-muted text-sm">{uploadProgress}</p>}
           </div>
         </div>
 
         {/* Footer */}
-        <div className="border-t border-gray-200 p-6">
+        <div className="border-line-soft border-t p-6">
           <div className="flex gap-3">
             <button
               onClick={handleClose}
-              className="flex-1 rounded-[10px] border border-[#d1d5dc] bg-white py-2.5 text-sm font-medium text-[#364153] transition hover:bg-gray-50"
+              className="border-line-strong text-nav-ink hover:bg-teal-wash flex-1 rounded-full border bg-white py-2.5 text-sm font-medium transition"
             >
               Cancelar
             </button>
             <button
               onClick={handleSubmit}
               disabled={isPending || !isValid}
-              className="flex-1 rounded-[10px] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-              style={{ background: '#175861' }}
+              className="flex-1 rounded-full py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              style={{ background: 'var(--primary)' }}
             >
               {isPending ? 'Guardando...' : 'Guardar socio'}
             </button>
@@ -856,8 +859,8 @@ function SortableTh({
       <button
         type="button"
         onClick={onClick}
-        className={`inline-flex items-center gap-1 ${alignCls} text-xs font-semibold tracking-wide uppercase transition hover:text-[#175861] ${
-          isActive ? 'text-[#175861]' : 'text-gray-500'
+        className={`inline-flex items-center gap-1 ${alignCls} hover:text-primary text-xs font-semibold transition ${
+          isActive ? 'text-primary' : 'text-primary/70'
         }`}
       >
         {label}
@@ -986,6 +989,10 @@ export function UsuariosClient({
       // Solo las YA vencidas (puntito rojo), no las que vencen hoy: es el
       // mismo conjunto que cuenta la tarjeta del Dashboard.
       base = base.filter((s) => s.avisoVencimiento === 'vencida');
+    } else if (filtro === 'seguros-por-vencer') {
+      // Mismo conjunto que la línea del Dashboard: seguros que vencen dentro de
+      // la ventana de aviso o que ya vencieron.
+      base = base.filter((s) => s.seguroVenceEnDias != null);
     }
 
     // Tres filtros que se combinan entre sí: Nombre, Nº socio y Embarcación.
@@ -1082,21 +1089,21 @@ export function UsuariosClient({
           <p className="page-subtitle mt-1">Gestiona socios del club</p>
         </div>
 
-        <div className="rounded-2xl border border-gray-200 bg-white">
+        <div className="rounded-card shadow-marea bg-white">
           {/* Buscador + filtros por columna + botones */}
-          <div className="flex flex-col gap-3 border-b border-gray-100 p-4 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="border-line-faint flex flex-col gap-3 border-b p-4 sm:flex-row sm:flex-wrap sm:items-center">
             {/* Tres filtros, en este orden: Nombre / Nº socio / Embarcación.
                 El buscador general que había antes ("nombre o email") se pisaba
                 con el filtro Nombre; ahora Nombre es el buscador y también
                 encuentra por email. */}
             <div className="relative w-full sm:w-56">
-              <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
+              <Search className="text-ink-muted/60 absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <input
                 value={colNombre}
                 onChange={(e) => setColNombre(e.target.value)}
                 placeholder="Nombre"
                 aria-label="Filtrar por nombre o email"
-                className="h-10 w-full rounded-[10px] border border-gray-200 bg-white pr-4 pl-10 text-sm focus:border-[#175861] focus:ring-1 focus:ring-[#175861] focus:outline-none"
+                className="border-line-strong focus:border-primary focus:ring-primary h-10 w-full rounded-[12px] border bg-white pr-4 pl-10 text-sm focus:ring-1 focus:outline-none"
               />
             </div>
             <input
@@ -1116,22 +1123,22 @@ export function UsuariosClient({
             <div className="flex flex-col gap-3 sm:ml-auto sm:flex-row">
               <button
                 onClick={() => setImportModalOpen(true)}
-                className="flex shrink-0 items-center justify-center gap-2 rounded-[10px] border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                className="border-line-strong text-nav-ink hover:bg-teal-wash flex shrink-0 items-center justify-center gap-2 rounded-full border bg-white px-4 py-2.5 text-sm font-medium transition"
               >
                 <Upload className="h-4 w-4" />
                 Importar socios
               </button>
               <button
                 onClick={() => setImportEmbModalOpen(true)}
-                className="flex shrink-0 items-center justify-center gap-2 rounded-[10px] border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                className="border-line-strong text-nav-ink hover:bg-teal-wash flex shrink-0 items-center justify-center gap-2 rounded-full border bg-white px-4 py-2.5 text-sm font-medium transition"
               >
                 <Upload className="h-4 w-4" />
                 Importar embarcaciones
               </button>
               <button
                 onClick={() => setModalOpen(true)}
-                className="flex shrink-0 items-center justify-center gap-2 rounded-[10px] px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
-                style={{ background: '#175861' }}
+                className="flex shrink-0 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+                style={{ background: 'var(--primary)' }}
               >
                 <Plus className="h-4 w-4" />
                 Agregar socio
@@ -1140,9 +1147,9 @@ export function UsuariosClient({
           </div>
 
           {filtro && (
-            <div className="flex items-center gap-2 border-b border-gray-100 bg-[#F9FAFB] px-4 py-2.5 text-xs">
-              <span className="text-gray-500">Filtrando:</span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#175861] px-3 py-1 font-medium text-white">
+            <div className="border-line-faint bg-foam flex items-center gap-2 border-b px-4 py-2.5 text-xs">
+              <span className="text-ink-muted/85">Filtrando:</span>
+              <span className="bg-primary inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium text-white">
                 {FILTRO_LABEL[filtro]}
                 <button
                   type="button"
@@ -1167,7 +1174,7 @@ export function UsuariosClient({
               <div className="scroll-x-hint overflow-x-auto">
                 <table className="w-full min-w-[640px] text-sm">
                   <thead>
-                    <tr className="bg-gray-50 text-left text-xs font-semibold text-gray-500">
+                    <tr className="border-line-soft text-primary border-b text-left text-xs font-semibold">
                       <th className="w-10 px-4 py-3" />
                       <SortableTh
                         label="Nº Socio"
@@ -1214,7 +1221,10 @@ export function UsuariosClient({
                   <tbody>
                     {filtered.length === 0 ? (
                       <tr>
-                        <td colSpan={9} className="px-4 py-12 text-center text-sm text-gray-400">
+                        <td
+                          colSpan={9}
+                          className="text-ink-muted/60 px-4 py-12 text-center text-sm"
+                        >
                           No se encontraron socios con ese criterio.
                         </td>
                       </tr>
@@ -1235,8 +1245,8 @@ export function UsuariosClient({
                         return (
                           <Fragment key={s.membresiaId}>
                             <tr
-                              className={`cursor-pointer border-t border-gray-100 transition hover:bg-gray-50/80 ${
-                                isExpanded ? 'bg-gray-50/40' : ''
+                              className={`border-line-faint hover:bg-teal-wash cursor-pointer border-t transition ${
+                                isExpanded ? 'bg-teal-wash/40' : ''
                               }`}
                               onClick={() => abrirFicha(s.profileId)}
                             >
@@ -1248,7 +1258,7 @@ export function UsuariosClient({
                                     toggleExpand(s.profileId);
                                   }}
                                   title={isExpanded ? 'Ocultar detalle' : 'Ver invitados y accesos'}
-                                  className="text-gray-400 transition hover:text-[#175861]"
+                                  className="hover:text-primary text-ink-muted/60 transition"
                                 >
                                   {isExpanded ? (
                                     <ChevronDown className="h-4 w-4" />
@@ -1257,41 +1267,39 @@ export function UsuariosClient({
                                   )}
                                 </button>
                               </td>
-                              <td className="w-14 px-4 py-3 text-center text-xs font-medium text-gray-400">
+                              <td className="text-ink-muted/60 w-14 px-4 py-3 text-center text-xs font-medium">
                                 {s.numeroSocio != null ? `#${s.numeroSocio}` : '—'}
                               </td>
                               <td className="px-4 py-3">
                                 <div className="flex items-center gap-1.5">
-                                  <p className="font-medium" style={{ color: '#175861' }}>
+                                  <p className="font-medium" style={{ color: 'var(--primary)' }}>
                                     {nombre}
                                   </p>
                                   {s.datosIncompletos && (
                                     <span title="Datos incompletos" className="shrink-0">
-                                      <AlertTriangle className="h-3.5 w-3.5 text-amber-400" />
+                                      <AlertTriangle className="text-warning h-3.5 w-3.5" />
                                     </span>
                                   )}
                                 </div>
-                                <p className="text-xs" style={{ color: '#669E9D' }}>
-                                  {s.email}
-                                </p>
+                                <p className="text-ink-muted text-xs">{s.email}</p>
                               </td>
                               {/* Atajo a la solapa Embarcación de la ficha (pedido
                                   del cliente 2026-09-15). Sigue abriendo la ficha
                                   como el resto de la fila, solo que en la solapa
                                   que corresponde a lo que el usuario clickeó. */}
                               <td
-                                className="px-4 py-3 text-gray-500"
+                                className="text-ink-muted/85 px-4 py-3"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   abrirFicha(s.profileId, 'embarcacion');
                                 }}
                                 title="Ver la embarcación del socio"
                               >
-                                <span className="hover:text-[#175861] hover:underline">
+                                <span className="hover:text-primary hover:underline">
                                   {s.embarcacion ?? '—'}
                                 </span>
                               </td>
-                              <td className="px-4 py-3 text-gray-500">{s.ubicacion ?? '—'}</td>
+                              <td className="text-ink-muted/85 px-4 py-3">{s.ubicacion ?? '—'}</td>
                               <td className="px-4 py-3 text-center">
                                 {s.membershipStatus === 'inactivo' ? (
                                   <span
@@ -1300,21 +1308,21 @@ export function UsuariosClient({
                                         ? `Motivo: ${s.motivoInactivo}`
                                         : 'Inactivo (sin motivo cargado)'
                                     }
-                                    className="inline-block cursor-help rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-500"
+                                    className="bg-foam text-ink-muted inline-block cursor-help rounded-full px-3 py-1 text-xs font-medium"
                                   >
                                     Inactivo
                                   </span>
                                 ) : s.estadoSocio === 'moroso' ? (
-                                  <span className="inline-block rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-700">
+                                  <span className="bg-danger-bg text-danger inline-block rounded-full px-3 py-1 text-xs font-medium">
                                     Moroso
                                   </span>
                                 ) : (
-                                  <span className="inline-block rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
+                                  <span className="bg-success-bg text-success inline-block rounded-full px-3 py-1 text-xs font-medium">
                                     Activo
                                   </span>
                                 )}
                               </td>
-                              <td className="px-4 py-3 text-center text-xs text-gray-400">
+                              <td className="text-ink-muted/60 px-4 py-3 text-center text-xs">
                                 {s.fechaIngreso ? formatArgentinaDate(s.fechaIngreso) : '—'}
                               </td>
                               {/* El MISMO número que la card de la ficha y que la
@@ -1328,10 +1336,10 @@ export function UsuariosClient({
                                 className="px-4 py-3 text-center font-medium"
                                 style={{
                                   color: tieneDeuda
-                                    ? '#669E9D'
+                                    ? 'var(--danger)'
                                     : creditoSinUsar > 0.005
-                                      ? '#15803d'
-                                      : '#667085',
+                                      ? 'var(--success)'
+                                      : 'var(--ink-muted)',
                                 }}
                                 onClick={(e) => {
                                   e.stopPropagation();
@@ -1342,7 +1350,7 @@ export function UsuariosClient({
                                 <span className="hover:underline">
                                   ${(tieneDeuda ? deuda : creditoSinUsar).toLocaleString('es-AR')}
                                   {!tieneDeuda && creditoSinUsar > 0.005 && (
-                                    <span className="ml-1 text-xs font-normal text-green-600">
+                                    <span className="text-success ml-1 text-xs font-normal">
                                       a favor
                                     </span>
                                   )}
@@ -1368,7 +1376,7 @@ export function UsuariosClient({
                                     }
                                     className={`ml-1.5 inline-block h-2 w-2 shrink-0 rounded-full align-middle ${
                                       s.avisoVencimiento === 'vencida'
-                                        ? 'bg-red-500'
+                                        ? 'bg-danger'
                                         : 'bg-amber-400'
                                     }`}
                                   />
@@ -1383,7 +1391,7 @@ export function UsuariosClient({
                                     href={`mailto:${s.email}`}
                                     title={`Enviar email a ${s.email}`}
                                     aria-label={`Enviar email a ${nombre}`}
-                                    className="text-gray-400 transition hover:text-[#175861]"
+                                    className="hover:text-primary text-ink-muted/60 transition"
                                   >
                                     <Mail className="h-4 w-4" />
                                   </a>
@@ -1396,14 +1404,14 @@ export function UsuariosClient({
                                         rel="noopener noreferrer"
                                         title={`WhatsApp ${s.telefono}`}
                                         aria-label={`Enviar WhatsApp a ${nombre}`}
-                                        className="text-gray-400 transition hover:text-[#25D366]"
+                                        className="text-ink-muted/60 transition hover:text-[#25D366]"
                                       >
                                         <MessageCircle className="h-4 w-4" />
                                       </a>
                                     ) : (
                                       <span
                                         title="Sin teléfono cargado"
-                                        className="text-gray-200"
+                                        className="text-line-strong"
                                         aria-hidden
                                       >
                                         <MessageCircle className="h-4 w-4" />
@@ -1412,8 +1420,7 @@ export function UsuariosClient({
                                   })()}
                                   <Link
                                     href={`/usuarios/${s.profileId}`}
-                                    className="inline-flex items-center gap-1.5 text-xs font-medium transition hover:opacity-70"
-                                    style={{ color: '#669E9D' }}
+                                    className="text-primary inline-flex items-center gap-1.5 text-xs font-medium transition hover:opacity-70"
                                   >
                                     <Eye className="h-3.5 w-3.5" />
                                     Ver
@@ -1423,29 +1430,29 @@ export function UsuariosClient({
                             </tr>
 
                             {isExpanded && (
-                              <tr className="border-t border-gray-100 bg-gray-50/60">
+                              <tr className="border-line-faint bg-foam/60 border-t">
                                 <td colSpan={8} className="px-6 pt-3 pb-4">
                                   <div className="flex flex-col gap-0">
                                     {/* Invitados autorizados */}
                                     <div className="pb-4">
-                                      <p className="mb-2 text-xs font-semibold tracking-wide text-gray-400 uppercase">
+                                      <p className="text-ink-muted/60 mb-2 text-xs font-semibold">
                                         Invitados autorizados
                                       </p>
                                       {s.invitados.length === 0 ? (
-                                        <p className="text-xs text-gray-400">
+                                        <p className="text-ink-muted/60 text-xs">
                                           Sin invitados registrados
                                         </p>
                                       ) : (
                                         <div className="space-y-1.5">
                                           {s.invitados.map((inv) => (
                                             <div key={inv.id} className="flex items-center gap-2">
-                                              <span className="text-xs text-gray-700">
+                                              <span className="text-nav-ink text-xs">
                                                 {[inv.nombre, inv.apellido]
                                                   .filter(Boolean)
                                                   .join(' ')}
                                               </span>
                                               {inv.validoHasta && (
-                                                <span className="text-xs text-gray-400">
+                                                <span className="text-ink-muted/60 text-xs">
                                                   · válido hasta{' '}
                                                   {formatArgentinaDate(new Date(inv.validoHasta))}
                                                 </span>
@@ -1456,23 +1463,23 @@ export function UsuariosClient({
                                       )}
                                     </div>
 
-                                    <div className="border-t border-gray-200 pt-4">
-                                      <p className="mb-2 text-xs font-semibold tracking-wide text-gray-400 uppercase">
+                                    <div className="border-line-soft border-t pt-4">
+                                      <p className="text-ink-muted/60 mb-2 text-xs font-semibold">
                                         Accesos externos recientes
                                       </p>
                                       {s.accesosExternos.length === 0 ? (
-                                        <p className="text-xs text-gray-400">
+                                        <p className="text-ink-muted/60 text-xs">
                                           Sin accesos registrados
                                         </p>
                                       ) : (
                                         <div className="space-y-1.5">
                                           {s.accesosExternos.map((acc) => (
                                             <div key={acc.id} className="flex items-center gap-2">
-                                              <span className="text-xs text-gray-700">
+                                              <span className="text-nav-ink text-xs">
                                                 {acc.nombre ?? '—'}
                                               </span>
                                               {acc.desde && (
-                                                <span className="text-xs text-gray-400">
+                                                <span className="text-ink-muted/60 text-xs">
                                                   · desde {formatArgentinaDate(new Date(acc.desde))}
                                                 </span>
                                               )}
