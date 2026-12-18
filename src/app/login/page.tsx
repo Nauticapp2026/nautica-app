@@ -13,8 +13,8 @@ export default function LoginPage() {
   const [state, formAction, pending] = useActionState<ActionResult | null, FormData>(login, null);
 
   return (
-    <div className="rounded-modal w-full max-w-md overflow-hidden bg-white shadow-2xl">
-      <div className="p-8 pb-6 md:p-10 md:pb-8">
+    <div className="w-full max-w-md space-y-4">
+      <div className="rounded-modal bg-white p-8 shadow-2xl md:p-10">
         <div className="mb-6 flex justify-center">
           <Image src="/logo-nauticapp.png" alt="NauticApp" width={200} height={69} priority />
         </div>
@@ -85,7 +85,7 @@ export default function LoginPage() {
         </form>
       </div>
 
-      <div className="bg-primary px-8 py-6 text-center md:px-10 md:py-7">
+      <div className="rounded-modal bg-primary p-6 text-center shadow-2xl md:px-10 md:py-7">
         <p className="text-sm font-semibold text-white">¿Sos socio o usuario? Bajate la app</p>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <a
