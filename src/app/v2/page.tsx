@@ -18,7 +18,7 @@ export default function HomeV2() {
       <Header />
       <main>
         <Hero dosEntradas />
-        <ComoFunciona />
+        <ComoFunciona linkSocio="/v2/socio" />
         {/* Resta el aire de abajo de ComoFunciona: en la home ese aire separa de otra sección. */}
         <div className="-mt-12 md:-mt-28">
           <Recorrido />

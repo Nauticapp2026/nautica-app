@@ -1,5 +1,6 @@
 import Image from 'next/image';
-import { Share2, User } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, Share2, User } from 'lucide-react';
 
 import { Reveal } from './motion';
 
@@ -19,6 +20,7 @@ const paneles = [
       'Comunicación interna',
     ],
     fondo: '#0b2f35',
+    esSocio: false,
     direccion: 'left' as const,
     posicion: 'object-[50%_18%]',
   },
@@ -37,12 +39,14 @@ const paneles = [
       'Gestionar su embarcación',
     ],
     fondo: '#175861',
+    esSocio: true,
     direccion: 'right' as const,
     posicion: 'object-[50%_30%]',
   },
 ];
 
-export function ComoFunciona() {
+// `linkSocio`: si viene, el panel del socio entero lleva a esa página (solo /v2).
+export function ComoFunciona({ linkSocio }: { linkSocio?: string }) {
   return (
     <section id="caracteristicas" className="bg-white pt-12 pb-24 md:pt-16 md:pb-32">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
@@ -97,7 +101,23 @@ export function ComoFunciona() {
                       </li>
                     ))}
                   </ul>
+                  {p.esSocio && linkSocio && (
+                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#ABC2B3]">
+                      Conocé la app
+                      <ArrowRight
+                        className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                        aria-hidden
+                      />
+                    </span>
+                  )}
                 </div>
+                {p.esSocio && linkSocio && (
+                  <Link
+                    href={linkSocio}
+                    aria-label="Conocé la app para socios"
+                    className="absolute inset-0 z-10"
+                  />
+                )}
               </article>
             </Reveal>
           ))}
