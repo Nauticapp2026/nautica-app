@@ -149,7 +149,15 @@ export default function SocioV2() {
         <section className="bg-white pb-20 md:pb-28">
           <div className="mx-auto max-w-6xl px-4 md:px-8">
             <Reveal direction="zoom">
-              <div className="rounded-[2rem] bg-[#175861] p-8 text-center text-white md:p-14">
+              <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#175861] p-8 text-center text-white md:p-14">
+                <Image
+                  src="/landing/navega-lancha.jpg"
+                  alt=""
+                  fill
+                  sizes="(max-width: 1152px) 100vw, 1152px"
+                  className="-z-20 object-cover"
+                />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#175861]/90 via-[#175861]/80 to-[#0b2f35]/90" />
                 <h2 className="text-3xl leading-[1.08] font-normal tracking-tight text-balance md:text-5xl">
                   Bajate la app y{' '}
                   <span className="font-extrabold text-[#ABC2B3]">navegá tranquilo.</span>
