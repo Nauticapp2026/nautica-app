@@ -45,7 +45,7 @@ const paneles = [
   },
 ];
 
-// `linkSocio`: si viene, el panel del socio entero lleva a esa página (solo /v2).
+// `linkSocio`: si viene, el panel del socio entero lleva a esa página (home y /v2).
 export function ComoFunciona({ linkSocio }: { linkSocio?: string }) {
   return (
     <section id="caracteristicas" className="bg-white pt-12 pb-24 md:pt-16 md:pb-32">

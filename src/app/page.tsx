@@ -24,9 +24,12 @@ export default async function Home() {
     <div className="v2">
       <Header />
       <main>
-        <Hero />
-        <Recorrido />
-        <ComoFunciona />
+        <Hero dosEntradas />
+        <ComoFunciona linkSocio="/v2/socio" />
+        {/* Resta el aire de abajo de ComoFunciona: ese aire separaba de otra sección. */}
+        <div className="-mt-12 md:-mt-28">
+          <Recorrido />
+        </div>
         <GestionFeatures />
         <Navega />
         {/* <Ecosistema /> — oculto momentáneamente (Ecosistema Nautishop + Sumá tu negocio) */}

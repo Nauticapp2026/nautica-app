@@ -59,7 +59,7 @@ function BotonesTienda({ grande = false }: { grande?: boolean }) {
     grande ? 'px-6 py-3.5 text-base' : 'px-6 py-3 text-sm'
   }`;
   return (
-    <div className="flex flex-col gap-3 sm:flex-row">
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
       <a
         href={APP_STORE_URL}
         target="_blank"

@@ -5,7 +5,7 @@ import { ArrowRight, Building2, ChevronDown, Smartphone } from 'lucide-react';
 import { DownloadAppButton, IconoAndroid, IconoApple } from './download-app-button';
 import { SplitWords } from './motion';
 
-// `dosEntradas`: variante de prueba (solo /v2) con dos tarjetas, club y socio.
+// `dosEntradas`: banner con dos tarjetas, club y socio (home y /v2).
 export function Hero({ dosEntradas = false }: { dosEntradas?: boolean }) {
   return (
     <section className="relative isolate flex min-h-[82svh] items-center overflow-hidden bg-[#0b2f35] text-white">
