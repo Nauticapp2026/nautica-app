@@ -12,7 +12,7 @@ export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL ?? 'https://www.nauticap
  * `NOINDEX` desde su layout: el meta es la señal que Google respeta aunque
  * llegue a la página por un link, el robots.txt solo le pide no recorrerla.
  *
- * Público a propósito (indexable): `/`, `/terminos`, `/privacidad`,
+ * Público a propósito (indexable): `/`, `/socio` (la página para socios), `/terminos`, `/privacidad`,
  * `/eliminar-cuenta` (Apple/Google exigen que esa página sea accesible).
  */
 export const RUTAS_PRIVADAS = [

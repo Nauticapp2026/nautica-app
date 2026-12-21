@@ -14,8 +14,8 @@ const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: 'Producto',
     links: [
-      { label: 'Características', href: '#caracteristicas' },
-      { label: 'Módulos', href: '#modulos' },
+      { label: 'Características', href: '/#caracteristicas' },
+      { label: 'Módulos', href: '/#modulos' },
       // { label: 'Servicios', href: '#ecosistema' }, // oculto momentáneamente junto con la sección
     ],
   },
@@ -195,7 +195,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-white/20 pt-8 text-center text-sm font-bold opacity-80">
-          © 2025 NauticApp. Todos los derechos reservados.
+          © 2026 NauticApp. Todos los derechos reservados.
         </div>
 
         <div className="mt-6 border-t border-white/20 pt-6 text-center">

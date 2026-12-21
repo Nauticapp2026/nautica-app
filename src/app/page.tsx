@@ -25,7 +25,7 @@ export default async function Home() {
       <Header />
       <main>
         <Hero dosEntradas />
-        <ComoFunciona linkSocio="/v2/socio" />
+        <ComoFunciona linkSocio="/socio" />
         {/* Resta el aire de abajo de ComoFunciona: ese aire separaba de otra sección. */}
         <div className="-mt-12 md:-mt-28">
           <Recorrido />

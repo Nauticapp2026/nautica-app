@@ -9,7 +9,7 @@ const navLinks = [
   { href: '#modulos', label: 'Módulos' },
 ];
 
-// `base`: en una página interna (ej. /v2/socio) las anclas y el logo vuelven a /v2.
+// `base`: en una página interna (ej. /socio, con base="/") las anclas y el logo vuelven a esa raíz.
 export function Header({ base = '' }: { base?: string }) {
   const [solid, setSolid] = useState(false);
 
