@@ -8,6 +8,7 @@ import {
   Check,
   ChevronDown,
   Loader2,
+  Lock,
   Pencil,
   Plus,
   Search,
@@ -115,8 +116,10 @@ const ESTADO_CLS: Record<EstadoEspacio, string> = {
   ocupado: 'bg-danger-bg text-danger border-danger/25',
   reservado: 'bg-warning-bg text-warning border-warning/25',
   disponible: 'bg-teal-tint text-primary border-transparent',
-  // Gris apagado: no es un estado de alerta, es un espacio que no juega.
-  bloqueado: 'bg-foam text-ink-muted border-line-strong',
+  // Fondo oscuro con texto blanco: es el único casillero oscuro de la grilla, así se ve de un
+  // vistazo cuál no juega. Es el mismo ink-muted de la leyenda, el contador y la tarjeta de
+  // totales. Lleva además un candado (ver IconoBloqueado), para no depender solo del color.
+  bloqueado: 'bg-ink-muted text-white border-ink-muted gap-1',
 };
 
 // Saca el espacio de su container actual y lo inserta en el target en
@@ -974,7 +977,7 @@ export function EspaciosClient({
                                 : r.cell.estado === 'reservado'
                                   ? 'bg-warning-bg text-warning'
                                   : r.cell.estado === 'bloqueado'
-                                    ? 'bg-foam text-ink-muted'
+                                    ? 'bg-ink-muted text-white'
                                     : 'bg-danger-bg text-danger'
                             }`}
                           >
@@ -1167,6 +1170,7 @@ export function EspaciosClient({
                     <div
                       className={`shadow-marea-lift inline-flex h-8 min-w-[2.5rem] cursor-grabbing items-center justify-center rounded-[10px] border px-2 text-xs font-bold ${ESTADO_CLS[cell.estado]}`}
                     >
+                      {cell.estado === 'bloqueado' && <IconoBloqueado />}
                       {cell.nomenclatura}
                     </div>
                   );
@@ -1940,6 +1944,11 @@ function DroppablePeine({
   );
 }
 
+/** Candado chico dentro del casillero bloqueado: la marca que no depende del color. */
+function IconoBloqueado() {
+  return <Lock className="h-3 w-3 shrink-0" strokeWidth={2.5} aria-hidden />;
+}
+
 function SortableEspacio({
   cell,
   tipo,
@@ -1978,7 +1987,14 @@ function SortableEspacio({
         {...listeners}
         {...attributes}
       >
-        {isMoving ? <Loader2 className="h-3 w-3 animate-spin" /> : cell.nomenclatura}
+        {isMoving ? (
+          <Loader2 className="h-3 w-3 animate-spin" />
+        ) : (
+          <>
+            {cell.estado === 'bloqueado' && <IconoBloqueado />}
+            {cell.nomenclatura}
+          </>
+        )}
       </button>
       <button
         type="button"

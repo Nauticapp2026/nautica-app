@@ -642,6 +642,7 @@ Al elegir Bloqueado, el formulario se reduce: desaparecen Cliente, Embarcación,
 
 Mientras está bloqueado:
 
+- **Se distingue de un vistazo.** En la pantalla de Espacios, el casillero bloqueado es el único **gris oscuro, con un candado**; los demás son claros (celeste disponible, amarillo reservado, rosa ocupado). El mismo gris oscuro marca "Bloqueado" en la leyenda, en los contadores de cada área y en la lista del buscador.
 - **No se puede asignar ni recibir una mudanza.** Si intentás darle el espacio a un socio, el sistema lo rechaza y te dice que lo desbloquees primero.
 - **No cuenta en el total de la tarjeta del Dashboard.** Si el club tiene 327 espacios y bloqueás 5, la tarjeta pasa a decir "8 / 322" y abajo aclara "5 bloqueados". El total es lo que el club puede alquilar hoy: si contaran, el porcentaje de ocupación castigaría al club por tener un espacio roto. En la pantalla de Espacios, en cambio, "Total de espacios" sigue contándolos todos, porque ahí el número es el inventario.
 
