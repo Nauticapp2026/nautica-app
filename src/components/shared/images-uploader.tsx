@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { ImagePlus, Loader2, X } from 'lucide-react';
+import { ImagePlus, Loader2, Star, X } from 'lucide-react';
 
 import { ImageCropperModal } from './image-cropper-modal';
 
@@ -16,6 +16,7 @@ export function ImagesUploader({
   max = 10,
   cropAspectRatio,
   recommendedSize,
+  portada = false,
 }: {
   urls: string[];
   onChange: (next: string[]) => void;
@@ -27,6 +28,8 @@ export function ImagesUploader({
   cropAspectRatio?: number;
   // Texto que se muestra debajo del uploader. Ej: "1200×675 px (16:9)".
   recommendedSize?: string;
+  // Marca la primera imagen como portada y deja pasar cualquier otra al primer lugar.
+  portada?: boolean;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
@@ -71,6 +74,13 @@ export function ImagesUploader({
     await uploadFiles([cropped]);
   };
 
+  const hacerPortada = (idx: number) => {
+    const next = urls.slice();
+    const [elegida] = next.splice(idx, 1);
+    next.unshift(elegida);
+    onChange(next);
+  };
+
   const remove = (idx: number) => {
     const next = urls.slice();
     next.splice(idx, 1);
@@ -102,6 +112,23 @@ export function ImagesUploader({
             >
               <X className="h-3 w-3" strokeWidth={3} />
             </button>
+            {portada && i === 0 && (
+              <span className="bg-deep/85 absolute right-0 bottom-0 left-0 py-0.5 text-center text-[10px] font-semibold text-white">
+                Portada
+              </span>
+            )}
+            {portada && i > 0 && (
+              <button
+                type="button"
+                onClick={() => hacerPortada(i)}
+                title="Hacer portada"
+                aria-label="Hacer portada"
+                className="bg-deep/85 hover:bg-deep absolute right-0 bottom-0 left-0 hidden items-center justify-center gap-1 py-0.5 text-[10px] font-semibold text-white group-hover:flex"
+              >
+                <Star className="h-3 w-3" />
+                Portada
+              </button>
+            )}
           </div>
         ))}
         {urls.length < max && (

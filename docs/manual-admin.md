@@ -27,6 +27,7 @@ Guía paso a paso para gestionar tu club o guardería náutica desde el panel we
 19. [Cuentas a pagar](#19-cuentas-a-pagar)
 20. [Circuito de pagos](#20-circuito-de-pagos)
 21. [Directorio](#21-directorio)
+22. [NautiShop](#22-nautishop)
 
 ---
 
@@ -62,6 +63,7 @@ El menú lateral izquierdo es la navegación principal. Está ordenado en **carp
   - **Publicaciones** — avisos de amarras y camas en NautiShop
   - **Comunicaciones** — anuncios y novedades para socios
 - **Directorio** — servicios y astillero del club, para Contactos de la app
+- **NautiShop** — publicar embarcaciones, motores, trailers y propiedades
 - **Mi perfil** — datos del club, equipo, plan y datos impositivos
 
 En la parte inferior del menú encontrás el botón **¿Necesitás ayuda?** para contactar soporte por WhatsApp.
@@ -1930,7 +1932,7 @@ El astillero tiene un formulario más corto: un solo nombre, sin precio por hora
 2. Completá el nombre, el WhatsApp y, si querés, la ubicación, los horarios, la descripción y hasta 10 fotos (la primera es la portada).
 3. Hacé clic en **Enviar**.
 
-Las embarcaciones del astillero se publican desde la app y aparecen en el perfil del astillero.
+Las embarcaciones del astillero se publican desde **NautiShop** (sección 22) o desde la app, y aparecen en el perfil del astillero.
 
 **Publicar mis embarcaciones también en NautiShop.** En la tarjeta del astillero hay un interruptor. Apagado (el valor de arranque), las embarcaciones se ven solo en el perfil del astillero. Encendido, además salen en NautiShop, con una sola carga.
 
@@ -1938,6 +1940,38 @@ Las embarcaciones del astillero se publican desde la app y aparecen en el perfil
 
 - **Editar** cambia los datos; no vuelve a pedir aprobación. Un servicio no se puede convertir en astillero, ni un astillero pasar a otra categoría: en ese caso creá uno nuevo.
 - **Eliminar** borra el servicio y no se puede deshacer. Si es el astillero, las embarcaciones que publicaste pasan a figurar como de **dueño directo**.
+
+---
+
+## 22. NautiShop
+
+**NautiShop** es el lugar para publicar desde el panel las **embarcaciones, motores, trailers, accesorios y propiedades** que se ven en NautiShop, con las mismas categorías, campos y reglas que en la app. (No confundir con **Publicaciones**, que es para las camas y amarras del club, ni con **Tienda**, que es la carta del bar o restaurante.)
+
+> Lo que publicás queda **a tu nombre**, igual que si lo publicaras desde tu celular, y lo ves también en **Mis publicaciones** de la app. Solo ves y editás las tuyas. Salen **al instante**, sin aprobación previa, y duran **90 días**.
+
+### Publicar una embarcación o una propiedad
+
+1. En el menú lateral, entrá a **NautiShop** y hacé clic en **Publicar embarcación** o **Publicar propiedad**. Motores, trailers y accesorios se publican como embarcación, en la categoría **Motores y trailers**.
+2. **El tipo:** elegí la categoría y, adentro, el tipo (por ejemplo, Lanchas y cruceros a motor → Day cruiser). Los campos de más abajo cambian según el tipo.
+3. **Lo básico:** si vendés o alquilás, el título (hasta 80 caracteres), el precio y la moneda (en venta arranca en dólares y en alquiler en pesos), si es "a convenir", si acepta permuta y, en una embarcación en venta, si es nueva o usada. En una propiedad también están la financiación y las expensas; en un alquiler, el período. La **ubicación** es obligatoria.
+4. **Las fotos:** hasta 10, JPG, PNG o WebP (las fotos HEIC del iPhone no se pueden subir desde la web: convertilas o subilas desde la app). La primera es la portada; pasando el mouse sobre otra foto podés elegirla como portada. Podés sumar un link a un video.
+5. **Los detalles:** todo opcional. Medidas, motor, equipamiento o comodidades, y los **papeles**. Con matrícula, título de propiedad y libre de deuda (o escritura, impuestos al día y libre de gravámenes en una propiedad) aparece el sello **Papeles al día**. En una embarcación **nueva** en venta, en lugar de los papeles se declaran la **garantía** y el **plazo de entrega**.
+6. **Contacto:** alcanza con uno de WhatsApp, teléfono o email (el WhatsApp y el email arrancan con los de tu perfil). Marcá la declaración y hacé clic en **Publicar**.
+
+Si tenés un **astillero** registrado en el Directorio, las embarcaciones se publican solas como **Astillero** (no se elige) y podés marcar **Destacar en mi perfil**. Si no, elegís **Dueño directo** o **Broker**. Si el interruptor "Publicar mis embarcaciones también en NautiShop" de tu astillero está apagado, se ven solo en el perfil del astillero.
+
+### Administrar lo que publicaste
+
+En la lista, cada publicación muestra su estado (**Activa**, **Pausada**, **Vendida** o **Alquilada**, y **Vencida**) y hasta cuándo dura.
+
+- **Editar** cambia los datos. El **tipo** no se puede cambiar una vez publicada.
+- **Pausar / Reactivar:** una publicación pausada no se ve en NautiShop.
+- **Marcar vendida** (o **alquilada**) la saca del listado; **Volver a publicar** la reactiva.
+- **Renovar 90 días:** a los 90 días la publicación vence y deja de verse. El botón aparece en las vencidas.
+- **Eliminar** la borra y no se puede deshacer; si solo querés que no se vea, usá Pausar.
+- **Ver** abre la página pública de la publicación (la que se comparte por WhatsApp).
+
+Las publicaciones creadas con una versión muy vieja de la app, sin tipo, solo se pueden editar desde la app.
 
 ---
 

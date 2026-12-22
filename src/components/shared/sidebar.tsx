@@ -32,6 +32,7 @@ import {
   Wrench,
   Ship,
   BookUser,
+  ShoppingBag,
   Briefcase,
   Receipt,
   HandCoins,
@@ -118,6 +119,7 @@ const NAV_BY_VARIANT: Record<SidebarVariant, NavEntry[]> = {
     },
     { href: '/tienda', label: 'Tienda', icon: Store },
     { href: '/directorio', label: 'Directorio', icon: BookUser },
+    { href: '/nautishop', label: 'NautiShop', icon: ShoppingBag },
     { href: '/configuracion', label: 'Mi perfil', icon: Settings },
   ],
   'super-admin': [

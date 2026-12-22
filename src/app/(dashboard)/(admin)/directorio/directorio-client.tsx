@@ -281,7 +281,7 @@ function TarjetaServicio({
                 : 'Apagado: tus embarcaciones se ven solo en el perfil de tu astillero.'}{' '}
               {embarcacionesActivas > 0
                 ? `Tenés ${embarcacionesActivas} activa${embarcacionesActivas === 1 ? '' : 's'}.`
-                : 'Las embarcaciones se publican desde la app.'}
+                : 'Las embarcaciones se publican desde NautiShop o desde la app.'}
             </p>
           </div>
           <Switch

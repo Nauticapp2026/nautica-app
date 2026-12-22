@@ -44,6 +44,7 @@ export const RUTAS_PRIVADAS = [
   '/proveedores',
   '/bienes-de-uso',
   '/directorio',
+  '/nautishop',
   '/tienda',
   // plataforma y otros
   '/super-admin',
