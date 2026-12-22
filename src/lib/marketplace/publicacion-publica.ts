@@ -1,11 +1,17 @@
-import { eq } from 'drizzle-orm';
+import { and, asc, eq } from 'drizzle-orm';
 
 import { db } from '@/lib/db';
-import { marketplaceEmbarcaciones, marketplacePropiedades } from '@/lib/db/schema';
+import {
+  marketplaceEmbarcaciones,
+  marketplacePropiedades,
+  marketplaceServicios,
+} from '@/lib/db/schema';
 import {
   OPERACION_LABELS,
+  esEmbarcacionNueva,
   estaVencida,
   etiquetaDeTipo,
+  etiquetaVendedor,
   formatPrecio,
   type TipoPublicacion,
 } from '@/lib/marketplace/publicacion';
@@ -34,6 +40,12 @@ export type PublicacionPublica = {
   videoUrl: string | null;
   contacto: { whatsapp: string | null; telefono: string | null; email: string | null };
   fichas: FichaDato[];
+  /** 'Astillero' / 'Broker'; null si es dueño directo (no se muestra nada). */
+  vendedor: string | null;
+  /** Embarcación Nueva en venta: garantía y plazo de entrega. */
+  garantiaEntrega: FichaDato[] | null;
+  /** Perfil público del astillero que vende, si lo tiene aprobado. */
+  astillero: { id: string; nombre: string } | null;
 };
 
 /** `12.50` → `12,5` (y `12.00` → `12`), que es como se escribe acá. */
@@ -77,6 +89,39 @@ function desdeDetalles(detalles: unknown): FichaDato[] {
     out.push({ label, value: texto });
   }
   return out;
+}
+
+/** Valor de texto de una clave del jsonb `papeles`; null si falta o está vacío. */
+function textoDe(obj: unknown, clave: string): string | null {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+  const v = (obj as Record<string, unknown>)[clave];
+  if (typeof v !== 'string') return null;
+  return v.trim() || null;
+}
+
+/**
+ * El astillero que está detrás de una publicación, para el botón "Ver astillero".
+ * Solo si es de astillero y su perfil está aprobado (si no, /negocio daría 404).
+ * Si cargó más de uno manda el primero, el mismo criterio que usa la app.
+ */
+async function astilleroDe(
+  vendedorTipo: string,
+  ownerId: string,
+): Promise<{ id: string; nombre: string } | null> {
+  if (vendedorTipo !== 'astillero') return null;
+  const [s] = await db
+    .select({ id: marketplaceServicios.id, nombre: marketplaceServicios.nombreServicio })
+    .from(marketplaceServicios)
+    .where(
+      and(
+        eq(marketplaceServicios.comercianteId, ownerId),
+        eq(marketplaceServicios.categoria, 'astilleros'),
+        eq(marketplaceServicios.aprobado, true),
+      ),
+    )
+    .orderBy(asc(marketplaceServicios.createdAt))
+    .limit(1);
+  return s ?? null;
 }
 
 function limpiar(pares: Array<[string, string | null]>): FichaDato[] {
@@ -130,6 +175,14 @@ export async function getPublicacionPublica(
         ]),
         ...desdeDetalles(row.detalles),
       ],
+      vendedor: etiquetaVendedor(row.vendedorTipo),
+      garantiaEntrega: esEmbarcacionNueva(row)
+        ? limpiar([
+            ['Garantía', textoDe(row.papeles, 'garantia')],
+            ['Plazo de entrega', textoDe(row.papeles, 'plazo_entrega')],
+          ])
+        : null,
+      astillero: await astilleroDe(row.vendedorTipo, row.ownerId),
     };
   }
 
@@ -168,5 +221,8 @@ export async function getPublicacionPublica(
       ]),
       ...desdeDetalles(row.detalles),
     ],
+    vendedor: null,
+    garantiaEntrega: null,
+    astillero: null,
   };
 }

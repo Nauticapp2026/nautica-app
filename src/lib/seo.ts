@@ -43,8 +43,11 @@ export const RUTAS_PRIVADAS = [
   '/personal',
   '/proveedores',
   '/bienes-de-uso',
+  '/directorio',
+  '/tienda',
   // plataforma y otros
   '/super-admin',
+  '/prefectura',
   '/onboarding',
   '/no-access',
   '/qr/',

@@ -118,7 +118,7 @@ Vista global de todas las cuentas de la plataforma, con gestión de roles y acce
 
 ### Ver la lista de usuarios
 
-La tabla muestra por cada usuario: email, nombre, guarderías a las que pertenece con su rol, estado de super admin, y versión de Términos y Condiciones aceptada.
+La tabla muestra por cada usuario: email, nombre, guarderías a las que pertenece con su rol, estado de super admin, estado de **Prefectura**, y versión de Términos y Condiciones aceptada.
 
 - Usá la barra de búsqueda para filtrar por email o nombre.
 
@@ -143,6 +143,20 @@ La columna **Super admin** muestra **Sí** (azul) o **No** (outline).
 
 - Hacé clic en el botón para alternar el estado.
 - No podés quitarte el flag de super admin a vos mismo.
+
+### Usuarios de Prefectura
+
+Un **usuario de Prefectura** ve **solamente Salidas** (las de todos los clubes, para consultar y descargar el Excel). No ve ninguna otra sección del panel ni pertenece a un club. Cuando entra, va directo a Salidas.
+
+**Crear uno nuevo:**
+
+1. Arriba de la tabla, hacé clic en **Nuevo usuario de Prefectura**.
+2. Completá nombre, apellido y email, y hacé clic en **Enviar invitación**.
+3. La persona recibe un mail para crear su contraseña y entra a Salidas.
+
+**Dar o quitar el acceso a una cuenta que ya existe:** en la columna **Prefectura** hacé clic en el botón (**Sí** / **No**). Un super admin ya puede ver Salidas, por eso en su fila el botón está deshabilitado.
+
+**Dar de baja a un usuario de Prefectura:** quitale el acceso con el mismo botón, o eliminá la cuenta con **Eliminar**.
 
 ### Ver el estado de Términos aceptados
 
@@ -308,7 +322,7 @@ El flujo habitual de un caso real es **pausar primero y descartar después**, cu
 
 Registro de **todas las salidas de embarcaciones de todos los clubes** de la plataforma, en una sola pantalla. Está pensada para responder pedidos de **Prefectura**: quién salió, cuándo, con cuánta gente a bordo y si volvió.
 
-Es la única sección donde los datos de los clubes se ven **cruzados** a propósito; el resto del panel respeta la separación por club.
+Es la única sección donde los datos de los clubes se ven **cruzados** a propósito; el resto del panel respeta la separación por club. Los **usuarios de Prefectura** (ver el capítulo 4) ven esta misma pantalla, y solo esta, con los mismos filtros y el mismo botón de Excel.
 
 ### Filtrar
 

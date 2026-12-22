@@ -108,9 +108,24 @@ export async function requireSuperAdmin() {
   return { user, profile };
 }
 
+// Para la consulta de Salidas (Prefectura): entra un usuario de Prefectura o un super admin.
+// Solo lee las salidas de todos los clubes; no abre ninguna otra sección de plataforma (las
+// demás siguen con requireSuperAdmin). No exige membership en ninguna guardería.
+export async function requireSalidasAccess() {
+  const user = await getCurrentUser();
+  if (!user) redirect('/login');
+
+  const [profile] = await db.select().from(profiles).where(eq(profiles.id, user.id)).limit(1);
+
+  if (!profile?.isSuperAdmin && !profile?.isPrefectura) redirect('/no-access');
+
+  return { user, profile };
+}
+
 // Decide a dónde mandar al usuario logueado.
+// - Usuario de Prefectura (sin ser super admin) → /prefectura/salidas, aunque tenga membership
 // - Operario con membership → /tareas
-// - Otro rol web con membership → /dashboard
+// - Operador de tienda con membership → /tienda// - Otro rol web con membership → /dashboard
 // - Sin membership pero super admin → /super-admin (caso super admin de plataforma)
 // - Sin membership y no super admin → /no-access
 // - Sin sesión → /login
@@ -120,12 +135,17 @@ export async function getPostLoginRedirect(): Promise<string> {
 
   const ctx = await getActiveMarina();
   if (ctx) {
+    if (ctx.profile.isPrefectura && !ctx.profile.isSuperAdmin) return '/prefectura/salidas';
     if (!ctx.profile.isSuperAdmin && ctx.activeMembership.rol === 'operario') return '/tareas';
+    if (!ctx.profile.isSuperAdmin && ctx.activeMembership.rol === 'operador_tienda') {
+      return '/tienda';
+    }
     return '/dashboard';
   }
 
   const [profile] = await db.select().from(profiles).where(eq(profiles.id, user.id)).limit(1);
   if (profile?.isSuperAdmin) return '/super-admin';
+  if (profile?.isPrefectura) return '/prefectura/salidas';
 
   return '/no-access';
 }

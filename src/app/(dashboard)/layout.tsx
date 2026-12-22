@@ -19,6 +19,7 @@ const WEB_DASHBOARD_ROLES = [
   'administrativo',
   'operario',
   'marinero',
+  'operador_tienda',
 ] as const;
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -31,6 +32,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
   }
 
   const { profile, activeMembership, activeGuarderia } = ctx;
+
+  // Un usuario de Prefectura ve solo Salidas, aunque además tenga membership en algún club.
+  if (profile.isPrefectura && !profile.isSuperAdmin) redirect('/prefectura/salidas');
 
   const hasWebAccess =
     profile.isSuperAdmin ||

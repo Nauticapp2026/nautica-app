@@ -935,6 +935,7 @@ const ROLES = [
   'mantenimiento',
   'comunicaciones',
   'restaurantes',
+  'operador_tienda',
   'socio',
   'invitado',
   'proveedor',

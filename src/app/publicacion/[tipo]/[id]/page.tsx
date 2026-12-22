@@ -1,10 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Anchor, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 
 import { APP_URL } from '@/lib/seo';
-import { esTipoPublicacion } from '@/lib/marketplace/publicacion';
+import {
+  esTipoPublicacion,
+  mensajeWhatsAppPublicacion,
+  urlPublicacion,
+  urlWhatsApp,
+} from '@/lib/marketplace/publicacion';
 import { getPublicacionPublica } from '@/lib/marketplace/publicacion-publica';
 
 export const dynamic = 'force-dynamic';
@@ -51,6 +56,11 @@ export default async function PublicacionPublicaPage({ params }: { params: Param
 
   const { whatsapp, telefono, email } = pub.contacto;
   const soloDigitos = (n: string) => n.replace(/\D/g, '');
+  // Texto exacto pedido por el cliente; el link es el de esta misma publicación.
+  const mensajeWhatsApp = mensajeWhatsAppPublicacion(
+    pub.titulo,
+    urlPublicacion(pub.tipo, pub.id, APP_URL),
+  );
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-8">
@@ -91,6 +101,11 @@ export default async function PublicacionPublicaPage({ params }: { params: Param
           <span className="bg-teal-tint text-primary rounded-full px-2.5 py-1 text-xs font-semibold">
             {pub.operacion}
           </span>
+          {pub.vendedor && (
+            <span className="bg-teal-tint text-primary rounded-full px-2.5 py-1 text-xs font-semibold">
+              {pub.vendedor}
+            </span>
+          )}
         </div>
 
         <h1 className="text-ink mt-3 text-2xl font-bold">{pub.titulo}</h1>
@@ -126,6 +141,24 @@ export default async function PublicacionPublicaPage({ params }: { params: Param
         </div>
       )}
 
+      {/* Embarcación nueva en venta: garantía y entrega, en vez de papeles */}
+      {pub.garantiaEntrega && pub.garantiaEntrega.length > 0 && (
+        <div className="rounded-card shadow-marea mt-4 bg-white p-5">
+          <h2 className="text-primary text-sm font-bold">Garantía y entrega</h2>
+          <dl className="mt-3 grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+            {pub.garantiaEntrega.map((f) => (
+              <div
+                key={f.label}
+                className="border-line-faint flex justify-between gap-4 border-b py-2"
+              >
+                <dt className="text-ink-muted text-sm">{f.label}</dt>
+                <dd className="text-ink text-right text-sm font-semibold">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+
       {pub.videoUrl && (
         <div className="rounded-card shadow-marea mt-4 bg-white p-5">
           <h2 className="text-primary text-sm font-bold">Video</h2>
@@ -147,7 +180,7 @@ export default async function PublicacionPublicaPage({ params }: { params: Param
           <div className="mt-3 flex flex-wrap gap-2">
             {whatsapp && (
               <a
-                href={`https://wa.me/${soloDigitos(whatsapp)}`}
+                href={urlWhatsApp(whatsapp, mensajeWhatsApp)}
                 target="_blank"
                 rel="noreferrer"
                 className="bg-primary hover:bg-primary-hover flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white"
@@ -181,6 +214,19 @@ export default async function PublicacionPublicaPage({ params }: { params: Param
           </p>
         )}
       </div>
+
+      {pub.astillero && (
+        <div className="rounded-card shadow-marea mt-4 bg-white p-5">
+          <h2 className="text-primary text-sm font-bold">Vendedor</h2>
+          <Link
+            href={`/negocio/${pub.astillero.id}`}
+            className="border-line-strong text-nav-ink hover:bg-teal-wash mt-3 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold"
+          >
+            <Anchor className="h-4 w-4" />
+            Ver astillero
+          </Link>
+        </div>
+      )}
 
       <p className="text-ink-muted mt-6 text-center text-xs">
         Publicación de un usuario de NauticApp. NauticApp no participa de la operación ni verifica

@@ -75,6 +75,7 @@ export default async function SuperAdminUsuariosPage() {
     nombre: p.nombre,
     apellido: p.apellido,
     isSuperAdmin: p.isSuperAdmin,
+    isPrefectura: p.isPrefectura,
     createdAt: p.createdAt.toISOString(),
     memberships: byUser.get(p.id) ?? [],
     terminos: ultimaPorUsuario.get(p.id) ?? null,

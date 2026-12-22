@@ -3,6 +3,9 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
+import { eq } from 'drizzle-orm';
+import { db } from '@/lib/db';
+import { profiles } from '@/lib/db/schema';
 import { createClient } from '@/lib/supabase/server';
 import { translateAuthError } from '@/lib/auth/errors';
 
@@ -163,6 +166,17 @@ export async function getPostSignupAccess(): Promise<
   if (!user) return { kind: 'no_session' };
 
   const active = await getActiveMarina();
+
+  // Usuario de Prefectura: de plataforma, sin club. Va directo a Salidas.
+  const [perfil] = await db
+    .select({ isSuperAdmin: profiles.isSuperAdmin, isPrefectura: profiles.isPrefectura })
+    .from(profiles)
+    .where(eq(profiles.id, user.id))
+    .limit(1);
+  if (perfil?.isPrefectura && !perfil.isSuperAdmin) {
+    return { kind: 'web', redirectTo: '/prefectura/salidas' };
+  }
+
   if (!active) return { kind: 'no_membership' };
 
   if (
@@ -174,6 +188,9 @@ export async function getPostSignupAccess(): Promise<
   }
   if (active.activeMembership.rol === 'operario' || active.activeMembership.rol === 'marinero') {
     return { kind: 'web', redirectTo: '/tareas' };
+  }
+  if (active.activeMembership.rol === 'operador_tienda') {
+    return { kind: 'web', redirectTo: '/tienda' };
   }
   return { kind: 'mobile' };
 }

@@ -1,6 +1,7 @@
 import { desc, eq, inArray } from 'drizzle-orm';
 import { redirect } from 'next/navigation';
 
+import { TIENDA_ROLES } from '@/config/roles';
 import { getActiveMarina } from '@/lib/auth/session';
 import { db } from '@/lib/db';
 import {
@@ -32,11 +33,10 @@ export default async function TiendaPage({
   const ctx = await getActiveMarina();
   if (!ctx) return null;
 
-  const isAdmin =
-    ctx.profile.isSuperAdmin ||
-    ctx.activeMembership.rol === 'administrador_general' ||
-    ctx.activeMembership.rol === 'administrativo';
-  if (!isAdmin) redirect('/dashboard');
+  // Admin general, administrativo y operador de tienda (que solo ve esta sección).
+  const puedeVerTienda =
+    ctx.profile.isSuperAdmin || TIENDA_ROLES.includes(ctx.activeMembership.rol);
+  if (!puedeVerTienda) redirect('/dashboard');
 
   const guarderiaId = ctx.activeMembership.guarderiaId;
 

@@ -178,6 +178,7 @@ export default async function ConfiguracionPage({ searchParams }: Props) {
           'operario',
           'marinero',
           'seguridad',
+          'operador_tienda',
         ]),
       ),
     )

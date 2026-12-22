@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition, useMemo } from 'react';
-import { Trash2, X, ShieldCheck, Shield } from 'lucide-react';
+import { Trash2, X, ShieldCheck, Shield, Anchor, Plus } from 'lucide-react';
 
 import { buscarRankeado } from '@/lib/buscador';
 import { Button } from '@/components/ui/button';
@@ -9,7 +9,9 @@ import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
 import { MEMBERSHIP_ROLES, ROL_LABELS, type Rol } from '@/config/roles';
 import {
+  crearUsuarioPrefecturaAction,
   deleteUserAction,
+  togglePrefecturaAction,
   toggleSuperAdminAction,
   updateMembershipRolAction,
   removeMembershipAction,
@@ -28,6 +30,8 @@ export type UsuarioRow = {
   nombre: string | null;
   apellido: string | null;
   isSuperAdmin: boolean;
+  // Usuario de Prefectura: ve solo Salidas (de todos los clubes, en consulta).
+  isPrefectura: boolean;
   createdAt: string;
   memberships: MembershipRow[];
   // Última aceptación de T&C del usuario, o null si nunca aceptó.
@@ -86,6 +90,8 @@ export function UsuariosClient({ usuarios, actorId, versionVigente }: Props) {
         </p>
       </div>
 
+      <NuevoPrefectura onError={setGlobalError} />
+
       {globalError && (
         <div className="border-danger/20 bg-danger-bg text-danger rounded-[14px] border px-3 py-2 text-sm">
           {globalError}
@@ -100,6 +106,7 @@ export function UsuariosClient({ usuarios, actorId, versionVigente }: Props) {
                 <th className="px-4 py-3">Usuario</th>
                 <th className="px-4 py-3">Memberships</th>
                 <th className="px-4 py-3">Super admin</th>
+                <th className="px-4 py-3">Prefectura</th>
                 <th className="px-4 py-3">Términos</th>
                 <th className="px-4 py-3 text-right">Acciones</th>
               </tr>
@@ -107,7 +114,7 @@ export function UsuariosClient({ usuarios, actorId, versionVigente }: Props) {
             <tbody className="divide-line-faint divide-y">
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="text-muted-foreground px-4 py-6 text-center text-sm">
+                  <td colSpan={6} className="text-muted-foreground px-4 py-6 text-center text-sm">
                     Sin resultados.
                   </td>
                 </tr>
@@ -177,6 +184,24 @@ function UsuarioFila({
     });
   }
 
+  function handleTogglePrefectura() {
+    const next = !usuario.isPrefectura;
+    if (
+      !confirm(
+        next
+          ? `¿Darle a ${usuario.email} acceso de Prefectura? Va a poder ver las salidas de todos los clubes (solo consulta).`
+          : `¿Quitarle a ${usuario.email} el acceso de Prefectura?`,
+      )
+    ) {
+      return;
+    }
+    onError(null);
+    startTransition(async () => {
+      const res = await togglePrefecturaAction({ userId: usuario.id, value: next });
+      if (res.error) onError(res.error);
+    });
+  }
+
   return (
     <tr className={pending ? 'opacity-50' : ''}>
       <td className="px-4 py-3 align-top">
@@ -214,6 +239,25 @@ function UsuarioFila({
         </Button>
       </td>
       <td className="px-4 py-3 align-top">
+        <Button
+          type="button"
+          variant={usuario.isPrefectura ? 'default' : 'outline'}
+          size="xs"
+          onClick={handleTogglePrefectura}
+          disabled={pending || usuario.isSuperAdmin}
+          title={
+            usuario.isSuperAdmin
+              ? 'Un super admin ya puede ver Salidas'
+              : usuario.isPrefectura
+                ? 'Quitar acceso de Prefectura'
+                : 'Dar acceso de Prefectura (solo Salidas)'
+          }
+        >
+          <Anchor />
+          {usuario.isPrefectura ? 'Sí' : 'No'}
+        </Button>
+      </td>
+      <td className="px-4 py-3 align-top">
         <TerminosCell terminos={usuario.terminos} versionVigente={versionVigente} />
       </td>
       <td className="px-4 py-3 text-right align-top">
@@ -231,6 +275,88 @@ function UsuarioFila({
         </Button>
       </td>
     </tr>
+  );
+}
+
+// Alta de un usuario de Prefectura: le llega un mail para crear su contraseña y entra directo a
+// Salidas (solo consulta). No pertenece a ningún club.
+function NuevoPrefectura({ onError }: { onError: (msg: string | null) => void }) {
+  const [abierto, setAbierto] = useState(false);
+  const [pending, startTransition] = useTransition();
+  const [nombre, setNombre] = useState('');
+  const [apellido, setApellido] = useState('');
+  const [email, setEmail] = useState('');
+  const [enviado, setEnviado] = useState<string | null>(null);
+
+  function cerrar() {
+    setAbierto(false);
+    setNombre('');
+    setApellido('');
+    setEmail('');
+  }
+
+  function crear() {
+    onError(null);
+    setEnviado(null);
+    startTransition(async () => {
+      const res = await crearUsuarioPrefecturaAction({ nombre, apellido, email });
+      if (res.error) {
+        onError(res.error);
+        return;
+      }
+      setEnviado(email.trim().toLowerCase());
+      cerrar();
+    });
+  }
+
+  if (!abierto) {
+    return (
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="button" variant="outline" onClick={() => setAbierto(true)}>
+          <Plus />
+          Nuevo usuario de Prefectura
+        </Button>
+        {enviado && (
+          <p className="text-success text-sm">
+            Invitación enviada a {enviado}: va a crear su contraseña desde el mail.
+          </p>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <Card className="space-y-4 p-4">
+      <div>
+        <h2 className="text-ink text-sm font-bold">Nuevo usuario de Prefectura</h2>
+        <p className="text-ink-muted mt-0.5 text-xs">
+          Le llega un mail para crear su contraseña. Entra directo a Salidas y ve las de todos los
+          clubes, solo para consultar.
+        </p>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Input placeholder="Nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} />
+        <Input
+          placeholder="Apellido"
+          value={apellido}
+          onChange={(e) => setApellido(e.target.value)}
+        />
+        <Input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+      </div>
+      <div className="flex justify-end gap-2">
+        <Button type="button" variant="outline" onClick={cerrar} disabled={pending}>
+          Cancelar
+        </Button>
+        <Button type="button" onClick={crear} disabled={pending}>
+          {pending ? 'Enviando…' : 'Enviar invitación'}
+        </Button>
+      </div>
+    </Card>
   );
 }
 

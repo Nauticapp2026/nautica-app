@@ -26,6 +26,7 @@ Guía paso a paso para gestionar tu club o guardería náutica desde el panel we
 18. [Bienes de uso](#18-bienes-de-uso)
 19. [Cuentas a pagar](#19-cuentas-a-pagar)
 20. [Circuito de pagos](#20-circuito-de-pagos)
+21. [Directorio](#21-directorio)
 
 ---
 
@@ -60,6 +61,7 @@ El menú lateral izquierdo es la navegación principal. Está ordenado en **carp
 - **Comunicación**
   - **Publicaciones** — avisos de amarras y camas en NautiShop
   - **Comunicaciones** — anuncios y novedades para socios
+- **Directorio** — servicios y astillero del club, para Contactos de la app
 - **Mi perfil** — datos del club, equipo, plan y datos impositivos
 
 En la parte inferior del menú encontrás el botón **¿Necesitás ayuda?** para contactar soporte por WhatsApp.
@@ -1439,11 +1441,14 @@ Gestioná el personal del club que tiene acceso al panel web o a la app mobile.
      - **Operario** — ve y resuelve las tareas de embarcaciones guardadas en **Nave** (guarda en seco).
      - **Marinero** — igual que Operario, pero para embarcaciones en **Marina** (amarras en agua): ve y resuelve las tareas de sus áreas de marina.
      - **Portería / Seguridad** — opera exclusivamente desde la app mobile (ingreso y egreso de embarcaciones).
+     - **Operador de tienda** — entra al panel web y ve **solo la Tienda** (Datos, Productos y Pedidos). No ve socios, cobranzas ni ninguna otra sección. Sirve para que quien atiende la tienda del club pueda cargar productos y atender pedidos sin acceso al resto.
    - **DNI**, **Teléfono**, **Sede** _(opcionales)_
 3. Hacé clic en **Guardar**. El nuevo miembro recibe un email de invitación para activar su cuenta.
 
 **Editar o eliminar un miembro:**
 Usá los íconos de edición y eliminación en la tarjeta del miembro.
+
+**Dar de baja a un Operador de tienda:** eliminá al miembro desde su tarjeta (ver la advertencia de abajo), o cambiale el rol por otro con **Editar**. Un operador de tienda no puede crear ni modificar a otros miembros: eso es solo de los administradores.
 
 > ⚠️ **Eliminar un miembro del equipo borra su cuenta de TODA la plataforma**, no solo de tu club. Si el usuario pertenece a otros clubes, también pierde el acceso ahí. Es una acción **destructiva e irreversible**; el sistema te pide confirmación antes de ejecutarla. (No se puede eliminar a un Super Admin desde acá.)
 
@@ -1900,6 +1905,39 @@ No: se cargan en positivo. El sistema las muestra y las resta como negativas.
 
 **¿Los pagos impactan en Tesorería?**
 Sí. Cada medio de pago genera un **egreso** en el instrumento correspondiente de **Tesorería**, y si el pago se anula, se da vuelta con un movimiento contrario en la fecha de la anulación.
+
+---
+
+## 21. Directorio
+
+El **Directorio** es el lugar para registrar servicios y tu astillero desde el panel, con las mismas reglas que en la app: lo que cargues acá se ve igual en la sección **Contactos** de la app.
+
+> Lo que cargás queda **a tu nombre**, igual que si lo cargaras desde tu celular: cada servicio es de la persona que lo registró (no de todo el club). Solo ves y editás los tuyos.
+
+### Agregar un servicio
+
+1. En el menú lateral, entrá a **Directorio** y hacé clic en **Agregar servicio**.
+2. Completá el **nombre**, la **categoría**, el **proveedor / empresa** y el **teléfono**. El mail, el precio por hora, la ubicación (dirección exacta o zona), la descripción y las fotos son opcionales.
+3. Hacé clic en **Enviar**.
+
+El servicio queda **En revisión**: no se ve en la app hasta que NauticApp lo apruebe. Cuando lo aprueban, cambia a **Aprobado** y aparece el botón **Ver perfil**, que abre la página pública del negocio (la misma que se comparte por WhatsApp).
+
+### Registrar tu astillero
+
+El astillero tiene un formulario más corto: un solo nombre, sin precio por hora, con el **WhatsApp** como dato obligatorio (entre 10 y 13 dígitos) y un campo de **horarios**. Podés registrar **un solo astillero**.
+
+1. Hacé clic en **Registrar mi astillero**.
+2. Completá el nombre, el WhatsApp y, si querés, la ubicación, los horarios, la descripción y hasta 10 fotos (la primera es la portada).
+3. Hacé clic en **Enviar**.
+
+Las embarcaciones del astillero se publican desde la app y aparecen en el perfil del astillero.
+
+**Publicar mis embarcaciones también en NautiShop.** En la tarjeta del astillero hay un interruptor. Apagado (el valor de arranque), las embarcaciones se ven solo en el perfil del astillero. Encendido, además salen en NautiShop, con una sola carga.
+
+### Editar y eliminar
+
+- **Editar** cambia los datos; no vuelve a pedir aprobación. Un servicio no se puede convertir en astillero, ni un astillero pasar a otra categoría: en ese caso creá uno nuevo.
+- **Eliminar** borra el servicio y no se puede deshacer. Si es el astillero, las embarcaciones que publicaste pasan a figurar como de **dueño directo**.
 
 ---
 

@@ -31,6 +31,7 @@ import {
   Truck,
   Wrench,
   Ship,
+  BookUser,
   Briefcase,
   Receipt,
   HandCoins,
@@ -49,6 +50,7 @@ const ROL_LABELS: Record<string, string> = {
   mantenimiento: 'Mantenimiento',
   comunicaciones: 'Comunicaciones',
   restaurantes: 'Restaurantes',
+  operador_tienda: 'Operador de tienda',
   socio: 'Socio',
   invitado: 'Invitado',
   proveedor: 'Proveedor',
@@ -61,7 +63,7 @@ type NavEntry = SidebarItem | SidebarGroup;
 
 const esGrupo = (e: NavEntry): e is SidebarGroup => 'items' in e;
 
-export type SidebarVariant = 'dashboard' | 'super-admin';
+export type SidebarVariant = 'dashboard' | 'super-admin' | 'prefectura';
 
 // Los navs viven dentro de este modulo 'use client' a proposito: las icon
 // components de lucide son funciones de React y no se pueden pasar como
@@ -115,6 +117,7 @@ const NAV_BY_VARIANT: Record<SidebarVariant, NavEntry[]> = {
       ],
     },
     { href: '/tienda', label: 'Tienda', icon: Store },
+    { href: '/directorio', label: 'Directorio', icon: BookUser },
     { href: '/configuracion', label: 'Mi perfil', icon: Settings },
   ],
   'super-admin': [
@@ -130,6 +133,8 @@ const NAV_BY_VARIANT: Record<SidebarVariant, NavEntry[]> = {
     { href: '/super-admin/pricing', label: 'Pricing', icon: Tag },
     { href: '/super-admin/terminos', label: 'Términos', icon: Scale },
   ],
+  // Usuario de Prefectura: una sola sección, de consulta.
+  prefectura: [{ href: '/prefectura/salidas', label: 'Salidas', icon: Anchor }],
 };
 
 // Contador de pendientes: naranja `alert-badge` (no rojo), solo número en negrita.
@@ -176,9 +181,13 @@ function guardarGrupos(ids: string[]): void {
   oyentesGrupos.forEach((aviso) => aviso());
 }
 
-// El operario y el marinero solo acceden a Tareas desde el admin UI.
-const STAFF_TAREAS_ALLOWED = new Set(['/tareas']);
-const STAFF_TAREAS_ROLES = new Set(['operario', 'marinero']);
+// Roles que ven una sola sección del menú: el operario y el marinero solo Tareas, y el operador
+// de tienda solo Tienda.
+const SECCIONES_POR_ROL: Record<string, Set<string>> = {
+  operario: new Set(['/tareas']),
+  marinero: new Set(['/tareas']),
+  operador_tienda: new Set(['/tienda']),
+};
 
 type Props = {
   subtitle: string;
@@ -202,10 +211,10 @@ export function Sidebar({
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  // El operario y el marinero solo ven Tareas: se filtran los items y los grupos que quedan
-  // con uno solo se muestran sueltos (una carpeta de un solo item no tiene sentido).
-  const permitido = ({ href }: SidebarItem) =>
-    variant === 'dashboard' && STAFF_TAREAS_ROLES.has(rol) ? STAFF_TAREAS_ALLOWED.has(href) : true;
+  // Los roles de una sola sección (SECCIONES_POR_ROL) ven solo esa: se filtran los items y los
+  // grupos que quedan con uno solo se muestran sueltos (una carpeta de un solo item no tiene sentido).
+  const seccionesDelRol = variant === 'dashboard' ? SECCIONES_POR_ROL[rol] : undefined;
+  const permitido = ({ href }: SidebarItem) => (seccionesDelRol ? seccionesDelRol.has(href) : true);
   const entradas: NavEntry[] = NAV_BY_VARIANT[variant].flatMap((e): NavEntry[] => {
     if (!esGrupo(e)) return permitido(e) ? [e] : [];
     const visibles = e.items.filter(permitido);

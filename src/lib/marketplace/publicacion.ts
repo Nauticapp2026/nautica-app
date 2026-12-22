@@ -188,3 +188,129 @@ export function formatPrecio(opts: {
   const periodo = opts.periodoAlquiler ? ` / ${opts.periodoAlquiler}` : '';
   return `${moneda} ${monto}${periodo}`;
 }
+
+// ─── Vendedor, astilleros y links (mig mobile 0048) ─────────────────────────
+
+export type VendedorTipo = 'dueno' | 'astillero' | 'broker';
+
+export const VENDEDOR_LABELS: Record<VendedorTipo, string> = {
+  dueno: 'Dueño directo',
+  astillero: 'Astillero',
+  broker: 'Broker',
+};
+
+/**
+ * Etiqueta del vendedor para mostrar, o null si es dueño directo (ahí no se
+ * muestra nada: es lo normal). Una fila con un valor que no conocemos tampoco
+ * muestra nada antes que inventar un texto.
+ */
+export function etiquetaVendedor(tipo: string | null | undefined): string | null {
+  if (tipo === 'astillero' || tipo === 'broker') return VENDEDOR_LABELS[tipo];
+  return null;
+}
+
+/**
+ * Embarcación nueva en venta: no tiene papeles todavía, así que en su lugar
+ * se declaran garantía y plazo de entrega (claves `garantia` y `plazo_entrega`
+ * del jsonb `papeles`). Misma regla que `esEmbarcacionNueva` de la mobile.
+ */
+export function esEmbarcacionNueva(fila: {
+  tipoOperacion: string | null;
+  condicion: string | null;
+}): boolean {
+  return fila.tipoOperacion === 'venta' && fila.condicion === 'nueva';
+}
+
+/** Etiquetas de las categorías del directorio de servicios (copia de la mobile). */
+export const CATEGORIAS_SERVICIO: Record<string, string> = {
+  servicios_tecnicos: 'Servicios técnicos',
+  varaderos: 'Varaderos',
+  astilleros: 'Astilleros',
+  combustible: 'Combustible',
+  asistencia_mecanica: 'Asistencia mecánica',
+  gestorias: 'Gestorías',
+  alfombras: 'Alfombras',
+  carpinteria: 'Carpintería',
+  electricidad: 'Electricidad',
+  graficas: 'Gráficas',
+  loneria: 'Lonería',
+  pintura: 'Pintura',
+  plasticos: 'Plásticos',
+  tapiceria: 'Tapicería',
+};
+
+export function etiquetaCategoriaServicio(categoria: string): string {
+  return CATEGORIAS_SERVICIO[categoria] ?? categoria;
+}
+
+/** Carpetas del perfil de un astillero, según el subtipo de la embarcación. */
+export const CARPETAS_ASTILLERO = ['embarcaciones', 'motores', 'trailers', 'accesorios'] as const;
+export type CarpetaAstillero = (typeof CARPETAS_ASTILLERO)[number];
+
+export const CARPETA_LABELS: Record<CarpetaAstillero, string> = {
+  embarcaciones: 'Embarcaciones',
+  motores: 'Motores',
+  trailers: 'Trailers',
+  accesorios: 'Accesorios',
+};
+
+export function carpetaDeEmbarcacion(subtipo: string | null): CarpetaAstillero {
+  if (subtipo === 'motor_fb') return 'motores';
+  if (subtipo === 'trailer') return 'trailers';
+  if (subtipo === 'accesorios') return 'accesorios';
+  return 'embarcaciones';
+}
+
+/** Mismo criterio que la mobile (`normalizeForWhatsApp`): solo dígitos, y a un
+ *  número argentino sin código de país (10 u 11 dígitos) se le antepone 54. */
+export function normalizarWhatsApp(raw: string): string {
+  let digits = raw.replace(/\D/g, '');
+  if (digits.startsWith('00')) digits = digits.slice(2);
+  if (digits.startsWith('0')) digits = digits.slice(1);
+  if (digits.length === 10 || digits.length === 11) digits = `54${digits}`;
+  return digits;
+}
+
+export function urlPublicacion(tipo: TipoPublicacion, id: string, base: string): string {
+  return `${base}/publicacion/${tipo}/${id}`;
+}
+
+export function urlNegocio(id: string, base: string): string {
+  return `${base}/negocio/${id}`;
+}
+
+/** Link "Cómo llegar" de Google Maps para una dirección o zona escrita a mano. */
+export function urlComoLlegar(ubicacion: string): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ubicacion)}`;
+}
+
+/** Link de WhatsApp con el texto ya escrito. */
+export function urlWhatsApp(numero: string, texto: string): string {
+  return `https://wa.me/${normalizarWhatsApp(numero)}?text=${encodeURIComponent(texto)}`;
+}
+
+/** Texto exacto pedido por el cliente para consultar por una publicación. */
+export function mensajeWhatsAppPublicacion(titulo: string, link: string): string {
+  return `Hola! Vi tu publicación ${titulo} en NautiShop y quería consultarte. ${link}`;
+}
+
+/**
+ * Texto para consultar a un negocio del directorio. Misma lógica que la
+ * mobile (`mensajeWhatsAppNegocio`): si el negocio tiene empresa distinta del
+ * nombre, se consulta "por" el nombre del servicio; los astilleros cargan un
+ * solo nombre, así que ahí no hay motivo y el mensaje es una consulta general.
+ * `consulta` fuerza el motivo (ej. el título de una embarcación).
+ */
+export function mensajeWhatsAppNegocio(
+  negocio: { nombreServicio: string; proveedorEmpresa: string },
+  link: string,
+  consulta?: string | null,
+): string {
+  const nombre = negocio.nombreServicio.trim();
+  const empresa = negocio.proveedorEmpresa.trim();
+  const motivo = consulta?.trim() || (empresa && empresa !== nombre ? nombre : null);
+  const base = motivo
+    ? `Hola ${empresa || nombre}! Los vi en NauticApp y quería consultarles por ${motivo}.`
+    : `Hola ${nombre}! Los vi en NauticApp y quería hacerles una consulta.`;
+  return `${base} ${link}`;
+}

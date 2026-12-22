@@ -87,6 +87,9 @@ export async function middleware(request: NextRequest) {
     // a gente de afuera; con el gate activo les pediría un usuario y una
     // contraseña que no tienen.
     pathname.startsWith('/publicacion/') ||
+    // /negocio/<id>: el perfil público de un negocio del directorio; el link va
+    // en el mensaje de WhatsApp que arma la app, así que lo abre gente de afuera.
+    pathname.startsWith('/negocio/') ||
     // Para los buscadores (app/robots.ts y app/sitemap.ts). Si el gate se
     // vuelve a activar, estos dos tienen que seguir respondiendo.
     pathname === '/robots.txt' ||

@@ -33,6 +33,7 @@ export const rolEnum = pgEnum('rol', [
   'mantenimiento',
   'comunicaciones',
   'restaurantes',
+  'operador_tienda',
   'socio',
   'invitado',
   'proveedor',
@@ -535,6 +536,9 @@ export const profiles = pgTable('profiles', {
   estadoSocio: estadoSocioEnum('estado_socio').default('activo'),
   estadoMiembro: estadoMiembroEnum('estado_miembro').default('activo'),
   isSuperAdmin: boolean('is_super_admin').default(false).notNull(),
+  // Usuario de Prefectura (mig 0183): de plataforma, ve solo Salidas de todos los clubes.
+  // No es un rol de club: no tiene membership y no abre ninguna otra sección.
+  isPrefectura: boolean('is_prefectura').default(false).notNull(),
   avatarUrl: text('avatar_url'),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
@@ -1756,8 +1760,24 @@ export const marketplaceServicios = pgTable(
     email: text('email'),
     precioHora: numeric('precio_hora', { precision: 10, scale: 2 }),
     descripcion: text('descripcion'),
-    /** Localidad/zona opcional del servicio (mig mobile 0042). */
+    /**
+     * Ubicación del servicio (mig mobile 0042): puede ser una dirección exacta o
+     * solo una zona. En la página pública alimenta el link "Cómo llegar".
+     */
     zona: text('zona'),
+    /** Fotos del negocio (mig mobile 0047); la primera es la portada. */
+    imagenUrls: text('imagen_urls')
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
+    /** Horarios en texto libre (mig mobile 0048). Hoy solo los carga el astillero. */
+    horarios: text('horarios'),
+    /**
+     * Solo astilleros (mig mobile 0048): interruptor "Publicar mis embarcaciones
+     * también en NautiShop". Al cambiarlo, un trigger de la base mueve
+     * `en_nautishop` de todas las embarcaciones de ese astillero.
+     */
+    publicarEnNautishop: boolean('publicar_en_nautishop').notNull().default(false),
     aprobado: boolean('aprobado').notNull().default(false),
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
@@ -1824,7 +1844,26 @@ export const marketplaceEmbarcaciones = pgTable('marketplace_embarcaciones', {
   subtipo: text('subtipo'),
   /** Fichas libres de la mig 0046: lo que cambia según la categoría. */
   detalles: jsonb('detalles').notNull(),
+  /**
+   * Papeles de la embarcación. Una Nueva en venta no tiene papeles todavía: en
+   * su lugar lleva las claves `garantia` y `plazo_entrega` (mig mobile 0048).
+   */
   papeles: jsonb('papeles').notNull(),
+  /**
+   * Quién vende (mig mobile 0048): 'dueno' (default) | 'astillero' | 'broker'
+   * (check en la base). 'astillero' NO lo elige el usuario: se asigna solo
+   * cuando quien publica tiene un servicio con categoria='astilleros'.
+   */
+  vendedorTipo: text('vendedor_tipo').notNull().default('dueno'),
+  /** "Destacar en mi perfil": va al carrusel del perfil del astillero (mig 0048). */
+  destacadaPerfil: boolean('destacada_perfil').notNull().default(false),
+  /**
+   * Si la publicación se lista en NautiShop (mig 0048). **No se escribe a mano,
+   * ni desde la web ni desde la app**: dos triggers lo mantienen a partir de
+   * `vendedor_tipo` y del interruptor del astillero (`publicar_en_nautishop`).
+   * Al insertar desde la web hay que omitir esta columna.
+   */
+  enNautishop: boolean('en_nautishop').notNull().default(true),
   estado: text('estado').notNull(),
   venceEl: timestamp('vence_el', { withTimezone: true }).notNull(),
   createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),

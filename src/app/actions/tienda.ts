@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { and, eq } from 'drizzle-orm';
 
+import { TIENDA_ROLES } from '@/config/roles';
 import { db } from '@/lib/db';
 import { gastroOrdenes, gastroProductos, gastroRestaurantes } from '@/lib/db/schema';
 import { getActiveMarina } from '@/lib/auth/session';
@@ -26,18 +27,17 @@ const TIPOS_IMAGEN_ACEPTADOS = ['image/jpeg', 'image/png', 'image/webp'];
 
 type Ctx = NonNullable<Awaited<ReturnType<typeof getActiveMarina>>>;
 
-function isAdmin(ctx: Ctx): boolean {
-  return (
-    ctx.profile.isSuperAdmin ||
-    ctx.activeMembership.rol === 'administrador_general' ||
-    ctx.activeMembership.rol === 'administrativo'
-  );
+// Quién gestiona la tienda: los admins y el operador de tienda (TIENDA_ROLES).
+function puedeGestionarTienda(ctx: Ctx): boolean {
+  return ctx.profile.isSuperAdmin || TIENDA_ROLES.includes(ctx.activeMembership.rol);
 }
 
 async function requireClubAdmin(): Promise<{ ctx?: Ctx; guarderiaId?: string; error?: string }> {
   const ctx = await getActiveMarina();
   if (!ctx) return { error: 'No autenticado' };
-  if (!isAdmin(ctx)) return { error: 'Solo administradores pueden gestionar la tienda.' };
+  if (!puedeGestionarTienda(ctx)) {
+    return { error: 'Solo administradores y operadores de tienda pueden gestionar la tienda.' };
+  }
   return { ctx, guarderiaId: ctx.activeMembership.guarderiaId };
 }
 

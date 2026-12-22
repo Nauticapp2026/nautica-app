@@ -2,7 +2,7 @@ import ExcelJS from 'exceljs';
 import { and, desc, eq, gte, inArray, lte } from 'drizzle-orm';
 import { NextResponse } from 'next/server';
 
-import { requireSuperAdmin } from '@/lib/auth/session';
+import { requireSalidasAccess } from '@/lib/auth/session';
 import { db } from '@/lib/db';
 import {
   embarcaciones,
@@ -27,7 +27,8 @@ import { formatArgentinaDateTime, formatNaiveDateTime } from '@/lib/dates';
  * el tope de filas de la tabla: acá se busca el registro completo.
  */
 export async function GET(req: Request) {
-  await requireSuperAdmin();
+  // Lo descargan el super admin y el usuario de Prefectura (la misma consulta, de solo lectura).
+  await requireSalidasAccess();
 
   const url = new URL(req.url);
   const q = normalizarBusqueda((url.searchParams.get('q') ?? '').trim());

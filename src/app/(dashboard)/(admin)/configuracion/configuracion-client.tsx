@@ -209,6 +209,7 @@ const ROL_LABELS: Record<Rol, string> = {
   mantenimiento: 'Mantenimiento',
   comunicaciones: 'Comunicaciones',
   restaurantes: 'Restaurantes',
+  operador_tienda: 'Operador de tienda',
   socio: 'Socio',
   invitado: 'Invitado',
   proveedor: 'Proveedor',
@@ -227,6 +228,7 @@ const ROL_OPTS_ALTA: { value: Rol; label: string }[] = [
   { value: 'operario', label: ROL_LABELS.operario },
   { value: 'marinero', label: ROL_LABELS.marinero },
   { value: 'seguridad', label: ROL_LABELS.seguridad },
+  { value: 'operador_tienda', label: ROL_LABELS.operador_tienda },
 ];
 
 const inputCls =

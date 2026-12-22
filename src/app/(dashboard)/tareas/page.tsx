@@ -1,5 +1,6 @@
 import { and, asc, desc, eq, inArray, isNull, or } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
+import { redirect } from 'next/navigation';
 
 import { getActiveMarina } from '@/lib/auth/session';
 import { db } from '@/lib/db';
@@ -31,6 +32,11 @@ function buildUbicacion(
 export default async function TareasPage() {
   const ctx = await getActiveMarina();
   if (!ctx) return null;
+
+  // El operador de tienda solo ve la Tienda.
+  if (!ctx.profile.isSuperAdmin && ctx.activeMembership.rol === 'operador_tienda') {
+    redirect('/tienda');
+  }
 
   const gId = ctx.activeMembership.guarderiaId;
   const isAdmin =
