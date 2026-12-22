@@ -90,6 +90,10 @@ export async function middleware(request: NextRequest) {
     // /negocio/<id>: el perfil público de un negocio del directorio; el link va
     // en el mensaje de WhatsApp que arma la app, así que lo abre gente de afuera.
     pathname.startsWith('/negocio/') ||
+    // /.well-known/*: los archivos con los que iOS y Android verifican que la app puede abrir
+    // nuestros links (apple-app-site-association, assetlinks.json). Los pide Apple/Google, sin
+    // usuario ni contraseña.
+    pathname.startsWith('/.well-known/') ||
     // Para los buscadores (app/robots.ts y app/sitemap.ts). Si el gate se
     // vuelve a activar, estos dos tienen que seguir respondiendo.
     pathname === '/robots.txt' ||
