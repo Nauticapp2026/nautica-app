@@ -13,6 +13,7 @@ import {
   etiquetaDeTipo,
   etiquetaVendedor,
   formatPrecio,
+  fotosMostrables,
   type TipoPublicacion,
 } from '@/lib/marketplace/publicacion';
 
@@ -152,7 +153,7 @@ export async function getPublicacionPublica(
       operacion: OPERACION_LABELS[row.tipoOperacion] ?? row.tipoOperacion,
       precio: formatPrecio(row),
       ubicacion: [row.ubicacion, row.zona].filter(Boolean).join(' · ') || null,
-      imagenes: row.imagenUrls ?? [],
+      imagenes: fotosMostrables(row.imagenUrls),
       videoUrl: row.videoUrl,
       contacto: { whatsapp: row.whatsapp, telefono: row.telefono, email: row.email },
       fichas: [
@@ -203,7 +204,7 @@ export async function getPublicacionPublica(
     operacion: OPERACION_LABELS[row.tipoOperacion] ?? row.tipoOperacion,
     precio: formatPrecio(row),
     ubicacion: [row.ubicacion, row.zona].filter(Boolean).join(' · ') || null,
-    imagenes: row.imagenUrls ?? [],
+    imagenes: fotosMostrables(row.imagenUrls),
     videoUrl: row.videoUrl,
     contacto: { whatsapp: row.whatsapp, telefono: row.telefono, email: row.email },
     fichas: [

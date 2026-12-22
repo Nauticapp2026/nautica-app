@@ -314,3 +314,18 @@ export function mensajeWhatsAppNegocio(
     : `Hola ${nombre}! Los vi en NauticApp y quería hacerles una consulta.`;
   return `${base} ${link}`;
 }
+
+/**
+ * Las fotos que se subieron desde iPhone antes del 22-dic-2026 quedaron en HEIC, un formato que
+ * Chrome, Android y la vista previa de WhatsApp no muestran. En las páginas públicas se
+ * saltean (queda el fondo sin foto, sin imagen rota) hasta que el dueño la vuelva a subir desde
+ * la app. No se convierte ni se toca nada en Storage.
+ */
+export function esFotoMostrable(url: string): boolean {
+  const sinQuery = url.trim().split('?')[0].toLowerCase();
+  return !sinQuery.endsWith('.heic') && !sinQuery.endsWith('.heif');
+}
+
+export function fotosMostrables(urls: string[] | null | undefined): string[] {
+  return (urls ?? []).filter(esFotoMostrable);
+}

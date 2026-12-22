@@ -8,6 +8,7 @@ import {
   etiquetaCategoriaServicio,
   etiquetaDeTipo,
   formatPrecio,
+  fotosMostrables,
   type CarpetaAstillero,
 } from '@/lib/marketplace/publicacion';
 
@@ -88,7 +89,7 @@ export async function getNegocioPublico(id: string): Promise<NegocioPublico | nu
       precio: formatPrecio(e),
       operacion: OPERACION_LABELS[e.tipoOperacion] ?? e.tipoOperacion,
       etiquetaTipo: etiquetaDeTipo('embarcacion', e),
-      imagen: e.imagenUrls?.[0] ?? null,
+      imagen: fotosMostrables(e.imagenUrls)[0] ?? null,
       condicion: e.condicion === 'nueva' || e.condicion === 'usada' ? e.condicion : null,
       carpeta: carpetaDeEmbarcacion(e.subtipo),
       destacada: e.destacadaPerfil,
@@ -105,7 +106,7 @@ export async function getNegocioPublico(id: string): Promise<NegocioPublico | nu
     horarios: s.horarios?.trim() || null,
     ubicacion: s.zona?.trim() || null,
     telefono: s.telefono,
-    imagenes: s.imagenUrls ?? [],
+    imagenes: fotosMostrables(s.imagenUrls),
     destacadas: embarcaciones.filter((e) => e.destacada),
     embarcaciones,
   };
