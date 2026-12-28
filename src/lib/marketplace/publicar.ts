@@ -8,11 +8,11 @@
 
 import {
   AMENITIES_POR_SUBTIPO,
-  BLOQUES_EMBARCACION,
   BLOQUES_PROPIEDAD,
   CATEGORIAS_EMBARCACION,
   CATEGORIAS_PROPIEDAD,
   EQUIPAMIENTO_POR_SUBTIPO,
+  bloquesEmbarcacion,
   camposPapelesEmbarcacion,
   esZonaDelta,
   getCategoriaDeSubtipo,
@@ -202,9 +202,19 @@ export function campoVisible(
   return true;
 }
 
-export function bloquesDe(tipo: TipoPublicacion, f: PublicacionForm): BloqueDef[] {
+/**
+ * Los bloques de campos del paso de detalles. `esAstillero` cambia la ficha de la embarcación:
+ * el astillero ofrece el mismo modelo con varias motorizaciones, así que "Potencia" se reemplaza
+ * por mínima y máxima (claves `potencia_min_hp` / `potencia_max_hp` en el jsonb `detalles`; la
+ * columna `potencia_hp` queda para dueños directos y brokers). Pedido del cliente, 28-dic-2026.
+ */
+export function bloquesDe(
+  tipo: TipoPublicacion,
+  f: PublicacionForm,
+  esAstillero = false,
+): BloqueDef[] {
   if (!f.subtipo) return [];
-  if (tipo === 'embarcacion') return BLOQUES_EMBARCACION[f.subtipo] ?? [];
+  if (tipo === 'embarcacion') return bloquesEmbarcacion(f.subtipo, esAstillero);
   const zonaDelta = esZonaDelta(resolverZona(f), f.subtipo);
   return BLOQUES_PROPIEDAD[f.subtipo]?.({ zonaDelta }) ?? [];
 }

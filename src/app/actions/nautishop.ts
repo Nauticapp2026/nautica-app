@@ -108,9 +108,14 @@ function validar(
 }
 
 /** Todo lo que se guarda, igual para alta y edición (menos lo propio de cada una). */
-function armarCampos(tipo: TipoPublicacion, f: PublicacionForm) {
+function armarCampos(tipo: TipoPublicacion, f: PublicacionForm, esAstillero: boolean) {
   const venta = f.tipoOperacion === 'venta';
-  const { detalles, columnas } = serializarCampos(bloquesDe(tipo, f), f.din, f.tipoOperacion);
+  const { detalles, columnas } = serializarCampos(
+    // Con astillero, la potencia va en rango al jsonb `detalles` y no a la columna potencia_hp.
+    bloquesDe(tipo, f, esAstillero),
+    f.din,
+    f.tipoOperacion,
+  );
   const { detalles: papeles } = serializarCampos(
     [{ titulo: 'Papeles', campos: camposPapeles(tipo, f) }],
     f.pap,
@@ -156,13 +161,14 @@ export async function crearPublicacionAction(
   if ('error' in v) return { error: v.error };
   const f = v.value;
 
-  const c = armarCampos(tipo, f);
+  // El astillero se mira antes de armar los campos: define si la potencia va en rango.
+  const astillero = tipo === 'embarcacion' ? await miAstillero(ctx.userId) : null;
+  const c = armarCampos(tipo, f, astillero !== null);
   const { columnas, venta, ...comunes } = c;
   const categoria = getCategoriaDeSubtipo(CATEGORIAS[tipo], f.subtipo)?.key ?? null;
   const venceEl = new Date(Date.now() + DIAS_VIGENCIA * 24 * 60 * 60 * 1000);
 
   if (tipo === 'embarcacion') {
-    const astillero = await miAstillero(ctx.userId);
     const [creada] = await db
       .insert(marketplaceEmbarcaciones)
       .values({
@@ -219,7 +225,8 @@ export async function actualizarPublicacionAction(
   if ('error' in v) return { error: v.error };
   const f = v.value;
 
-  const { columnas, venta, ...comunes } = armarCampos(tipo, f);
+  const astillero = tipo === 'embarcacion' ? await miAstillero(ctx.userId) : null;
+  const { columnas, venta, ...comunes } = armarCampos(tipo, f, astillero !== null);
 
   if (tipo === 'embarcacion') {
     // El tipo (subtipo) no se cambia al editar: igual que en la app.
@@ -234,7 +241,6 @@ export async function actualizarPublicacionAction(
       return { error: 'No se puede cambiar el tipo de una publicación ya cargada.' };
     }
 
-    const astillero = await miAstillero(ctx.userId);
     const [hecha] = await db
       .update(marketplaceEmbarcaciones)
       .set({

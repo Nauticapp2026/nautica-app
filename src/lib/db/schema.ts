@@ -1746,6 +1746,18 @@ export const solicitudesLavado = pgTable(
 // Servicios del directorio, cargados por usuarios desde la app móvil
 // (mobile-owned, migs mobile 0010/0014/0015; `aprobado` en la 0038). Nombre
 // marketplace_servicios porque `servicios` ya existía acá con otro dominio.
+/**
+ * Horarios de apertura por día (mig mobile 0049), el mismo formato que usa la
+ * app. Un día ausente o en null = cerrado. `abre`/`cierra` son "HH:MM" en hora
+ * local del negocio.
+ */
+export type HorariosDias = Partial<
+  Record<
+    'lun' | 'mar' | 'mie' | 'jue' | 'vie' | 'sab' | 'dom',
+    { abre: string; cierra: string } | null
+  >
+>;
+
 export const marketplaceServicios = pgTable(
   'marketplace_servicios',
   {
@@ -1765,6 +1777,23 @@ export const marketplaceServicios = pgTable(
      * solo una zona. En la página pública alimenta el link "Cómo llegar".
      */
     zona: text('zona'),
+    /**
+     * Dirección en partes (mig mobile 0049). La app sigue escribiendo `zona`
+     * (= localidad) y el resumen de `horarios` a partir de estos campos, así
+     * que lo que ya lee el panel sigue andando sin tocar nada.
+     */
+    direccionCalle: text('direccion_calle'),
+    direccionNumero: text('direccion_numero'),
+    localidad: text('localidad'),
+    provincia: text('provincia'),
+    codigoPostal: text('codigo_postal'),
+    /**
+     * Horarios por día (mig mobile 0049), al estilo Google:
+     * `{"lun":{"abre":"09:00","cierra":"18:00"}, "sab":{...}}`, con claves
+     * lun/mar/mie/jue/vie/sab/dom. Un día que no está = cerrado ese día;
+     * la columna en null = el dueño nunca cargó horarios.
+     */
+    horariosDias: jsonb('horarios_dias').$type<HorariosDias>(),
     /** Fotos del negocio (mig mobile 0047); la primera es la portada. */
     imagenUrls: text('imagen_urls')
       .array()
@@ -1962,6 +1991,17 @@ export const gastroRestaurantes = pgTable(
     telefono: text('telefono'),
     direccion: text('direccion'),
     horarios: text('horarios'),
+    /**
+     * Dirección en partes y horarios por día (mig mobile 0049). La app sigue
+     * escribiendo `direccion` y `horarios` compuestos a partir de estos
+     * campos, así que lo viejo sigue andando. Ver `HorariosDias`.
+     */
+    direccionCalle: text('direccion_calle'),
+    direccionNumero: text('direccion_numero'),
+    localidad: text('localidad'),
+    provincia: text('provincia'),
+    codigoPostal: text('codigo_postal'),
+    horariosDias: jsonb('horarios_dias').$type<HorariosDias>(),
     imagenUrls: text('imagen_urls').array().notNull().default([]),
     cartaUrls: text('carta_urls').array().notNull().default([]),
     activo: boolean('activo').notNull().default(true),

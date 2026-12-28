@@ -124,7 +124,7 @@ export function PublicacionFormulario({
     setF((prev) => ({ ...prev, [k]: valor }));
 
   const venta = f.tipoOperacion === 'venta';
-  const bloques = bloquesDe(tipo, f);
+  const bloques = bloquesDe(tipo, f, astillero !== null);
   const camposDePapeles = camposPapeles(tipo, f);
   const esNueva = esEmbarcacion && venta && f.condicion === 'nueva';
   const opcionesExtra = f.subtipo ? opcionesSeleccion(tipo, f.subtipo) : [];

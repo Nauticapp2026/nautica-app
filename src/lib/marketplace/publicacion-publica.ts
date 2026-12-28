@@ -6,6 +6,7 @@ import {
   marketplacePropiedades,
   marketplaceServicios,
 } from '@/lib/db/schema';
+import { rangoPotenciaLabel } from '@/lib/marketplace/config-publicacion';
 import {
   OPERACION_LABELS,
   esEmbarcacionNueva,
@@ -75,10 +76,11 @@ function siNo(v: boolean | null): string | null {
  * muestra la clave humanizada: `agua_potable` → `Agua potable`. Es feo si la
  * app inventa una clave rara, pero nunca esconde un dato.
  */
-function desdeDetalles(detalles: unknown): FichaDato[] {
+function desdeDetalles(detalles: unknown, omitir: string[] = []): FichaDato[] {
   if (!detalles || typeof detalles !== 'object' || Array.isArray(detalles)) return [];
   const out: FichaDato[] = [];
   for (const [clave, valor] of Object.entries(detalles as Record<string, unknown>)) {
+    if (omitir.includes(clave)) continue;
     if (valor === null || valor === undefined || valor === '' || valor === false) continue;
     const texto = Array.isArray(valor)
       ? valor.join(', ')
@@ -165,7 +167,13 @@ export async function getPublicacionPublica(
           ['Manga', numero(row.mangaM, ' m')],
           ['Puntal', numero(row.puntalM, ' m')],
           ['Motores', entero(row.motores)],
-          ['Potencia', entero(row.potenciaHp, ' HP')],
+          // El astillero carga la potencia en rango (`detalles`), no en la columna:
+          // "40–115 HP" en vez de dos filas sueltas de mínima y máxima.
+          [
+            'Potencia',
+            entero(row.potenciaHp, ' HP') ??
+              rangoPotenciaLabel(row.detalles as Record<string, unknown> | null),
+          ],
           ['Horas de uso', entero(row.hsUso)],
           ['Combustible', row.combustible],
           ['Capacidad', entero(row.personas, ' personas')],
@@ -174,7 +182,7 @@ export async function getPublicacionPublica(
           ['Acepta permuta', row.permuta ? 'Sí' : null],
           ['Equipamiento', lista(row.equipamiento)],
         ]),
-        ...desdeDetalles(row.detalles),
+        ...desdeDetalles(row.detalles, ['potencia_min_hp', 'potencia_max_hp']),
       ],
       vendedor: etiquetaVendedor(row.vendedorTipo),
       garantiaEntrega: esEmbarcacionNueva(row)

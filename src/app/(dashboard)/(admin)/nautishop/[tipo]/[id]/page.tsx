@@ -6,6 +6,7 @@ import { getActiveMarina } from '@/lib/auth/session';
 import { db } from '@/lib/db';
 import { marketplaceEmbarcaciones, marketplacePropiedades } from '@/lib/db/schema';
 import {
+  normalizarMaterialFibra,
   subtipoEfectivoEmbarcacion,
   subtipoEfectivoPropiedad,
 } from '@/lib/marketplace/config-publicacion';
@@ -141,10 +142,14 @@ export default async function PublicacionPage({
   };
 
   // Los campos de los bloques se rearman desde el jsonb `detalles` + las columnas históricas.
-  const din = hidratarCampos(
-    bloquesDe(tipo, base),
-    filaConColumnas(tipo, fila as unknown as Record<string, unknown>),
-    (fila.detalles ?? {}) as Record<string, unknown>,
+  // `normalizarMaterialFibra`: las filas anteriores al 28-dic guardaron "Fibra" a secas y la
+  // opción ahora se llama "Fibra (PRFV)" — sin esto el chip aparecería sin elegir.
+  const din = normalizarMaterialFibra(
+    hidratarCampos(
+      bloquesDe(tipo, base, astillero !== null),
+      filaConColumnas(tipo, fila as unknown as Record<string, unknown>),
+      (fila.detalles ?? {}) as Record<string, unknown>,
+    ),
   );
 
   return (

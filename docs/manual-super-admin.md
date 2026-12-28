@@ -15,10 +15,11 @@ Guía paso a paso para gestionar la plataforma NauticApp desde el panel de super
 5. [Comunicaciones](#5-comunicaciones)
 6. [Publicidades](#6-publicidades)
 7. [Moderación](#7-moderación)
-8. [Salidas](#8-salidas)
-9. [Notificaciones push](#9-notificaciones-push)
-10. [Pricing](#10-pricing)
-11. [Términos y Condiciones](#11-términos-y-condiciones)
+8. [Negocios](#8-negocios)
+9. [Salidas](#9-salidas)
+10. [Notificaciones push](#10-notificaciones-push)
+11. [Pricing](#11-pricing)
+12. [Términos y Condiciones](#12-términos-y-condiciones)
 
 ---
 
@@ -318,7 +319,47 @@ El flujo habitual de un caso real es **pausar primero y descartar después**, cu
 
 ---
 
-## 8. Salidas
+## 8. Negocios
+
+Los **negocios que cargan los usuarios desde la app**: restaurantes, servicios y astilleros. Acá se aprueban. Un negocio recién cargado **nace pendiente y no se ve en la app** hasta que lo apruebes: esta pantalla es el filtro entre lo que alguien escribió y lo que ven todos los socios.
+
+> No confundir con **Moderación** (capítulo 7). Allá se revisan comunicaciones y publicaciones del marketplace, que nacen visibles y se bajan si hace falta. Acá es al revés: nada se ve hasta que vos decís que sí.
+
+### Las tres pestañas
+
+- **Restaurantes** — restaurantes, parrillas y paradores que cargó un usuario desde la app. Las **tiendas de los clubes** no aparecen acá: nacen aprobadas y las maneja cada club desde su propio panel.
+- **Servicios** — el resto del directorio: asistencia mecánica, varaderos, tapicería, lonería, pintura, carpintería, gestorías, combustible, servicios técnicos.
+- **Astilleros** — los astilleros, aparte. Técnicamente son un servicio más (la categoría "astilleros"), pero se revisan distinto: un astillero además **publica embarcaciones en NautiShop** y tiene **perfil público propio**, así que aprobarlo pesa más que aprobar un taller.
+
+El número al lado del nombre de cada pestaña dice **cuántos negocios de esa clase esperan aprobación**. Si los tres están en cero, no tenés nada pendiente.
+
+### Filtrar
+
+- **Buscador** — por nombre del negocio, nombre del dueño o su email.
+- **Estado** — **Pendientes** (lo que arranca elegido: es el trabajo por hacer), **Aprobados** o **Todos**.
+- El botón del embudo tachado, a la derecha, **limpia los dos filtros** y vuelve a Pendientes.
+
+Los filtros se aplican a la pestaña en la que estás. Al cambiar de pestaña, el buscador se vacía.
+
+### Qué muestra cada tarjeta
+
+Un restaurante muestra el nombre, la descripción, su categoría, si el **dueño lo desactivó** y los datos de contacto. Un servicio o un astillero muestran el nombre del servicio, la empresa que lo presta, la descripción, la categoría, el teléfono, el email y el precio por hora, si lo cargó. En las dos, a la derecha está la **fecha en que se cargó** y la etiqueta **Pendiente** o **Aprobado**.
+
+### Aprobar un negocio
+
+Con **Aprobar**, el negocio pasa a verse en la app y **el dueño recibe el aviso en la campanita**. Es el único paso que hace falta: no hay que publicarlo aparte.
+
+Antes de aprobar, mirá que el nombre y la descripción sean de un negocio real y no una prueba, que el teléfono y el email tengan forma de serlo, y que la categoría sea la que le corresponde. Un servicio cargado como astillero termina en la pestaña de astilleros y con perfil público: si está mal clasificado, conviene no aprobarlo y pedirle al dueño que lo corrija desde la app.
+
+### Eliminar un negocio
+
+**Eliminar** borra el negocio. Es para lo que es basura o una prueba, no para bajar algo que dejó de gustar: si el dueño ya no quiere mostrarlo, lo desactiva él desde la app.
+
+> **No se puede deshacer.** Pide confirmación antes de borrar. Si eliminás un astillero, se va también su perfil público: los links a `/negocio/…` que alguien haya compartido dejan de abrir.
+
+---
+
+## 9. Salidas
 
 Registro de **todas las salidas de embarcaciones de todos los clubes** de la plataforma, en una sola pantalla. Está pensada para responder pedidos de **Prefectura**: quién salió, cuándo, con cuánta gente a bordo y si volvió.
 
@@ -351,7 +392,7 @@ El botón **Descargar Excel** baja la planilla con **los mismos filtros** que te
 
 ---
 
-## 9. Notificaciones push
+## 10. Notificaciones push
 
 Enviá notificaciones push a los usuarios de la app mobile de toda la plataforma, segmentadas por audiencia.
 
@@ -428,7 +469,7 @@ Hacé clic en el ícono de basura (rojo) en la tarjeta de la notificación.
 
 ---
 
-## 10. Pricing
+## 11. Pricing
 
 Editor de planes y features que se muestra en la landing pública, en el onboarding y en el panel de cada club.
 
@@ -477,7 +518,7 @@ La tabla de features muestra todas las funcionalidades en filas agrupadas por ca
 
 ---
 
-## 11. Términos y Condiciones
+## 12. Términos y Condiciones
 
 Gestión del historial de versiones de los Términos y Condiciones de NauticApp.
 

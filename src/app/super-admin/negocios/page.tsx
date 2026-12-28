@@ -105,8 +105,8 @@ export default async function SuperAdminNegociosPage({
       <div>
         <h1 className="page-title">Negocios</h1>
         <p className="page-subtitle mt-1">
-          Restaurantes y servicios cargados por usuarios desde la app. Los nuevos quedan pendientes
-          hasta que los apruebes.
+          Restaurantes, servicios y astilleros cargados por usuarios desde la app. Los nuevos quedan
+          pendientes hasta que los apruebes.
         </p>
       </div>
       <NegociosClient

@@ -1,14 +1,21 @@
-// COPIA de lib/marketplace-config.ts de la app móvil (repo nautica-app-mobile), copiada el
-// 22-dic-2026 para que el panel web publique con las mismas categorías, campos y papeles.
+// COPIA de lib/marketplace-config.ts de la app móvil (repo nautica-app-mobile), recopiada el
+// 28-dic-2026 (tanda del cliente: "Fibra (PRFV)", Bimini y equipamiento nuevo, campos sin textos
+// de ejemplo, potencia en rango para astilleros) para que el panel web publique con las mismas
+// categorías, campos y papeles.
 // La FUENTE DE VERDAD es la app: si allá se agrega o renombra un subtipo o un campo, hay que copiar
 // el archivo de nuevo acá (no editarlo a mano) y avisar si cambia el formato de lo que se guarda.
 // Es solo datos y funciones puras (sin imports): sirve igual en el cliente y en el servidor.
-//
+
 // Configuración de la publicación del marketplace (tanda grande de la spec de
 // Marco, 17-dic-2026). Acá viven las categorías y subtipos de dos niveles, los
 // bloques de campos del paso 4, el equipamiento/amenities por subtipo y el
 // checklist de papeles. Las pantallas se arman a partir de esto: agregar o
 // renombrar un subtipo o un campo no toca código de pantalla.
+//
+// OJO: el panel web publica en NautiShop con una COPIA de este archivo
+// (nautica-app → src/lib/marketplace/config-publicacion.ts). Si se cambia un
+// tipo, un campo o un papel acá, avisar a la web para que lo vuelva a copiar:
+// si no, el formulario web y la app quedan desparejos.
 //
 // Los campos nuevos se guardan en el jsonb `detalles` (clave = CampoDef.key),
 // salvo los que tienen `col`, que siguen yendo a la columna histórica de la
@@ -113,19 +120,24 @@ export const CATEGORIAS_EMBARCACION: Categoria[] = [
 // Material del casco: las opciones dependen del tipo (un day cruiser no es de
 // PVC ni Hypalon; un gomón no es de acero). Las publicaciones viejas pueden
 // tener guardado un valor que ya no se ofrece para su tipo: se sigue mostrando.
-const CASCO_RIGIDO = ['Fibra', 'Aluminio', 'Madera'];
-const CASCO_GRANDE = ['Fibra', 'Aluminio', 'Madera', 'Acero'];
-const CASCO_SEMIRRIGIDO = ['Fibra', 'Aluminio', 'PVC o Hypalon'];
+// "Fibra (PRFV)" (pedido del cliente, 28-dic): las filas viejas dicen "Fibra" a
+// secas — normalizarMaterialFibra() las mapea al editar.
+const CASCO_RIGIDO = ['Fibra (PRFV)', 'Aluminio', 'Madera'];
+const CASCO_GRANDE = ['Fibra (PRFV)', 'Aluminio', 'Madera', 'Acero'];
+const CASCO_SEMIRRIGIDO = ['Fibra (PRFV)', 'Aluminio', 'PVC o Hypalon'];
 const CASCO_GOMON = ['PVC', 'Hypalon'];
+
+// Sin textos de ejemplo en los campos (pedido del cliente, 28-dic): el label ya
+// dice qué va; el placeholder queda vacío salvo que sea una indicación real.
 
 // Bloques base (A–E). F (papeles) tiene su propia estructura más abajo.
 // `materiales`: opciones de material del casco; null = el tipo no lo pide.
 const EMB_A = (opciones?: { sinPuntal?: boolean; materiales?: string[] | null }): BloqueDef => ({
   titulo: 'La embarcación',
   campos: [
-    { key: 'marca', label: 'Marca', kind: 'text', col: 'marca', placeholder: 'Ej: Quicksilver' },
-    { key: 'modelo', label: 'Modelo', kind: 'text', placeholder: 'Ej: 1600' },
-    { key: 'ano', label: 'Año', kind: 'number', col: 'ano', placeholder: 'Ej: 2018' },
+    { key: 'marca', label: 'Marca', kind: 'text', col: 'marca' },
+    { key: 'modelo', label: 'Modelo', kind: 'text' },
+    { key: 'ano', label: 'Año', kind: 'number', col: 'ano' },
     ...(opciones?.materiales === null
       ? []
       : [
@@ -136,65 +148,26 @@ const EMB_A = (opciones?: { sinPuntal?: boolean; materiales?: string[] | null })
             options: opciones?.materiales ?? CASCO_RIGIDO,
           } as CampoDef,
         ]),
-    {
-      key: 'eslora_m',
-      label: 'Eslora (m)',
-      kind: 'decimal',
-      col: 'eslora_m',
-      placeholder: 'Ej: 5,2',
-    },
-    { key: 'manga_m', label: 'Manga (m)', kind: 'decimal', col: 'manga_m', placeholder: 'Ej: 2,1' },
+    { key: 'eslora_m', label: 'Eslora (m)', kind: 'decimal', col: 'eslora_m' },
+    { key: 'manga_m', label: 'Manga (m)', kind: 'decimal', col: 'manga_m' },
     ...(opciones?.sinPuntal
       ? []
-      : [
-          {
-            key: 'puntal_m',
-            label: 'Puntal (m)',
-            kind: 'decimal',
-            col: 'puntal_m',
-            placeholder: 'Ej: 1,1',
-          } as CampoDef,
-        ]),
-    { key: 'calado_m', label: 'Calado (m)', kind: 'decimal', placeholder: 'Ej: 0,8' },
-    {
-      key: 'personas',
-      label: 'Capacidad de personas',
-      kind: 'number',
-      col: 'personas',
-      placeholder: 'Ej: 6',
-    },
+      : [{ key: 'puntal_m', label: 'Puntal (m)', kind: 'decimal', col: 'puntal_m' } as CampoDef]),
+    { key: 'calado_m', label: 'Calado (m)', kind: 'decimal' },
+    { key: 'personas', label: 'Capacidad de personas', kind: 'number', col: 'personas' },
   ],
 });
 
 const EMB_B = (opciones?: { auxiliar?: boolean; cilindrada?: boolean }): BloqueDef => ({
   titulo: opciones?.auxiliar ? 'Motor auxiliar' : 'El motor',
   campos: [
-    {
-      key: 'motores',
-      label: 'Cantidad de motores',
-      kind: 'number',
-      col: 'motores',
-      placeholder: 'Ej: 1',
-    },
-    { key: 'motor_marca', label: 'Marca del motor', kind: 'text', placeholder: 'Ej: Mercury' },
+    { key: 'motores', label: 'Cantidad de motores', kind: 'number', col: 'motores' },
+    { key: 'motor_marca', label: 'Marca del motor', kind: 'text' },
     { key: 'motor_modelo', label: 'Modelo del motor', kind: 'text' },
     ...(opciones?.cilindrada
-      ? [
-          {
-            key: 'cilindrada_cc',
-            label: 'Cilindrada (cc)',
-            kind: 'number',
-            placeholder: 'Ej: 1100',
-          } as CampoDef,
-        ]
+      ? [{ key: 'cilindrada_cc', label: 'Cilindrada (cc)', kind: 'number' } as CampoDef]
       : []),
-    {
-      key: 'potencia_hp',
-      label: 'Potencia por motor (HP)',
-      kind: 'number',
-      col: 'potencia_hp',
-      placeholder: 'Ej: 115',
-    },
+    { key: 'potencia_hp', label: 'Potencia por motor (HP)', kind: 'number', col: 'potencia_hp' },
     {
       key: 'motor_tipo',
       label: 'Tipo de motor',
@@ -208,7 +181,7 @@ const EMB_B = (opciones?: { auxiliar?: boolean; cilindrada?: boolean }): BloqueD
       options: ['2 tiempos', '4 tiempos', 'Diésel'],
     },
     { key: 'motor_ano', label: 'Año del motor', kind: 'number' },
-    { key: 'hs_uso', label: 'Horas de uso', kind: 'number', col: 'hs_uso', placeholder: 'Ej: 300' },
+    { key: 'hs_uso', label: 'Horas de uso', kind: 'number', col: 'hs_uso' },
   ],
 });
 
@@ -221,13 +194,8 @@ const EMB_C: BloqueDef = {
       kind: 'select',
       options: ['Nafta', 'Diésel', 'Eléctrico'],
     },
-    { key: 'combustible_litros', label: 'Capacidad (L)', kind: 'number', placeholder: 'Ej: 180' },
-    {
-      key: 'agua_potable_litros',
-      label: 'Agua potable (L)',
-      kind: 'number',
-      placeholder: 'Ej: 100',
-    },
+    { key: 'combustible_litros', label: 'Capacidad (L)', kind: 'number' },
+    { key: 'agua_potable_litros', label: 'Agua potable (L)', kind: 'number' },
   ],
 };
 
@@ -241,12 +209,7 @@ const EMB_D: BloqueDef = {
       options: ['Sloop', 'Cutter', 'Ketch'],
     },
     { key: 'velas_cantidad', label: 'Cantidad de velas', kind: 'number' },
-    {
-      key: 'velas_estado',
-      label: 'Estado de las velas',
-      kind: 'text',
-      placeholder: 'Ej: mayor 2022, muy buen estado',
-    },
+    { key: 'velas_estado', label: 'Estado de las velas', kind: 'text' },
   ],
 };
 
@@ -328,7 +291,7 @@ export const BLOQUES_EMBARCACION: Record<string, BloqueDef[]> = {
     EMB_A({ materiales: CASCO_RIGIDO }),
     EMB_D,
     bloqueExtra('Datos del deportivo', [
-      { key: 'clase', label: 'Clase', kind: 'text', placeholder: 'Ej: Optimist, Laser, Snipe' },
+      { key: 'clase', label: 'Clase', kind: 'text' },
       { key: 'tripulantes', label: 'Cantidad de tripulantes', kind: 'number' },
     ]),
   ],
@@ -353,7 +316,7 @@ export const BLOQUES_EMBARCACION: Record<string, BloqueDef[]> = {
     EMB_A({ sinPuntal: true, materiales: null }),
     EMB_B({ cilindrada: true }),
     bloqueExtra('Datos de la moto de agua', [
-      { key: 'plazas', label: 'Plazas', kind: 'number', placeholder: 'Ej: 3' },
+      { key: 'plazas', label: 'Plazas', kind: 'number' },
       { key: 'sobrealimentada', label: 'Sobrealimentada', kind: 'bool' },
     ]),
   ],
@@ -365,14 +328,14 @@ export const BLOQUES_EMBARCACION: Record<string, BloqueDef[]> = {
         key: 'material',
         label: 'Material',
         kind: 'select',
-        options: ['Aluminio', 'Fibra', 'Madera'],
+        options: ['Aluminio', 'Fibra (PRFV)', 'Madera'],
       },
     ]),
   ],
   kayak: [
     bloqueExtra('Datos del kayak', [
       { key: 'eslora_m', label: 'Largo (m)', kind: 'decimal', col: 'eslora_m' },
-      { key: 'material', label: 'Material', kind: 'text', placeholder: 'Ej: polietileno' },
+      { key: 'material', label: 'Material', kind: 'text' },
       {
         key: 'plazas_kayak',
         label: 'Individual o doble',
@@ -420,7 +383,7 @@ export const BLOQUES_EMBARCACION: Record<string, BloqueDef[]> = {
   ],
   motor_fb: [
     bloqueExtra('El motor', [
-      { key: 'marca', label: 'Marca', kind: 'text', col: 'marca', placeholder: 'Ej: Yamaha' },
+      { key: 'marca', label: 'Marca', kind: 'text', col: 'marca' },
       { key: 'modelo', label: 'Modelo', kind: 'text' },
       { key: 'ano', label: 'Año', kind: 'number', col: 'ano' },
       { key: 'potencia_hp', label: 'Potencia (HP)', kind: 'number', col: 'potencia_hp' },
@@ -453,23 +416,24 @@ export const BLOQUES_EMBARCACION: Record<string, BloqueDef[]> = {
   ],
   accesorios: [
     bloqueExtra('El accesorio', [
-      {
-        key: 'rubro',
-        label: 'Rubro',
-        kind: 'text',
-        placeholder: 'Ej: electrónica, seguridad, deck',
-      },
+      { key: 'rubro', label: 'Rubro', kind: 'text' },
       { key: 'estado_detalle', label: 'Descripción y estado', kind: 'text' },
     ]),
   ],
 };
 
+// "Bimini" en lugar de "Toldo" + alfombras, tonós y parrilla (cliente, 28-dic).
+// Lo guardado como "Toldo" en filas viejas se sigue mostrando tal cual.
 const EQ_LANCHA = [
   'GPS',
   'Plotter',
   'Sonda',
   'VHF',
-  'Toldo',
+  'Bimini',
+  'Tonó de proa',
+  'Tonó de cockpit',
+  'Alfombras',
+  'Parrilla',
   'Escalera de baño',
   'Defensas',
   'Ancla',
@@ -518,7 +482,7 @@ export const EQUIPAMIENTO_POR_SUBTIPO: Record<string, string[]> = {
   ],
   crucero: EQ_CRUCERO,
   yate: [...EQ_CRUCERO, 'Jacuzzi', 'Tender', 'Equipo de buceo'],
-  pesquera: ['Sonda', 'Plotter', 'Radar', 'VHF', 'Cañeros', 'Vivero', 'Toldo', 'Luces de pesca'],
+  pesquera: ['Sonda', 'Plotter', 'Radar', 'VHF', 'Cañeros', 'Vivero', 'Bimini', 'Luces de pesca'],
   velero: EQ_VELERO,
   catamaran_vela: [...EQ_VELERO, 'Red de proa', 'Generador'],
   vela_deportiva: ['Trailer o carro', 'Funda', 'Velas de repuesto', 'GPS de regata'],
@@ -526,7 +490,9 @@ export const EQUIPAMIENTO_POR_SUBTIPO: Record<string, string[]> = {
     'GPS',
     'Sonda',
     'VHF',
-    'Toldo',
+    'Bimini',
+    'Tonó de proa',
+    'Alfombras',
     'Defensas',
     'Ancla',
     'Chalecos',
@@ -545,7 +511,7 @@ export const EQUIPAMIENTO_POR_SUBTIPO: Record<string, string[]> = {
   kayak: ['Pala incluida', 'Chaleco', 'Falda', 'Carátula', 'Soporte para techo'],
   paddle: ['Remo incluido', 'Inflador', 'Leash', 'Mochila', 'Aleta'],
   casilla_flotante: ['Panel solar', 'Tanque de agua', 'Generador', 'Cocina', 'Baño', 'Estufa'],
-  pasajeros: ['Chalecos para todos', 'Matafuegos', 'Bodega', 'Toldo', 'Baño'],
+  pasajeros: ['Chalecos para todos', 'Matafuegos', 'Bodega', 'Bimini', 'Baño'],
   motor_fb: [],
   trailer: [],
   accesorios: [],
@@ -571,12 +537,11 @@ export const PAPELES_EMBARCACION: CampoDef[] = [
 // así que en su lugar se declaran garantía y plazo de entrega. Van al mismo
 // jsonb `papeles`. La usada (o sin condición cargada) sigue con los papeles.
 export const GARANTIA_EMBARCACION: CampoDef[] = [
-  { key: 'garantia', label: 'Garantía', kind: 'text', placeholder: 'Ej: 2 años de fábrica' },
+  { key: 'garantia', label: 'Garantía', kind: 'text' },
   {
     key: 'plazo_entrega',
     label: 'Plazo de entrega',
     kind: 'text',
-    placeholder: 'Ej: entrega inmediata, o 60 días',
   },
 ];
 
@@ -601,6 +566,57 @@ export function papelesAlDiaEmbarcacion(papeles: Record<string, unknown>): boole
     papeles['titulo_propiedad'] === true &&
     papeles['libre_deuda'] === true
   );
+}
+
+// ── Potencia en rango para astilleros (cliente, 28-dic) ─────────────────────
+// El astillero ofrece el modelo con distintas motorizaciones: en su publicación
+// "Potencia" se reemplaza por mínima y máxima. Van al jsonb `detalles` (sin
+// col); la columna potencia_hp queda para dueños directos y brokers.
+
+const POTENCIA_RANGO: CampoDef[] = [
+  { key: 'potencia_min_hp', label: 'Potencia mínima (HP)', kind: 'number' },
+  { key: 'potencia_max_hp', label: 'Potencia máxima (HP)', kind: 'number' },
+];
+
+// Bloques del paso de detalles según quién publica.
+export function bloquesEmbarcacion(
+  subtipo: string | null | undefined,
+  esAstillero: boolean,
+): BloqueDef[] {
+  const base = subtipo ? (BLOQUES_EMBARCACION[subtipo] ?? []) : [];
+  if (!esAstillero) return base;
+  return base.map((b) => {
+    const i = b.campos.findIndex((c) => c.key === 'potencia_hp');
+    if (i < 0) return b;
+    const campos = [...b.campos];
+    campos.splice(i, 1, ...POTENCIA_RANGO);
+    return { ...b, campos };
+  });
+}
+
+// "40–115 HP" (o "desde 40 HP" / "hasta 115 HP") para la grilla de specs.
+export function rangoPotenciaLabel(
+  detalles: Record<string, unknown> | null | undefined,
+): string | null {
+  const min = detalles?.['potencia_min_hp'];
+  const max = detalles?.['potencia_max_hp'];
+  const hayMin = typeof min === 'number' && min > 0;
+  const hayMax = typeof max === 'number' && max > 0;
+  if (hayMin && hayMax) return min === max ? `${min} HP` : `${min}–${max} HP`;
+  if (hayMin) return `desde ${min} HP`;
+  if (hayMax) return `hasta ${max} HP`;
+  return null;
+}
+
+// Las filas pre 28-dic guardaron "Fibra"; la opción ahora se llama
+// "Fibra (PRFV)". Al hidratar la edición se mapea para que el chip aparezca
+// seleccionado (en el detalle el valor guardado se muestra tal cual).
+export function normalizarMaterialFibra(valores: Record<string, unknown>): Record<string, unknown> {
+  const out = { ...valores };
+  for (const key of ['material_casco', 'material']) {
+    if (out[key] === 'Fibra') out[key] = 'Fibra (PRFV)';
+  }
+  return out;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

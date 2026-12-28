@@ -1,8 +1,8 @@
 'use client';
 
-import { useMemo, useState, useTransition } from 'react';
+import { useCallback, useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Calendar, Check, FilterX, Trash2, UtensilsCrossed, Wrench } from 'lucide-react';
+import { Calendar, Check, FilterX, Ship, Trash2, UtensilsCrossed, Wrench } from 'lucide-react';
 import { toast } from 'sonner';
 
 import {
@@ -13,6 +13,7 @@ import {
 } from '@/app/actions/super-admin/negocios';
 import { formatArgentinaDate } from '@/lib/dates';
 import { EmptyState } from '@/components/shared/empty-state';
+import { esAstillero } from '@/lib/marketplace/servicios-club';
 import { escribirTabEnUrl, type NegociosTab } from '@/lib/tab-url';
 
 export type NegocioRestaurante = {
@@ -73,8 +74,20 @@ export function NegociosClient({
   const [query, setQuery] = useState('');
   const [estado, setEstado] = useState<EstadoFiltro>('pendientes');
 
+  // Los astilleros son servicios con categoría 'astilleros' (misma tabla), pero el cliente los
+  // quiere en su propia pestaña: son negocios distintos de un taller o una gestoría.
+  const soloServicios = useMemo(
+    () => servicios.filter((s) => !esAstillero(s.categoria)),
+    [servicios],
+  );
+  const soloAstilleros = useMemo(
+    () => servicios.filter((s) => esAstillero(s.categoria)),
+    [servicios],
+  );
+
   const pendientesRest = restaurantes.filter((r) => !r.aprobado).length;
-  const pendientesServ = servicios.filter((s) => !s.aprobado).length;
+  const pendientesServ = soloServicios.filter((s) => !s.aprobado).length;
+  const pendientesAstill = soloAstilleros.filter((s) => !s.aprobado).length;
 
   const filteredRest = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -92,22 +105,28 @@ export function NegociosClient({
     });
   }, [restaurantes, query, estado]);
 
-  const filteredServ = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return servicios.filter((s) => {
-      if (estado === 'pendientes' && s.aprobado) return false;
-      if (estado === 'aprobados' && !s.aprobado) return false;
-      if (
-        q &&
-        !s.nombreServicio.toLowerCase().includes(q) &&
-        !s.proveedorEmpresa.toLowerCase().includes(q) &&
-        !(s.ownerNombre ?? '').toLowerCase().includes(q) &&
-        !(s.ownerEmail ?? '').toLowerCase().includes(q)
-      )
-        return false;
-      return true;
-    });
-  }, [servicios, query, estado]);
+  const filtrarServ = useCallback(
+    (lista: NegocioServicio[]) => {
+      const q = query.trim().toLowerCase();
+      return lista.filter((s) => {
+        if (estado === 'pendientes' && s.aprobado) return false;
+        if (estado === 'aprobados' && !s.aprobado) return false;
+        if (
+          q &&
+          !s.nombreServicio.toLowerCase().includes(q) &&
+          !s.proveedorEmpresa.toLowerCase().includes(q) &&
+          !(s.ownerNombre ?? '').toLowerCase().includes(q) &&
+          !(s.ownerEmail ?? '').toLowerCase().includes(q)
+        )
+          return false;
+        return true;
+      });
+    },
+    [query, estado],
+  );
+
+  const filteredServ = useMemo(() => filtrarServ(soloServicios), [filtrarServ, soloServicios]);
+  const filteredAstill = useMemo(() => filtrarServ(soloAstilleros), [filtrarServ, soloAstilleros]);
 
   const onTabChange = (t: Tab) => {
     setTab(t);
@@ -132,6 +151,7 @@ export function NegociosClient({
               count: pendientesRest,
             },
             { id: 'servicios', label: 'Servicios', icon: Wrench, count: pendientesServ },
+            { id: 'astilleros', label: 'Astilleros', icon: Ship, count: pendientesAstill },
           ] as const
         ).map(({ id, label, icon: Icon, count }) => (
           <button
@@ -224,6 +244,26 @@ export function NegociosClient({
         ) : (
           <div className="space-y-3">
             {filteredServ.map((s) => (
+              <ServicioCard key={s.id} s={s} onChanged={onChanged} />
+            ))}
+          </div>
+        ))}
+
+      {tab === 'astilleros' &&
+        (filteredAstill.length === 0 ? (
+          <div className="rounded-card shadow-marea bg-white">
+            <EmptyState
+              icon={<Ship className="h-7 w-7 opacity-40" />}
+              text={
+                estado === 'pendientes'
+                  ? 'No hay astilleros pendientes de aprobación.'
+                  : 'No hay astilleros para mostrar.'
+              }
+            />
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {filteredAstill.map((s) => (
               <ServicioCard key={s.id} s={s} onChanged={onChanged} />
             ))}
           </div>
